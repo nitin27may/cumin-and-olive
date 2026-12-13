@@ -39,7 +39,7 @@ export function HouseholdChooser({ households, selectedHouseholdId, selectionUna
     } finally { setPending(null); }
   }
   return <section aria-label="Choose a household" className="space-y-4">
-    <p>Your meal profile, shared plan and shopping list stay in each household. This changes only this signed-in session.</p>
+    <p>Each household has its own meal profile, plan and shopping list. Your choice applies to this device only.</p>
     {selectionUnavailable ? <Banner tone="bad">Your previous household is no longer available. Choose another household to continue.</Banner> : null}
     {error ? <Banner tone="bad">{error}</Banner> : null}
     {notice ? <Banner>{notice}</Banner> : null}
@@ -51,7 +51,7 @@ export function HouseholdChooser({ households, selectedHouseholdId, selectionUna
             onClick={() => { setEditing(household.id); setDraft(household.name); setError(""); setNotice(""); }}
             aria-label={`Rename household: ${household.name}`}>Rename</Button> : null}
           <Button className="max-w-full whitespace-normal! text-left" disabled={pending !== null} loading={pending === household.id}
-            onClick={() => void select(household.id)} aria-label={`Use household: ${household.name}`}>Use this household</Button>
+            onClick={() => void select(household.id)} aria-label={`Use this household: ${household.name}`}>Use this household</Button>
         </div>
       </div>
       {editing === household.id ? <form className="space-y-3" onSubmit={(event) => { event.preventDefault(); void rename(household.id); }}>

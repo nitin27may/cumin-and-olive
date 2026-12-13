@@ -4,13 +4,13 @@ Owner request: a printable schedule for the week (breakfast, lunch, snack, dinne
 
 ## Scope
 
-- `GET /api/plan/<id>/schedule` returns a PDF, one A4 landscape page per plan week.
+- `GET /api/plan/<id>/schedule` returns a PDF, one landscape page per plan week (A4, or Letter with `paper=letter`).
 - A "Print schedule" link and a "Download PDF" link in the "This plan" card on the plan page, with the hint "A4 landscape. Print at 100% scale." When the household has more than one person, a selector chooses Everyone (default) or one person.
 - Out of scope: visitors without an account (the anonymous draft plan lives in the browser, so nothing is added there), the Today page (another stage is editing it), recipe photos, nutrition numbers.
 
 ## Dependencies
 
-- `lib/export/pdf.ts` font setup (`ensureFonts`, now exported) and pdfmake.
+- `lib/export/fonts.ts` and pdfmake.
 - `getPlanExport` for meals and portions, `buildNight` for the night-before tasks. The route does not call `loadNight`, because that rewrites saved tick keys; a GET must not write.
 
 ## Permission boundaries
@@ -25,6 +25,7 @@ Owner request: a printable schedule for the week (breakfast, lunch, snack, dinne
 | --- | --- |
 | `person=<id>` | Portions for one person. Must be in the plan, else 400. Default: everyone. |
 | `week=<n>` | Only that week (1-based). Out of range gives 400. Default: every week. |
+| `paper=a4` or `letter` | Paper size, default A4. |
 | `download=1` | `Content-Disposition: attachment` instead of `inline`. |
 
 Filename: `protein-kitchen-week-<yyyy-mm-dd>.pdf`, dated the first day of the first week printed. Inline by default so a phone opens its PDF viewer.
@@ -34,7 +35,7 @@ Filename: `protein-kitchen-week-<yyyy-mm-dd>.pdf`, dated the first day of the fi
 - Title "Week of Mon 2 Nov to Sun 8 Nov", the audience ("For everyone: A, B" or "For A") and "Week 2 of 3" when there are several weeks.
 - One row per day (weekday and date), one column per meal slot: Breakfast, Lunch, Snack, Dinner. A Shake column appears only when the plan has shakes.
 - Cell: recipe name in bold; below it, smaller, the portion. Everyone mode with several people reads "A: 2 rotis · B: 1 roti", or "Each: 300 g" when all portions match. A leftover reads "Leftovers: <name>" in italics. Nothing planned prints "-".
-- "Prep ahead" strip under the table: the night-before tasks for that week by evening ("Sun night: ..."). If they do not fit, it ends with "+N more in the app".
+- "Prep ahead" strip under the table: the night-before tasks for that week, one line per evening ("Sun night: ..."). Nights that do not fit are counted in a last line.
 - Black on white, light grey banding, no colour. Margins 28 pt left, right and top, 36 pt bottom.
 - Font steps down so seven rows always fit: 13, 12, 11, 10, then 9 pt, then names clipped to 2 lines, then 1 line with an ellipsis. Small text never goes under 9 pt. The builder estimates the height, then checks the real page count of the PDF and steps down again if a week spilled over.
 
@@ -49,6 +50,5 @@ Filename: `protein-kitchen-week-<yyyy-mm-dd>.pdf`, dated the first day of the fi
 
 ## Gotchas
 
-- Names are matched by person name in the export rows; two people with the same name in one household would be merged in Everyone mode.
 - Recipe names are printed in full only down to the 9 pt level; below that they are clipped.
 - Print at 100% scale. "Fit to page" in a print dialog shrinks the text.

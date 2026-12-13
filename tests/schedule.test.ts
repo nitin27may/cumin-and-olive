@@ -1,3 +1,4 @@
+import { readPdf } from "./helpers/pdf-text";
 import { describe, expect, it } from "vitest";
 import type { MealRow, PlanExport } from "../lib/export/model";
 import { buildScheduleModel, shortDate, type SchedulePrepTask } from "../lib/export/schedule-model";
@@ -91,6 +92,23 @@ describe("buildScheduleModel", () => {
     const none = { ...solo, people: [] };
     expect(buildScheduleModel(none, [])!.audience).toBe("For everyone");
   });
+  it("uses first names in cells, so a long name does not push the other portion off the sheet", () => {
+    const long = buildScheduleModel(plan(7, { people: ["Maharajakumari Venkatasubramaniam", "Ben Okafor"] }), [])!;
+    expect(long.weeks[0]!.days[0]!.cells.Lunch![0]!.detail).toBe("Maharajakumari: 2 rotis · Ben: 1 roti");
+    expect(long.audience).toContain("Maharajakumari Venkatasubramaniam");
+    const shared = buildScheduleModel(plan(7, { people: ["Sam Lee", "Sam Cho"] }), [])!;
+    expect(shared.weeks[0]!.days[0]!.cells.Lunch![0]!.detail).toBe("Sam Lee: 2 rotis · Sam Cho: 1 roti");
+  });
+  it("lists a meal's sides once, under the last main of the cell", () => {
+    const p = plan(7, { people: ["Asha", "Ben"] });
+    const lunch = p.meals.filter((m) => m.date === "2026-11-02" && m.slot === "Lunch");
+    p.meals.push(...lunch.map((m) => ({ ...m, recipe: "Steamed rice", side: true })));
+    p.meals.push({ ...lunch[0]!, recipe: "Leftover dal", leftover: true });
+    const cell = buildScheduleModel(p, [])!.weeks[0]!.days[0]!.cells.Lunch!;
+    expect(cell.map((e) => e.name)).not.toContain("Steamed rice");
+    expect(cell.map((e) => e.sides)).toEqual([[], ["Steamed rice"]]);
+  });
+
   it("keeps leftovers apart from fresh meals in the same slot", () => {
     const p = plan(7, { people: ["Asha"] });
     p.meals.push(meal("2026-11-02", "Lunch", "Dal", "Asha", "1 bowl", { leftover: true }));
@@ -109,18 +127,19 @@ describe("clip and fitPrep", () => {
     expect(clip("alpha beta gamma delta", 14)).toBe("alpha beta…");
     expect(clip("abcdefghijklmnop", 8)).toBe("abcdefg…");
   });
-  it("truncates a long prep list with a count of what is left out", () => {
+  it("gives each prep night its own line, and counts the nights that do not fit", () => {
     const m = buildScheduleModel(plan(7), prepFor(40))!;
-    const fit = fitPrep(m.weeks[0]!, 2);
+    const fit = fitPrep(m.weeks[0]!, 4);
     expect(fit.left).toBeGreaterThan(0);
-    expect(fit.runs.length).toBeGreaterThan(0);
+    expect(fit.lines.length + fit.left).toBe(m.weeks[0]!.prep.length);
     const short = buildScheduleModel(plan(7), prepFor(2))!;
-    expect(fitPrep(short.weeks[0]!, 3).left).toBe(0);
+    expect(fitPrep(short.weeks[0]!, 3)).toEqual({ lines: short.weeks[0]!.prep, left: 0 });
   });
-  it("clips a single oversized task rather than dropping the strip", () => {
+  it("clips a single oversized night rather than dropping the strip", () => {
     const m = buildScheduleModel(plan(7), [{ dueDate: "2026-11-02", text: "x ".repeat(2000), forName: "Big" }])!;
     const fit = fitPrep(m.weeks[0]!, 1);
-    expect(fit.runs).toHaveLength(2);
+    expect(fit.lines).toHaveLength(1);
+    expect(fit.lines[0]!.text.endsWith("…")).toBe(true);
     expect(fit.left).toBe(0);
     const none = fitPrep({ ...m.weeks[0]!, prep: [{ dayLabel: "Mon night", text: "y ".repeat(2000) }, { dayLabel: "Tue night", text: "z" }] }, 1);
     expect(none.left).toBe(1);
@@ -175,6 +194,12 @@ describe("scheduleDefinition", () => {
     }
     const sizes = fontSizes(scheduleDefinition(m, FIT_LEVELS[0]!).content);
     expect(Math.min(...sizes.filter((s) => s !== 9))).toBeGreaterThanOrEqual(10);
+  });
+  it("prints on Letter when asked, and every level still fits one page a week", async () => {
+    expect(scheduleDefinition(m, FIT_LEVELS[0]!, "LETTER").pageSize).toBe("LETTER");
+    const long = buildScheduleModel(plan(14, { names: (i, slot) => `${LONG} ${slot} ${i}`, shake: true }), prepFor(30))!;
+    const pages = await readPdf(await buildSchedulePdf(long, "LETTER"));
+    expect(pages.map((p) => [p.width, p.height])).toEqual([[792, 612], [792, 612]]);
   });
   it("uses only black text, so it prints well without colour", () => {
     expect(JSON.stringify(scheduleDefinition(m, FIT_LEVELS[0]!).content)).not.toMatch(/"color":"#(?!000000)/);

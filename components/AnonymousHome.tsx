@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Card, LinkButton, PageTitle } from "@/components/ui";
+import { HomeStart } from "@/components/HomeStart";
+import { KeepPlansCard } from "@/components/KeepPlansCard";
+import { Card, PageTitle } from "@/components/ui";
 import type { RecipeCardData } from "@/lib/filters/recipes";
 
 const STEPS = [
@@ -12,27 +14,20 @@ const STEPS = [
 export function AnonymousHome({ highlights }: { highlights: RecipeCardData[] }) {
   return (
     <>
-      <PageTitle title="Plan" sub="High-protein vegetarian meals, sized to your target." />
+      <PageTitle title="Plan your week" sub="Vegetarian meals sized to your protein target." />
       <div className="space-y-4 px-4 pb-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-4">
-          <Card>
-            <h2 className="text-lg font-semibold">Make a plan in about a minute</h2>
-            <p className="mt-1 text-muted">Protein and calories are computed from sourced ingredient data. Nothing is saved until you create an account.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <LinkButton href="/plan/new" size="lg">Make a plan</LinkButton>
-              <LinkButton href="/recipes" variant="secondary" size="lg">Browse recipes</LinkButton>
-            </div>
-          </Card>
+          <HomeStart />
           <section aria-labelledby="ideas">
             <div className="mb-2 flex items-baseline justify-between gap-3">
               <h2 id="ideas" className="text-lg font-semibold">High-protein ideas</h2>
               <Link href="/recipes" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">All recipes</Link>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid grid-cols-2 gap-3">
               {highlights.map((r) => (
                 <li key={r.slug}>
-                  <Link href={`/recipes/${r.slug}`} className="block h-full rounded-card border border-line bg-surface p-4 hover:border-primary">
-                    <h3 className="font-semibold leading-snug">{r.name}</h3>
+                  <Link href={`/recipes/${r.slug}`} className="block h-full rounded-card border border-line bg-surface p-3 hover:border-primary sm:p-4">
+                    <h3 className="break-words font-semibold leading-snug">{r.name}</h3>
                     <p className="mt-1 font-display text-2xl font-bold tabular-nums">{Math.round(r.proteinG)}<span className="ml-1 text-sm font-medium text-muted">g protein</span></p>
                     <p className="text-sm text-muted tabular-nums">{Math.round(r.kcal)} kcal, {r.activeMin} min active</p>
                   </Link>
@@ -53,14 +48,7 @@ export function AnonymousHome({ highlights }: { highlights: RecipeCardData[] }) 
               ))}
             </ol>
           </Card>
-          <Card>
-            <h2 className="text-lg font-semibold">Keep your plans</h2>
-            <p className="mt-1 text-sm text-muted">An account saves plans, ticks groceries and remembers favourites and ratings.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <LinkButton href="/sign-up" size="sm">Create account</LinkButton>
-              <LinkButton href="/sign-in" variant="secondary" size="sm">Sign in</LinkButton>
-            </div>
-          </Card>
+          <KeepPlansCard />
         </aside>
       </div>
     </>

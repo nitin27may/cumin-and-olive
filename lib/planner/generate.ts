@@ -1,9 +1,9 @@
-import { composeMeals, mealKey } from "./compose";
+import { companionMinutes, composeMeals, mealKey } from "./compose";
 import { dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE } from "./energy";
 import { dietAllows } from "./diet";
 import { eligibleForLeftover } from "./leftovers";
 import { mulberry32 } from "./random";
-import { eligible, portionsFor, slotShares } from "./rules";
+import { activeLimit, eligible, portionsFor, slotShares } from "./rules";
 import { SLOT_ORDER } from "./slot-order";
 import { varietyPenalty, type Served } from "./variety";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PersonTarget, PlanInput, PlannedSlot, PlanWarning, Slot } from "./types";
@@ -16,6 +16,7 @@ const MAX_USES_PER_PLAN = 2;
 const MIN_GAP_TO_REPORT_G = 5;
 const MIN_GAP_TO_REPORT_KCAL = 25;
 const MAX_BATCH_RUN = 3;
+const NO_ROOM_PENALTY = 6;
 
 interface Ctx {
   input: PlanInput;
@@ -78,6 +79,9 @@ function score(c: Candidate, slot: Slot, dayIdx: number, sameDayAnchors: Set<str
   const projected = (ctx.indianPlanned + (c.isIndian ? 1 : 0)) / (ctx.totalPlanned + 1);
   v -= Math.abs(projected - ctx.input.cuisineBalance) * 2;
 
+  // Prefer a dish that leaves time for the rice or chutney it is eaten with.
+  const limit = activeLimit(ctx.input.dates[dayIdx]!, ctx.input);
+  if (limit !== null && c.activeMin + companionMinutes(c, slot) > limit) v -= NO_ROOM_PENALTY;
   v += ctx.rng();
   return { value: v, reasons };
 }

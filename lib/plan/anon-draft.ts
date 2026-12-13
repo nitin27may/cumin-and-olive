@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { safeAuthReturn } from "../auth/browser";
 import { DIET_FLAGS } from "../planner/diet";
+import { safeAuthReturn } from "../safe-return";
 import type { GeneratedPlan, PersonTarget, PlannedSlot, Slot } from "../planner/types";
 import { MAX_PLAN_DAYS, MEAL_SLOTS } from "../schemas";
 import { CreatePlanInput } from "./create-plan-input";

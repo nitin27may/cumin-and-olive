@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { loadData } from "../lib/data/load";
 import { buildPlanExport, weeksOf, type ExportInput } from "../lib/export/model";
 import { buildWorkbook } from "../lib/export/xlsx";
-import { buildPdf } from "../lib/export/pdf";
 
 const data = loadData(path.resolve(__dirname, ".."));
 
@@ -77,8 +76,12 @@ describe("file builders", () => {
     await wb.xlsx.load(buf as unknown as ArrayBuffer);
     expect(wb.worksheets.map((w) => w.name)).toEqual(["Summary", "Week 1", "Week 2", "Daily totals", "Groceries"]);
   });
-  it("writes a PDF", async () => {
-    const buf = await buildPdf(buildPlanExport(input(7)));
-    expect(buf.subarray(0, 4).toString()).toBe("%PDF");
+  it("sets every sheet to the chosen paper", async () => {
+    const ExcelJS = (await import("exceljs")).default;
+    for (const [paper, size] of [["A4", 9], ["LETTER", 1]] as const) {
+      const wb = new ExcelJS.Workbook();
+      await wb.xlsx.load((await buildWorkbook(buildPlanExport(input(7)), paper)) as unknown as ArrayBuffer);
+      expect(wb.worksheets.map((w) => w.pageSetup.paperSize)).toEqual(wb.worksheets.map(() => size));
+    }
   });
 });

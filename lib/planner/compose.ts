@@ -1,12 +1,13 @@
 import { dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE, SLOT_WEIGHT } from "./energy";
-import { acceptable, activeLimit, isCompanion, portionsFor, slotShares } from "./rules";
+import { acceptable, activeLimit, isCompanion, MAX_SERVINGS, portionsFor, slotShares } from "./rules";
 import { addDays } from "./dates";
 import { mulberry32 } from "./random";
 import type { Candidate, PersonTarget, PlanInput, PlannedSide, PlannedSlot, Slot } from "./types";
 
 /**
  * Turns a planned main into a meal: which sides, breads and accompaniments go with it, and how much of each person's
- * plate they fill. Portions of the main are sized by protein first; companions then make up the energy.
+ * plate they fill. Portions of the main are sized by protein; rice, bread and sides make up the energy, and a main only
+ * grows past its protein size when they cannot bring the day to its floor.
  */
 
 export type PlateRole = "starch" | "vegetable" | "relish";
@@ -15,8 +16,9 @@ export type PlateRole = "starch" | "vegetable" | "relish";
 const STARCH_GRAIN_G = 20;
 const STARCH_SIDE_GRAIN_G = 15;
 const STEP = 0.25;
-/** Even when the main uses the whole time limit there is room for something as quick as plain rice. */
+/** Even when the main uses the whole time limit, a plate that needs rice or bread still gets one this quick. */
 const STAPLE_MINUTES = 5;
+const CHUTNEY_MINUTES = 10;
 /** A day may overshoot the target by this share before companions are cut back: less when the person chose the number. */
 const CEILING_CHOSEN = 1.05;
 const CEILING_ESTIMATED = 1.1;
@@ -69,6 +71,13 @@ function cuisineFits(main: Candidate, companion: Candidate, role: PlateRole, slo
   if (MEDITERRANEAN.has(main.cuisine)) return MEDITERRANEAN.has(companion.cuisine);
   if (role === "starch") return companion.grainCarbsG >= STARCH_SIDE_GRAIN_G && companion.course === "side";
   return MEDITERRANEAN.has(companion.cuisine);
+}
+
+/** Hands-on minutes the things this main cannot go without need beside it: rice for a dal, a chutney for a chilla. */
+export function companionMinutes(main: Candidate, slot: Slot): number {
+  const { required } = plateFor(main, slot);
+  if (required.includes("relish")) return CHUTNEY_MINUTES;
+  return required.includes("starch") ? STAPLE_MINUTES : 0;
 }
 
 export const mealKey = (m: { date: string; slot: string }) => `${m.date}|${m.slot}`;
@@ -128,9 +137,9 @@ function chooseCompanions(
       }
     }
 
-    // The time limit covers the whole meal: what the main leaves over, and never less than a quick staple needs.
+    // The time limit covers the whole meal. Only a plate that cannot go without rice or bread may run over, by a quick one.
     const limit = activeLimit(meal.date, input);
-    let minutesLeft = limit === null ? Number.POSITIVE_INFINITY : Math.max(limit - main.activeMin, STAPLE_MINUTES);
+    let minutesLeft = limit === null ? Number.POSITIVE_INFINITY : Math.max(limit - main.activeMin, plate.required.includes("starch") ? STAPLE_MINUTES : 0);
     const picks: Pick[] = [];
     const wanted = [
       ...plate.required.map((role) => ({ role, need: "required" as const })),
@@ -182,6 +191,20 @@ function grow(items: Item[], all: readonly Item[], id: string, aim: number, upTo
   }
 }
 
+/**
+ * The last resort for a day still under its floor: a quarter serving more of a main, the ones that bring the most energy
+ * for their protein first, so a protein target is overshot as little as possible.
+ */
+function topUp(mains: Item[], all: readonly Item[], id: string, floor: number): void {
+  const perProtein = (i: Item) => i.candidate.perServing.kcal / Math.max(i.candidate.perServing.protein_g, 1);
+  const ordered = [...mains].sort((a, b) => perProtein(b) - perProtein(a));
+  while (kcalOf(all, id) < floor) {
+    const next = ordered.find((i) => (i.servings[id] ?? 0) < MAX_SERVINGS && i.candidate.perServing.kcal > 0);
+    if (!next) return;
+    next.servings[id] = Math.min(MAX_SERVINGS, (next.servings[id] ?? 0) + STEP);
+  }
+}
+
 /** Cuts companions back, then drops them, for a person whose meals already pass their ceiling. */
 function trim(items: Item[], all: readonly Item[], id: string, ceiling: number): void {
   const companions = items.filter((i) => i.role !== "main");
@@ -217,14 +240,14 @@ function sizeDay(open: Item[], fixed: readonly Item[], person: PersonTarget, mea
     const budget = (aim * SLOT_WEIGHT[meal.slot]) / weights;
     grow(required(mine), mine, id, budget, 1.5);
     grow(companions(mine).filter((i) => i.need === "optional"), mine, id, budget, 1);
-    grow(companions(mine), mine, id, budget, 2);
-    grow(mine.filter((i) => i.role === "main"), mine, id, budget, 2);
+    grow(companions(mine), mine, id, budget, MAX_SERVINGS);
   }
-  // Then whatever the day is still short of is shared out.
-  grow(companions(open), all, id, aim, 2);
-  grow(open.filter((i) => i.role === "main" && i.meal.slot === "snack"), all, id, aim, 2);
-  grow(open.filter((i) => i.role === "main" && i.meal.slot !== "shake"), all, id, aim, 2);
-  if (kcalOf(all, id) < aim * ENERGY_FLOOR_SHARE) grow(open.filter((i) => i.need === "reserve"), all, id, aim, 2);
+  // Then whatever the day is still short of is shared out: sides first, a second rice or bread, and only then the mains.
+  grow(companions(open), all, id, aim, MAX_SERVINGS);
+  grow(open.filter((i) => i.need === "reserve"), all, id, aim, MAX_SERVINGS);
+  const floor = Math.ceil(aim * ENERGY_FLOOR_SHARE);
+  topUp(open.filter((i) => i.role === "main" && i.meal.slot === "snack"), all, id, floor);
+  topUp(open.filter((i) => i.role === "main" && i.meal.slot !== "shake"), all, id, floor);
   trim(open, all, id, ceiling);
 }
 

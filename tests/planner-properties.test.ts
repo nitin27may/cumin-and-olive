@@ -93,7 +93,8 @@ describe("every generated plan", () => {
       // A breakfast chutney that keeps three days is made ahead.
       const whole = dishesOf([meal]).map((d) => bySlug.get(d.recipeSlug)!)
         .reduce((sum, c) => sum + (meal.slot === "breakfast" && c.course === "accompaniment" && c.fridgeDays >= 3 ? 0 : c.activeMin), 0);
-      expect(whole).toBeLessThanOrEqual(limit + 5);
+      // Only a main without rice or bread of its own may be taken over the limit, and only by a quick one.
+      expect(whole).toBeLessThanOrEqual(limit + (bySlug.get(meal.recipeSlug)!.grainCarbsG < 20 ? 5 : 0));
     }
 
     // A day under the floor is always reported.

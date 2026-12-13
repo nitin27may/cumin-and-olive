@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
-// lib/export/pdf.ts loads the Roboto TTFs by a computed path at runtime, which file tracing cannot see.
+// lib/export/fonts.ts loads the Roboto and Noto fonts by a computed path at runtime, which file tracing cannot see.
 // Route keys are picomatch globs against the route path; "[id]" would read as a character class, so use "*".
 export const PDF_ROUTES = ["/api/plan/*/export", "/api/plan/*/schedule"];
-export const PDF_FONT_GLOBS = ["./node_modules/pdfmake/build/fonts/Roboto/*.ttf"];
+export const PDF_FONT_GLOBS = [
+  "./node_modules/pdfmake/build/fonts/Roboto/*.ttf",
+  "./node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-{400,700}-normal.woff",
+  "./node_modules/@fontsource/noto-sans-devanagari/LICENSE",
+  "./node_modules/@fontsource/noto-sans-gurmukhi/files/noto-sans-gurmukhi-gurmukhi-{400,700}-normal.woff",
+  "./node_modules/@fontsource/noto-sans-gurmukhi/LICENSE",
+];
 
 const config: NextConfig = {
   // `pnpm dev` and a production build share `.next` and can corrupt each other. Set NEXT_DIST_DIR (for example
@@ -18,6 +24,10 @@ const config: NextConfig = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Referrer-Policy", value: "same-origin" },
+      { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+      // Features the app never uses. Wake lock, share, clipboard, fullscreen and the video players keep their defaults.
+      // The label photo field opens the camera through a file input, which this does not affect.
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
     ];
     return [
       // Everything is private by default. Shared library photos are public: their route sets its own cache headers.

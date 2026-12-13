@@ -44,7 +44,7 @@ membership or profile onboarding.
 - **Cooking style:** Variety, Cook once and eat twice (default), or Batch cook.
 - **Healthy focus:** low sugar, light and nutrient-dense filters, computed from ingredient data, never hand-labelled.
 - **Meal prep guide** (`/plan/[id]/prep`): night-before tasks, ordered batch sessions with scaled ingredients and use-by dates, a reheat or cook-fresh list per day.
-- **Spreadsheet view and export:** the plan's Sheet tab is a real spreadsheet (Univer, Apache-2.0): ribbon, formula bar, per-column filter and sort, frozen columns, copy and paste, zoom, and a tab per week, daily totals and groceries. Download Excel gives one sheet per week with every meal per person and full nutrition, a daily totals sheet and a grocery sheet. Download PDF gives a printable version. Both are built from one model in `lib/export/model.ts`.
+- **Spreadsheet view and export:** the plan's Sheet tab is a real spreadsheet (Univer, Apache-2.0): ribbon, formula bar, per-column filter and sort, frozen columns, copy and paste, zoom, and a tab per week, daily totals and groceries. Download Excel gives one sheet per week with every meal per person and full nutrition, a daily totals sheet and a grocery sheet. Download PDF gives a week pack to shop and cook from (week grid, shopping list in kitchen units, prep plan, recipe cards, nutrition appendix) on A4 or Letter; see `docs/launch/week-pack.md`. Both are built from one model in `lib/export/model.ts`.
 - **Desktop first:** a left navigation rail and full-width content on large screens. Phones get a header and bottom bar. Theme switch (Auto, Light, Dark) is at the bottom of the rail.
 - **Clear portions:** each meal shows what to eat, as pieces where countable ("2 rotis") and as approximate grams otherwise ("about 310 g"), with the serving count alongside.
 - **Recipes:** every cooking step has a "done when" cue, many have tips. Technique cards cover tadka, bhuna, pressure cooker, rice and more. Storage and reheating advice on each recipe.
@@ -71,7 +71,7 @@ membership or profile onboarding.
 | `pnpm db:verify:postgres runtime` / `migration` | Verify runtime or direct CLI configuration and live remote branch mapping without opening Postgres or changing credentials |
 | `pnpm legacy:bundle [--with-plans] /abs/source-copy.db /abs/bundle.json` | Local, read-only, no network: builds the versioned legacy household bundle you upload in Settings (see `docs/launch/wp7-legacy-import.md`) |
 | `pnpm db:import:sqlite /absolute/path/to/source-copy.db` | Read-only legacy snapshot and checksum-verified import into an empty dev/test target; remote rehearsal needs an explicit branch pin and live verification |
-| `pnpm test:e2e` | Saved phone-width Chromium browser regressions against an explicitly selected disposable local Postgres database |
+| `pnpm test:e2e` | Saved Chromium browser regressions against an explicitly selected disposable local Postgres database: every spec at phone width, plus `a11y.spec.ts` (axe, WCAG A and AA, light and dark) and `desktop*.spec.ts` at desktop width |
 | `pnpm vault:postgres publish /private/artifact --trust-artifact` | Explicit guarded operator publication of an existing trusted encrypted artifact; stable artifact id makes retries safe |
 | `pnpm vault:postgres fetch <artifact-uuid> <commit-sha> /private/download-root` | Fetch checked ciphertext from one immutable commit into a new private `backup-<uuid>` directory; never decrypts or restores |
 
@@ -243,6 +243,7 @@ tests/        Vitest suites
 - The nutrient-density score is the app's own NRF-style version, not the published formula.
 - A few ingredients are unresolved because there is no reliable database entry: skyr, roasted chana, sattu, nutritional yeast, ultrafiltered milk, exact soya chunks (a defatted soy flour stand-in is used).
 - Rennet-bearing cheeses (feta, parmesan, halloumi and similar) are deliberately unused in recipes.
+- Pages are sent with a Content-Security-Policy (`lib/security/csp.ts`, set by `proxy.ts`). A new external image, frame, font or API host is blocked until it is listed there, on every page, because client-side navigation keeps the first page's policy. Scripts need the request nonce, so a statically prerendered page would not run; all pages are dynamic today. `pnpm dev` allows eval and a production build does not, so check new client libraries against a production build.
 - Cooking cues and times are general guidance. Your cooker and stove will differ.
 - Push delivery to a real phone has not been tested end to end.
 - `db/app.db` and `backups/` must never be committed.

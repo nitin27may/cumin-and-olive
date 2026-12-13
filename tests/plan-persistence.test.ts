@@ -62,6 +62,24 @@ describe("atomic plan persistence", () => {
     expect(await h.db.select().from(s.planSlotPortions)).toMatchObject([{ personId, servings: 1.5 }]);
   });
 
+  const side = (recipeSlug = "fixture") => ({ recipeSlug, servings: { [personId]: 0.5 } });
+
+  it("stores a meal's sides, keeps them on a locked meal and replaces the rest with their meals", async () => {
+    const locked = { ...slot("fixture", true), sides: [side()] };
+    const planId = await create([locked, { ...slot("fixture", false, "2026-11-03"), sides: [side()] }]);
+    expect(await h.db.select().from(s.planSlotSides)).toHaveLength(2);
+    await persistRegeneratedPlan(h.db, planId, 2, [locked, slot("fixture", false, "2026-11-03")], recipes);
+    expect(await h.db.select().from(s.planSlotSides)).toMatchObject([{ personId, servings: 0.5 }]);
+  });
+
+  it("saves nothing when a side cannot be saved", async () => {
+    await expect(create([{ ...slot(), sides: [side("missing")] }])).rejects.toThrow('recipe "missing" is missing');
+    await h.failWrite("plan_slot_sides", "insert", "fail_side");
+    await expect(create([{ ...slot(), sides: [side()] }])).rejects.toThrow();
+    expect(await h.db.select().from(s.plans)).toEqual([]);
+    expect(await h.db.select().from(s.planSlots)).toEqual([]);
+  });
+
   it("rolls back the entire new plan rather than silently skipping an unknown recipe", async () => {
     await expect(create([slot(), slot("missing")])).rejects.toThrow('recipe "missing" is missing');
     for (const table of [s.planSetups, s.plans, s.planRoutines, s.planSlots, s.planSlotPortions]) {
