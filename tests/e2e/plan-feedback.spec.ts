@@ -16,6 +16,8 @@ test("a diet switch says it changes the profile, and skip and regenerate answer 
   const diet = page.getByRole("region", { name: "Diet" });
   await expect(diet).toContainText("when you generate the plan, and applies to other plans too");
   const vegan = diet.getByRole("switch", { name: /^Vegan/ });
+  // The card is server rendered, and a forced click before hydration changes nothing.
+  await expect(vegan).toBeEnabled();
   const wasOn = await vegan.isChecked();
   await vegan.setChecked(!wasOn, { force: true });
   await expect(diet).toContainText(wasOn ? /Vegan will be removed from .+ profile/ : /Vegan will be saved to .+ profile/);
