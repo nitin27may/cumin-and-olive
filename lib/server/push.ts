@@ -1,5 +1,5 @@
 import { and, eq, gt } from "drizzle-orm";
-import webpush from "web-push";
+import { setVapidDetails } from "web-push";
 import * as s from "@/lib/db/schema";
 import { buildReminder, isReminderDue, localParts } from "@/lib/reminders/due";
 import { claimDelivery, deliveryFailure, expireDeliveryAttempts, finishDelivery, prepareReminderBatch, reminderClock, type DeliveryOutcome } from "@/lib/reminders/delivery";
@@ -16,7 +16,7 @@ let configured = false;
 function configure(): boolean {
   if (!vapidConfigured()) return false;
   if (!configured) {
-    webpush.setVapidDetails(process.env.VAPID_SUBJECT ?? "mailto:admin@example.com", process.env.VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
+    setVapidDetails(process.env.VAPID_SUBJECT ?? "mailto:admin@example.com", process.env.VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
     configured = true;
   }
   return true;
