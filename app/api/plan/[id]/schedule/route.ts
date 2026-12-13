@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parsePaper } from "@/lib/export/paper";
 import { buildScheduleModel } from "@/lib/export/schedule-model";
 import { buildSchedulePdf } from "@/lib/export/schedule-pdf";
 import { getScheduleData } from "@/lib/server/schedule";
@@ -21,15 +22,16 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const query = new URL(req.url).searchParams;
   const person = positiveInt(query.get("person"));
   const week = positiveInt(query.get("week"));
-  if (!Number.isSafeInteger(planId) || planId <= 0 || person === undefined || week === undefined) {
-    return privateJson({ ok: false, error: "Use /api/plan/<id>/schedule with optional ?person=<id>&week=<n>&download=1" }, 400);
+  const paper = parsePaper(query.get("paper"));
+  if (!Number.isSafeInteger(planId) || planId <= 0 || person === undefined || week === undefined || !paper) {
+    return privateJson({ ok: false, error: "Use /api/plan/<id>/schedule with optional ?person=<id>&week=<n>&paper=a4|letter&download=1" }, 400);
   }
   const data = await getScheduleData(planId);
   if (!data) return privateJson({ ok: false, error: "Plan not found" }, 404);
   const model = buildScheduleModel(data.plan, data.prep, { personId: person, week });
   if (!model) return privateJson({ ok: false, error: "That person or week is not in this plan" }, 400);
   try {
-    const file = await buildSchedulePdf(model);
+    const file = await buildSchedulePdf(model, paper);
     const disposition = query.get("download") === "1" ? "attachment" : "inline";
     return new NextResponse(new Uint8Array(file), {
       headers: {
@@ -39,7 +41,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       },
     });
   } catch (err) {
-    console.error("[schedule] failed", err);
+    // Log a code only: error messages can carry file system paths.
+    const code = (err as NodeJS.ErrnoException | null)?.code;
+    console.error("Schedule export failed.", { code: typeof code === "string" ? code : "unknown" });
     return privateJson({ ok: false, error: "Could not build the schedule" }, 500);
   }
 }
