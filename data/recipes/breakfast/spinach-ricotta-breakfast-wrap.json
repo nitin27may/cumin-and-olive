@@ -1,0 +1,72 @@
+{
+  "slug": "spinach-ricotta-breakfast-wrap",
+  "name": "Spinach and ricotta breakfast wraps",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 10,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tortilla-whole-wheat",
+      "grams": 140
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 200
+    },
+    {
+      "ingredient": "ricotta-part-skim",
+      "grams": 200
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 150
+    },
+    {
+      "ingredient": "sun-dried-tomato",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wilt the spinach in oil and squeeze out the liquid.",
+      "technique": "salad-formula",
+      "timer_sec": 240,
+      "cue": "A dry, dark green clump."
+    },
+    {
+      "text": "Mash the chickpeas and mix with ricotta, spinach, chopped tomatoes, oregano and salt.",
+      "cue": "A spreadable filling."
+    },
+    {
+      "text": "Fill the tortillas, fold and toast seam side down, then flip.",
+      "timer_sec": 360,
+      "cue": "Golden and sealed with the filling warm."
+    }
+  ]
+}

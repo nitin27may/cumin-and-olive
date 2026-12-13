@@ -1,0 +1,113 @@
+{
+  "slug": "lobia-spinach-coconut",
+  "name": "Black-eyed peas with spinach in coconut",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lobia-brown-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 12
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lobia-brown-dry",
+      "grams": 240,
+      "lead_hours": 6,
+      "instruction": "Soak the lobia for 6 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked lobia with turmeric and salt.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "Creamy inside and whole."
+    },
+    {
+      "text": "Temper mustard, cumin, asafoetida and curry leaves; add ginger, chilli and tomato.",
+      "technique": "tadka-tempering",
+      "timer_sec": 420,
+      "cue": "The tomato is soft."
+    },
+    {
+      "text": "Add the lobia, ground coriander and coconut milk and simmer gently.",
+      "timer_sec": 480,
+      "cue": "Creamy and thick."
+    },
+    {
+      "text": "Stir in spinach until wilted.",
+      "timer_sec": 120,
+      "cue": "Dark green folds through the sauce."
+    }
+  ]
+}

@@ -43,8 +43,8 @@ export function dietProfile(
 }
 
 const ONION_GARLIC_WORDS = /\b(onions?|shallots?|garlic|leeks?)\b/i;
-/** "milk", "butter" and "cream" count only when not from a plant ("coconut milk", "peanut butter"). */
-const DAIRY_WORDS = /\b(ghee|paneer|dahi|curd|yogh?urt|cheese|buttermilk|chaas|raita|ricotta|whey)\b|(?<!\b(?:coconut|soy|soya|almond|peanut|nut|oat) )\b(milk|butter|cream)\b/i;
+/** Words that also have plant forms count only without a plant in front ("coconut milk", "soy yogurt", "butter beans"). */
+const DAIRY_WORDS = /\b(ghee|paneer|dahi|curd|cheese|buttermilk|chaas|raita|ricotta|whey)\b|(?<!\b(?:coconut|soy|soya|plant|almond|peanut|nut|oat) )\b(yogh?urt|milk|butter|cream)\b(?! beans?\b)/i;
 const ANIMAL_WORDS = /\bhoney\b/i;
 
 /** Text that names something the ingredient list says is not there, for example "stir in ghee" on a dairy-free dish. */

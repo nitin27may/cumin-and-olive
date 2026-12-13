@@ -1,0 +1,92 @@
+{
+  "slug": "tomato-toor-dal",
+  "name": "Tomato toor dal",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 220
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 300
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 15
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the dal with turmeric and tomato.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1200,
+      "cue": "The dal is completely soft."
+    },
+    {
+      "text": "Whisk, add salt and water and simmer.",
+      "timer_sec": 360,
+      "cue": "A smooth, pourable dal."
+    },
+    {
+      "text": "Temper mustard, cumin, asafoetida, chilli, ginger and curry leaves; pour over with coriander.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "It sizzles on contact."
+    }
+  ]
+}

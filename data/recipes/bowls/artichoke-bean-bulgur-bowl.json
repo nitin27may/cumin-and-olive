@@ -1,0 +1,86 @@
+{
+  "slug": "artichoke-bean-bulgur-bowl",
+  "name": "Artichoke, white bean and bulgur bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bulgur-dry",
+      "grams": 200
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 500
+    },
+    {
+      "ingredient": "artichoke-canned",
+      "grams": 400
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 40
+    },
+    {
+      "ingredient": "capers-canned",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 35
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 40
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 450
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pour boiling water over the bulgur, cover and leave.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The grains are tender and the water has gone."
+    },
+    {
+      "text": "Rinse and quarter the artichokes and brown them in a little of the oil.",
+      "timer_sec": 360,
+      "cue": "Golden on the cut sides."
+    },
+    {
+      "text": "Toss everything with capers, the remaining oil, lemon and salt.",
+      "technique": "vinaigrette-ratio",
+      "cue": "Each grain is lightly coated."
+    }
+  ]
+}

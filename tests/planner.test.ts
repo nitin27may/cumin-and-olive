@@ -230,8 +230,10 @@ describe("healthy focus", () => {
     const without = run(undefined);
     const kcal = (plans: typeof withFocus) => plans.reduce((s, p) => s + avg(p, (c) => c.perServing.kcal), 0) / plans.length;
     expect(kcal(withFocus)).toBeLessThan(kcal(without));
-    const sugar = (plans: typeof withFocus) => plans.reduce((s, p) => s + avg(p, (c) => c.freeSugarG), 0) / plans.length;
-    expect(sugar(withFocus)).toBeLessThanOrEqual(sugar(without));
+    // The planner penalises dishes that are not low in sugar, so count those. Mean grams is noise once almost every
+    // dish has next to none: two picks can both be low-sugar and still differ by a few tenths of a gram.
+    const sweet = (plans: typeof withFocus) => plans.reduce((s, p) => s + avg(p, (c) => (c.lowSugar ? 0 : 1)), 0) / plans.length;
+    expect(sweet(withFocus)).toBeLessThanOrEqual(sweet(without) + 1e-9);
   });
 
   it("still meets protein targets with the focus on", () => {

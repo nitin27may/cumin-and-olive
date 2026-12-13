@@ -1,0 +1,103 @@
+{
+  "slug": "snake-gourd-kootu",
+  "name": "Snake gourd and moong kootu",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "snake-gourd",
+      "grams": 500
+    },
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 150
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 60
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 2
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 150,
+      "lead_hours": 4,
+      "instruction": "Soak the whole moong for 4 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked moong with turmeric until soft.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "The beans crush easily."
+    },
+    {
+      "text": "Simmer diced snake gourd with salt until tender.",
+      "timer_sec": 720,
+      "cue": "The pieces are translucent."
+    },
+    {
+      "text": "Grind coconut, cumin and pepper and add with the moong.",
+      "timer_sec": 480,
+      "cue": "The mix is thick and creamy."
+    },
+    {
+      "text": "Temper mustard, urad dal and curry leaves in coconut oil and pour over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The dal is golden."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "pesarattu",
+  "name": "Pesarattu (green moong dosa) with yogurt",
+  "kind": "recipe",
+  "family": "chillas",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "blender",
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 180
+    },
+    {
+      "ingredient": "rice-flour",
+      "grams": 20
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "onion",
+      "grams": 90
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 18
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 250
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 180,
+      "lead_hours": 6,
+      "instruction": "Soak the whole moong for 6 hours, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Grind the soaked moong with ginger, chilli, cumin, rice flour, salt and water.",
+      "cue": "A smooth, pale green batter of pouring thickness."
+    },
+    {
+      "text": "Spread a ladle thinly on a hot pan and scatter onion and coriander on top.",
+      "cue": "The edge dries within a minute."
+    },
+    {
+      "text": "Drizzle oil and cook until crisp; fold without flipping if thin.",
+      "timer_sec": 240,
+      "cue": "The base is golden and crisp."
+    },
+    {
+      "text": "Serve with the yogurt.",
+      "cue": "Hot and crisp beside cool yogurt."
+    }
+  ],
+  "serving_unit": {
+    "singular": "dosa",
+    "plural": "dosas",
+    "per_serving": 2
+  }
+}

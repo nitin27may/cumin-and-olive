@@ -1,0 +1,92 @@
+{
+  "slug": "lemon-fava-breakfast-bowl",
+  "name": "Lemony fava beans with whole wheat bread",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 12,
+  "total_min": 50,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "fava-beans-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 150
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 45
+    },
+    {
+      "ingredient": "bread-whole-wheat",
+      "grams": 200
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 800
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "fava-beans-dry",
+      "grams": 220,
+      "lead_hours": 12,
+      "instruction": "Soak the dried fava beans overnight and drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked beans with cumin until soft.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1800,
+      "cue": "They mash easily."
+    },
+    {
+      "text": "Crush part of the beans with lemon, oil and salt, adding cooking liquid as needed.",
+      "timer_sec": 300,
+      "cue": "Thick and spoonable."
+    },
+    {
+      "text": "Top with chopped tomato, cucumber and parsley and serve with bread.",
+      "cue": "Warm beans under cool vegetables."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "chilli-lemon-rapini",
+  "name": "Chilli lemon rapini",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rapini",
+      "grams": 500
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Blanch the rapini in salted water and drain well.",
+      "technique": "steaming-basics",
+      "timer_sec": 180,
+      "cue": "Bright green with tender stems."
+    },
+    {
+      "text": "Warm chilli in the oil and turn the greens in it.",
+      "timer_sec": 240,
+      "cue": "Sizzling and coated."
+    },
+    {
+      "text": "Add lemon and salt.",
+      "cue": "Bitter, sharp and hot in balance."
+    }
+  ]
+}

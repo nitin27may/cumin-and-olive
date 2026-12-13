@@ -1,0 +1,54 @@
+{
+  "slug": "soy-fig-walnut-shake",
+  "name": "Fig and walnut soy shake",
+  "kind": "recipe",
+  "family": "shakes",
+  "meal_slots": [
+    "shake"
+  ],
+  "course": "drink",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 4,
+  "active_min": 4,
+  "total_min": 4,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-milk-unsweetened",
+      "grams": 300
+    },
+    {
+      "ingredient": "soy-protein-isolate",
+      "grams": 25
+    },
+    {
+      "ingredient": "figs-dried",
+      "grams": 30
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 14
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Put the liquid in the blender first, add the rest and blend.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 60,
+      "cue": "Smooth and frothy with no dry powder on the sides.",
+      "tip": "Drink soon; it separates on standing."
+    }
+  ]
+}

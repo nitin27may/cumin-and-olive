@@ -1,0 +1,97 @@
+{
+  "slug": "lima-tomato-bake",
+  "name": "Baked lima beans with tomato and oregano",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 80,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lima-beans-dry",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 600
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "celery",
+      "grams": 100
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 45
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 3
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 4
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 200
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lima-beans-dry",
+      "grams": 300,
+      "lead_hours": 10,
+      "instruction": "Soak the lima beans overnight and drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Simmer the soaked beans in fresh water until just tender.",
+      "technique": "cook-legumes",
+      "timer_sec": 2100,
+      "cue": "Creamy inside with the skins intact."
+    },
+    {
+      "text": "Soften diced carrot and celery in oil, then add crushed tomatoes and seasonings.",
+      "timer_sec": 480,
+      "cue": "The sauce has thickened a little."
+    },
+    {
+      "text": "Combine in a dish and bake at 200C.",
+      "technique": "oven-basics",
+      "timer_sec": 1800,
+      "cue": "Bubbling with dark patches on top."
+    },
+    {
+      "text": "Scatter parsley over.",
+      "cue": "Spoonable and rich."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "lemon-rice",
+  "name": "Lemon rice",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 40
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 40
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 18
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 8
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cook the rice so the grains stay separate and spread it out to cool.",
+      "technique": "cook-rice",
+      "timer_sec": 1080,
+      "cue": "No clumps when tossed."
+    },
+    {
+      "text": "Pop mustard in oil, add chana dal, peanuts, chilli, curry leaves, asafoetida and turmeric.",
+      "technique": "tadka-tempering",
+      "timer_sec": 180,
+      "cue": "The dal is golden and the peanuts glossy."
+    },
+    {
+      "text": "Off the heat add lemon juice and salt, then fold through the rice.",
+      "cue": "Evenly yellow and sharply lemony.",
+      "tip": "Lemon juice boiled in the pan turns bitter."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and eat by the next day. Reheat until steaming hot all through, once only."
+}

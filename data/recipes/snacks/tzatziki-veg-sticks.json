@@ -1,0 +1,74 @@
+{
+  "slug": "tzatziki-veg-sticks",
+  "name": "Tzatziki with vegetable sticks",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 12,
+  "active_min": 12,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 250
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "celery",
+      "grams": 100
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 4
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "dill-weed-fresh",
+      "grams": 5
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grate half the cucumber, salt it and squeeze dry.",
+      "technique": "salad-formula",
+      "cue": "Hardly any water drips."
+    },
+    {
+      "text": "Mix with yogurt, grated garlic, dill, lemon and oil.",
+      "cue": "Thick enough to stand on a stick."
+    },
+    {
+      "text": "Cut the rest of the vegetables into sticks to dip.",
+      "cue": "Crisp batons."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "tofu-olive-caper-couscous",
+  "name": "Tofu with olives and capers over couscous",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 500
+    },
+    {
+      "ingredient": "couscous-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 200
+    },
+    {
+      "ingredient": "olives-green",
+      "grams": 60
+    },
+    {
+      "ingredient": "capers-canned",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "basil-fresh",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 300
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Press the tofu, cube it and brown in half the oil.",
+      "technique": "press-tofu",
+      "timer_sec": 480,
+      "cue": "Golden on several sides."
+    },
+    {
+      "text": "Cook capsicum and tomato with oregano, olives and capers, then return the tofu.",
+      "timer_sec": 600,
+      "cue": "The sauce is thick enough to mound."
+    },
+    {
+      "text": "Pour boiling salted water over the couscous with the rest of the oil and cover.",
+      "timer_sec": 300,
+      "cue": "Fluffy when forked."
+    },
+    {
+      "text": "Serve the tofu over the couscous with basil.",
+      "cue": "Saucy on top, dry below."
+    }
+  ]
+}

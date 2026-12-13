@@ -1,0 +1,91 @@
+{
+  "slug": "capsicum-besan-sabzi",
+  "name": "Capsicum besan sabzi",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "capsicum-green",
+      "grams": 400
+    },
+    {
+      "ingredient": "besan",
+      "grams": 60
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Roast the besan dry until nutty.",
+      "timer_sec": 240,
+      "cue": "It smells toasted and is a shade darker."
+    },
+    {
+      "text": "Temper mustard, cumin and asafoetida in oil and toss in diced capsicum, spices and salt.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The capsicum is bright."
+    },
+    {
+      "text": "Cover briefly, then sprinkle in the besan and cook, stirring.",
+      "timer_sec": 360,
+      "cue": "The flour clings to the pieces with no raw taste."
+    },
+    {
+      "text": "Finish with lemon.",
+      "cue": "Dry, crumbly coating."
+    }
+  ]
+}

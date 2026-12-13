@@ -1,0 +1,59 @@
+{
+  "slug": "plain-paratha",
+  "name": "Layered whole wheat paratha",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 220
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Knead atta and salt with water into a soft dough and rest.",
+      "timer_sec": 900,
+      "cue": "It springs back slowly when pressed."
+    },
+    {
+      "text": "Roll each ball, smear a little ghee, fold into a triangle and roll again.",
+      "cue": "A thin triangle with the layers sealed."
+    },
+    {
+      "text": "Cook on a hot tawa, brushing each side with ghee.",
+      "cue": "Golden patches and visible flaky layers."
+    }
+  ],
+  "serving_unit": {
+    "singular": "paratha",
+    "plural": "parathas",
+    "per_serving": 1
+  }
+}

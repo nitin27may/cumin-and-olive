@@ -1,0 +1,102 @@
+{
+  "slug": "barley-white-bean-vegetable-soup",
+  "name": "Barley, bean and vegetable soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 50,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "barley-pearled",
+      "grams": 120
+    },
+    {
+      "ingredient": "navy-beans-dry",
+      "grams": 150
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "celery",
+      "grams": 100
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "potato",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 250
+    },
+    {
+      "ingredient": "kale",
+      "grams": 120
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "navy-beans-dry",
+      "grams": 150,
+      "lead_hours": 10,
+      "instruction": "Soak the beans overnight, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked beans until tender.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1080,
+      "cue": "A bean squashes easily."
+    },
+    {
+      "text": "Soften onion, carrot and celery in oil.",
+      "technique": "soup-basics",
+      "timer_sec": 420,
+      "cue": "Glossy and slightly golden."
+    },
+    {
+      "text": "Add barley, potato, tomatoes, thyme, salt and water and simmer.",
+      "timer_sec": 2100,
+      "cue": "The barley is soft and the potato breaks easily."
+    },
+    {
+      "text": "Add the beans and shredded kale and simmer briefly.",
+      "timer_sec": 360,
+      "cue": "The kale is tender and dark."
+    }
+  ]
+}

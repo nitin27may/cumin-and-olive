@@ -1,0 +1,89 @@
+{
+  "slug": "barley-beetroot-lentil-salad",
+  "name": "Barley, beetroot and lentil salad",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 45,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "barley-pearled",
+      "grams": 160
+    },
+    {
+      "ingredient": "lentils-green-brown-cooked",
+      "grams": 360
+    },
+    {
+      "ingredient": "beetroot",
+      "grams": 300
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 80
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 40
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "vinegar-balsamic",
+      "grams": 25
+    },
+    {
+      "ingredient": "mustard-prepared",
+      "grams": 10
+    },
+    {
+      "ingredient": "cottage-cheese-1pct",
+      "grams": 250
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer the barley in salted water, drain and cool.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 1800,
+      "cue": "Tender with a springy bite."
+    },
+    {
+      "text": "Roast or boil the beetroot, cool, peel and cube.",
+      "timer_sec": 2100,
+      "cue": "A knife slides through."
+    },
+    {
+      "text": "Shake oil, vinegar, mustard and salt into a dressing.",
+      "technique": "vinaigrette-ratio",
+      "cue": "It turns cloudy and thick."
+    },
+    {
+      "text": "Toss barley and lentils with most of the dressing; top with beetroot, leaves, walnuts and cottage cheese.",
+      "cue": "Layers stay distinct and the leaves crisp.",
+      "tip": "Add the beetroot last so it does not stain everything."
+    }
+  ]
+}

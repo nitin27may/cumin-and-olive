@@ -1,0 +1,74 @@
+{
+  "slug": "peanut-chutney",
+  "name": "Peanut chutney",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 5,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 80
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 6
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 100
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Blend peanuts, chilli, ginger, tamarind, salt and water.",
+      "cue": "A smooth, pourable paste."
+    },
+    {
+      "text": "Pop mustard and curry leaves in oil and pour over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "It sizzles as it lands."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "pudina-raita",
+  "name": "Mint raita",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "dahi-plain",
+      "grams": 450
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 4
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grind the mint, coriander and chilli to a paste with a spoon of dahi.",
+      "cue": "Bright green and fine."
+    },
+    {
+      "text": "Whisk into the rest of the dahi with toasted cumin and salt.",
+      "cue": "Pale green and smooth."
+    }
+  ]
+}

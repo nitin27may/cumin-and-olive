@@ -1,0 +1,93 @@
+{
+  "slug": "chickpea-shakshuka",
+  "name": "Chickpeas in pepper tomato sauce (shakshuka style)",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 360
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 4
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 200
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 160
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soften onion and pepper in oil until sweet.",
+      "technique": "salad-formula",
+      "timer_sec": 540,
+      "cue": "The pepper is limp with a few browned edges."
+    },
+    {
+      "text": "Add garlic, cumin and paprika for a moment, then tomatoes and salt.",
+      "timer_sec": 120,
+      "cue": "The spices smell warm and the tomatoes sizzle."
+    },
+    {
+      "text": "Simmer, breaking up the tomatoes, then add chickpeas.",
+      "timer_sec": 840,
+      "cue": "Thick enough that a spoon trail holds."
+    },
+    {
+      "text": "Make hollows, spoon in yogurt, scatter parsley and serve with pita.",
+      "cue": "The sauce bubbles round cool white pools."
+    }
+  ]
+}

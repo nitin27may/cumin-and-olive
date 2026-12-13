@@ -1,0 +1,76 @@
+{
+  "slug": "sweet-potato-chaat",
+  "name": "Sweet potato and chickpea chaat",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "sweet-potato",
+      "grams": 300
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 160
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 10
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "pomegranate",
+      "grams": 60
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the sweet potato until just tender, cool and cube.",
+      "timer_sec": 1080,
+      "cue": "A knife slides in and the cubes hold."
+    },
+    {
+      "text": "Toast and crush the cumin.",
+      "timer_sec": 60,
+      "cue": "Deep and nutty."
+    },
+    {
+      "text": "Toss with chickpeas, thinned tamarind, lemon, spices, coriander and pomegranate.",
+      "cue": "Sweet, sour and hot together."
+    }
+  ]
+}

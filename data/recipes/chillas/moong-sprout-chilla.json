@@ -1,0 +1,92 @@
+{
+  "slug": "moong-sprout-chilla",
+  "name": "Moong dal and spinach chilla",
+  "kind": "recipe",
+  "family": "chillas",
+  "meal_slots": [
+    "breakfast",
+    "snack"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "blender",
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 120
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 100
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 12
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 150
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 120,
+      "lead_hours": 6,
+      "instruction": "Soak the whole moong for 6 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Grind the soaked moong with ginger, chilli, salt and water.",
+      "cue": "A smooth batter that drops from a spoon."
+    },
+    {
+      "text": "Stir in shredded spinach, chopped tomato and cumin.",
+      "cue": "Evenly mixed."
+    },
+    {
+      "text": "Spread on a hot oiled pan, cook, flip and cook the second side.",
+      "timer_sec": 480,
+      "cue": "Golden with no wet patches."
+    }
+  ],
+  "serving_unit": {
+    "singular": "chilla",
+    "plural": "chillas",
+    "per_serving": 3
+  }
+}

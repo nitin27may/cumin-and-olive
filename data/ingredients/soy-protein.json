@@ -156,5 +156,59 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Edamame (cooked)"
+  },
+  {
+    "slug": "soy-milk-unsweetened",
+    "name": "Plant-based beverage, soy, enriched, all flavours, unsweetened",
+    "aliases": [
+      "soy beverage",
+      "soya milk"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 33,
+      "protein_g": 2.9,
+      "carbs_g": 1.7,
+      "fat_g": 1.6,
+      "fibre_g": 0.5
+    },
+    "source": "CNF",
+    "source_id": "6330",
+    "aisle": "soy-protein",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Soy milk (unsweetened)"
+  },
+  {
+    "slug": "soy-yogurt-plain",
+    "name": "Yogourt, soy, plain",
+    "aliases": [
+      "plant yogurt",
+      "soya curd"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 68,
+      "protein_g": 3.7,
+      "carbs_g": 9.8,
+      "fat_g": 1.6,
+      "fibre_g": 1.3
+    },
+    "source": "CNF",
+    "source_id": "6987",
+    "aisle": "soy-protein",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Soy yogurt (plain)"
   }
 ]
