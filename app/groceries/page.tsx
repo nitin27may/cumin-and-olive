@@ -8,10 +8,14 @@ import { todayISO } from "@/lib/server/time";
 import { GroceryClient } from "@/components/GroceryClient";
 import type { GroceryLineView } from "@/components/GroceryClient";
 import { EmptyState, LinkButton, PageTitle } from "@/components/ui";
-import { buildGroceryList } from "@/lib/grocery/aggregate";
-import { addDays, formatDay } from "@/lib/planner/dates";
+import { buildCookedGroceryList, buildGroceryList } from "@/lib/grocery/aggregate";
+import { addDays, datesBetween, formatDay } from "@/lib/planner/dates";
+import { buildPrepGuide, effectivePrepDay } from "@/lib/prep/session";
+import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
+import { routineMealRefs } from "@/lib/routines/schedule";
 import { getData } from "@/lib/server/context";
-import { getPartModes, getPlanView, groceryChecks, currentPlanId, listPlans, routineContext } from "@/lib/server/queries";
+import { mealsOf } from "@/lib/server/prep";
+import { getPartModes, getPlanRoutines, getPlanView, groceryChecks, currentPlanId, listPlans } from "@/lib/server/queries";
 import { getPhotoIndex } from "@/lib/server/queries";
 
 export const metadata: Metadata = { title: "Groceries" };
@@ -43,11 +47,18 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
   const w = sp.w === undefined ? -1 : Math.min(weeksCount - 1, Math.max(0, Number(sp.w) || 0));
   const from = w < 0 ? view.startDate : addDays(view.startDate, w * 7);
   const to = w < 0 ? view.endDate : [addDays(view.startDate, w * 7 + 6), view.endDate].sort()[0]!;
-  const meals = view.slots
-    .filter((s) => s.date >= from && s.date <= to)
-    .map((s) => ({ recipeSlug: s.recipeSlug, servings: Object.values(s.servings).reduce((a, b) => a + b, 0) }));
-
-  const list = buildGroceryList(meals, data.recipes, data.ingredients, await getPartModes(view.id), (await routineContext(view)).refs);
+  // A week lists what is cooked in it, which is not always what is eaten in it: a pot cooked on Sunday for Monday is
+  // bought the week before. The whole plan is simply every meal.
+  const partModes = await getPartModes(view.id);
+  const routines = routineMealRefs(await getPlanRoutines(view.id), datesBetween(from, to), catalogByHabit(getRoutineCatalog(data)));
+  const meals = mealsOf(view);
+  const list = w < 0
+    ? buildGroceryList(meals, data.recipes, data.ingredients, partModes, routines)
+    : buildCookedGroceryList(
+        buildPrepGuide(meals, data.recipes, { earliest: view.startDate, partModes, prepDay: effectivePrepDay(view.prepDay, view.input.prepStyle) })
+          .events.filter((e) => e.cookDate >= from && e.cookDate <= to),
+        data.recipes, data.ingredients, partModes, routines,
+      );
   const state = await groceryChecks(view.id);
   const photos = await getPhotoIndex();
   const lines: GroceryLineView[] = list.lines.map((l) => ({
@@ -71,7 +82,7 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageTitle title="Groceries" sub="Amounts are rounded up so you do not run short." />
+      <PageTitle title="Groceries" sub={w < 0 ? "Amounts are rounded up so you do not run short." : "For what you cook this week. Amounts are rounded up so you do not run short."} />
       {plans.some((x) => x.id !== view.id && x.endDate >= today) ? (
         <p className="flex flex-wrap items-center gap-x-3 px-4 pb-1 text-sm">
           <span className="text-muted">Shop for another plan:</span>

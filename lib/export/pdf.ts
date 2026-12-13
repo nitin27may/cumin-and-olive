@@ -168,7 +168,6 @@ function cardContent(card: RecipeCard, width: number): Content {
     { text: [card.usedFor, card.time].filter(Boolean).join(". "), fontSize: 9, color: MUTED, margin: [0, 1, 0, 1] },
     ...(card.serve ? [{ text: [{ text: "Each plate. ", bold: true }, { text: card.serve }], fontSize: 9 }] : []),
     ...card.ahead.map((a): Content => ({ text: [{ text: "Ahead: ", bold: true }, { text: a }], fontSize: 9 })),
-    ...(card.stepsNote ? [{ text: card.stepsNote, fontSize: 8.5, italics: true, margin: [0, 2, 0, 0] as [number, number, number, number] }] : []),
     wide ? { stack: [table, { stack: method, margin: [0, 6, 0, 0] }], margin: [0, 5, 0, 0] } : { columns: [{ width: single ? 250 : 290, stack: [table] }, { width: "*", stack: method }], columnGap: 14, margin: [0, 5, 0, 0] },
     ...(card.storage ? [{ text: [{ text: "Keeping: ", bold: true }, { text: card.storage }], fontSize: 8.5, color: MUTED, margin: [0, 4, 0, 0] as [number, number, number, number] }] : []),
     rule(width),
