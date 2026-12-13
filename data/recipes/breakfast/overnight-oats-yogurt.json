@@ -7,6 +7,7 @@
     "breakfast",
     "snack"
   ],
+  "course": "main",
   "cuisine": "indian-fusion",
   "is_indian": true,
   "servings": 1,

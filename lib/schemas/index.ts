@@ -5,6 +5,14 @@ export const STATES = ["dry", "cooked", "raw", "ready"] as const;
 export const SOURCES = ["CNF", "USDA", "IFCT"] as const;
 export const MEAL_SLOTS = ["breakfast", "lunch", "dinner", "snack", "shake"] as const;
 export const ADVANCE_PREP_KINDS = ["soak", "sprout", "marinate", "set_dahi", "thaw", "overnight"] as const;
+/** What a meal is on the plate. Sides, breads and accompaniments go with a main and are never planned on their own. */
+export const COURSES = ["main", "side", "bread", "accompaniment", "snack", "drink"] as const;
+export type Course = (typeof COURSES)[number];
+/** The controlled cuisine list. Add a value here before a recipe can use it. */
+export const CUISINES = ["indian", "indian-fusion", "mediterranean", "middle-eastern", "mexican", "asian-fusion", "global"] as const;
+export type Cuisine = (typeof CUISINES)[number];
+/** Optional region, for Indian and Indian fusion dishes only. */
+export const INDIAN_REGIONS = ["north-indian", "south-indian", "west-indian", "east-indian"] as const;
 export const EVIDENCE_GRADES = ["strong", "moderate", "weak", "myth", "practical"] as const;
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug must be kebab-case");
@@ -48,6 +56,8 @@ export const IngredientSchema = z
     is_pantry_staple: z.boolean(),
     contains_onion_garlic: z.boolean(),
     is_dairy: z.boolean(),
+    /** Comes from an animal and is not dairy (honey), so it is not vegan. Dairy is already covered by `is_dairy`. */
+    is_animal_product: z.boolean().optional(),
     /** How to eat it for the most nutrition. Filled from data/ingredient-notes.json. */
     note: z.string().optional(),
   })
@@ -128,7 +138,10 @@ export const RecipeSchema = z
     family: slug,
     /** Meals and parts name at least one slot; a routine is not a meal and has none. */
     meal_slots: z.array(z.enum(MEAL_SLOTS)),
-    cuisine: z.string().min(1),
+    cuisine: z.enum(CUISINES),
+    region: z.enum(INDIAN_REGIONS).optional(),
+    /** Required for a recipe (a meal), absent on parts and routines. */
+    course: z.enum(COURSES).optional(),
     is_indian: z.boolean(),
     servings: z.number().positive(),
     prep_min: z.number().nonnegative(),
@@ -154,6 +167,11 @@ export const RecipeSchema = z
   .superRefine((r, ctx) => {
     if (r.kind === "routine" && r.meal_slots.length > 0) ctx.addIssue({ code: "custom", message: "a routine is not a meal: meal_slots must be empty", path: ["meal_slots"] });
     if (r.kind !== "routine" && r.meal_slots.length === 0) ctx.addIssue({ code: "custom", message: "choose at least one meal slot", path: ["meal_slots"] });
+    if (r.kind === "recipe" && r.course === undefined) ctx.addIssue({ code: "custom", message: `a recipe needs a course: ${COURSES.join(", ")}`, path: ["course"] });
+    if (r.kind !== "recipe" && r.course !== undefined) ctx.addIssue({ code: "custom", message: "only a recipe (a meal) has a course", path: ["course"] });
+    if (r.region !== undefined && r.cuisine !== "indian" && r.cuisine !== "indian-fusion") {
+      ctx.addIssue({ code: "custom", message: "region is only for indian and indian-fusion dishes", path: ["region"] });
+    }
   });
 
 export const TechniqueFrontMatterSchema = z
