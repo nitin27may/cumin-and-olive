@@ -29,7 +29,7 @@ async function eligibleDevice() {
     expiresAt: new Date(Date.now() + 3_600_000), updatedAt: new Date(),
   });
   await h.db.insert(s.pushSubscriptions).values({
-    personId: 1, endpoint: "https://push.example.test/synthetic", p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
+    personId: 1, endpoint: "https://fcm.googleapis.com/fcm/send/synthetic", p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
   });
 }
 beforeEach(async () => {

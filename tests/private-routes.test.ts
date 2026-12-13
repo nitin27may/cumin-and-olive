@@ -33,7 +33,7 @@ vi.mock("../lib/export/xlsx", () => ({ buildWorkbook: vi.fn() }));
 vi.mock("../lib/export/pdf", () => ({ buildPdf: vi.fn() }));
 
 const origin = "https://kitchen.example.test";
-const subscription = { personId: 5, endpoint: "https://push.example.test/device", keys: { p256dh: "synthetic-key-123", auth: "synthetic-auth-123" } };
+const subscription = { personId: 5, endpoint: "https://fcm.googleapis.com/fcm/send/device", keys: { p256dh: "synthetic-key-123", auth: "synthetic-auth-123" } };
 const request = (body?: unknown, url = "/api/push/subscribe") => new Request(`${origin}${url}`, {
   method: body === undefined ? "GET" : "POST",
   headers: { origin, "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body),
@@ -70,6 +70,8 @@ describe("direct private route boundaries", () => {
     expect(hasPushSubscription).not.toHaveBeenCalled();
     vi.mocked(personExists).mockResolvedValue(true);
     vi.mocked(savePushSubscription).mockResolvedValue(true);
+    uncached(await subscribe(request({ ...subscription, endpoint: "https://attacker.example/collect" })), 400);
+    expect(savePushSubscription).not.toHaveBeenCalled();
     uncached(await subscribe(request(subscription)), 200);
     expect(savePushSubscription).toHaveBeenCalledWith(5, { endpoint: subscription.endpoint, ...subscription.keys });
     expect(routeAccess).toHaveBeenLastCalledWith(expect.any(Request), true);
