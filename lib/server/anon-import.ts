@@ -57,7 +57,14 @@ function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], cand
       servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25), reasons: ["chosen by you before signing up"],
     });
   });
-  return built.map((slot) => resolved.get(`${slot.date}|${slot.slot}`) ?? slot);
+  // Swaps may have taken away what a meal was reheating; such a meal is now cooked.
+  return built.map((slot) => {
+    const meal = resolved.get(`${slot.date}|${slot.slot}`) ?? slot;
+    if (!meal.isLeftover) return meal;
+    const yesterday = previousDay(meal.date);
+    const sources = [meal.slot === "lunch" ? resolved.get(`${yesterday}|dinner`) : undefined, resolved.get(`${yesterday}|${meal.slot}`)];
+    return sources.some((from) => from?.recipeSlug === meal.recipeSlug) ? meal : { ...meal, isLeftover: false };
+  });
 }
 
 /**

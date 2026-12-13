@@ -1,3 +1,4 @@
+import { eligibleForLeftover } from "./leftovers";
 import { SLOT_ORDER } from "./slot-order";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PersonTarget, PlanInput, PlannedSlot, PlanWarning, Slot } from "./types";
 
@@ -142,13 +143,6 @@ function score(c: Candidate, slot: Slot, dayIdx: number, sameDayAnchors: Set<str
   return { value: v, reasons };
 }
 
-/** A leftover is eaten again, not cooked, so the time limit does not apply, but dislikes still do. */
-function eligibleForLeftover(c: Candidate, input: PlanInput): boolean {
-  if (c.banned) return false;
-  for (const p of input.people) for (const a of p.avoided) if (c.ingredients.has(a)) return false;
-  return true;
-}
-
 function recentlyUsed(slug: string, dayIdx: number, ctx: Ctx): boolean {
   const last = ctx.lastUsedDay.get(slug);
   return last !== undefined && dayIdx - last <= NO_REPEAT_DAYS;
@@ -184,8 +178,8 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
   const mealOrder = SLOT_ORDER.filter((s) => input.mealTypes.includes(s));
   const pins = [...input.pinnedRecipes];
   const style = input.prepStyle ?? "variety";
-  /** Batch style: the recipe and run length last used in each slot. */
-  const lastBySlot = new Map<Slot, { slug: string; run: number }>();
+  /** Batch style: the recipe last used in each slot, on which day, and for how many days running. */
+  const lastBySlot = new Map<Slot, { slug: string; dayIdx: number; run: number }>();
   /** Leftovers style: tomorrow's lunch is tonight's dinner. */
   let leftoverForNextLunch: string | null = null;
 
@@ -209,23 +203,28 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
       const lockedCandidate = lock ? byslug.get(lock.recipeSlug) : undefined;
       let chosen: Candidate | undefined;
       let reasons: string[] = [];
+      const last = lastBySlot.get(slot);
+      // Batch style: a recipe that keeps may run for a few days in the same slot.
+      const batch = style === "batch" && (slot === "lunch" || slot === "dinner");
+      const prev = batch && last && last.dayIdx === dayIdx - 1 && last.run < MAX_BATCH_RUN ? last : undefined;
 
       const carriedCandidate = slot === "lunch" && carried && !lockedCandidate ? byslug.get(carried) : undefined;
-      if (carriedCandidate && eligibleForLeftover(carriedCandidate, input)) {
+      if (carriedCandidate && eligibleForLeftover(carriedCandidate, input.people)) {
         chosen = carriedCandidate;
         reasons = ["leftover from last night, no cooking"];
         place(date, slot, dayIdx, chosen, false, reasons, true);
       } else if (lockedCandidate) {
         chosen = lockedCandidate;
         reasons = ["locked by you"];
-        place(date, slot, dayIdx, chosen, true, reasons);
+        // A locked meal that repeats last night's dinner or yesterday's cook is still a reheat, not a new cook.
+        const reheat = (slot === "lunch" && carried === chosen.slug) || (prev?.slug === chosen.slug && chosen.batchFriendly);
+        place(date, slot, dayIdx, chosen, true, reasons, reheat);
       } else {
         const pool = candidates.filter((c) => c.activeMin >= 0 && eligible(c, slot, date, input));
-        const prev = lastBySlot.get(slot);
-        // Batch style: a recipe that keeps may run for a few days in the same slot. Later days are reheats, not cooking,
-        // so this looks past the time limit: a weekend dish can still be eaten on Monday.
-        const previous = style === "batch" && (slot === "lunch" || slot === "dinner") && prev && prev.run < MAX_BATCH_RUN ? byslug.get(prev.slug) : undefined;
-        const continuing = previous?.batchFriendly && eligibleForLeftover(previous, input) ? previous : undefined;
+        // Later days of a batch run are reheats, not cooking, so this looks past the time limit: a weekend dish can
+        // still be eaten on Monday.
+        const previous = prev ? byslug.get(prev.slug) : undefined;
+        const continuing = previous?.batchFriendly && eligibleForLeftover(previous, input.people) ? previous : undefined;
         let open = pool.filter((c) => !recentlyUsed(c.slug, dayIdx, ctx) && (ctx.used.get(c.slug) ?? 0) < MAX_USES_PER_PLAN);
         if (continuing && !open.includes(continuing)) open = [...open, continuing];
         if (open.length === 0) open = pool.filter((c) => !recentlyUsed(c.slug, dayIdx, ctx));
@@ -261,8 +260,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
         place(date, slot, dayIdx, chosen, false, reasons, reheat);
       }
       if (chosen) {
-        const prevRun = lastBySlot.get(slot);
-        lastBySlot.set(slot, { slug: chosen.slug, run: prevRun?.slug === chosen.slug ? prevRun.run + 1 : 1 });
+        lastBySlot.set(slot, { slug: chosen.slug, dayIdx, run: last?.slug === chosen.slug ? last.run + 1 : 1 });
         if (slot === "dinner" && style === "leftovers" && chosen.fridgeDays >= 2 && input.mealTypes.includes("lunch")) leftoverForNextLunch = chosen.slug;
         for (const a of chosen.anchors) sameDayAnchors.add(a);
         if (slot === "lunch") lunchAnchors = chosen.anchors;

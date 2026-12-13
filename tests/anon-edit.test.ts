@@ -149,3 +149,30 @@ describe("draft page states", () => {
     expect(draftScreen({ status: "ok", draft: broken }, profile, library)).toMatchObject({ kind: "message", primary: "regenerate" });
   });
 });
+
+describe("leftovers in a device draft", () => {
+  const leftoverSetup = { ...setup, prepStyle: "leftovers" as const };
+  const result = generateAnonPlan({ setup: leftoverSetup, profile, library, seed: 5, now });
+  if (!result.ok) throw new Error(result.error);
+  const planned = result.draft;
+  const lunch = planned.slots.find((s) => s.isLeftover)!;
+  const dinner = planned.slots.find((s) => s.slot === "dinner" && s.recipeSlug === lunch.recipeSlug && s.date < lunch.date)!;
+
+  it("moves the next day's lunch with a swapped dinner, or cooks it if the new dinner does not keep", () => {
+    const pick = draftSwapOptions(planned, profile, library, dinner)[0]!;
+    const edit = swapDraftSlot(planned, profile, library, dinner, pick.slug);
+    if (!edit.ok) throw new Error(edit.error);
+    const after = edit.draft.slots.find((s) => s.date === lunch.date && s.slot === "lunch")!;
+    const keeps = library.candidates.find((c) => c.slug === pick.slug)!.fridgeDays >= 2;
+    expect(after.recipeSlug).toBe(keeps ? pick.slug : lunch.recipeSlug);
+    expect(after.isLeftover ?? false).toBe(keeps);
+  });
+
+  it("keeps a locked leftover lunch through regeneration", () => {
+    const locked = toggleDraftLock(planned, lunch, true);
+    if (!locked.ok) throw new Error(locked.error);
+    const next = regenerateDraft(locked.draft, profile, library, 1234, now);
+    if (!next.ok) throw new Error(next.error);
+    expect(next.draft.slots.find((s) => s.date === lunch.date && s.slot === "lunch")).toMatchObject({ recipeSlug: lunch.recipeSlug, locked: true });
+  });
+});

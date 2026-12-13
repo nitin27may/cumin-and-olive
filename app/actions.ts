@@ -19,6 +19,7 @@ import { planRoutineRowsFor, savePersonRoutine } from "@/lib/server/routine-stat
 import { loadNight } from "@/lib/server/prep";
 import { todayISO } from "@/lib/server/time";
 import { generatePlan, portionsFor, slotShares, suggestSwaps } from "@/lib/planner/generate";
+import { leftoverChanges } from "@/lib/planner/leftovers";
 import type { GeneratedPlan, Slot } from "@/lib/planner/types";
 import { PlanSetupSchema } from "@/lib/schemas";
 import { CreatePlanInput } from "@/lib/plan/create-plan-input";
@@ -422,13 +423,26 @@ export async function swapSlot(planId: number, slotId: number, recipeSlug: strin
   const recipeId = rid.bySlug.get(recipeSlug);
   if (recipeId === undefined) return fail("Recipe not found");
   const shares = slotShares(view.mealTypes);
-  const portions = portionsFor(candidate, view.input.people, shares[slot.slot] ?? 0.25);
+  // Meals that were eating this one's leftovers change with it.
+  const changes = leftoverChanges(view.slots, slot, candidate, view.input.people);
   const written = await planMutation(planId, async (tx) => {
     if (!(await slotBelongsToPlan(tx, planId, slotId))) return fail("Meal not found in this plan.");
+    const resize = async (id: number, slotName: string) => {
+      await tx.delete(s.planSlotPortions).where(eq(s.planSlotPortions.planSlotId, id));
+      const portions = portionsFor(candidate, view.input.people, shares[slotName] ?? 0.25);
+      for (const [pid, servings] of Object.entries(portions)) await tx.insert(s.planSlotPortions).values({ planSlotId: id, personId: Number(pid), servings });
+    };
     // A swapped meal is cooked fresh, so it is no longer a leftover.
     await tx.update(s.planSlots).set({ recipeId, isLeftover: false }).where(and(eq(s.planSlots.id, slotId), eq(s.planSlots.planId, planId)));
-    await tx.delete(s.planSlotPortions).where(eq(s.planSlotPortions.planSlotId, slotId));
-    for (const [pid, servings] of Object.entries(portions)) await tx.insert(s.planSlotPortions).values({ planSlotId: slotId, personId: Number(pid), servings });
+    await resize(slotId, slot.slot);
+    for (const change of changes) {
+      const meal = view.slots.find((x) => x.date === change.date && x.slot === change.slot);
+      if (!meal) continue;
+      const follows = change.recipeSlug === recipeSlug;
+      await tx.update(s.planSlots).set({ isLeftover: change.isLeftover, ...(follows ? { recipeId } : {}) })
+        .where(and(eq(s.planSlots.id, meal.id), eq(s.planSlots.planId, planId)));
+      if (follows) await resize(meal.id, meal.slot);
+    }
     return { ok: true };
   });
   if (written.ok) refresh(planId);

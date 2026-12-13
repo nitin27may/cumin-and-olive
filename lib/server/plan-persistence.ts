@@ -54,6 +54,11 @@ export async function persistRegeneratedPlan(
     if (!plan) throw new Error("Cannot regenerate plan: plan no longer exists.");
     await tx.delete(s.planSlots).where(and(eq(s.planSlots.planId, planId), eq(s.planSlots.locked, false)));
     await insertSlots(tx, planId, slots.filter((slot) => !slot.locked), recipeIds);
+    // A locked meal keeps its recipe and portions, but whether it is now cooked or reheated depends on its new neighbours.
+    for (const slot of slots.filter((x) => x.locked)) {
+      await tx.update(s.planSlots).set({ isLeftover: slot.isLeftover ?? false })
+        .where(and(eq(s.planSlots.planId, planId), eq(s.planSlots.date, slot.date), eq(s.planSlots.slot, slot.slot), eq(s.planSlots.locked, true)));
+    }
     await tx.update(s.plans).set({ seed }).where(eq(s.plans.id, planId));
   });
 }

@@ -339,3 +339,17 @@ describe("batch runs across the weeknight time limit", () => {
     expect(reheatedSlowDishes).toBeGreaterThan(0);
   });
 });
+
+describe("locked meals that were leftovers", () => {
+  it.each(["leftovers", "batch"] as const)("stay locked and marked as reheats when the %s plan is regenerated around their source", (prepStyle) => {
+    const settings = input({ prepStyle, seed: 11 });
+    const first = generatePlan(settings, candidates);
+    const leftover = first.slots.find((s) => s.isLeftover)!;
+    const source = first.slots.find((s) => s.date < leftover.date && s.recipeSlug === leftover.recipeSlug)!;
+    const lock = (s: typeof leftover) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug });
+
+    const kept = generatePlan({ ...settings, seed: 99, locked: [lock(source), lock(leftover)] }, candidates);
+    expect(kept.slots.find((s) => s.date === leftover.date && s.slot === leftover.slot)).toMatchObject({ recipeSlug: leftover.recipeSlug, locked: true, isLeftover: true });
+    expect(kept.slots.filter((s) => s.date === leftover.date && s.slot === leftover.slot)).toHaveLength(1);
+  });
+});
