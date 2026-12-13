@@ -222,8 +222,10 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
       } else {
         const pool = candidates.filter((c) => c.activeMin >= 0 && eligible(c, slot, date, input));
         const prev = lastBySlot.get(slot);
-        // Batch style: a recipe that keeps may run for a few days in the same slot.
-        const continuing = style === "batch" && (slot === "lunch" || slot === "dinner") && prev && prev.run < MAX_BATCH_RUN ? pool.find((c) => c.slug === prev.slug && c.batchFriendly) : undefined;
+        // Batch style: a recipe that keeps may run for a few days in the same slot. Later days are reheats, not cooking,
+        // so this looks past the time limit: a weekend dish can still be eaten on Monday.
+        const previous = style === "batch" && (slot === "lunch" || slot === "dinner") && prev && prev.run < MAX_BATCH_RUN ? byslug.get(prev.slug) : undefined;
+        const continuing = previous?.batchFriendly && eligibleForLeftover(previous, input) ? previous : undefined;
         let open = pool.filter((c) => !recentlyUsed(c.slug, dayIdx, ctx) && (ctx.used.get(c.slug) ?? 0) < MAX_USES_PER_PLAN);
         if (continuing && !open.includes(continuing)) open = [...open, continuing];
         if (open.length === 0) open = pool.filter((c) => !recentlyUsed(c.slug, dayIdx, ctx));
@@ -245,7 +247,6 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
             const sc = score(c, slot, dayIdx, sameDayAnchors, lunchAnchors, shares[slot] ?? 0.25, ctx);
             if (continuing && c === continuing) {
               sc.value += 12;
-              sc.reasons.push("repeated from yesterday to cook once");
             }
             if (sc.value > best) {
               best = sc.value;
@@ -255,7 +256,9 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
           }
         }
         if (!chosen) continue;
-        place(date, slot, dayIdx, chosen, false, reasons);
+        const reheat = chosen === continuing;
+        if (reheat) reasons = [...reasons.filter((r) => r === "pinned by you"), "reheated from the last cook, no cooking"];
+        place(date, slot, dayIdx, chosen, false, reasons, reheat);
       }
       if (chosen) {
         const prevRun = lastBySlot.get(slot);

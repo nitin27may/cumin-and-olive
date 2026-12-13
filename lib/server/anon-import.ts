@@ -39,13 +39,15 @@ function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], cand
     if (!pick) { put(slot, slot); return; }
     if (pick.recipeSlug === slot.recipeSlug) { put(slot, { ...slot, locked: pick.locked }); return; }
     const candidate = byslug.get(pick.recipeSlug);
-    // A leftover is eaten again, not cooked, so it need not suit the slot: it only has to repeat last night's dinner
-    // as it stands in the final plan and respect dislikes and bans (the generator's own leftover rule).
-    const dinner = pick.isLeftover && slot.slot === "lunch" ? resolved.get(`${previousDay(slot.date)}|dinner`) : undefined;
-    if (dinner && candidate && dinner.recipeSlug === candidate.slug && !candidate.banned && ![...target.avoided].some((a) => candidate.ingredients.has(a))) {
+    // A leftover is eaten again, not cooked, so it need not suit the slot: it only has to repeat, as they stand in the
+    // final plan, last night's dinner (lunch) or the same meal the day before (a batch run), and respect dislikes and bans.
+    const yesterday = previousDay(slot.date);
+    const dinner = slot.slot === "lunch" ? resolved.get(`${yesterday}|dinner`) : undefined;
+    const source = pick.isLeftover ? [dinner, resolved.get(`${yesterday}|${slot.slot}`)].find((from) => from?.recipeSlug === candidate?.slug) : undefined;
+    if (source && candidate && !candidate.banned && ![...target.avoided].some((a) => candidate.ingredients.has(a))) {
       put(slot, {
-        ...slot, recipeSlug: candidate.slug, locked: pick.locked, isLeftover: true,
-        servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25), reasons: ["leftover from last night, no cooking"],
+        ...slot, recipeSlug: candidate.slug, locked: pick.locked, isLeftover: true, servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25),
+        reasons: [source === dinner ? "leftover from last night, no cooking" : "reheated from the last cook, no cooking"],
       });
       return;
     }

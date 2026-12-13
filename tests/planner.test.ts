@@ -314,3 +314,28 @@ describe("snack upgrades that close protein gaps", () => {
     }
   });
 });
+
+describe("batch runs across the weeknight time limit", () => {
+  // Saturday to Friday, so a long weekend dish meets the 20-minute weeknight limit on Monday.
+  const fromSaturday = ["2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13"];
+
+  it("reheats a batch on a weeknight instead of requiring it to be quick, and marks it as not cooked", () => {
+    // No recipe in the library takes over 20 minutes yet, so make every dish that keeps a slow one.
+    const slow = candidates.map((c) => (c.batchFriendly ? { ...c, activeMin: 45 } : c));
+    let reheatedSlowDishes = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      const plan = generatePlan(input({ dates: fromSaturday, prepStyle: "batch", seed }), slow);
+      for (const slot of plan.slots) {
+        const c = slow.find((x) => x.slug === slot.recipeSlug)!;
+        if (slot.isLeftover) {
+          const dayBefore = fromSaturday[fromSaturday.indexOf(slot.date) - 1];
+          expect(plan.slots.find((s) => s.date === dayBefore && s.slot === slot.slot)?.recipeSlug).toBe(slot.recipeSlug);
+          if (isWeeknight(slot.date) && c.activeMin > 20) reheatedSlowDishes++;
+        } else if (isWeeknight(slot.date)) {
+          expect(c.activeMin, `${slot.date} ${slot.slot} ${c.slug}`).toBeLessThanOrEqual(20);
+        }
+      }
+    }
+    expect(reheatedSlowDishes).toBeGreaterThan(0);
+  });
+});
