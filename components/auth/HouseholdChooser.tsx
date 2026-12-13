@@ -39,7 +39,7 @@ export function HouseholdChooser({ households, selectedHouseholdId, selectionUna
     } finally { setPending(null); }
   }
   return <section aria-label="Choose a household" className="space-y-4">
-    <p>Your meal profile, shared plan and shopping list stay in each household. This changes only this signed-in session.</p>
+    <p>Each household has its own meal profile, plan and shopping list. Your choice applies to this device only.</p>
     {selectionUnavailable ? <Banner tone="bad">Your previous household is no longer available. Choose another household to continue.</Banner> : null}
     {error ? <Banner tone="bad">{error}</Banner> : null}
     {notice ? <Banner>{notice}</Banner> : null}

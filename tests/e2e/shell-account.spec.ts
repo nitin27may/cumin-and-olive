@@ -44,7 +44,14 @@ anonymous("a signed-in person who has not finished their profile sees Sign out, 
     const header = page.locator("header");
     await expect(header.getByRole("button", { name: "Sign out", exact: true })).toBeVisible();
     await expect(header.getByRole("link", { name: /Sign in|Create account/ })).toHaveCount(0);
+    await expect(header.getByRole("link", { name: "Finish setup", exact: true })).toHaveAttribute("href", "/onboarding");
     await noHorizontalScroll(page);
+    await page.goto("/");
+    await expect(page.getByRole("main").getByRole("link", { name: "Finish setting up", exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Create account" })).toHaveCount(0);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await noHorizontalScroll(page);
+    await page.setViewportSize({ width: 375, height: 812 });
 
     await header.getByRole("button", { name: "Sign out", exact: true }).click();
     await expect(page).toHaveURL(/\/sign-in$/);
