@@ -76,7 +76,7 @@ describe("GET /library-photos/<uid>/<variant>", () => {
 });
 
 describe("the household photo route stays private", () => {
-  it("serves a household photo and its 404 as private, no-store", async () => {
+  it("lets a browser keep a household photo only to revalidate it, and never stores a refusal", async () => {
     await h.db.insert(s.households).values({ id: "a", name: "First" });
     vi.mocked(routeAccess).mockResolvedValue({ member: { userId: "a" } } as never);
     vi.mocked(memberHouseholdAccess).mockResolvedValue({ householdId: "a" } as never);
@@ -85,8 +85,18 @@ describe("the household photo route stays private", () => {
     await store.put(photoKeys(own).master, new Uint8Array([1]), "image/webp");
     const ok = await call(householdGet as typeof libraryGet, own, "master");
     expect(ok.status).toBe(200);
-    expect(ok.headers.get("cache-control")).toBe("private, no-store");
+    expect(ok.headers.get("cache-control")).toBe("private, no-cache");
+    expect(ok.headers.get("vary")).toBe("Cookie");
     expect(ok.headers.get("cdn-cache-control")).toBeNull();
+    const etag = ok.headers.get("etag")!;
+    const again = () => householdGet(new Request("http://localhost/x", { headers: { "If-None-Match": etag } }), { params: Promise.resolve({ uid: own, variant: "master" }) });
+    const unchanged = await again();
+    expect(unchanged.status).toBe(304);
+    expect((await unchanged.arrayBuffer()).byteLength).toBe(0);
+    // Access is checked before the cached copy is confirmed.
+    vi.mocked(memberHouseholdAccess).mockResolvedValue({ householdId: "other" } as never);
+    expect((await again()).status).toBe(404);
+    vi.mocked(memberHouseholdAccess).mockResolvedValue({ householdId: "a" } as never);
     // A library uid is not served by the household route, and says so privately.
     const miss = await call(householdGet as typeof libraryGet, uid, "master");
     expect(miss.status).toBe(404);

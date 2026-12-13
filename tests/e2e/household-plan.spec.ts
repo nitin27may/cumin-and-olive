@@ -457,7 +457,9 @@ test("private photo upload, reload and deletion preserve actual WebP bytes and r
   expect(url).toMatch(/^\/photos\/[0-9a-f-]+\/thumb$/);
   const response = await page.request.get(url!);
   expect(response.status()).toBe(200);
-  expect(response.headers()["cache-control"]).toBe("private, no-store");
+  expect(response.headers()["cache-control"]).toBe("private, no-cache");
+  const revalidated = await page.request.get(url!, { headers: { "If-None-Match": response.headers().etag! } });
+  expect(revalidated.status()).toBe(304);
   const metadata = await sharp(await response.body()).metadata();
   expect(metadata.format).toBe("webp");
   expect(metadata.exif).toBeUndefined();

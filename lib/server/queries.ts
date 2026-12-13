@@ -1,4 +1,5 @@
 import { and, desc, eq, inArray, like } from "drizzle-orm";
+import { cache } from "react";
 import * as s from "@/lib/db/schema";
 import { buildCandidates } from "@/lib/planner/candidates";
 import type { Feedback } from "@/lib/planner/candidates";
@@ -41,10 +42,8 @@ import type { CandidateFile } from "../photos/candidates";
 
 export type PersonRow = typeof s.people.$inferSelect;
 
-async function requestHousehold(db: Db) {
-  const member = await requireMember();
-  return memberHouseholdAccess(db, member);
-}
+/** Once per server render (see `requireMember`); outside a render every call checks again. */
+const requestHousehold = cache(async (db: Db) => memberHouseholdAccess(db, await requireMember()));
 
 export async function getPhotoIndex() {
   const db = await getDb();
@@ -148,11 +147,17 @@ export async function feedbackMap(personId?: number): Promise<Map<string, Feedba
   return personId === undefined ? householdFeedback(db, access.householdId) : personalFeedback(db, personId, access.householdId);
 }
 
-export async function getCandidates(personIds: readonly number[] = []): Promise<Candidate[]> {
+/** Keyed by a string because `cache` compares arguments by identity, and callers build a new id array each time. */
+const candidatesFor = cache(async (key: string): Promise<Candidate[]> => {
+  const personIds = key ? key.split(",").map(Number) : [];
   const db = await getDb();
   const access = await requestHousehold(db);
   if (personIds.length) await selectedPeople(db, personIds, access.householdId);
   return buildCandidates(getData(), await planningFeedback(db, personIds, access.householdId));
+});
+
+export async function getCandidates(personIds: readonly number[] = []): Promise<Candidate[]> {
+  return candidatesFor(personIds.join(","));
 }
 
 export async function recipeIds(): Promise<{ bySlug: Map<string, number>; byId: Map<number, string> }> {
@@ -198,7 +203,14 @@ export async function listPlans(limit = 10): Promise<{ id: number; startDate: st
   return householdPlans(db, await requestHousehold(db), limit);
 }
 
+/** The page and the export model both need the view; a render builds it once. */
+const planViewFor = cache((planId: number) => buildPlanView(planId));
+
 export async function getPlanView(planId: number, candidates?: Candidate[]): Promise<PlanView | undefined> {
+  return candidates ? buildPlanView(planId, candidates) : planViewFor(planId);
+}
+
+async function buildPlanView(planId: number, candidates?: Candidate[]): Promise<PlanView | undefined> {
   if (!Number.isSafeInteger(planId) || planId <= 0) return undefined;
   const db = await getDb();
   const access = await requestHousehold(db);
