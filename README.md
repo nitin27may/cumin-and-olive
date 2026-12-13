@@ -1,4 +1,6 @@
-# Protein Kitchen
+# Cumin & Olive
+
+A week of good food, planned.
 
 A meal planner for a lacto-vegetarian household (dairy yes, eggs no, no animal rennet). It builds 7-day, 14-day or custom-range plans with per-person portions, a grocery list, a meal prep guide, step-by-step cook mode and push reminders. Runs on Next.js and Postgres. Anonymous visitors can browse the recipe/ingredient library; household features require a verified account and membership. Public deployment and independent self-service households remain pending; keep this development instance private.
 

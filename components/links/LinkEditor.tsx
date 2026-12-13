@@ -8,6 +8,7 @@ import { LINK_KINDS, LINK_KIND_LABEL } from "@/lib/links/types";
 import type { LinkInput, LinkKind } from "@/lib/links/types";
 import { joinStartTime, looksLikeVideoUrl, MAX_SOURCE, MAX_TITLE, splitStartTime } from "@/lib/recipes/linkview";
 import type { LinkTargetPart, OwnedLink } from "@/lib/recipes/linkview";
+import { BRAND } from "@/lib/brand";
 
 /** Where the editor starts, when it is opened from a part card or a step. */
 export type EditorScope = { scope: "whole" } | { scope: "part"; partSlug: string } | { scope: "step"; partSlug: string | null; stepNo?: number };
@@ -104,7 +105,7 @@ export function LinkEditor({ recipeSlug, parts, mealStepCount, link, preset, onC
           if (canSave) save();
         }}
       >
-        <p className="rounded-control bg-surface2 px-3 py-2 text-sm text-muted">Links open other websites. Protein Kitchen keeps only the address and the title you write here. It never copies their recipe, text or video.</p>
+        <p className="rounded-control bg-surface2 px-3 py-2 text-sm text-muted">Links open other websites. {BRAND.name} keeps only the address and the title you write here. It never copies their recipe, text or video.</p>
 
         {error ? <Banner tone="bad">{error}</Banner> : null}
 

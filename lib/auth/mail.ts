@@ -1,12 +1,13 @@
 import { z } from "zod";
 import type { AuthCodeMail, AuthMail } from "./create";
 import { AuthConfigurationError } from "./config";
+import { BRAND } from "../brand";
 
 const subjects = {
-  "email-verification": "Verify your Protein Kitchen email",
-  "sign-in": "Your Protein Kitchen sign-in code",
-  "forget-password": "Reset your Protein Kitchen password",
-  "change-email": "Confirm your Protein Kitchen email change",
+  "email-verification": `Verify your ${BRAND.name} email`,
+  "sign-in": `Your ${BRAND.name} sign-in code`,
+  "forget-password": `Reset your ${BRAND.name} password`,
+  "change-email": `Confirm your ${BRAND.name} email change`,
 } satisfies Record<AuthCodeMail["type"], string>;
 
 export function resendAuthSender(env: Readonly<Record<string, string | undefined>>, request: typeof fetch = fetch) {
@@ -25,13 +26,13 @@ export function resendAuthSender(env: Readonly<Record<string, string | undefined
       redirect: "error", signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         from: sender.data, to: [mail.email],
-        subject: mail.type === "sign-in-link" ? "Your Protein Kitchen sign-in link" :
-          mail.type === "household-association" ? "A Protein Kitchen household is ready for you" : subjects[mail.type],
+        subject: mail.type === "sign-in-link" ? `Your ${BRAND.name} sign-in link` :
+          mail.type === "household-association" ? `A ${BRAND.name} household is ready for you` : subjects[mail.type],
         text: mail.type === "sign-in-link"
-          ? `Sign in to Protein Kitchen:\n${mail.url}\n\nThis link can be used once and expires in five minutes. If you did not request it, ignore this email.`
+          ? `Sign in to ${BRAND.name}:\n${mail.url}\n\nThis link can be used once and expires in five minutes. If you did not request it, ignore this email.`
           : mail.type === "household-association"
-            ? `Someone added this email address to a Protein Kitchen household. Sign in and verify this email address if prompted to review and accept or decline the association:\n${mail.url}\n\nIf you do not have an account yet, the association will remain pending until account creation is available. The household's details are shown only after you explicitly accept. If you did not expect this, you can ignore this email.`
-            : `Your Protein Kitchen code is ${mail.otp}.\n\nIt expires in five minutes. If you did not request this code, ignore this email.`,
+            ? `Someone added this email address to a ${BRAND.name} household. Sign in and verify this email address if prompted to review and accept or decline the association:\n${mail.url}\n\nIf you do not have an account yet, the association will remain pending until account creation is available. The household's details are shown only after you explicitly accept. If you did not expect this, you can ignore this email.`
+            : `Your ${BRAND.name} code is ${mail.otp}.\n\nIt expires in five minutes. If you did not request this code, ignore this email.`,
       }),
     });
     if (!response.ok) throw new Error("Email provider rejected authentication delivery.");

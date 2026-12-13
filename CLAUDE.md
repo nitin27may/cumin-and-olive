@@ -1,4 +1,4 @@
-# CLAUDE.md — Protein Kitchen
+# CLAUDE.md — Cumin & Olive
 
 Personal meal planner for a lacto-vegetarian household (dairy yes, eggs no). Read `PLAN.md` for product intent. This file is the rulebook for working in this repo, especially for **adding data**.
 

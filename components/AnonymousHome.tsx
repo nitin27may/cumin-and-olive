@@ -3,6 +3,7 @@ import { HomeStart } from "@/components/HomeStart";
 import { KeepPlansCard } from "@/components/KeepPlansCard";
 import { Card, PageTitle } from "@/components/ui";
 import type { RecipeCardData } from "@/lib/filters/recipes";
+import { BRAND } from "@/lib/brand";
 
 const STEPS = [
   ["Set a target", "Enter a protein target, or let the planner suggest one from height and weight."],
@@ -14,7 +15,7 @@ const STEPS = [
 export function AnonymousHome({ highlights }: { highlights: RecipeCardData[] }) {
   return (
     <>
-      <PageTitle title="Plan your week" sub="Vegetarian meals sized to your protein target." />
+      <PageTitle title="Plan your week" sub={`${BRAND.tagline} Vegetarian meals sized to your protein target.`} />
       <div className="space-y-4 px-4 pb-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-4">
           <HomeStart />

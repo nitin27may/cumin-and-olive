@@ -1,4 +1,4 @@
-# Protein Kitchen — Product & Technical Plan
+# Cumin & Olive — Product & Technical Plan
 
 Personal meal planner for a vegetarian household: weekly high-protein menus, computed macros, grocery lists, and step-by-step guidance for cooking styles we don't grow up with (salads, roasting, baking, bowls).
 
