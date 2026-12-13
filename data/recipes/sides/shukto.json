@@ -1,0 +1,102 @@
+{
+  "slug": "shukto",
+  "name": "Shukto (mildly bitter mixed vegetables)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "east-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bitter-gourd",
+      "grams": 100
+    },
+    {
+      "ingredient": "plantain-raw",
+      "grams": 150
+    },
+    {
+      "ingredient": "potato",
+      "grams": 150
+    },
+    {
+      "ingredient": "eggplant",
+      "grams": 150
+    },
+    {
+      "ingredient": "drumstick",
+      "grams": 100
+    },
+    {
+      "ingredient": "sweet-potato",
+      "grams": 100
+    },
+    {
+      "ingredient": "milk-2pct",
+      "grams": 120
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "poppy-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "fennel-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Fry the bitter gourd in mustard oil and set aside.",
+      "timer_sec": 360,
+      "cue": "Browned and crisp at the edges."
+    },
+    {
+      "text": "Fry a little fennel and add the other vegetables with salt and water; cover.",
+      "timer_sec": 840,
+      "cue": "The potato and plantain are nearly tender."
+    },
+    {
+      "text": "Add ground mustard, poppy and ginger paste with the milk and the gourd.",
+      "timer_sec": 360,
+      "cue": "A light, pale gravy."
+    },
+    {
+      "text": "Finish with ghee.",
+      "cue": "Gently bitter and creamy."
+    }
+  ]
+}
