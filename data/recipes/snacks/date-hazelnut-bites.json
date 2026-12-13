@@ -9,7 +9,7 @@
   "course": "snack",
   "cuisine": "mediterranean",
   "is_indian": false,
-  "servings": 8,
+  "servings": 6,
   "prep_min": 15,
   "active_min": 15,
   "total_min": 15,
@@ -53,7 +53,7 @@
       "cue": "A pinch holds together."
     },
     {
-      "text": "Roll into eight balls and chill.",
+      "text": "Roll into six balls and chill.",
       "cue": "Firm and matte."
     }
   ]
