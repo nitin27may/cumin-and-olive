@@ -13,7 +13,7 @@ import { addDays, nextMonday } from "@/lib/planner/dates";
 import { displayName } from "@/lib/schemas";
 import { getData } from "@/lib/server/context";
 import { getPhotoIndex } from "@/lib/server/queries";
-import { getCandidates, getPersonRoutines, getPrefs, lastSetup, listPeople, proteinTargetOf } from "@/lib/server/queries";
+import { getCandidates, getPersonRoutines, getPrefs, lastSetup, listPeople, listPlans, proteinTargetOf } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 
 export const metadata: Metadata = { title: "New plan" };
@@ -126,7 +126,9 @@ export default async function NewPlanPage({ searchParams }: { searchParams: Prom
       health: last?.healthFocus ?? { nutrientDense: true, lowSugar: true, light: true },
       timeLimit: last?.maxActiveMin === 20 ? "always20" : last?.maxActiveMin && last.maxActiveMin > 100 ? "none" : "weeknights",
       prefs,
+      sameBreakfast: last?.sameBreakfast ?? false,
     },
+    existing: (await listPlans(500)).filter((x) => x.endDate >= todayISO()).map((x) => ({ name: x.name, startDate: x.startDate, endDate: x.endDate })),
   };
 
   return (

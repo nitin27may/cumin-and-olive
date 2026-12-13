@@ -57,9 +57,17 @@ export default async function SettingsPage() {
           <p className="text-sm text-muted">Auto follows your device.</p>
           <div className="max-w-sm"><ThemeToggle variant="segmented" /></div>
         </section>
-        {sync ? <StateSyncControls settings={sync} /> : null}
-        {member.role === "owner" && legacyImportEnabled() ? <LegacyImportPanel /> : null}
-        <SettingsClient counts={counts} />
+        {member.role === "owner" ? (
+          // Tools for whoever runs the household, kept out of the way of everyday settings.
+          <details className="rounded-card border border-line bg-surface">
+            <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 text-lg font-semibold">Advanced</summary>
+            <div className="space-y-6 border-t border-line p-4">
+              {sync ? <StateSyncControls settings={sync} /> : null}
+              {legacyImportEnabled() ? <LegacyImportPanel /> : null}
+              <SettingsClient counts={counts} />
+            </div>
+          </details>
+        ) : null}
       </div>
     </>
   );

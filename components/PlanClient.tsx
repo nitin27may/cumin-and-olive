@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { ReactNode } from "react";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
-import { deletePlan, enableShake, getSwapOptions, regeneratePlan, setPortion, swapSlot, toggleLock } from "@/app/actions";
+import { deletePlan, setSkip, enableShake, getSwapOptions, regeneratePlan, setPortion, swapSlot, toggleLock } from "@/app/actions";
 import type { SwapOption } from "@/app/actions";
 import { RecipeThumb } from "@/components/RecipeThumb";
 import { announcePlanStep, NextSteps } from "@/components/plan/NextSteps";
 import { RegenerateButton } from "@/components/plan/RegenerateButton";
-import { FridgeSchedule } from "@/components/FridgeSchedule";
+import { RenameSheet, RepeatSheet, ShareSheet } from "@/components/plan/PlanSheets";
+import { SKIP_LABEL, WeekView } from "@/components/plan/WeekView";
 import { PlanRoutinesCard } from "@/components/routines/PlanRoutinesCard";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
 import type { PlanRoutineRow } from "@/lib/routines/view";
@@ -46,6 +47,10 @@ export interface PlanSlotView {
   /** Approximate plate weight of one recipe serving. */
   servingG: number;
   unit: ServingUnit | null;
+  /** Set when nobody is cooking this meal. */
+  skip?: "skipped" | "out" | null;
+  /** Why the planner chose it. */
+  reasons?: readonly string[];
 }
 
 /** Above this many make-ahead minutes in a week the plan says so. */
@@ -82,6 +87,12 @@ export interface PlanProps {
   days: { date: string; personId: number; proteinG: number; kcal: number }[];
   slots: PlanSlotView[];
   allRecipes: { slug: string; name: string; proteinG: number; activeMin: number; slots: string[] }[];
+  /** The household's name for the plan, if it has one. */
+  name?: string | null;
+  /** The first day offered when the plan is repeated. */
+  repeatStart?: string;
+  /** What the plan could not do, in sentences. */
+  notes?: string[];
   /** The three below are absent for a plan drafted on the device. */
   sheet?: PlanExport;
   /** Routines this plan was made with, ready to show. */
@@ -96,7 +107,9 @@ export function PlanClient(p: PlanProps) {
   const router = useRouter();
   const hydrated = useHydrated();
   const [day, setDay] = useState(p.startIndex);
-  const [view, setView] = useState<"day" | "overview" | "sheet">("day");
+  const [view, setView] = useState<"week" | "day" | "sheet">("week");
+  const [mealId, setMealId] = useState<number | null>(null);
+  const [panel, setPanel] = useState<"share" | "rename" | "repeat" | null>(null);
   const [swapFor, setSwapFor] = useState<PlanSlotView | null>(null);
   const [portionFor, setPortionFor] = useState<PlanSlotView | null>(null);
   const [options, setOptions] = useState<SwapOption[] | null>(null);
@@ -152,9 +165,10 @@ export function PlanClient(p: PlanProps) {
       const d = p.days.find((x) => x.date === current.iso && x.personId === person.id);
       return d ? { person, gap: Math.round(person.target - d.proteinG) } : null;
     })
-    .filter((x): x is { person: PlanProps["people"][number]; gap: number } => !!x && x.gap >= 5);
+    // A day with a meal left out on purpose is not short of anything.
+    .filter((x): x is { person: PlanProps["people"][number]; gap: number } => !!x && x.gap >= 5 && !todays.some((s) => s.skip));
 
-  const lowestSwappable = [...sorted].filter((s) => !s.locked).sort((a, b) => a.proteinG - b.proteinG)[0];
+  const lowestSwappable = [...sorted].filter((s) => !s.locked && !s.skip).sort((a, b) => a.proteinG - b.proteinG)[0];
   const forSlot = useMemo(() => p.allRecipes.filter((r) => swapFor && r.slots.includes(swapFor.slot)), [p.allRecipes, swapFor]);
   const swapState = { ...PICK_DEFAULT, q, time: swapTime, sort: swapSort };
   const allForSlot = useMemo(
@@ -162,19 +176,30 @@ export function PlanClient(p: PlanProps) {
     [forSlot, q, swapTime, swapSort],
   );
 
+  const meal = p.slots.find((s) => s.id === mealId) ?? null;
+  const range = p.dates.length > 1 ? `${p.dates[0]!.long} to ${p.dates[p.dates.length - 1]!.long}` : p.dates[0]!.long;
+  const title = view === "day" ? current.long : view === "sheet" ? "Spreadsheet" : p.name || (p.dates.length > 7 ? "Your plan" : "Your week");
+
+  function setSkipped(slot: PlanSlotView, skip: "skipped" | "out" | null) {
+    run(async () => { const r = await setSkip(p.planId, slot.id, skip); if (r.ok) setMealId(null); return r; }, skip ? `${slot.recipeName} is off the plan and the grocery list.` : `${slot.recipeName} is back on the plan.`, true);
+  }
+  const toggleLockOf = (slot: PlanSlotView) => run(() => (p.draft ? local(() => p.draft!.lock(slot, !slot.locked)) : toggleLock(p.planId, slot.id, !slot.locked)), undefined, true);
+
   const kcalFor = (personId: number) => Math.round(p.days.find((x) => x.date === current.iso && x.personId === personId)?.kcal ?? 0);
 
   /** Plan-level actions: Groceries is the main one, the rest are secondary, and Delete is set apart and confirmed. */
   const actions = p.draft ? p.draft.actions : (
     <Card className="space-y-3">
       <h2 className="text-base font-semibold">This plan</h2>
-      <LinkButton href="/groceries" size="lg" className="w-full">Open grocery list</LinkButton>
+      <LinkButton href={`/groceries?plan=${p.planId}`} size="lg" className="w-full">Open grocery list</LinkButton>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <LinkButton href={`/plan/${p.planId}/prep`} variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Meal prep guide</LinkButton>
         <RegenerateButton pending={pending} onConfirm={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")} />
         <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
+        <Button variant="secondary" onClick={() => setPanel("repeat")}>Repeat this plan</Button>
+        <Button variant="secondary" onClick={() => setPanel("rename")}>{p.name ? "Rename" : "Name this plan"}</Button>
+        <LinkButton href="/plans" variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">All plans</LinkButton>
       </div>
-      <FridgeSchedule planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} />
       <div className="border-t border-line pt-3">
         {confirmDelete ? (
           <div className="space-y-2" role="alertdialog" aria-label="Confirm delete plan">
@@ -201,56 +226,43 @@ export function PlanClient(p: PlanProps) {
           Make-ahead work this week: about {p.makeAheadWeekMin} min, done on your prep day{p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? ". That is a lot for one session; swap a meal or buy a part." : "."}
         </p>
       ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 lg:px-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold leading-tight [overflow-wrap:anywhere]">{title}</h1>
+          {view === "day" ? null : <p className="text-sm text-muted">{range}</p>}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {p.draft ? null : <Button variant="secondary" onClick={() => setPanel("share")}>Print or share</Button>}
+          <Segmented value={view} onChange={setView} label="View" options={[{ value: "week", label: "Week" }, { value: "day", label: "Day" }, ...(p.draft ? [] : [{ value: "sheet" as const, label: "Sheet", wideOnly: true }])]} />
+        </div>
+      </div>
+
+      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} />}
+
+      {p.notes?.length && view !== "sheet" ? (
+        <div className="px-4 pt-3"><Banner tone="info" title="Worth knowing"><ul className="list-disc space-y-0.5 pl-5">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul></Banner></div>
+      ) : null}
+
+      {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
+
       {/* Date strip */}
-      <div ref={tabsRef} role="tablist" aria-label="Days" className="sticky top-14 z-10 flex gap-1.5 overflow-x-auto border-b border-line bg-bg/95 px-3 py-2 backdrop-blur lg:top-0 lg:px-4">
+      {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" className="sticky top-14 z-10 flex gap-1.5 overflow-x-auto border-b border-line bg-bg/95 px-3 py-2 backdrop-blur lg:top-0 lg:px-4">
         {p.dates.map((d, i) => {
-          const on = i === day && view === "day";
+          const on = i === day;
           return (
-            <button key={d.iso} role="tab" type="button" aria-selected={i === day} onClick={() => { setDay(i); setView("day"); }}
+            <button key={d.iso} role="tab" type="button" aria-selected={i === day} onClick={() => setDay(i)}
               className={`flex min-h-14 min-w-14 shrink-0 flex-col items-center justify-center rounded-control border px-2 text-sm transition-colors lg:min-w-16 ${on ? "border-primary bg-primarysoft font-semibold text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
               <span>{d.short}</span>
               <span className="font-display text-lg font-semibold tabular-nums leading-tight">{d.dayNum}</span>
             </button>
           );
         })}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 lg:px-4">
-        <h1 className="text-2xl font-bold leading-tight">{view === "day" ? current.long : view === "sheet" ? "Spreadsheet" : "Whole plan"}</h1>
-        <Segmented value={view} onChange={setView} label="View" options={[{ value: "day", label: "Day" }, { value: "overview", label: "Overview" }, ...(p.draft ? [] : [{ value: "sheet" as const, label: "Sheet" }])]} />
-      </div>
-
-      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} />}
-
-      {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
+      </div>}
 
       {view === "sheet" ? (
         <SheetView planId={p.planId} plan={p.sheet!} />
-      ) : view === "overview" ? (
-        <div className="px-4 pt-3">
-          <div className="overflow-x-auto rounded-card border border-line bg-surface">
-            <table className="w-full min-w-[560px] border-collapse text-sm">
-              <thead>
-                <tr className="bg-surface2">
-                  <th className="p-3 text-left font-semibold">Day</th>
-                  {columns.map((m) => <th key={m} className="p-3 text-left font-semibold">{SLOT_LABEL[m]}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {p.dates.map((d, i) => (
-                  <tr key={d.iso} className="border-t border-line align-top">
-                    <th scope="row" className="p-3 text-left font-semibold"><button type="button" className="min-h-11 text-left text-primary underline-offset-2 hover:underline" onClick={() => { setDay(i); setView("day"); }}>{d.short} {d.dayNum}</button></th>
-                    {columns.map((m) => {
-                      const sl = p.slots.find((x) => x.date === d.iso && x.slot === m);
-                      return <td key={m} className="p-3">{sl ? <>{sl.locked ? <span className="font-semibold text-primary">Locked: </span> : null}{sl.recipeName}</> : <span className="text-muted">None</span>}</td>;
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-sm text-muted">Overview is read-only. Open a day to swap or lock a meal.</p>
-        </div>
+      ) : view === "week" ? (
+        <WeekView dates={p.dates} slots={p.slots} days={p.days} people={p.people} columns={columns} onOpen={(slot) => setMealId(slot.id)} onDay={(i) => { setDay(i); setView("day"); window.scrollTo({ top: 0 }); }} />
       ) : (
         <div className="space-y-4 px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_23rem]">
           <aside aria-label="Protein today" className="space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
@@ -297,6 +309,7 @@ export function PlanClient(p: PlanProps) {
                     <Link href={p.draft ? `/recipes/${s.recipeSlug}` : `/recipes/${s.recipeSlug}?plan=${p.planId}`} className="flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline">{s.recipeName}</Link>
                     <MacroLine protein={s.proteinG} kcal={s.kcal} minutes={s.activeMin} />
                     <div className="mt-1.5 flex flex-wrap gap-1">
+                      {s.skip ? <Pill tone="warn">{SKIP_LABEL[s.skip]}</Pill> : null}
                       {s.leftover ? <Pill tone="warn">Leftover, no cooking</Pill> : null}
                       {s.dense ? <Pill tone="ok">Nutrient-dense</Pill> : null}
                       {s.light ? <Pill tone="info">Light</Pill> : null}
@@ -317,11 +330,16 @@ export function PlanClient(p: PlanProps) {
                   </div>
                 </div>
                 <div className="flex gap-2 border-t border-line p-2">
-                  <Button variant="secondary" size="sm" className="flex-1" disabled={s.locked} onClick={() => openSwap(s)}>Swap</Button>
-                  <Button variant="secondary" size="sm" className="flex-1" onClick={() => setPortionFor(s)}><SlidersIcon className="size-4" />Portions</Button>
-                  <Button variant="secondary" size="sm" className={`flex-1 ${s.locked ? "border-primary bg-primarysoft text-primary" : ""}`} aria-pressed={s.locked} disabled={pending} onClick={() => run(() => (p.draft ? local(() => p.draft!.lock(s, !s.locked)) : toggleLock(p.planId, s.id, !s.locked)), undefined, true)}>
-                    {s.locked ? <CheckIcon className="size-4" /> : null}{s.locked ? "Locked" : "Lock"}
-                  </Button>
+                  {s.skip ? <Button variant="secondary" size="sm" className="flex-1" disabled={pending} onClick={() => setSkipped(s, null)}>Cook it after all</Button> : (
+                    <>
+                      <Button variant="secondary" size="sm" className="flex-1" disabled={s.locked} onClick={() => openSwap(s)}>Swap</Button>
+                      <Button variant="secondary" size="sm" className="flex-1" onClick={() => setPortionFor(s)}><SlidersIcon className="size-4 max-sm:hidden" />Portions</Button>
+                      <Button variant="secondary" size="sm" className={`flex-1 ${s.locked ? "border-primary bg-primarysoft text-primary" : ""}`} aria-pressed={s.locked} disabled={pending} onClick={() => toggleLockOf(s)}>
+                        {s.locked ? <CheckIcon className="size-4" /> : null}{s.locked ? "Locked" : "Lock"}
+                      </Button>
+                      <Button variant="ghost" size="sm" aria-label={`More for ${s.recipeName}`} onClick={() => setMealId(s.id)}>More</Button>
+                    </>
+                  )}
                 </div>
               </li>
             ))}
@@ -332,11 +350,59 @@ export function PlanClient(p: PlanProps) {
 
       <div className={`mt-6 space-y-4 px-4 ${view === "day" ? "lg:hidden" : "lg:max-w-md"}`}>{actions}{routinesCard}</div>
 
+      {/* Everything that can be done to one meal */}
+      <Sheet open={!!meal} onClose={() => setMealId(null)} title="Meal">
+        {meal ? (
+          <div className="space-y-3 p-4">
+            <div>
+              <p className="text-sm font-semibold text-primary">{SLOT_LABEL[meal.slot]}, {p.dates.find((d) => d.iso === meal.date)?.long}</p>
+              <Link href={p.draft ? `/recipes/${meal.recipeSlug}` : `/recipes/${meal.recipeSlug}?plan=${p.planId}`} className="flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline">{meal.recipeName}</Link>
+              <MacroLine protein={meal.proteinG} kcal={meal.kcal} minutes={meal.activeMin} />
+              {meal.skip ? <p className="mt-1 text-sm font-semibold">{SKIP_LABEL[meal.skip]}. It is not on the grocery list or in the prep guide.</p> : null}
+              {meal.leftover ? <p className="mt-1 text-sm text-muted">Leftover, no cooking</p> : null}
+              {!meal.skip && meal.reasons?.length ? <p className="mt-1 text-sm text-muted">Why it is here: {meal.reasons.join(", ")}.</p> : null}
+              <ul className="mt-2 space-y-0.5 text-sm">
+                {p.people.map((person) => {
+                  const t = portionText(meal.servings[String(person.id)] ?? 0, meal.servingG, meal.unit);
+                  return <li key={person.id}>{p.people.length > 1 ? <span className="text-muted">{person.name}: </span> : null}<span className="font-semibold">{t.amount}</span><span className="text-muted"> ({t.detail})</span></li>;
+                })}
+              </ul>
+            </div>
+            {meal.skip ? (
+              <Button className="w-full" disabled={pending} onClick={() => setSkipped(meal, null)}>Cook it after all</Button>
+            ) : (
+              <>
+                <div className="grid grid-cols-3 gap-2">
+                  <Button variant="secondary" disabled={meal.locked} onClick={() => { setMealId(null); openSwap(meal); }}>Swap</Button>
+                  <Button variant="secondary" onClick={() => { setMealId(null); setPortionFor(meal); }}>Portions</Button>
+                  <Button variant="secondary" aria-pressed={meal.locked} disabled={pending} onClick={() => toggleLockOf(meal)}>{meal.locked ? "Unlock" : "Lock"}</Button>
+                </div>
+                {p.draft ? null : (
+                  <div className="grid grid-cols-2 gap-2 border-t border-line pt-3">
+                    <Button variant="ghost" disabled={pending} onClick={() => setSkipped(meal, "skipped")}>Skip this meal</Button>
+                    <Button variant="ghost" disabled={pending} onClick={() => setSkipped(meal, "out")}>Eating out</Button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        ) : null}
+      </Sheet>
+
+      {p.draft ? null : (
+        <>
+          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} weeks={Math.ceil(p.dates.length / 7)} />
+          <RenameSheet open={panel === "rename"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} onSaved={() => router.refresh()} />
+          <RepeatSheet open={panel === "repeat"} onClose={() => setPanel(null)} planId={p.planId} suggestedStart={p.repeatStart ?? ""} onCopied={(id) => { setPanel(null); router.push(`/plan/${id}`); }} />
+        </>
+      )}
+
       {/* Swap sheet */}
       <Sheet open={!!swapFor} onClose={() => setSwapFor(null)} title="Swap meal">
         {swapFor ? (
           <div className="p-4">
             <p className="text-sm text-muted">{SLOT_LABEL[swapFor.slot]}, now: <strong className="text-fg">{swapFor.recipeName}</strong> ({Math.round(swapFor.proteinG)} g protein)</p>
+            {swapFor.reasons?.length ? <p className="text-sm text-muted">Why it is here: {swapFor.reasons.join(", ")}.</p> : null}
             {!showAll ? (
               <>
                 <ul className="mt-3 space-y-2" aria-busy={options === null}>

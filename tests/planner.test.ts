@@ -370,3 +370,28 @@ describe("pinned recipes", () => {
     expect(plan.slots.map((s) => s.recipeSlug)).toContain(pinned);
   });
 });
+
+describe("skipped meals and same breakfast", () => {
+  it("leaves skipped meals empty and does not report their day as short", () => {
+    const skipped = [{ date: week[1]!, slot: "dinner" as const }, { date: week[1]!, slot: "breakfast" as const }];
+    const plan = generatePlan(input({ skipped }), candidates);
+    for (const s of skipped) expect(plan.slots.some((x) => x.date === s.date && x.slot === s.slot)).toBe(false);
+    expect(plan.slots).toHaveLength(week.length * 4 - 2);
+    expect(plan.warnings.some((w) => w.type === "protein_gap" && w.date === week[1])).toBe(false);
+  });
+
+  it("repeats one breakfast that fits every day", () => {
+    const plan = generatePlan(input({ sameBreakfast: true }), candidates);
+    const breakfasts = plan.slots.filter((s) => s.slot === "breakfast");
+    expect(breakfasts).toHaveLength(week.length);
+    expect(new Set(breakfasts.map((s) => s.recipeSlug)).size).toBe(1);
+    expect(breakfasts[1]!.reasons).toEqual(["same breakfast every day"]);
+  });
+
+  it("takes a locked breakfast as the one to repeat", () => {
+    const first = generatePlan(input({ sameBreakfast: true, seed: 1 }), candidates).slots.find((s) => s.slot === "breakfast")!;
+    const other = candidates.find((c) => c.mealSlots.includes("breakfast") && c.slug !== first.recipeSlug && c.activeMin <= 20 && c.family !== "shakes")!;
+    const plan = generatePlan(input({ sameBreakfast: true, locked: [{ date: week[2]!, slot: "breakfast", recipeSlug: other.slug }] }), candidates);
+    expect(new Set(plan.slots.filter((s) => s.slot === "breakfast").map((s) => s.recipeSlug))).toEqual(new Set([other.slug]));
+  });
+});

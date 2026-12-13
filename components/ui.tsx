@@ -143,14 +143,14 @@ export function Chip({ on, onClick, children, count, className = "", removable =
 }
 
 /** Pick exactly one of a few short options. */
-export function Segmented<T extends string>({ value, onChange, options, label, className = "" }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string; className?: string }) {
+export function Segmented<T extends string>({ value, onChange, options, label, className = "" }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; wideOnly?: boolean }[]; label: string; className?: string }) {
   return (
     <div role="radiogroup" aria-label={label} className={`inline-flex max-w-full flex-wrap rounded-control border border-strong bg-surface2 p-0.5 ${className}`}>
       {options.map((o) => {
         const on = o.value === value;
         return (
           <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
-            className={`min-h-11 min-w-0 max-w-full flex-auto rounded-[0.5rem] px-4 text-sm [overflow-wrap:anywhere] font-semibold transition-colors lg:min-h-8 ${on ? "bg-surface text-primary shadow-sm ring-1 ring-primary/40" : "text-muted hover:text-fg"}`}>
+            className={`min-h-11 min-w-0 max-w-full flex-auto rounded-[0.5rem] px-4 text-sm [overflow-wrap:anywhere] font-semibold transition-colors lg:min-h-8 ${o.wideOnly ? "max-lg:hidden" : ""} ${on ? "bg-surface text-primary shadow-sm ring-1 ring-primary/40" : "text-muted hover:text-fg"}`}>
             {o.label}
           </button>
         );

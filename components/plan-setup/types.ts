@@ -38,7 +38,10 @@ export interface SetupProps {
     health: { nutrientDense: boolean; lowSugar: boolean; light: boolean };
     prepStyle: "variety" | "leftovers" | "batch";
     prefs: Record<number, PrefSet>;
+    sameBreakfast?: boolean;
   };
+  /** Saved plans, to warn about covering the same days twice. Absent for a visitor. */
+  existing?: { name: string | null; startDate: string; endDate: string }[];
 }
 
 export type SetDraft = (patch: Partial<WizardDraft>) => void;

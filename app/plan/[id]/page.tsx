@@ -4,13 +4,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PlanClient } from "@/components/PlanClient";
 import type { PlanSlotView } from "@/components/PlanClient";
-import { formatDay } from "@/lib/planner/dates";
+import { addDays, formatDay, nextMonday } from "@/lib/planner/dates";
+import { overlapping } from "@/lib/plan/current";
+import { warningSentences } from "@/lib/plan/warnings";
 import { getRoutineCatalog } from "@/lib/routines/catalog";
 import { planRoutineRows } from "@/lib/routines/view";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { getData } from "@/lib/server/context";
 import { getPlanExport } from "@/lib/server/export";
-import { getCandidates, getPlanMilestones, getPlanRoutines, getPlanView, proteinTargetOf } from "@/lib/server/queries";
+import { getCandidates, getPlanMilestones, getPlanRoutines, getPlanView, listPlans, proteinTargetOf } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 import { getPhotoIndex } from "@/lib/server/queries";
 
@@ -29,7 +31,8 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   const data = getData();
   const photos = await getPhotoIndex();
 
-  const slots: PlanSlotView[] = view.slots.map((s) => {
+  // Skipped meals are shown in place, so they can be put back.
+  const slots: PlanSlotView[] = [...view.slots.map((s) => ({ ...s, skip: null })), ...view.skipped].map((s) => {
     const c = byslug.get(s.recipeSlug);
     return {
       id: s.id,
@@ -48,6 +51,8 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       lowSugar: c?.lowSugar ?? false,
       light: c?.light ?? false,
       leftover: s.isLeftover ?? false,
+      skip: s.skip,
+      reasons: s.reasons,
       servingG: servingWeightG(s.recipeSlug, data.recipes, data.ingredients),
       unit: data.recipes.get(s.recipeSlug)?.serving_unit ?? null,
     };
@@ -58,11 +63,23 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   const sheet = await getPlanExport(planId);
   if (!sheet) notFound();
   const today = todayISO();
+  const others = (await listPlans(500)).filter((x) => x.id !== planId);
+  const clashes = view.endDate < today ? [] : overlapping(others, view.startDate, view.endDate);
+  const notes = [
+    ...warningSentences(view.warnings, view.people, (slug) => byslug.get(slug)?.name ?? data.recipes.get(slug)?.name ?? slug, (slug) => data.ingredients.get(slug)?.name ?? slug),
+    ...clashes.map((x) => `${x.name || "Another plan"}, ${formatDay(x.startDate).long} to ${formatDay(x.endDate).long}, covers some of the same days. Today follows the newest plan for a day.`),
+  ];
+  // The next free Monday: after every saved plan, and never in the past.
+  const lastDay = [view.endDate, ...others.map((x) => x.endDate), addDays(today, -1)].sort().at(-1)!;
+  const repeatStart = nextMonday(addDays(lastDay, 1));
   const startIndex = Math.max(0, view.dates.indexOf(today));
 
   return (
     <PlanClient
       planId={planId}
+      name={view.name}
+      notes={notes}
+      repeatStart={repeatStart}
       startIndex={startIndex}
       dates={view.dates.map((iso) => ({ iso, ...formatDay(iso), dayNum: iso.slice(8) }))}
       mealTypes={view.mealTypes}
