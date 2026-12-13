@@ -1,0 +1,97 @@
+{
+  "slug": "barley-mushroom-pot",
+  "name": "Barley and mushroom pot with yogurt",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 55,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "barley-pearled",
+      "grams": 220
+    },
+    {
+      "ingredient": "mushroom-white",
+      "grams": 500
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 360
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 150
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 240
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Brown the sliced mushrooms in hot oil in two batches.",
+      "timer_sec": 600,
+      "cue": "Deep brown with no liquid left."
+    },
+    {
+      "text": "Add onion, garlic and thyme and cook until soft.",
+      "timer_sec": 300,
+      "cue": "Fragrant and golden."
+    },
+    {
+      "text": "Add barley, salt and water and simmer, stirring now and then.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 2100,
+      "cue": "The barley is plump and tender with a chew."
+    },
+    {
+      "text": "Fold in beans and spinach to heat through, then lemon.",
+      "timer_sec": 240,
+      "cue": "Creamy and the spinach just wilted."
+    },
+    {
+      "text": "Serve with a spoon of yogurt.",
+      "cue": "The yogurt sits on top and melts in slowly."
+    }
+  ]
+}

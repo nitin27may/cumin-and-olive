@@ -1,0 +1,83 @@
+{
+  "slug": "radish-greens-bhaji",
+  "name": "Mooli and mooli greens bhaji",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "radish-daikon",
+      "grams": 300
+    },
+    {
+      "ingredient": "radish-leaves",
+      "grams": 200
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 15
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sizzle ajwain and asafoetida in hot mustard oil, add chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "Aromatic and lightly coloured."
+    },
+    {
+      "text": "Add diced radish and turmeric and cook covered.",
+      "timer_sec": 360,
+      "cue": "The radish is half soft."
+    },
+    {
+      "text": "Add chopped greens and salt and cook uncovered.",
+      "timer_sec": 480,
+      "cue": "The greens are tender and the water has gone."
+    },
+    {
+      "text": "Finish with lemon juice.",
+      "cue": "Peppery and fresh."
+    }
+  ]
+}

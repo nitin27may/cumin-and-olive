@@ -1,0 +1,65 @@
+{
+  "slug": "lemon-pine-nut-chard",
+  "name": "Swiss chard with lemon and pine nuts",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "swiss-chard",
+      "grams": 600
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "pine-nuts",
+      "grams": 25
+    },
+    {
+      "ingredient": "raisins",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the pine nuts in oil and lift out.",
+      "timer_sec": 180,
+      "cue": "Pale gold."
+    },
+    {
+      "text": "Cook the sliced stems, then add leaves and raisins.",
+      "timer_sec": 420,
+      "cue": "Stems tender, leaves just collapsed."
+    },
+    {
+      "text": "Finish with lemon, salt and the nuts.",
+      "technique": "salad-formula",
+      "cue": "Glossy greens."
+    }
+  ]
+}

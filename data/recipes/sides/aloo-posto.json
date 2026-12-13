@@ -1,0 +1,66 @@
+{
+  "slug": "aloo-posto",
+  "name": "Aloo posto (potatoes in poppy seed paste)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "east-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "potato",
+      "grams": 600
+    },
+    {
+      "ingredient": "poppy-seed",
+      "grams": 50
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 20
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soak the poppy seeds in warm water, then grind to a paste with chilli.",
+      "timer_sec": 900,
+      "cue": "Smooth and off-white."
+    },
+    {
+      "text": "Fry potato cubes in mustard oil with turmeric.",
+      "timer_sec": 480,
+      "cue": "Edges turning gold."
+    },
+    {
+      "text": "Add the paste, salt and a little water; cover until tender.",
+      "timer_sec": 720,
+      "cue": "The potato is soft and coated thickly."
+    }
+  ]
+}

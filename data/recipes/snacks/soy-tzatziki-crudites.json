@@ -1,0 +1,71 @@
+{
+  "slug": "soy-tzatziki-crudites",
+  "name": "Soy yogurt tzatziki with vegetable sticks",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 12,
+  "active_min": 12,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-yogurt-plain",
+      "grams": 250
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 150
+    },
+    {
+      "ingredient": "dill-weed-fresh",
+      "grams": 6
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 8
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 150
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grate the cucumber, salt it and squeeze out the water.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 300,
+      "cue": "A dry handful."
+    },
+    {
+      "text": "Stir into the soy yogurt with dill, lemon and oil.",
+      "cue": "Thick enough to coat a stick."
+    },
+    {
+      "text": "Cut carrot and pepper into sticks and serve with the dip.",
+      "cue": "Crisp sticks."
+    }
+  ]
+}

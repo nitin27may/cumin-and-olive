@@ -1,0 +1,84 @@
+{
+  "slug": "jeera-aloo",
+  "name": "Jeera aloo (cumin potatoes)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "potato",
+      "grams": 600
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the potatoes until just done, cool and cube.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 1080,
+      "cue": "A skewer goes in easily but the potato does not crumble."
+    },
+    {
+      "text": "Fry plenty of cumin in oil with chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The cumin is deep brown and aromatic."
+    },
+    {
+      "text": "Add potatoes and ground spices and roast without stirring too often.",
+      "timer_sec": 420,
+      "cue": "A golden crust forms on several sides."
+    },
+    {
+      "text": "Finish with lemon juice and coriander.",
+      "cue": "Bright, slightly sour and crisp at the edges."
+    }
+  ]
+}

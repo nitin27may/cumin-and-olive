@@ -7,7 +7,7 @@
     "lunch",
     "dinner"
   ],
-  "cuisine": "asian",
+  "cuisine": "asian-fusion",
   "is_indian": false,
   "servings": 1,
   "prep_min": 5,

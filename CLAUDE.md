@@ -72,6 +72,7 @@ Before each development stage, detail the scope, dependencies, permission bounda
   "family": "bowls",
   "meal_slots": ["lunch", "dinner"],
   "cuisine": "mexican",
+  "course": "main",
   "is_indian": false,
   "servings": 2,
   "prep_min": 10, "active_min": 20, "total_min": 30,
@@ -97,6 +98,12 @@ Before each development stage, detail the scope, dependencies, permission bounda
 }
 ```
 Every cooking step gets a `cue` (how you know it is done: colour, texture, sound, temperature) and, where mistakes are common, a `tip`. `pnpm validate` reports how many cooking steps have a cue. An optional `serving_unit` (`{singular, plural, per_serving}`) makes a countable serving readable, such as 2 rotis; without it the UI shows approximate grams. An optional `storage` string overrides the default storage and reheating advice built from `fridge_days`. Components use `"kind": "component"` and can be referenced by recipes. Components may reference other components (no cycles — validator checks).
+
+### Course, cuisine, region and diet
+- **`course`** is required on a recipe and absent on components and routines: `main`, `side`, `bread`, `accompaniment` (raita, chutney, salad relish), `snack` or `drink`. Sides and accompaniments live in the `sides` family and breads in `breads`; the planner leaves both families out, so they are never planned as a meal on their own.
+- **`cuisine`** is one of `indian`, `indian-fusion`, `mediterranean`, `middle-eastern`, `mexican`, `asian-fusion`, `global`. `is_indian` is true only for `indian`.
+- **`region`** is optional, for Indian and Indian fusion dishes: `north-indian`, `south-indian`, `west-indian`, `east-indian`.
+- **Diet claims are computed** (`lib/nutrition/diet.ts`), never typed: no onion or garlic (`contains_onion_garlic`), dairy-free (`is_dairy`), vegan (no dairy and no `is_animal_product`, such as honey). Every item counts, optional items and the store-bought stand-in of a part included. The validator fails a dish whose text names onion, garlic, a dairy food or honey when its ingredients say it has none. Set these flags with care on a new ingredient, including blends and packaged foods.
 
 ### Components (parts of meals)
 A meal made of several things (a falafel bowl is falafel, hummus and a dressing) keeps each thing as its own component, so each has its own method, cues, fridge life and, later, links and videos. A recipe points at a part with `{ "component": "hummus", "grams": 60 }`.

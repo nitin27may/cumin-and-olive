@@ -16,7 +16,13 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure", screenshot: "only-on-failure",
   },
-  projects: [{ name: "phone-chromium", use: { ...devices["Pixel 7"] } }],
+  // The phone is the primary target and runs every spec. The accessibility and desktop specs run afterwards, in
+  // projects of their own: they sign in the shared member, and auth specs expect the household without it.
+  projects: [
+    { name: "phone-chromium", testIgnore: ["**/a11y.spec.ts", "**/desktop*.spec.ts"], use: { ...devices["Pixel 7"] } },
+    { name: "phone-a11y", testMatch: "**/a11y.spec.ts", use: { ...devices["Pixel 7"] } },
+    { name: "desktop-chromium", testMatch: ["**/a11y.spec.ts", "**/desktop*.spec.ts"], use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+  ],
   webServer: {
     command: "pnpm exec tsx scripts/e2e-server.ts",
     url: `http://127.0.0.1:${port}/recipes`, timeout: 120_000, reuseExistingServer: false,

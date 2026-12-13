@@ -1,0 +1,72 @@
+{
+  "slug": "apricot-pistachio-yogurt-oats",
+  "name": "Apricot and pistachio overnight oats",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rolled-oats",
+      "grams": 90
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "milk-2pct",
+      "grams": 160
+    },
+    {
+      "ingredient": "apricots-dried",
+      "grams": 60
+    },
+    {
+      "ingredient": "pistachios",
+      "grams": 30
+    },
+    {
+      "ingredient": "chia-seeds",
+      "grams": 16
+    },
+    {
+      "ingredient": "cardamom-ground",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "overnight",
+      "lead_hours": 8,
+      "instruction": "Set the oats in the fridge overnight"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Stir oats, yogurt, milk, chia, cardamom and chopped apricots together.",
+      "technique": "high-protein-snacks",
+      "cue": "No dry pockets of oats or clumped chia."
+    },
+    {
+      "text": "Cover and chill overnight.",
+      "cue": "Thick and creamy, with plump apricots."
+    },
+    {
+      "text": "Top with chopped pistachios.",
+      "cue": "Green crunch over the top."
+    }
+  ]
+}

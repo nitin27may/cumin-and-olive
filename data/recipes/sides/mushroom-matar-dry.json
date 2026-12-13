@@ -1,0 +1,96 @@
+{
+  "slug": "mushroom-matar-dry",
+  "name": "Mushroom and pea masala",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "mushroom-white",
+      "grams": 400
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 150
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "curry-powder",
+      "grams": 5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 8
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Brown the onion with cumin in the oil, then add ginger and garlic.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 360,
+      "cue": "The onion is golden."
+    },
+    {
+      "text": "Add tomato and ground spices and cook down.",
+      "timer_sec": 240,
+      "cue": "A thick paste forms."
+    },
+    {
+      "text": "Add sliced mushrooms and peas and cook on high.",
+      "timer_sec": 480,
+      "cue": "The mushroom water has evaporated and the edges brown.",
+      "tip": "High heat keeps mushrooms from stewing."
+    },
+    {
+      "text": "Scatter with coriander.",
+      "cue": "Glossy and nearly dry."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "chickpea-tahini-toast",
+  "name": "Chickpea tahini smash toast",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "snack"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 240
+    },
+    {
+      "ingredient": "tahini",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 25
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 120
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 2
+    },
+    {
+      "ingredient": "bread-whole-wheat",
+      "grams": 140
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Crush chickpeas with tahini, lemon, water and salt.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 300,
+      "cue": "A rough, spreadable paste."
+    },
+    {
+      "text": "Toast the bread.",
+      "cue": "Firm enough to carry the topping."
+    },
+    {
+      "text": "Spread, add cucumber slices and dust with paprika.",
+      "cue": "Creamy and crisp."
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   "meal_slots": [
     "breakfast"
   ],
+  "course": "main",
   "cuisine": "global",
   "is_indian": false,
   "servings": 2,

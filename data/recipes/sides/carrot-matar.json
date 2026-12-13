@@ -1,0 +1,79 @@
+{
+  "slug": "carrot-matar",
+  "name": "Carrot and pea sabzi",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "carrot",
+      "grams": 350
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 200
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 12
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sizzle cumin in ghee with ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "Fragrant and lightly coloured."
+    },
+    {
+      "text": "Add diced carrot and peas with the ground spices and salt.",
+      "timer_sec": 120,
+      "cue": "Everything is coated."
+    },
+    {
+      "text": "Cover and cook on low with a splash of water.",
+      "timer_sec": 720,
+      "cue": "The carrot is tender and sweet, the peas still green."
+    }
+  ]
+}

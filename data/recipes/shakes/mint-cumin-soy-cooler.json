@@ -1,0 +1,66 @@
+{
+  "slug": "mint-cumin-soy-cooler",
+  "name": "Mint and cumin soy cooler",
+  "kind": "recipe",
+  "family": "shakes",
+  "meal_slots": [
+    "shake"
+  ],
+  "course": "drink",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 4,
+  "active_min": 4,
+  "total_min": 4,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-yogurt-plain",
+      "grams": 200
+    },
+    {
+      "ingredient": "soy-milk-unsweetened",
+      "grams": 150
+    },
+    {
+      "ingredient": "soy-protein-isolate",
+      "grams": 20
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 100
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast and crush the cumin, then blend everything until frothy.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 60,
+      "cue": "Smooth and frothy with no dry powder on the sides.",
+      "tip": "Drink soon; it separates on standing."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "green-bean-poriyal",
+  "name": "Green bean coconut poriyal",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "green-beans",
+      "grams": 450
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 60
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Temper mustard, urad dal, asafoetida, chilli and curry leaves in the oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The mustard has popped and the dal is golden."
+    },
+    {
+      "text": "Add finely cut beans with salt and a splash of water; cover and steam.",
+      "timer_sec": 600,
+      "cue": "A bean bends and bites through without a squeak."
+    },
+    {
+      "text": "Uncover, dry off any water and fold in coconut.",
+      "timer_sec": 180,
+      "cue": "The beans are green and dry, flecked white."
+    }
+  ]
+}

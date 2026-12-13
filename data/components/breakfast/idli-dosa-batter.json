@@ -1,0 +1,77 @@
+{
+  "slug": "idli-dosa-batter",
+  "name": "Idli and dosa batter",
+  "kind": "component",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 20,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "fenugreek-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 450
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "urad-dal-dry",
+      "grams": 80,
+      "lead_hours": 6,
+      "instruction": "Soak the rice and urad dal the morning before"
+    },
+    {
+      "kind": "overnight",
+      "lead_hours": 10,
+      "instruction": "Grind the batter and leave it to ferment overnight"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Soak the rice, and the urad dal with fenugreek, separately in water.",
+      "technique": "ferment-batter",
+      "cue": "A rice grain snaps cleanly between your fingers."
+    },
+    {
+      "text": "Grind the dal with cold water until light, then the rice to a fine grain, and mix with salt by hand.",
+      "technique": "ferment-batter",
+      "cue": "The dal paste is fluffy and a drop floats in water.",
+      "tip": "Add the measured water a little at a time; a thin batter makes flat idlis."
+    },
+    {
+      "text": "Cover loosely and leave somewhere warm to ferment, then chill.",
+      "technique": "ferment-batter",
+      "cue": "Risen by about half, full of small bubbles and smelling pleasantly sour.",
+      "tip": "In a cold kitchen use the oven with only the light on."
+    }
+  ]
+}

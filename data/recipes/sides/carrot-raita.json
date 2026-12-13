@@ -1,0 +1,59 @@
+{
+  "slug": "carrot-raita",
+  "name": "Carrot raita",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "dahi-plain",
+      "grams": 400
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 4
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 8
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the cumin and crush it.",
+      "timer_sec": 60,
+      "cue": "Fragrant and darker."
+    },
+    {
+      "text": "Whisk the dahi smooth and fold in grated carrot, chilli, cumin, coriander and salt.",
+      "cue": "Creamy with even orange shreds."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "bajra-roti",
+  "name": "Bajra roti (pearl millet flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bajra",
+      "grams": 240
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 8
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grind the bajra to a flour if you have whole grain, add salt and knead with warm water.",
+      "technique": "cook-millets",
+      "cue": "Smooth and soft, without cracking when pressed.",
+      "tip": "Make the dough just before cooking; it turns brittle if it sits."
+    },
+    {
+      "text": "Pat into thick rounds with wet or floured hands.",
+      "cue": "About 5 mm thick."
+    },
+    {
+      "text": "Cook on a medium tawa until both sides are browned, then brush with ghee.",
+      "cue": "Dry on the surface with deep brown spots and a nutty smell."
+    }
+  ],
+  "serving_unit": {
+    "singular": "roti",
+    "plural": "rotis",
+    "per_serving": 2
+  }
+}

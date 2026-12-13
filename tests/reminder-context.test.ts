@@ -18,7 +18,7 @@ const date = "2026-11-02";
 const tomorrow = "2026-11-03";
 const now = new Date("2026-11-02T21:00:00Z");
 const recipe = (slug: string, extra: Partial<Recipe> = {}): Recipe => ({
-  slug, name: slug, kind: "recipe", family: "test", meal_slots: ["dinner"], cuisine: "test", is_indian: false,
+  slug, name: slug, kind: "recipe", family: "test", meal_slots: ["dinner"], cuisine: "global", is_indian: false,
   servings: 1, prep_min: 0, active_min: 5, total_min: 10, equipment: [], tags: [], fridge_days: 1, status: "draft",
   items: [{ ingredient: "synthetic", grams: 100 }], steps: [{ text: "Synthetic step", cue: "Ready" }],
   advance_prep: [{ kind: "soak", lead_hours: 12, grams: 100, instruction: `Soak ${slug}` }], ...extra,
@@ -186,22 +186,22 @@ it("dispatches each household's own task text to its devices and never repeats a
   await plan();
   await plan("b", "second", [2]);
   await h.db.insert(s.pushSubscriptions).values([1, 2].map((personId) => ({
-    personId, endpoint: `https://push.example.test/${personId}`, p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
+    personId, endpoint: `https://fcm.googleapis.com/fcm/send/${personId}`, p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
   })));
   expect(await dispatchReminders(now)).toMatchObject({ sent: 2 });
   expect(provider.send).toHaveBeenCalledTimes(2);
   const messages = new Map(provider.send.mock.calls.map(([sub, json]) => [sub.endpoint, JSON.parse(json).body]));
-  expect(messages.get("https://push.example.test/1")).toContain("Soak first");
-  expect(messages.get("https://push.example.test/1")).not.toContain("Soak second");
-  expect(messages.get("https://push.example.test/2")).toContain("Soak second");
-  expect(messages.get("https://push.example.test/2")).not.toContain("Soak first");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/1")).toContain("Soak first");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/1")).not.toContain("Soak second");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/2")).toContain("Soak second");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/2")).not.toContain("Soak first");
   expect(await dispatchReminders(now)).toMatchObject({ sent: 0 });
   expect(provider.send).toHaveBeenCalledTimes(2);
 });
 
 it("refuses manual test sends for a null-owned membership", async () => {
   await h.db.insert(s.pushSubscriptions).values({
-    personId: 1, endpoint: "https://push.example.test/1", p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
+    personId: 1, endpoint: "https://fcm.googleapis.com/fcm/send/1", p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
   });
   await h.db.update(s.householdMembers).set({ householdId: null }).where(eq(s.householdMembers.userId, "a"));
   expect(await sendToPerson(1, { title: "Synthetic", body: "Synthetic", url: "/" })).toMatchObject({ sent: 0 });

@@ -1,0 +1,64 @@
+{
+  "slug": "idli-drumstick-sambar",
+  "name": "Idli with drumstick sambar and coconut chutney",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [
+    "steamer"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "component": "idli-dosa-batter",
+      "grams": 700
+    },
+    {
+      "component": "drumstick-tiffin-sambar",
+      "grams": 900
+    },
+    {
+      "component": "coconut-chutney",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Stir the risen batter gently and fill greased moulds.",
+      "cue": "Cups are three quarters full."
+    },
+    {
+      "text": "Steam, covered.",
+      "technique": "steaming-basics",
+      "timer_sec": 720,
+      "cue": "A spoon handle comes out clean."
+    },
+    {
+      "text": "Unmould after a short rest and serve with sambar and chutney.",
+      "timer_sec": 180,
+      "cue": "Springy and whole."
+    }
+  ],
+  "serving_unit": {
+    "singular": "idli",
+    "plural": "idlis",
+    "per_serving": 3
+  }
+}

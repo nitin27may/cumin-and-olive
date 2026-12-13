@@ -1,0 +1,117 @@
+{
+  "slug": "vegetable-kurma",
+  "name": "Vegetable and chickpea kurma",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 360
+    },
+    {
+      "ingredient": "cauliflower",
+      "grams": 200
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 100
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 100
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 6
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 15
+    },
+    {
+      "ingredient": "fennel-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "cardamom-green",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Warm fennel, cinnamon, cardamom and curry leaves in coconut oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The spices smell sweet and fennel is lightly coloured."
+    },
+    {
+      "text": "Add onion, ginger, garlic and chilli, then tomato and ground coriander.",
+      "timer_sec": 420,
+      "cue": "The onion is soft and the tomato pulpy."
+    },
+    {
+      "text": "Add the vegetables and a glass of water, cover and cook.",
+      "timer_sec": 600,
+      "cue": "The carrot is just tender."
+    },
+    {
+      "text": "Stir in chickpeas and coconut milk and simmer gently.",
+      "timer_sec": 480,
+      "cue": "The sauce is creamy and barely bubbling.",
+      "tip": "Keep the heat low after the coconut milk goes in so it does not split."
+    }
+  ]
+}

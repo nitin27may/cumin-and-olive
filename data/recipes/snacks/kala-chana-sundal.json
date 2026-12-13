@@ -1,0 +1,93 @@
+{
+  "slug": "kala-chana-sundal",
+  "name": "Kala chana sundal",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 40,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kala-chana",
+      "grams": 150
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 60
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 10
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "kala-chana",
+      "grams": 150,
+      "lead_hours": 8,
+      "instruction": "Soak the kala chana overnight, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked chana with salt, then drain.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1800,
+      "cue": "Tender but whole, with no chalky centre."
+    },
+    {
+      "text": "Pop mustard in coconut oil with asafoetida, chilli and curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The mustard has finished popping."
+    },
+    {
+      "text": "Toss in the chana and grated coconut and stir until hot.",
+      "timer_sec": 240,
+      "cue": "The chana looks dry and speckled with coconut."
+    },
+    {
+      "text": "Add lemon juice off the heat.",
+      "cue": "Each spoonful is savoury with a little sourness."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "methi-moong-dal",
+  "name": "Methi moong dal",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "methi-leaves",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 220,
+      "lead_hours": 4,
+      "instruction": "Soak the whole moong for 4 hours, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked moong with turmeric and salt.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "The beans have split and are creamy."
+    },
+    {
+      "text": "Temper cumin and asafoetida in oil, then soften ginger, chilli and tomato.",
+      "technique": "tadka-tempering",
+      "timer_sec": 240,
+      "cue": "The tomato is pulpy."
+    },
+    {
+      "text": "Add chopped methi and wilt it.",
+      "timer_sec": 240,
+      "cue": "The leaves have shrunk and lost their raw smell."
+    },
+    {
+      "text": "Stir in the moong, simmer and finish with lemon juice.",
+      "timer_sec": 480,
+      "cue": "The dal is thick and green-flecked."
+    }
+  ]
+}

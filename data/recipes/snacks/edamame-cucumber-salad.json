@@ -6,6 +6,7 @@
   "meal_slots": [
     "snack"
   ],
+  "course": "snack",
   "cuisine": "asian-fusion",
   "is_indian": false,
   "servings": 1,
