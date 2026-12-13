@@ -275,15 +275,19 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
     if (!snack) continue;
     const dayIdx = input.dates.indexOf(day.date);
     const current = byslug.get(snack.recipeSlug);
+    // The variety rules of the main pass apply here too, counted over the whole plan because later days already exist.
+    const fitsVariety = (slug: string) => {
+      const uses = slots.filter((s) => s !== snack && s.recipeSlug === slug);
+      return uses.length < MAX_USES_PER_PLAN && !uses.some((s) => Math.abs(input.dates.indexOf(s.date) - dayIdx) <= NO_REPEAT_DAYS);
+    };
     const better = candidates
-      .filter((c) => eligible(c, "snack", day.date, input) && c.slug !== snack.recipeSlug && !recentlyUsed(c.slug, dayIdx, ctx))
+      .filter((c) => eligible(c, "snack", day.date, input) && c.slug !== snack.recipeSlug && fitsVariety(c.slug))
       .filter((c) => !current || c.perServing.protein_g > current.perServing.protein_g)
       .sort((a, b) => b.perServing.protein_g - a.perServing.protein_g)[0];
     if (better) {
       snack.recipeSlug = better.slug;
       snack.servings = portionsFor(better, input.people, shares.snack ?? 0.15);
       snack.reasons = ["higher-protein snack to close the gap"];
-      ctx.lastUsedDay.set(better.slug, dayIdx);
     }
   }
   days = summariseDays(slots, input.people, byslug, input.dates);

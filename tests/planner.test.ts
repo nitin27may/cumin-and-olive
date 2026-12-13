@@ -295,3 +295,22 @@ describe("cooking styles", () => {
     expect(batchEvents("batch")).toBeGreaterThan(batchEvents("variety"));
   });
 });
+
+describe("snack upgrades that close protein gaps", () => {
+  const twoWeeks = Array.from({ length: 14 }, (_, i) => `2026-11-${String(2 + i).padStart(2, "0")}`);
+
+  it("keep the two-uses and three-day variety rules", () => {
+    for (const seed of [1, 7, 42]) {
+      const plan = generatePlan(input({ dates: twoWeeks, people: [person({ proteinTargetG: 200 })], seed }), candidates);
+      const upgraded = plan.slots.filter((s) => s.reasons.includes("higher-protein snack to close the gap"));
+      expect(upgraded.length).toBeGreaterThan(0);
+      for (const snack of upgraded) {
+        const others = plan.slots.filter((s) => s !== snack && s.recipeSlug === snack.recipeSlug);
+        expect(others.length, `${snack.recipeSlug} seed ${seed}`).toBeLessThan(2);
+        for (const other of others) {
+          expect(Math.abs(twoWeeks.indexOf(other.date) - twoWeeks.indexOf(snack.date)), `${snack.recipeSlug} seed ${seed}`).toBeGreaterThan(3);
+        }
+      }
+    }
+  });
+});
