@@ -241,6 +241,7 @@ tests/        Vitest suites
 - The nutrient-density score is the app's own NRF-style version, not the published formula.
 - A few ingredients are unresolved because there is no reliable database entry: skyr, roasted chana, sattu, nutritional yeast, ultrafiltered milk, exact soya chunks (a defatted soy flour stand-in is used).
 - Rennet-bearing cheeses (feta, parmesan, halloumi and similar) are deliberately unused in recipes.
+- Pages are sent with a Content-Security-Policy (`lib/security/csp.ts`, set by `proxy.ts`). A new external image, frame, font or API host is blocked until it is listed there, on every page, because client-side navigation keeps the first page's policy. Scripts need the request nonce, so a statically prerendered page would not run; all pages are dynamic today. `pnpm dev` allows eval and a production build does not, so check new client libraries against a production build.
 - Cooking cues and times are general guidance. Your cooker and stove will differ.
 - Push delivery to a real phone has not been tested end to end.
 - `db/app.db` and `backups/` must never be committed.
