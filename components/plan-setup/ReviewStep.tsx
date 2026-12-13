@@ -115,7 +115,7 @@ export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, c
         </Card>
         <Card step="food" title="Food" onChange={onChange}>
           <dl className="space-y-1.5 text-sm">
-            <Row label="Diet">{summary.diet}{profileNote ? <span className="block font-semibold text-warn">{profileNote}</span> : null}</Row>
+            <Row label="Diet">{summary.diet}{profileNote ? <span className="block font-semibold text-warn [overflow-wrap:anywhere]">{profileNote}</span> : null}</Row>
             <Row label="Likes">{summary.likes}</Row>
             <Row label="Avoids">{summary.avoids}</Row>
             <Row label="Cuisine">{summary.cuisine}</Row>
@@ -131,7 +131,7 @@ export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, c
       <div className="space-y-4 max-lg:order-first max-lg:mb-4 lg:sticky lg:top-4">
         <FeasibilityPanel state={state} meals={meals} onShake={onShake} canShake={canShake} />
         <div className="hidden lg:block">
-          {profileNote ? <p className="mb-2 text-sm font-semibold text-warn">{profileNote}</p> : null}
+          {profileNote ? <p className="mb-2 text-sm font-semibold text-warn [overflow-wrap:anywhere]">{profileNote}</p> : null}
           {blockers.length ? <p className="mb-2 text-sm text-bad" role="alert">{blockers[0]}</p> : null}
           <Button size="lg" className="w-full" onClick={onGenerate} loading={pending} disabled={blockers.length > 0}>{pending ? "Planning" : "Generate plan"}</Button>
           <p className="mt-2 text-center text-xs text-muted">You can swap or lock any meal afterwards.</p>

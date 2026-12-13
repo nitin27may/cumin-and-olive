@@ -251,7 +251,7 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
   const actionBar = (
     <StickyActionBar note={step === "review" && (blocks.length || profileNote) ? (
       <div className="lg:hidden">
-        {profileNote ? <p className="font-semibold text-warn">{profileNote}</p> : null}
+        {profileNote ? <p className="font-semibold text-warn [overflow-wrap:anywhere]">{profileNote}</p> : null}
         {blocks.length ? <p className="text-bad" role="alert">{blocks[0]}</p> : null}
       </div>
     ) : null}>

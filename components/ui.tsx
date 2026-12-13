@@ -76,7 +76,7 @@ const tones: Record<Tone, string> = {
 
 export function Banner({ tone = "info", title, children }: { tone?: Tone; title?: string; children?: ReactNode }) {
   return (
-    <div role={tone === "bad" ? "alert" : "status"} className={`rounded-control border p-3 text-sm ${tones[tone]}`}>
+    <div role={tone === "bad" ? "alert" : "status"} className={`rounded-control border p-3 text-sm [overflow-wrap:anywhere] ${tones[tone]}`}>
       {title ? <p className="font-semibold">{title}</p> : null}
       {children ? <div className={title ? "mt-1" : ""}>{children}</div> : null}
     </div>
@@ -257,7 +257,7 @@ export function SectionCard({ id, title, description, action, children }: { id: 
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id={id} className="text-lg font-semibold leading-snug">{title}</h2>
-          {description ? <p className="mt-0.5 text-sm text-muted">{description}</p> : null}
+          {description ? <p className="mt-0.5 text-sm text-muted [overflow-wrap:anywhere]">{description}</p> : null}
         </div>
         {action}
       </div>
