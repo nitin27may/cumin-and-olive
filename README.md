@@ -38,6 +38,7 @@ signup or bypass household membership/profile onboarding.
 
 - **Public library:** anonymous home, recipe/component methods and ingredient nutrition/source details, searchable without sign-in. Public top navigation replaces the private sidebar/bottom bar. Household photos, ratings, saved choices, profiles and plans are not published.
 - **Profiles:** one per person, with their own targets, portions and reminders.
+- **Request limits:** each account can generate or regenerate 10 plans a minute and 60 an hour, and upload 20 photos a minute and 100 an hour (`lib/server/rate-limit.ts`). Counts are kept in the database.
 - **Plan generator:** deterministic and seeded. No repeats within 3 days, weeknights capped at 20 active minutes, swap any meal.
 - **Cooking style:** Variety, Cook once and eat twice (default), or Batch cook.
 - **Healthy focus:** low sugar, light and nutrient-dense filters, computed from ingredient data, never hand-labelled.
