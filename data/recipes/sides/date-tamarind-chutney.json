@@ -10,7 +10,7 @@
   "course": "accompaniment",
   "cuisine": "indian",
   "is_indian": true,
-  "servings": 12,
+  "servings": 10,
   "prep_min": 5,
   "active_min": 10,
   "total_min": 30,

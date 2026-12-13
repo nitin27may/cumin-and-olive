@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import webpush from "web-push";
+import { sendNotification } from "web-push";
 import { sendPush, syntheticPushTarget } from "../lib/reminders/transport";
 
-vi.mock("web-push", () => ({ default: { sendNotification: vi.fn() } }));
+vi.mock("web-push", () => ({ sendNotification: vi.fn() }));
 const env = {
   NODE_ENV: "development", DATABASE_ENV: "development", AUTH_TEST_MAILBOX: "1",
   DATABASE_URL: "postgres://fixture@127.0.0.1:54329/protein_kitchen_e2e",
@@ -21,7 +21,7 @@ describe("synthetic transport boundary", () => {
       method: "POST", redirect: "error", headers: expect.objectContaining({ authorization: `Bearer ${env.REMINDER_TEST_PUSH_SECRET}` }),
       body: JSON.stringify({ device: "/device", payload }),
     }));
-    expect(webpush.sendNotification).not.toHaveBeenCalled();
+    expect(sendNotification).not.toHaveBeenCalled();
   });
   it.each([
     { NODE_ENV: "production" }, { DATABASE_ENV: "production" }, { AUTH_TEST_MAILBOX: "" }, { VERCEL: "1" }, { VERCEL_ENV: "preview" },
@@ -36,7 +36,7 @@ describe("synthetic transport boundary", () => {
   ])("refuses unsafe fixture configuration: %j", async (override) => {
     await expect(sendPush(registration, payload, { ...env, ...override })).rejects.toThrow();
     expect(fetch).not.toHaveBeenCalled();
-    expect(webpush.sendNotification).not.toHaveBeenCalled();
+    expect(sendNotification).not.toHaveBeenCalled();
   });
   it.each([
     { endpoint: "https://real-provider.example.test/household" }, { endpoint: "https://user@push.example.test/device" },
@@ -53,7 +53,7 @@ describe("synthetic transport boundary", () => {
     expect(() => syntheticPushTarget({ ...env, REMINDER_TEST_PUSH_URL: undefined })).toThrow();
     await sendPush(registration, payload, {});
     expect(fetch).not.toHaveBeenCalled();
-    expect(webpush.sendNotification).toHaveBeenCalledWith(
+    expect(sendNotification).toHaveBeenCalledWith(
       { endpoint: registration.endpoint, keys: { p256dh: registration.p256dh, auth: registration.auth } },
       JSON.stringify(payload), { TTL: 21600, timeout: 10000 },
     );
@@ -61,6 +61,6 @@ describe("synthetic transport boundary", () => {
   it("propagates a fixture network failure without falling back to a real provider", async () => {
     vi.mocked(fetch).mockRejectedValue(new Error("Synthetic network failure"));
     await expect(sendPush(registration, payload, env)).rejects.toThrow("Synthetic network failure");
-    expect(webpush.sendNotification).not.toHaveBeenCalled();
+    expect(sendNotification).not.toHaveBeenCalled();
   });
 });

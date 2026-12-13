@@ -9,7 +9,7 @@ import * as s from "../lib/db/schema";
 import { openDb, type DbHandle } from "./helpers/db";
 
 const provider = vi.hoisted(() => ({ send: vi.fn() }));
-vi.mock("web-push", () => ({ default: { setVapidDetails: vi.fn(), sendNotification: provider.send } }));
+vi.mock("web-push", () => ({ setVapidDetails: vi.fn(), sendNotification: provider.send }));
 vi.mock("../lib/server/context", () => ({ getDb: vi.fn(), getData: vi.fn() }));
 vi.mock("../lib/reminders/context", async (importOriginal) => ({
   ...await importOriginal<typeof import("../lib/reminders/context")>(),
