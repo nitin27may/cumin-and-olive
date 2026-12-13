@@ -4,6 +4,8 @@ import { loadData } from "../lib/data/load";
 import { buildPlanExport, type ExportSlot } from "../lib/export/model";
 import { measure, purchase } from "../lib/export/kitchen-units";
 import { fallbackRuns } from "../lib/export/fonts";
+import { buildCookedGroceryList, buildGroceryList } from "../lib/grocery/aggregate";
+import { buildPrepGuide } from "../lib/prep/session";
 import { parsePaper } from "../lib/export/paper";
 import { buildPdf } from "../lib/export/pdf";
 import { buildWeekPack, parseSections, type WeekPackData } from "../lib/export/week-pack-model";
@@ -221,5 +223,61 @@ describe("week pack PDF", () => {
   it("splits only the runs Roboto cannot draw", () => {
     expect(fallbackRuns("Paneer bowl")).toBe("Paneer bowl");
     expect(fallbackRuns("Asha आशा ji")).toEqual([{ text: "Asha " }, { text: "आशा", font: "NotoDevanagari" }, { text: " ji" }]);
+  });
+});
+
+describe("shopping by the week food is cooked", () => {
+  const sunday = addDay(START, 6);
+  const monday = addDay(START, 7);
+  const tuesday = addDay(START, 8);
+  const dal = "dal-tadka";
+
+  function planned(slots: ExportSlot[], extra: { prepDay?: WeekPackData["prepDay"]; partModes?: WeekPackData["partModes"] } = {}): WeekPackData {
+    const endDate = addDay(START, 13);
+    const plan = buildPlanExport({
+      startDate: START, endDate, generatedOn: START, people: [{ id: 1, name: "Asha", proteinTargetG: 100, kcalTarget: null }],
+      slots, recipes: data.recipes, ingredients: data.ingredients, micros: data.micros, ...extra,
+    });
+    return {
+      planId: 1, plan, prepDay: extra.prepDay ?? null, partModes: extra.partModes ?? {}, routines: [], manual: [], ticked: new Set(),
+      meals: slots.map((s) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, servings: s.servings["1"]!, leftover: s.isLeftover ?? false })),
+    };
+  }
+  const meal = (date: string, slot: string, recipeSlug: string, isLeftover = false): ExportSlot => ({ date, slot, recipeSlug, servings: { "1": 2 }, isLeftover });
+  const weekTotals = (d: WeekPackData) => [0, 1].map((w) => d.plan.grocery.reduce((s, g) => s + g.weekG[w]!, 0));
+  const cooks = (d: WeekPackData, week: number) => buildWeekPack(d, data, { week })!.prep.flatMap((p) => p.cook.map((c) => c.name));
+
+  it("buys a pot eaten across two weeks, with its parts, for the week it is cooked", () => {
+    const d = planned([meal(sunday, "dinner", "falafel-bowl"), meal(monday, "lunch", "falafel-bowl", true)]);
+    const [first, second] = weekTotals(d);
+    expect(first).toBeGreaterThan(0);
+    expect(second).toBe(0);
+    for (const g of d.plan.grocery) expect(Math.abs(g.weekG[0]! - g.needG), g.item).toBeLessThanOrEqual(1);
+    expect(buildWeekPack(d, data, { week: 2 })!.shopping[0]!.aisles).toEqual([]);
+  });
+
+  it("puts the cooking and the shopping in the same week when the prep day falls before the week it is eaten", () => {
+    const d = planned([meal(monday, "dinner", dal), meal(tuesday, "dinner", dal)], { prepDay: 7 });
+    const [first, second] = weekTotals(d);
+    expect(first).toBeGreaterThan(0);
+    expect(second).toBe(0);
+    expect(cooks(d, 1)).toContain(data.recipes.get(dal)!.name);
+    expect(cooks(d, 2)).toEqual([]);
+    expect(buildWeekPack(d, data, { week: 2 })!.prep.flatMap((p) => p.fromFridge)).toHaveLength(2);
+  });
+
+  it("still adds up to the whole plan, week by week", () => {
+    const d = packData(14);
+    for (const g of d.plan.grocery) expect(Math.abs(g.weekG[0]! + g.weekG[1]! - g.needG), g.item).toBeLessThanOrEqual(1);
+  });
+
+  it("leaves out a part you already have, and lists the ready-made one you buy under its meal", () => {
+    const bowl = [{ date: sunday, slot: "dinner", recipeSlug: "falafel-bowl", servings: 2 }];
+    const cooked = (partModes: WeekPackData["partModes"]) => buildCookedGroceryList(buildPrepGuide(bowl, data.recipes, { earliest: START, partModes }).events, data.recipes, data.ingredients, partModes);
+    for (const modes of [{}, { hummus: "have" }, { hummus: "buy" }] as WeekPackData["partModes"][]) {
+      const eaten = buildGroceryList(bowl, data.recipes, data.ingredients, modes).lines;
+      expect(cooked(modes).lines.map((l) => [l.ingredient, Math.round(l.grams), l.recipes])).toEqual(eaten.map((l) => [l.ingredient, Math.round(l.grams), l.recipes]));
+    }
+    expect(cooked({ hummus: "buy" }).lines.find((l) => l.ingredient === "hummus-commercial")?.recipes).toEqual(["falafel-bowl"]);
   });
 });
