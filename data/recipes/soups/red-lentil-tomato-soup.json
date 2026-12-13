@@ -76,7 +76,7 @@
       "timer_sec": 480
     },
     {
-      "text": "Add rinsed lentils and 1.2 litres of water. Simmer 20 minutes until the lentils collapse.",
+      "text": "Add rinsed lentils and water (about 300 ml for each serving). Simmer 20 minutes until the lentils collapse.",
       "technique": "soup-basics",
       "timer_sec": 1200,
       "cue": "The lentils have collapsed and thickened the soup, and there is no gritty bite."
@@ -86,7 +86,7 @@
       "technique": "soup-basics"
     },
     {
-      "text": "Top each bowl with 80 g Greek yoghurt just before serving. It adds protein and cools the heat.",
+      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
       "cue": "The yogurt is cold and the soup is hot. Serve at once."
     }
   ]

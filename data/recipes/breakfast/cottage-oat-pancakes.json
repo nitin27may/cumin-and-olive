@@ -56,7 +56,7 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Make a flax mix: 20 g ground flaxseed with 60 ml water, rest 5 minutes.",
+      "text": "Make a flax mix: the ground flaxseed with the water, rest 5 minutes.",
       "technique": "bake-without-eggs",
       "timer_sec": 300
     },
@@ -65,7 +65,7 @@
       "technique": "bake-without-eggs"
     },
     {
-      "text": "Cook 4 small pancakes on a lightly oiled pan, 2 to 3 minutes a side.",
+      "text": "Cook small pancakes, 2 per serving, on a lightly oiled pan, 2 to 3 minutes a side.",
       "timer_sec": 600,
       "cue": "Bubbles show on the surface and the edges look set before you flip. Both sides are golden.",
       "tip": "Keep the heat medium-low. A thick batter burns outside and stays raw inside."
