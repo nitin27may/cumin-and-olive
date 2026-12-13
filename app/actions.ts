@@ -226,6 +226,7 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   if (limited) return fail(limited);
   // Turning off a switch that someone else's profile holds needs that person or an owner.
   let chosen = people;
+  let dietWrites: { person: (typeof people)[number]; flags: ReturnType<typeof applyDietChange> }[] = [];
   if (v.diet) {
     const before = planDiet(people.map((person) => ({ diet: dietFlagsOf(person.dietFlags) })));
     const after = new Set(v.diet);
@@ -233,10 +234,7 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
     const locked = access.role === "owner" ? undefined
       : changes.find(({ person, flags }) => person.id !== access.personId && [...before].some((flag) => !after.has(flag) && !flags.includes(flag) && person.dietFlags.includes(flag)));
     if (locked) return fail(`Only ${locked.person.name} or an owner can turn off ${locked.person.name}'s diet switches.`);
-    for (const { person, flags } of changes) {
-      if (access.role !== "owner" && person.id !== access.personId) continue;
-      if (flags.join() !== [...dietFlagsOf(person.dietFlags)].join()) await saveHouseholdDiet(db, access, person.id, flags);
-    }
+    dietWrites = changes.filter(({ person, flags }) => (access.role === "owner" || person.id === access.personId) && flags.join() !== [...dietFlagsOf(person.dietFlags)].join());
     // The plan follows what was chosen, including for people whose profiles this member cannot edit.
     chosen = people.map((person) => ({ ...person, dietFlags: [...after] }));
   }
@@ -254,6 +252,8 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
     candidates,
   );
   if (plan.slots.length === 0) return fail("No recipes match these choices. Remove an avoided ingredient, turn off a diet switch or relax the time limit.");
+  // Profiles change only when there is a plan to show for it: a switch tried on a setup that fails is not kept.
+  for (const { person, flags } of dietWrites) await saveHouseholdDiet(db, access, person.id, flags);
 
   const now = new Date().toISOString();
   // Routine choices of the people in the plan are copied into the plan, so its groceries and prep stay stable if a choice changes later.

@@ -44,7 +44,7 @@ export interface ScheduleWeek {
 
 export interface ScheduleModel {
   weeks: ScheduleWeek[];
-  /** Column labels in print order. Shake appears only when the plan uses it. */
+  /** Column labels in print order: the meals this plan has, so a plan without snacks has no Snack column. */
   slots: string[];
   audience: string;
   generatedOn: string;
@@ -103,8 +103,8 @@ export function buildScheduleModel(plan: PlanExport, prep: readonly SchedulePrep
   if (chosen.length === 0) return undefined;
 
   const meals = person ? plan.meals.filter((m) => m.personId === person.id) : plan.meals;
-  const shake = plan.meals.some((m) => m.slot === "Shake");
-  const slots = SLOT_ORDER.filter((s) => s !== "shake" || shake).map((s) => SLOT_LABEL[s]!);
+  const used = new Set(plan.meals.map((m) => m.slot));
+  const slots = SLOT_ORDER.map((s) => SLOT_LABEL[s]!).filter((label) => used.has(label));
   const audience = person ? `For ${person.name}` : plan.people.length > 1 ? `For everyone: ${plan.people.map((p) => p.name).join(", ")}` : plan.people.length === 1 ? `For ${plan.people[0]!.name}` : "For everyone";
 
   const weeks = chosen.map((w): ScheduleWeek => {

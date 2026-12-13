@@ -210,9 +210,14 @@ describe("scheduleDefinition", () => {
     expect(h[h.length - 1]!).toBeLessThan(h[0]!);
     expect(h[h.length - 1]!).toBeLessThan(595.28 - 64);
   });
+  it("has no column for a meal the plan never has", () => {
+    const p = plan(7);
+    p.meals = p.meals.filter((x) => x.slot !== "Snack");
+    expect(buildScheduleModel(p, [])!.slots).toEqual(["Breakfast", "Lunch", "Dinner"]);
+  });
   it("marks leftovers and empty cells", () => {
     const p = plan(7, { people: ["Asha"] });
-    p.meals = p.meals.filter((x) => x.slot !== "Snack");
+    p.meals = p.meals.filter((x) => !(x.slot === "Snack" && x.date !== "2026-11-02"));
     p.meals.push(meal("2026-11-02", "Dinner", "Dal", "Asha", "1 bowl", { leftover: true }));
     const text = JSON.stringify(scheduleDefinition(buildScheduleModel(p, [])!, FIT_LEVELS[0]!).content);
     expect(text).toContain("Leftovers: Dal");

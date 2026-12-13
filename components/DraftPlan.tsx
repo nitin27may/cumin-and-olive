@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useCallback, useMemo, useState, useTransition } from "react";
 import { importAnonymousDraft } from "@/app/actions";
 import { useRequireAccount } from "@/components/auth/RequireAccount";
 import { PlanClient } from "@/components/PlanClient";
 import type { DraftBindings, PlanSlotView } from "@/components/PlanClient";
 import { RegenerateButton } from "@/components/plan/RegenerateButton";
+import { ActionToast, type ActionMessage } from "@/components/plan/ActionToast";
 import { Banner, Button, Card, EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { aisleLabel, grams } from "@/lib/format";
 import {
@@ -73,7 +74,8 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
   const locale = useLocale();
   const router = useRouter();
   const gate = useRequireAccount();
-  const [note, setNote] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
+  const [note, setNote] = useState<ActionMessage | null>(null);
+  const dismiss = useCallback(() => setNote(null), []);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [saving, startSave] = useTransition();
 
@@ -102,6 +104,8 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
   const dates = datesBetween(draft.setup.startDate, draft.setup.endDate);
   const ref = (slot: PlanSlotView) => ({ date: slot.date, slot: slot.slot });
   const apply = (edit: DraftEdit) => {
+    // Every edit supersedes this screen's last message, so it never sits on top of a newer one.
+    setNote(null);
     if (!edit.ok) return { ok: false, error: edit.error };
     return commit(edit.draft) ? { ok: true } : { ok: false, error: STORAGE_REFUSED };
   };
@@ -118,8 +122,6 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
       router.push(`/plan/${r.planId}`);
     });
   }
-  const needAccount = () => gate.require({ intent: { kind: "save-plan" }, returnTo: "/plan/draft" });
-
   const bindings: DraftBindings = {
     swapOptions: (slot) => draftSwapOptions(draft, profile, library, ref(slot)),
     swap: (slot, recipe) => apply(swapDraftSlot(draft, profile, library, ref(slot), recipe)),
@@ -133,22 +135,17 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
           <Button className="mt-2" size="lg" onClick={savePlan} loading={saving}>Save plan</Button>
         </Banner>
         {warning ? <Banner tone="info">{warning}</Banner> : null}
-        {note ? <Banner tone={note.tone}>{note.text}</Banner> : null}
       </div>
     ),
     actions: (
       <Card className="space-y-3">
         <h2 className="text-base font-semibold">This plan</h2>
-        <Button variant="secondary" size="lg" className="w-full" onClick={savePlan} loading={saving}>Save plan</Button>
+        <Button variant="secondary" className="h-auto w-full whitespace-normal! py-2 text-center" onClick={savePlan} loading={saving}>Save plan to print, share and prep</Button>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <LinkButton href="/groceries" variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Groceries</LinkButton>
-          <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2" onClick={needAccount}>Prep guide</Button>
-          <Button variant="secondary" onClick={needAccount}>Export PDF</Button>
-          <Button variant="secondary" onClick={needAccount}>Export spreadsheet</Button>
-          <RegenerateButton onConfirm={() => { const r = apply(regenerateDraft(draft, profile, library, seed(), new Date())); setNote(r.ok ? { tone: "ok", text: "New plan made. Locked meals were kept." } : { tone: "bad", text: r.error ?? "Something went wrong" }); }} />
+          <RegenerateButton replaced={slots.filter((s) => !s.locked).length} locked={slots.filter((s) => s.locked).length} onConfirm={() => { const r = apply(regenerateDraft(draft, profile, library, seed(), new Date())); setNote(r.ok ? { tone: "ok", text: "New plan made. Locked meals were kept." } : { tone: "bad", text: r.error ?? "Something went wrong" }); }} />
           <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
         </div>
-        <p className="text-sm text-muted">Prep guide and exports need an account. Saving carries this plan with you.</p>
         <div className="border-t border-line pt-3">
           {confirmDiscard ? (
             <div className="space-y-2" role="alertdialog" aria-label="Confirm discard draft">
@@ -179,6 +176,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
         allRecipes={library.candidates.filter((c) => dietAllows(c, eating)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
       />
       <BuyList draft={draft} library={library} />
+      <ActionToast message={note} onDismiss={dismiss} />
     </>
   );
 }

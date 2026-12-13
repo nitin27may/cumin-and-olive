@@ -49,3 +49,6 @@ export function sideViews(
     };
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
+
+/** What a day with meals skipped or eaten out says in place of a verdict on its totals. */
+export const notCounted = (meals: number): string => `${meals} ${meals === 1 ? "meal" : "meals"} not counted`;

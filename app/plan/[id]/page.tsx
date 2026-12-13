@@ -73,7 +73,8 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   const clashes = view.endDate < today ? [] : overlapping(others, view.startDate, view.endDate);
   const notes = [
     ...warningSentences(view.warnings, view.people, (slug) => byslug.get(slug)?.name ?? data.recipes.get(slug)?.name ?? slug, (slug) => data.ingredients.get(slug)?.name ?? slug, household.locale),
-    ...clashes.map((x) => `${x.name || "Another plan"}, ${formatDay(x.startDate, household.locale).long} to ${formatDay(x.endDate, household.locale).long}, covers some of the same days. Today follows the newest plan for a day.`),
+    // Two unnamed plans over the same days read the same, so one sentence stands for both.
+    ...[...new Set(clashes.map((x) => `${x.name || "Another plan"}, ${formatDay(x.startDate, household.locale).long} to ${formatDay(x.endDate, household.locale).long}, covers some of the same days. Today follows the newest plan for a day.`))].map((text) => ({ text })),
   ];
   // The next free Monday: after every saved plan, and never in the past.
   const lastDay = [view.endDate, ...others.map((x) => x.endDate), addDays(today, -1)].sort().at(-1)!;
@@ -85,6 +86,7 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       planId={planId}
       name={view.name}
       notes={notes}
+      ended={view.endDate < today}
       repeatStart={repeatStart}
       startIndex={startIndex}
       dates={view.dates.map((iso) => ({ iso, ...formatDay(iso, household.locale), dayNum: iso.slice(8) }))}
