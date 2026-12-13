@@ -6,9 +6,9 @@ import { manualItemExists, planExists, slotBelongsToPlan } from "../lib/server/p
 import { deletePushSubscription, hasPushSubscription, personExists, savePushSubscription } from "../lib/server/subscriptions";
 import { getDb } from "../lib/server/context";
 import { sendToPerson } from "../lib/server/push";
-import webpush from "web-push";
+import { sendNotification } from "web-push";
 vi.mock("../lib/server/context", () => ({ getDb: vi.fn() }));
-vi.mock("web-push", () => ({ default: { setVapidDetails: vi.fn(), sendNotification: vi.fn() } }));
+vi.mock("web-push", () => ({ setVapidDetails: vi.fn(), sendNotification: vi.fn() }));
 let h: DbHandle;
 let personId: number;
 let planId: number;
@@ -100,12 +100,12 @@ describe("device ownership", () => {
     await h.db.update(s.authSessions).set({ expiresAt: new Date(Date.now() + 60000) });
     await h.db.update(s.authUsers).set({ emailVerified: false });
     expect((await sendToPerson(personId, payload)).sent).toBe(0);
-    expect(webpush.sendNotification).not.toHaveBeenCalled();
+    expect(sendNotification).not.toHaveBeenCalled();
     await h.db.update(s.authUsers).set({ emailVerified: true });
     expect((await sendToPerson(personId, payload)).sent).toBe(1);
-    expect(webpush.sendNotification).toHaveBeenCalledOnce();
+    expect(sendNotification).toHaveBeenCalledOnce();
     await h.db.delete(s.householdMembers);
     expect((await sendToPerson(personId, payload)).sent).toBe(0);
-    expect(webpush.sendNotification).toHaveBeenCalledOnce();
+    expect(sendNotification).toHaveBeenCalledOnce();
   });
 });
