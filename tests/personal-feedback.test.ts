@@ -182,7 +182,7 @@ describe("shared planning uses selected eaters, not the account running the plan
     await writePersonalRecipeFeedback(h.db, second, recipe, { rating: 2 });
     const data = loadData(process.cwd());
     const input: PlanInput = {
-      dates: ["2026-10-26"], mealTypes: ["lunch"], people: [], cuisineBalance: 0.5, maxActiveMin: 120,
+      dates: ["2026-10-26"], mealTypes: ["lunch"], people: [], maxActiveMin: 120,
       pinnedRecipes: [], locked: [], seed: 1,
     };
     const own = buildCandidates(data, await planningFeedback(h.db, [first])).find((c) => c.slug === slug)!;

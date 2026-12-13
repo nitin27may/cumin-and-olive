@@ -1,4 +1,5 @@
 import { draftDayCount, draftEnd, effectiveDiet } from "@/lib/plan/wizard";
+import { CUISINE_CHOICE_LABEL } from "@/lib/planner/cuisine";
 import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
 import type { WizardDraft } from "@/lib/plan/wizard";
 import { DAY_LABEL } from "@/lib/routines/types";
@@ -45,7 +46,7 @@ export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (sl
     likes: listNames(names("liked")),
     avoids: listNames(names("avoided")),
     focus: focus ? focus.charAt(0).toUpperCase() + focus.slice(1) : "None",
-    cuisine: `${Math.round(draft.cuisine * 100)}% Indian`,
+    cuisine: draft.cuisines.length ? draft.cuisines.map((c) => CUISINE_CHOICE_LABEL[c]).join(", ") : "All cuisines",
     pinned: draft.pinned.length ? listNames(draft.pinned.map(recipeName)) : "None",
     days: dayBits.length ? dayBits.join(", ") : "No shopping or prep day set",
   };

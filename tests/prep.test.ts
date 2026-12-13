@@ -128,7 +128,7 @@ describe("real plan", () => {
   const candidates = buildCandidates(data);
   const dates = datesBetween("2026-11-02", "2026-11-15");
   const plan = generatePlan(
-    { dates, mealTypes: ["breakfast", "lunch", "dinner", "snack"], people: [{ id: "a", name: "A", proteinTargetG: 120, kcalTarget: null, liked: new Set(), avoided: new Set() }], cuisineBalance: 0.6, maxActiveMin: null, pinnedRecipes: [], locked: [], prepStyle: "batch", seed: 5 },
+    { dates, mealTypes: ["breakfast", "lunch", "dinner", "snack"], people: [{ id: "a", name: "A", proteinTargetG: 120, kcalTarget: null, liked: new Set(), avoided: new Set() }], maxActiveMin: null, pinnedRecipes: [], locked: [], prepStyle: "batch", seed: 5 },
     candidates,
   );
   const meals: MealRef[] = plan.slots.map((s) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, servings: Object.values(s.servings).reduce((a, b) => a + b, 0) }));

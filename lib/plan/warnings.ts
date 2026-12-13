@@ -1,3 +1,4 @@
+import { cuisineNames } from "../planner/cuisine";
 import { formatDay } from "../planner/dates";
 import type { PlanWarning } from "../planner/types";
 import type { Locale } from "../locale";
@@ -67,6 +68,7 @@ export function warningSentences(
     out.push({ problem: "diet", text: `${off.length} meals do not fit the diet switches: ${names.slice(0, 3).join(", ")}${more}. Regenerate the plan or swap them, or turn the switch off. Locked meals stay until you unlock them.` });
   }
   for (const w of warnings) {
+    if (w.type === "other_cuisine") out.push({ text: `${w.meals} of ${w.of} meals ${w.meals === 1 ? "is" : "are"} not ${cuisineNames(w.cuisines)}. Where too few recipes of your cuisines fit, others fill the gap.` });
     if (w.type === "liked_unused") out.push({ text: `${ingredientName(w.ingredient)}, which ${nameOf(w.personId)} likes, is not in this plan.` });
     if (w.type === "pinned_unplaced") out.push({ text: `${recipeName(w.recipeSlug)} could not be placed. No meal time or day in this plan fits it.` });
   }

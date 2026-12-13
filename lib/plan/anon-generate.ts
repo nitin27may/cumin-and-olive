@@ -1,4 +1,5 @@
 import { datesBetween } from "../planner/dates";
+import { setupCuisines } from "../planner/cuisine";
 import { computeFeasibility } from "../planner/feasibility";
 import type { FeasibilityResult } from "../planner/feasibility-types";
 import { generatePlan } from "../planner/generate";
@@ -28,7 +29,7 @@ function parseSetup(input: AnonSetupInput): { ok: true; setup: z.output<typeof C
   const v = parsed.data;
   const check = PlanSetupSchema.safeParse({
     person_ids: v.personIds.map(String), start_date: v.startDate, end_date: v.endDate, meal_types: v.mealTypes,
-    cuisine_balance: v.cuisineBalance, max_active_min: v.maxActiveMin ?? undefined, pinned_recipes: v.pinned,
+    max_active_min: v.maxActiveMin ?? undefined, pinned_recipes: v.pinned,
     shopping_day: v.shoppingDay ?? null, prep_day: v.prepDay ?? null,
   });
   if (!check.success) return { ok: false, error: check.error.issues[0]?.message ?? "Check the dates" };
@@ -40,7 +41,7 @@ export function planInputFor(setup: z.output<typeof CreatePlanInput>, profile: A
     dates: datesBetween(setup.startDate, setup.endDate),
     mealTypes: setup.mealTypes as Slot[],
     people: [anonProfileToTarget(profile)],
-    cuisineBalance: setup.cuisineBalance,
+    cuisines: setupCuisines(setup.cuisines, setup.cuisineBalance),
     maxActiveMin: setup.maxActiveMin,
     weekdayMaxActiveMin: setup.weekdayMaxActiveMin,
     weekendMaxActiveMin: setup.weekendMaxActiveMin,
@@ -58,7 +59,7 @@ export function anonFeasibility(setupInput: AnonSetupInput, profile: AnonProfile
   const parsed = parseSetup(setupInput);
   if (!parsed.ok) return parsed;
   const target = anonProfileToTarget(profile);
-  return { ok: true, result: computeFeasibility({ ...parsed.setup, mealTypes: parsed.setup.mealTypes as Slot[] }, library.candidates, [target]) };
+  return { ok: true, result: computeFeasibility({ ...parsed.setup, cuisines: setupCuisines(parsed.setup.cuisines, parsed.setup.cuisineBalance), mealTypes: parsed.setup.mealTypes as Slot[] }, library.candidates, [target]) };
 }
 
 export function generateAnonPlan(args: {

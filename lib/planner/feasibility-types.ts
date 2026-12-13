@@ -1,4 +1,5 @@
 import type { IsoWeekday } from "../routines/types";
+import type { CuisineChoice } from "./cuisine";
 import type { DietFlag } from "./diet";
 
 /** What the Review step asks the server: the same choices createPlan takes, no plan made. */
@@ -7,7 +8,8 @@ export interface FeasibilityInput {
   startDate: string;
   endDate: string;
   mealTypes: ("breakfast" | "lunch" | "dinner" | "snack" | "shake")[];
-  cuisineBalance: number;
+  /** Empty or omitted means all. */
+  cuisines?: CuisineChoice[];
   maxActiveMin: number | null;
   weekdayMaxActiveMin?: number | null;
   weekendMaxActiveMin?: number | null;

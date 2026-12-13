@@ -60,7 +60,7 @@ async function AnonymousNewPlan({ stepParam }: { stepParam: Promise<{ step?: str
     initialStep: step,
     routines: { catalog: [], chosen: {}, editablePersonIds: [] },
     initial: {
-      personIds: [1], length: "7", start, end: addDays(start, 6), meals: ["breakfast", "lunch", "dinner", "snack"], cuisineBalance: 0.6,
+      personIds: [1], length: "7", start, end: addDays(start, 6), meals: ["breakfast", "lunch", "dinner", "snack"], cuisines: [],
       prepStyle: "leftovers", health: { nutrientDense: true, lowSugar: true, light: true }, weekdayLimit: DEFAULT_WEEKDAY_LIMIT, weekendLimit: NO_LIMIT, prefs: {},
     },
   };
@@ -127,7 +127,7 @@ export default async function NewPlanPage({ searchParams }: { searchParams: Prom
       start,
       end: addDays(start, 6),
       meals: last ? last.mealTypes : ["breakfast", "lunch", "dinner", "snack"],
-      cuisineBalance: last?.cuisineBalance ?? 0.6,
+      cuisines: last?.cuisines ?? [],
       prepStyle: last?.prepStyle ?? "leftovers",
       health: last?.healthFocus ?? { nutrientDense: true, lowSugar: true, light: true },
       weekdayLimit: timeChoice(last?.weekdayMaxActiveMin ?? last?.maxActiveMin, DEFAULT_WEEKDAY_LIMIT),

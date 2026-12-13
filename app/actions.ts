@@ -20,6 +20,7 @@ import { loadNight } from "@/lib/server/prep";
 import { getPlanExport } from "@/lib/server/export";
 import type { PlanExport } from "@/lib/export/model";
 import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
+import { setupCuisines } from "@/lib/planner/cuisine";
 import { composeChanged } from "@/lib/planner/compose";
 import { applyDietChange, dietAllows, dietFlagsOf, planDiet } from "@/lib/planner/diet";
 import { leftoverChanges } from "@/lib/planner/leftovers";
@@ -206,7 +207,6 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
     start_date: v.startDate,
     end_date: v.endDate,
     meal_types: v.mealTypes,
-    cuisine_balance: v.cuisineBalance,
     max_active_min: v.maxActiveMin ?? undefined,
     pinned_recipes: v.pinned,
     shopping_day: v.shoppingDay ?? null,
@@ -243,12 +243,13 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
     if (pref) await savePrefs(db, access, p.id, pref.liked, pref.avoided);
   }
 
+  const cuisines = setupCuisines(v.cuisines, v.cuisineBalance);
   const dates = datesBetween(v.startDate, v.endDate);
   const targets = await Promise.all(chosen.map((person) => toPersonTarget(person, v.startDate)));
   const seed = Math.floor(Math.random() * 2 ** 31);
   const candidates = await getCandidates(v.personIds);
   const plan = generatePlan(
-    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin, weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed },
+    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisines, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin, weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed },
     candidates,
   );
   if (plan.slots.length === 0) return fail("No recipes match these choices. Remove an avoided ingredient, turn off a diet switch or relax the time limit.");
@@ -259,7 +260,7 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   // Routine choices of the people in the plan are copied into the plan, so its groceries and prep stay stable if a choice changes later.
   const routineRows = await planRoutineRowsFor(db, v.personIds, v.startDate, v.endDate, 0);
   const planId = await persistHouseholdPlan(db, access, {
-    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: now },
+    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisines, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: now },
     seed, slots: plan.slots, routines: routineRows, recipeIds: (await recipeIds()).bySlug, warnings: plan.warnings,
   });
   refresh(planId);
@@ -354,7 +355,6 @@ export async function previewFeasibility(input: FeasibilityInput): Promise<Resul
     start_date: v.startDate,
     end_date: v.endDate,
     meal_types: v.mealTypes,
-    cuisine_balance: v.cuisineBalance,
     max_active_min: v.maxActiveMin ?? undefined,
     pinned_recipes: v.pinned,
   });
@@ -371,7 +371,7 @@ export async function previewFeasibility(input: FeasibilityInput): Promise<Resul
     const withDiet = v.diet ? { ...t, diet: new Set(v.diet) } : t;
     return pref ? { ...withDiet, liked: new Set(pref.liked.filter((l) => !pref.avoided.includes(l))), avoided: new Set(pref.avoided) } : withDiet;
   });
-  const result = computeFeasibility({ ...v, mealTypes: v.mealTypes as FeasibilityInput["mealTypes"] }, await getCandidates(v.personIds), targets);
+  const result = computeFeasibility({ ...v, cuisines: setupCuisines(v.cuisines, v.cuisineBalance), mealTypes: v.mealTypes as FeasibilityInput["mealTypes"] }, await getCandidates(v.personIds), targets);
   return { ok: true, result };
 }
 

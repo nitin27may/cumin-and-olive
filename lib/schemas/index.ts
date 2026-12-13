@@ -247,7 +247,6 @@ export const PlanSetupSchema = z
     start_date: isoDate,
     end_date: isoDate,
     meal_types: z.array(z.enum(MEAL_SLOTS)).min(1, "choose at least one meal type"),
-    cuisine_balance: z.number().min(0).max(1),
     max_active_min: z.number().positive().optional(),
     pinned_recipes: z.array(slug),
     /** Weekday to finish shopping by and weekday to batch cook on (ISO 1 = Monday ... 7 = Sunday). Optional. */

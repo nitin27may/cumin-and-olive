@@ -325,6 +325,8 @@ export const planSetups = pgTable("plan_setups", {
   endDate: isoDate("end_date").notNull(),
   mealTypes: json<string[]>("meal_types").notNull(),
   cuisineBalance: real("cuisine_balance").notNull(),
+  /** The cuisines asked for; empty means all. Null on setups made before the choices, which `cuisineBalance` describes. */
+  cuisines: json<string[]>("cuisines"),
   maxActiveMin: integer("max_active_min"),
   /** Separate hands-on limits for Monday to Friday and the weekend. Null falls back to `maxActiveMin`. */
   weekdayMaxActiveMin: integer("weekday_max_active_min"),
