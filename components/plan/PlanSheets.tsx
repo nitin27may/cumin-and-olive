@@ -5,24 +5,76 @@ import { useState } from "react";
 import { renamePlan, repeatPlan } from "@/app/actions";
 import { FridgeSchedule } from "@/components/FridgeSchedule";
 import { Sheet } from "@/components/Sheet";
-import { Banner, Button, Field, Input } from "@/components/ui";
+import { Banner, Button, Field, Input, Select } from "@/components/ui";
+import { PACK_SECTIONS, weekPackUrl, workbookUrl, type PackSection, type Paper } from "@/lib/export/schedule-url";
 
 const row = "flex min-h-12 items-center justify-between gap-3 rounded-control border border-line px-3 text-base font-semibold hover:bg-surface2";
 
+const check = "flex min-h-11 items-center gap-2 text-base";
+
 /** Every way to take a plan off the screen, in one place. */
-export function ShareSheet({ open, onClose, planId, people }: { open: boolean; onClose: () => void; planId: number; people: { id: number; name: string }[] }) {
+export function ShareSheet({ open, onClose, planId, people, weeks }: { open: boolean; onClose: () => void; planId: number; people: { id: number; name: string }[]; weeks: number }) {
   return (
     <Sheet open={open} onClose={onClose} title="Print or share">
-      <div className="space-y-3 p-4">
-        <FridgeSchedule planId={planId} people={people} />
-        <div className="space-y-2 border-t border-line pt-3">
-          <a className={row} href={`/api/plan/${planId}/export?format=pdf`}>Full report (PDF)<span className="text-sm font-normal text-muted">Meals and nutrition</span></a>
-          <a className={row} href={`/api/plan/${planId}/export?format=xlsx`}>Excel workbook<span className="text-sm font-normal text-muted">Every meal and groceries</span></a>
-          <Link className={row} href={`/plan/${planId}/prep`}>Prep guide<span className="text-sm font-normal text-muted">What to cook when</span></Link>
-          <Link className={row} href={`/groceries?plan=${planId}`}>Grocery list<span className="text-sm font-normal text-muted">Copy or share it there</span></Link>
-        </div>
-      </div>
+      <ShareOptions planId={planId} people={people} weeks={weeks} />
     </Sheet>
+  );
+}
+
+function ShareOptions({ planId, people, weeks }: { planId: number; people: { id: number; name: string }[]; weeks: number }) {
+  const [paper, setPaper] = useState<Paper>("a4");
+  const [week, setWeek] = useState<number | null>(null);
+  const [sections, setSections] = useState<PackSection[]>(PACK_SECTIONS.map((s) => s.id));
+  const [toBuyOnly, setToBuyOnly] = useState(false);
+  return (
+    <div className="space-y-4 p-4">
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Paper" htmlFor="share-paper">
+          <Select id="share-paper" value={paper} onChange={(e) => setPaper(e.target.value === "letter" ? "letter" : "a4")}>
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+          </Select>
+        </Field>
+        {weeks > 1 ? (
+          <Field label="Weeks" htmlFor="share-week">
+            <Select id="share-week" value={week ?? ""} onChange={(e) => setWeek(e.target.value === "" ? null : Number(e.target.value))}>
+              <option value="">Whole plan</option>
+              {Array.from({ length: weeks }, (_, i) => <option key={i + 1} value={i + 1}>Week {i + 1}</option>)}
+            </Select>
+          </Field>
+        ) : null}
+      </div>
+      <fieldset className="space-y-2 border-t border-line pt-3">
+        <legend className="float-left w-full text-sm font-semibold">Week pack</legend>
+        <div className="clear-both grid grid-cols-2 gap-x-3">
+          {PACK_SECTIONS.map((section) => (
+            <label key={section.id} className={check}>
+              <input type="checkbox" className="size-5 accent-primary" checked={sections.includes(section.id)}
+                onChange={(e) => setSections((have) => (e.target.checked ? [...have, section.id] : have.filter((id) => id !== section.id)))} />
+              {section.label}
+            </label>
+          ))}
+        </div>
+        <label className={check}>
+          <input type="checkbox" className="size-5 accent-primary" checked={toBuyOnly} onChange={(e) => setToBuyOnly(e.target.checked)} />
+          Leave out what is ticked on the grocery list
+        </label>
+        {sections.length ? (
+          <a className="inline-flex min-h-11 w-full items-center justify-center rounded-control bg-primary px-4 text-base font-semibold text-primaryfg hover:opacity-90"
+            href={weekPackUrl(planId, { week, paper, sections, toBuyOnly })}>Download week pack (PDF)</a>
+        ) : (
+          <Button className="w-full" disabled>Choose a section to download</Button>
+        )}
+      </fieldset>
+      <div className="border-t border-line pt-3">
+        <FridgeSchedule planId={planId} people={people} week={week} paper={paper} />
+      </div>
+      <div className="space-y-2 border-t border-line pt-3">
+        <a className={row} href={workbookUrl(planId, paper)}>Excel workbook<span className="text-sm font-normal text-muted">Whole plan</span></a>
+        <Link className={row} href={`/plan/${planId}/prep`}>Prep guide<span className="text-sm font-normal text-muted">What to cook when</span></Link>
+        <Link className={row} href={`/groceries?plan=${planId}`}>Grocery list<span className="text-sm font-normal text-muted">Copy or share it there</span></Link>
+      </div>
+    </div>
   );
 }
 

@@ -391,7 +391,7 @@ export function PlanClient(p: PlanProps) {
 
       {p.draft ? null : (
         <>
-          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} />
+          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} weeks={Math.ceil(p.dates.length / 7)} />
           <RenameSheet open={panel === "rename"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} onSaved={() => router.refresh()} />
           <RepeatSheet open={panel === "repeat"} onClose={() => setPanel(null)} planId={p.planId} suggestedStart={p.repeatStart ?? ""} onCopied={(id) => { setPanel(null); router.push(`/plan/${id}`); }} />
         </>
