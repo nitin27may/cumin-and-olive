@@ -2033,3 +2033,13 @@ Acceptance cases:
 4. `/sign-in` and `/sign-up` contain no text matching /invitation|household key/i.
 5. Signed in at 320, 375 and 390 px on `/`, `/recipes`, `/groceries`, `/account`, `/settings`: no horizontal overflow (measured against the visual viewport), header at most 56 px, no tap target under 44 px.
 6. `shellAccount` unit cases: no cookie (auth untouched), member, 401, 403, other errors rethrown.
+
+## Stage: planner and layout fixes
+
+Scope: meal-order columns; long profile names on narrow phones; variety limits in the snack upgrade; batch repeats as reheats; leftovers following a swapped meal; pinned recipes kept through Regenerate; export totals matched by person id; `is_indian` agreeing with cuisine; plan header and Regenerate confirmation; README, plan and `engines` wording.
+
+Dependencies: migration `0024_plan_setup_pins.sql`, expand-only (one nullable column). The release workflow applies it before the new code serves traffic.
+
+Permission boundaries: unchanged. No new actions or routes; existing writes stay behind `planMutation`.
+
+Acceptance: each fix has a unit or browser case; 60-character names fit at 320 and 390 px; a swapped dinner never leaves a leftover lunch of the old recipe; a pinned recipe is still planned after Regenerate; the validator refuses a non-Indian recipe flagged Indian.
