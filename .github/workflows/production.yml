@@ -83,7 +83,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Install pinned Vercel CLI
-        run: npm install --global vercel@63.1.2
+        run: npm install --global vercel@68.0.0
       - name: Require release settings
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
