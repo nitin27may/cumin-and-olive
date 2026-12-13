@@ -327,7 +327,13 @@ describe("photo upload limit", () => {
     for (let i = 0; i < RATE_LIMITS["photo-upload"].windows[0].max; i++) await rateLimitMessage(h.db, "photo-upload", OWNER.userId);
     expect(await createFood(await form(pancake(), { photo: await jpeg() }))).toEqual({ ok: false, error: RATE_LIMITS["photo-upload"].message });
     expect(await foods()).toEqual([]);
-    expect(await createFood(await form(pancake()))).toMatchObject({ ok: true });
+    const saved = await createFood(await form(pancake()));
+    if (!saved.ok) throw new Error(saved.error);
+    const refused = { ok: false, error: RATE_LIMITS["photo-upload"].message };
+    expect(await updateFood(saved.uid, await form(pancake(), { photo: await jpeg() }))).toEqual(refused);
+    const upload = new FormData();
+    upload.set("photo", new File([Buffer.from(await jpeg())], "label.jpg", { type: "image/jpeg" }));
+    expect(await attachLabelPhoto(saved.uid, upload)).toEqual(refused);
   });
 });
 
