@@ -12,6 +12,7 @@ import {
   effectiveActiveMin,
   habitProblems,
   kcalFloor,
+  indianFlagMismatch,
   makeAheadMin,
   missingSoakDeep,
   missingTechniqueLinks,
@@ -128,6 +129,7 @@ for (const [slug, recipe] of data.recipes) {
   for (const t of techniqueRefs(recipe)) {
     if (!data.techniques.has(t)) errors.push(`${file}: unknown technique "${t}"`);
   }
+  if (indianFlagMismatch(recipe)) errors.push(`${file}: is_indian is ${recipe.is_indian} but cuisine is "${recipe.cuisine}"`);
   if (missingTechniqueLinks(recipe)) errors.push(`${file}: non-Indian recipe must link at least one technique card`);
   if (timesInconsistent(recipe)) errors.push(`${file}: total_min is less than active_min`);
   if (recipe.status !== "draft" && recipe.rating === undefined) warnings.push(`${file}: status "${recipe.status}" is set by a human only`);

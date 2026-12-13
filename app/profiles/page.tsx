@@ -30,7 +30,7 @@ export default async function ProfilesPage() {
       ) : (
         <ul className="grid gap-3 px-4 pb-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-2">
           {people.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className="min-w-0">
               <Link href={`/profiles/${p.id}`} className="group flex h-full flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-primary">
                 <div className="flex items-center gap-3">
                   <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primarysoft font-display text-xl font-bold text-primary" aria-hidden="true">{p.name.trim().charAt(0).toUpperCase()}</span>

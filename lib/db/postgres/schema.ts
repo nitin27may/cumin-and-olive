@@ -323,6 +323,8 @@ export const planSetups = pgTable("plan_setups", {
   prepStyle: text("prep_style", { enum: ["variety", "leftovers", "batch"] }),
   shoppingDay: integer("shopping_day"),
   prepDay: integer("prep_day"),
+  /** Recipe slugs the person asked for, so regenerating can place them again. Null on plans made before this was stored. */
+  pinnedRecipes: json<string[]>("pinned_recipes"),
   createdAt: isoTimestamp("created_at").notNull(),
 }, (t) => [
   index("plan_setups_household_idx").on(t.householdId),

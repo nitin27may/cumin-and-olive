@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dietFlagProblems, habitProblems, missingSoak, missingTechniqueLinks, needsCookedYield } from "../lib/data/rules";
+import { dietFlagProblems, habitProblems, indianFlagMismatch, missingSoak, missingTechniqueLinks, needsCookedYield } from "../lib/data/rules";
 import type { Ingredient, Recipe } from "../lib/schemas";
 
 const base: Ingredient = {
@@ -79,6 +79,12 @@ describe("recipe rules", () => {
     expect(missingTechniqueLinks(recipeBase)).toBe(true);
     expect(missingTechniqueLinks({ ...recipeBase, steps: [{ text: "x", technique: "oven-basics" }] })).toBe(false);
     expect(missingTechniqueLinks({ ...recipeBase, is_indian: true })).toBe(false);
+  });
+  it("requires is_indian to agree with the cuisine", () => {
+    expect(indianFlagMismatch({ ...recipeBase, cuisine: "indian", is_indian: true })).toBe(false);
+    expect(indianFlagMismatch({ ...recipeBase, cuisine: "indian-fusion", is_indian: false })).toBe(false);
+    expect(indianFlagMismatch({ ...recipeBase, cuisine: "indian-fusion", is_indian: true })).toBe(true);
+    expect(indianFlagMismatch({ ...recipeBase, cuisine: "indian", is_indian: false })).toBe(true);
   });
 });
 

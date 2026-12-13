@@ -295,3 +295,78 @@ describe("cooking styles", () => {
     expect(batchEvents("batch")).toBeGreaterThan(batchEvents("variety"));
   });
 });
+
+describe("snack upgrades that close protein gaps", () => {
+  const twoWeeks = Array.from({ length: 14 }, (_, i) => `2026-11-${String(2 + i).padStart(2, "0")}`);
+
+  it("keep the two-uses and three-day variety rules", () => {
+    for (const seed of [1, 7, 42]) {
+      const plan = generatePlan(input({ dates: twoWeeks, people: [person({ proteinTargetG: 200 })], seed }), candidates);
+      const upgraded = plan.slots.filter((s) => s.reasons.includes("higher-protein snack to close the gap"));
+      expect(upgraded.length).toBeGreaterThan(0);
+      for (const snack of upgraded) {
+        const others = plan.slots.filter((s) => s !== snack && s.recipeSlug === snack.recipeSlug);
+        expect(others.length, `${snack.recipeSlug} seed ${seed}`).toBeLessThan(2);
+        for (const other of others) {
+          expect(Math.abs(twoWeeks.indexOf(other.date) - twoWeeks.indexOf(snack.date)), `${snack.recipeSlug} seed ${seed}`).toBeGreaterThan(3);
+        }
+      }
+    }
+  });
+});
+
+describe("batch runs across the weeknight time limit", () => {
+  // Saturday to Friday, so a long weekend dish meets the 20-minute weeknight limit on Monday.
+  const fromSaturday = ["2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13"];
+
+  it("reheats a batch on a weeknight instead of requiring it to be quick, and marks it as not cooked", () => {
+    // No recipe in the library takes over 20 minutes yet, so make every dish that keeps a slow one.
+    const slow = candidates.map((c) => (c.batchFriendly ? { ...c, activeMin: 45 } : c));
+    let reheatedSlowDishes = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      const plan = generatePlan(input({ dates: fromSaturday, prepStyle: "batch", seed }), slow);
+      for (const slot of plan.slots) {
+        const c = slow.find((x) => x.slug === slot.recipeSlug)!;
+        if (slot.isLeftover) {
+          const dayBefore = fromSaturday[fromSaturday.indexOf(slot.date) - 1];
+          expect(plan.slots.find((s) => s.date === dayBefore && s.slot === slot.slot)?.recipeSlug).toBe(slot.recipeSlug);
+          if (isWeeknight(slot.date) && c.activeMin > 20) reheatedSlowDishes++;
+        } else if (isWeeknight(slot.date)) {
+          expect(c.activeMin, `${slot.date} ${slot.slot} ${c.slug}`).toBeLessThanOrEqual(20);
+        }
+      }
+    }
+    expect(reheatedSlowDishes).toBeGreaterThan(0);
+  });
+});
+
+describe("locked meals that were leftovers", () => {
+  it.each(["leftovers", "batch"] as const)("stay locked and marked as reheats when the %s plan is regenerated around their source", (prepStyle) => {
+    const settings = input({ prepStyle, seed: 11 });
+    const first = generatePlan(settings, candidates);
+    const leftover = first.slots.find((s) => s.isLeftover)!;
+    const source = first.slots.find((s) => s.date < leftover.date && s.recipeSlug === leftover.recipeSlug)!;
+    const lock = (s: typeof leftover) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug });
+
+    const kept = generatePlan({ ...settings, seed: 99, locked: [lock(source), lock(leftover)] }, candidates);
+    expect(kept.slots.find((s) => s.date === leftover.date && s.slot === leftover.slot)).toMatchObject({ recipeSlug: leftover.recipeSlug, locked: true, isLeftover: true });
+    expect(kept.slots.filter((s) => s.date === leftover.date && s.slot === leftover.slot)).toHaveLength(1);
+  });
+});
+
+describe("pinned recipes", () => {
+  const snack = () => candidates.filter((c) => c.mealSlots.includes("snack") && c.family === "snacks").sort((a, b) => a.perServing.protein_g - b.perServing.protein_g)[0]!;
+
+  it("are not placed a second time beside a locked meal that already serves them", () => {
+    const pinned = snack().slug;
+    const plan = generatePlan(input({ pinnedRecipes: [pinned], locked: [{ date: week[6]!, slot: "snack", recipeSlug: pinned }] }), candidates);
+    expect(plan.slots.filter((s) => s.reasons.includes("pinned by you"))).toEqual([]);
+    expect(plan.warnings.filter((w) => w.type === "pinned_unplaced")).toEqual([]);
+  });
+
+  it("are not replaced by the higher-protein snack pass", () => {
+    const pinned = snack().slug;
+    const plan = generatePlan(input({ pinnedRecipes: [pinned], people: [person({ proteinTargetG: 200 })] }), candidates);
+    expect(plan.slots.map((s) => s.recipeSlug)).toContain(pinned);
+  });
+});

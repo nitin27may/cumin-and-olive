@@ -36,7 +36,9 @@ test("plan generation, swap and locked regeneration survive reload", async ({ pa
   await page.reload();
   await expect(page.getByRole("main")).toContainText(candidate);
   await mutation(page, () => page.getByRole("button", { name: "Lock", exact: true }).first().click());
-  await mutation(page, () => page.getByRole("button", { name: "Regenerate", exact: true }).click());
+  // Regenerating asks first.
+  await page.getByRole("button", { name: "Regenerate", exact: true }).click();
+  await mutation(page, () => page.getByRole("button", { name: "Replace meals", exact: true }).click());
   await page.reload();
   await expect(page.getByRole("main")).toContainText(candidate);
   await expect(page.getByRole("button", { name: "Locked", exact: true })).toBeVisible();

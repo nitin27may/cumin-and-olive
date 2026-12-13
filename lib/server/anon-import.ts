@@ -39,13 +39,15 @@ function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], cand
     if (!pick) { put(slot, slot); return; }
     if (pick.recipeSlug === slot.recipeSlug) { put(slot, { ...slot, locked: pick.locked }); return; }
     const candidate = byslug.get(pick.recipeSlug);
-    // A leftover is eaten again, not cooked, so it need not suit the slot: it only has to repeat last night's dinner
-    // as it stands in the final plan and respect dislikes and bans (the generator's own leftover rule).
-    const dinner = pick.isLeftover && slot.slot === "lunch" ? resolved.get(`${previousDay(slot.date)}|dinner`) : undefined;
-    if (dinner && candidate && dinner.recipeSlug === candidate.slug && !candidate.banned && ![...target.avoided].some((a) => candidate.ingredients.has(a))) {
+    // A leftover is eaten again, not cooked, so it need not suit the slot: it only has to repeat, as they stand in the
+    // final plan, last night's dinner (lunch) or the same meal the day before (a batch run), and respect dislikes and bans.
+    const yesterday = previousDay(slot.date);
+    const dinner = slot.slot === "lunch" ? resolved.get(`${yesterday}|dinner`) : undefined;
+    const source = pick.isLeftover ? [dinner, resolved.get(`${yesterday}|${slot.slot}`)].find((from) => from?.recipeSlug === candidate?.slug) : undefined;
+    if (source && candidate && !candidate.banned && ![...target.avoided].some((a) => candidate.ingredients.has(a))) {
       put(slot, {
-        ...slot, recipeSlug: candidate.slug, locked: pick.locked, isLeftover: true,
-        servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25), reasons: ["leftover from last night, no cooking"],
+        ...slot, recipeSlug: candidate.slug, locked: pick.locked, isLeftover: true, servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25),
+        reasons: [source === dinner ? "leftover from last night, no cooking" : "reheated from the last cook, no cooking"],
       });
       return;
     }
@@ -55,7 +57,14 @@ function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], cand
       servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25), reasons: ["chosen by you before signing up"],
     });
   });
-  return built.map((slot) => resolved.get(`${slot.date}|${slot.slot}`) ?? slot);
+  // Swaps may have taken away what a meal was reheating; such a meal is now cooked.
+  return built.map((slot) => {
+    const meal = resolved.get(`${slot.date}|${slot.slot}`) ?? slot;
+    if (!meal.isLeftover) return meal;
+    const yesterday = previousDay(meal.date);
+    const sources = [meal.slot === "lunch" ? resolved.get(`${yesterday}|dinner`) : undefined, resolved.get(`${yesterday}|${meal.slot}`)];
+    return sources.some((from) => from?.recipeSlug === meal.recipeSlug) ? meal : { ...meal, isLeftover: false };
+  });
 }
 
 /**
@@ -98,7 +107,7 @@ export async function importDraftPlan(args: {
     setup: {
       personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance,
       maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
-      shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, createdAt: args.now.toISOString(),
+      shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: args.now.toISOString(),
     },
     seed: draft.seed, slots, routines, recipeIds: args.recipeIds,
   });

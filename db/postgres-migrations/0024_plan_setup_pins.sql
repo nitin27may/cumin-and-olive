@@ -1,0 +1,1 @@
+ALTER TABLE "plan_setups" ADD COLUMN "pinned_recipes" jsonb;

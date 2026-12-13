@@ -9,6 +9,7 @@ import { deletePlan, enableShake, getSwapOptions, regeneratePlan, setPortion, sw
 import type { SwapOption } from "@/app/actions";
 import { RecipeThumb } from "@/components/RecipeThumb";
 import { announcePlanStep, NextSteps } from "@/components/plan/NextSteps";
+import { RegenerateButton } from "@/components/plan/RegenerateButton";
 import { FridgeSchedule } from "@/components/FridgeSchedule";
 import { PlanRoutinesCard } from "@/components/routines/PlanRoutinesCard";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
@@ -19,6 +20,7 @@ import { Banner, Button, Card, LinkButton, MacroLine, Pill, ProteinBar, SearchFi
 import { filterPickRecipes, PICK_DEFAULT, PICK_SORTS, PICK_TIMES, pickIsFiltered } from "@/lib/filters/lists";
 import type { PickSort, PickTime } from "@/lib/filters/lists";
 import { SLOT_LABEL } from "@/lib/format";
+import { inSlotOrder, SLOT_ORDER } from "@/lib/planner/slot-order";
 import { portionText } from "@/lib/nutrition/portion";
 import type { PlanExport } from "@/lib/export/model";
 import type { ServingUnit } from "@/lib/schemas";
@@ -109,8 +111,9 @@ export function PlanClient(p: PlanProps) {
 
   const current = p.dates[day] ?? p.dates[0]!;
   const todays = p.slots.filter((s) => s.date === current.iso);
-  const order = ["breakfast", "lunch", "dinner", "snack", "shake"];
+  const order: readonly string[] = SLOT_ORDER;
   const sorted = [...todays].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot));
+  const columns = inSlotOrder(p.mealTypes);
   const shakeOn = p.mealTypes.includes("shake");
 
   useEffect(() => {
@@ -168,7 +171,7 @@ export function PlanClient(p: PlanProps) {
       <LinkButton href="/groceries" size="lg" className="w-full">Open grocery list</LinkButton>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <LinkButton href={`/plan/${p.planId}/prep`} variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Meal prep guide</LinkButton>
-        <Button variant="secondary" loading={pending} onClick={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")}>Regenerate</Button>
+        <RegenerateButton pending={pending} onConfirm={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")} />
         <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
       </div>
       <FridgeSchedule planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} />
@@ -192,7 +195,7 @@ export function PlanClient(p: PlanProps) {
 
   return (
     <fieldset disabled={!hydrated} className="min-w-0 pb-6">
-      {p.draft ? <div className="px-4 pt-3">{p.draft.banner}</div> : <NextSteps planId={p.planId} milestones={p.milestones!} />}
+      {p.draft ? <div className="px-4 pt-3">{p.draft.banner}</div> : null}
       {p.makeAheadWeekMin > 0 ? (
         <p className={`px-4 pt-2 text-sm ${p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? "font-semibold text-warn" : "text-muted"}`}>
           Make-ahead work this week: about {p.makeAheadWeekMin} min, done on your prep day{p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? ". That is a lot for one session; swap a meal or buy a part." : "."}
@@ -217,6 +220,8 @@ export function PlanClient(p: PlanProps) {
         <Segmented value={view} onChange={setView} label="View" options={[{ value: "day", label: "Day" }, { value: "overview", label: "Overview" }, ...(p.draft ? [] : [{ value: "sheet" as const, label: "Sheet" }])]} />
       </div>
 
+      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} />}
+
       {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
 
       {view === "sheet" ? (
@@ -228,14 +233,14 @@ export function PlanClient(p: PlanProps) {
               <thead>
                 <tr className="bg-surface2">
                   <th className="p-3 text-left font-semibold">Day</th>
-                  {p.mealTypes.map((m) => <th key={m} className="p-3 text-left font-semibold">{SLOT_LABEL[m]}</th>)}
+                  {columns.map((m) => <th key={m} className="p-3 text-left font-semibold">{SLOT_LABEL[m]}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {p.dates.map((d, i) => (
                   <tr key={d.iso} className="border-t border-line align-top">
                     <th scope="row" className="p-3 text-left font-semibold"><button type="button" className="min-h-11 text-left text-primary underline-offset-2 hover:underline" onClick={() => { setDay(i); setView("day"); }}>{d.short} {d.dayNum}</button></th>
-                    {p.mealTypes.map((m) => {
+                    {columns.map((m) => {
                       const sl = p.slots.find((x) => x.date === d.iso && x.slot === m);
                       return <td key={m} className="p-3">{sl ? <>{sl.locked ? <span className="font-semibold text-primary">Locked: </span> : null}{sl.recipeName}</> : <span className="text-muted">None</span>}</td>;
                     })}
@@ -263,7 +268,7 @@ export function PlanClient(p: PlanProps) {
                       </div>
                       <p className="text-sm text-muted tabular-nums">{kcalFor(person.id)} kcal</p>
                     </div>
-                    <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} />
+                    <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} caption="Protein" />
                   </div>
                 );
               })}

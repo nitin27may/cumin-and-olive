@@ -75,11 +75,12 @@ describe("household ownership expansion migration", () => {
         (household_id, id, email, token_hash, invited_by_user_id, person_id, created_at, expires_at)
         values ('b', 'fixture', 'future@example.test', 'fixture', 'fixture', ${person!.id},
           '2026-11-01T12:00:00.000Z', '2026-11-08T12:00:00.000Z')`);
-      const [setup] = await db.insert(schema.planSetups).values({
-        householdId: "a", personIds: [person!.id], startDate: "2026-11-02", endDate: "2026-11-08", mealTypes: ["dinner"],
-        cuisineBalance: 0.5, createdAt: "2026-11-01T12:00:00.000Z",
-      }).returning({ id: schema.planSetups.id });
-      await db.insert(schema.plans).values({ householdId: "b", setupId: setup!.id, seed: 42, createdAt: "2026-11-01T12:00:00.000Z" });
+      // Raw SQL: the current schema has columns that later migrations add.
+      await db.execute(sql`insert into plan_setups
+        (household_id, id, person_ids, start_date, end_date, meal_types, cuisine_balance, created_at)
+        values ('a', 1, ${JSON.stringify([person!.id])}, '2026-11-02', '2026-11-08', '["dinner"]', 0.5, '2026-11-01T12:00:00.000Z')`);
+      await db.execute(sql`insert into plans (household_id, setup_id, seed, created_at)
+        values ('b', 1, 42, '2026-11-01T12:00:00.000Z')`);
       const original = await db.select().from(schema.people);
       for (const table of [schema.householdInvitations, schema.householdMembers, schema.plans]) {
         await expect(upgrade()).rejects.toThrow();

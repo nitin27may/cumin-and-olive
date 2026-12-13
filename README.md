@@ -24,15 +24,15 @@ CLI commands do not automatically load `.env.local`. Use a trusted environment l
 
 Requests never migrate or seed. Database-backed requests check a content fingerprint and refuse an absent/outdated library, including changes that leave row counts unchanged. Anonymous library browsing uses `/data` only and does not require database/auth/mail configuration. Run `pnpm seed` after editing data. Existing `db/app.db` files are untouched legacy sources; household-data import is a later step, not an automatic first-run operation.
 
-For household features, configure authentication and finish verified membership/profile onboarding before creating a plan. The current signup/onboarding still uses invitation/bootstrap grants; replacing those with email-first self-service households is planned in `docs/plan-v3-publish-and-protect.md`, not enabled by public browsing.
+Planning works without an account: the draft stays in the browser. Saving anything asks for an email. Signup is open (email, then a six-digit code, with an email link as the fallback) and creates a household automatically; finish the short profile step before the first saved plan. Admission rules are in `docs/plan-v3-publish-and-protect.md`.
 
 Existing accounts can choose **Use an email link** on Sign in. Links expire in
 five minutes, work once, and sign in the browser that opens them, not the window
 that requested them. Delivery uses the same configured auth mail provider.
 Invalid/expired/used links show an explicit retry message. Proving a previously
 unverified account by link revokes its unproven passwords and sessions; password
-reset can establish a new password afterward. This does not enable new-account
-signup or bypass household membership/profile onboarding.
+reset can establish a new password afterward. It does not bypass household
+membership or profile onboarding.
 
 ## Features
 
@@ -47,7 +47,7 @@ signup or bypass household membership/profile onboarding.
 - **Clear portions:** each meal shows what to eat, as pieces where countable ("2 rotis") and as approximate grams otherwise ("about 310 g"), with the serving count alongside.
 - **Recipes:** every cooking step has a "done when" cue, many have tips. Technique cards cover tadka, bhuna, pressure cooker, rice and more. Storage and reheating advice on each recipe.
 - **Cook mode:** full-screen steps with timers.
-- **Groceries:** aggregated and grouped by aisle. Ticks queue offline and sync later.
+- **Groceries:** aggregated and grouped by aisle. A tick made while the connection drops is kept on the device and sent when it returns. The app does not open offline.
 - **Reminders:** web push, per profile.
 - **Themes:** light, dark or system.
 

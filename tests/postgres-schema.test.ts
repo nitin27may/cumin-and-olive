@@ -12,7 +12,9 @@ import * as sqlite from "../lib/db/sqlite-schema";
 
 type PostgresRows = { [K in keyof typeof sqlite]: K extends "syncState"
   ? Omit<(typeof pg)[K]["$inferSelect"], "revision" | "exportedRevision" | "householdId">
-  : K extends "people" ? Omit<(typeof pg)[K]["$inferSelect"], "reminderTimezone" | "householdId"> : Omit<(typeof pg)[K]["$inferSelect"], "householdId"> };
+  : K extends "people" ? Omit<(typeof pg)[K]["$inferSelect"], "reminderTimezone" | "householdId">
+  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "householdId">
+  : Omit<(typeof pg)[K]["$inferSelect"], "householdId"> };
 type SQLiteRows = { [K in keyof typeof sqlite]: (typeof sqlite)[K]["$inferSelect"] };
 
 describe("Postgres baseline parity", () => {
@@ -34,7 +36,7 @@ describe("Postgres baseline parity", () => {
         enum: c.enumValues, default: c.default,
       })).sort((a, b) => a.name.localeCompare(b.name));
       expect(columns(target).filter((c) => (name !== "syncState" || !["revision", "exported_revision"].includes(c.name)) &&
-        (name !== "people" || c.name !== "reminder_timezone") && c.name !== "household_id"), name).toEqual(columns(source));
+        (name !== "people" || c.name !== "reminder_timezone") && (name !== "planSetups" || c.name !== "pinned_recipes") && c.name !== "household_id"), name).toEqual(columns(source));
       const ownership = columns(target).find((c) => c.name === "household_id");
       if (ownership) expect(ownership).toMatchObject({ notNull: false, default: undefined });
       if (name === "people") {
@@ -303,7 +305,7 @@ describe("Postgres migration on PGlite", () => {
     );
     expect(result.rows.map((r) => r.table_name).sort()).toEqual(Object.values(pg).map(getTableName).sort());
     const journal = await client.query("select * from drizzle.__drizzle_migrations");
-    expect(journal.rows).toHaveLength(24);
+    expect(journal.rows).toHaveLength(25);
   });
 
   it("upgrades existing sync timestamps without treating a local export as remote acknowledgement", async () => {

@@ -1,4 +1,5 @@
 import { datesBetween } from "../planner/dates";
+import { leftoverChanges } from "../planner/leftovers";
 import { generatePlan, portionsFor, slotShares, summariseDays, suggestSwaps } from "../planner/generate";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PlanInput, PlannedSlot, Slot } from "../planner/types";
 import {
@@ -31,7 +32,7 @@ export function draftPlanInput(draft: AnonDraft, profile: AnonProfile): PlanInpu
   const base = planInputFor(draft.setup, profile, draft.seed);
   return {
     ...base,
-    locked: draft.slots.filter((s) => s.locked && !s.isLeftover).map((s) => ({ date: s.date, slot: s.slot as Slot, recipeSlug: s.recipeSlug })),
+    locked: draft.slots.filter((s) => s.locked).map((s) => ({ date: s.date, slot: s.slot as Slot, recipeSlug: s.recipeSlug })),
   };
 }
 
@@ -68,12 +69,20 @@ function replaceSlot(draft: AnonDraft, ref: { date: string; slot: string }, chan
 export function swapDraftSlot(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }, recipeSlug: string): DraftEdit {
   const candidate: Candidate | undefined = bySlug(library).get(recipeSlug);
   if (!candidate) return { ok: false, error: "Could not swap that meal" };
-  const slots = replaceSlot(draft, ref, (s) => ({ date: s.date, slot: s.slot, recipeSlug, locked: s.locked }));
-  if (!slots) return { ok: false, error: "Meal not found in this plan." };
+  const swapped = replaceSlot(draft, ref, (s) => ({ date: s.date, slot: s.slot, recipeSlug, locked: s.locked }));
+  if (!swapped) return { ok: false, error: "Meal not found in this plan." };
   const target = anonProfileToTarget(profile);
+  const changes = leftoverChanges(draft.slots, ref, candidate, [target]);
+  const slots = swapped.map((s) => {
+    const change = changes.find((c) => c.date === s.date && c.slot === s.slot);
+    return change ? { date: s.date, slot: s.slot, recipeSlug: change.recipeSlug, locked: s.locked, ...(change.isLeftover ? { isLeftover: true } : {}) } : s;
+  });
   const shares = slotShares(draft.setup.mealTypes as Slot[]);
-  const servings = portionsFor(candidate, [target], shares[ref.slot] ?? 0.25)[ANON_PERSON_ID] ?? 1;
-  const portions = { ...draft.portions, [portionKey(ref.date, ref.slot)]: clampQuarter(servings) };
+  const portions = { ...draft.portions };
+  // The swapped meal and any meal that moved to the new recipe are sized for it.
+  for (const meal of [ref, ...changes.filter((c) => c.recipeSlug === recipeSlug)]) {
+    portions[portionKey(meal.date, meal.slot)] = clampQuarter(portionsFor(candidate, [target], shares[meal.slot] ?? 0.25)[ANON_PERSON_ID] ?? 1);
+  }
   return { ok: true, draft: AnonDraftSchema.parse({ ...draft, slots, portions }) };
 }
 
