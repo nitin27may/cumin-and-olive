@@ -45,6 +45,11 @@ beforeEach(() => {
   vi.resetAllMocks();
   vi.mocked(routeAccess).mockResolvedValue({ member });
 });
+/** A served photo may be kept by the browser, but it must come back here before every reuse. */
+function revalidated(response: Response) {
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toBe("private, no-cache");
+}
 function uncached(response: Response, status: number) {
   expect(response.status).toBe(status);
   expect(response.headers.get("cache-control")).toContain("no-store");
@@ -116,7 +121,7 @@ describe("direct private route boundaries", () => {
     uncached(await photo(request(), { params: Promise.resolve({ uid: "invalid", variant: "thumb" }) }), 404);
     expect(getBlobStore).not.toHaveBeenCalled();
   });
-  it("serves only existing authorized photo variants, without reusable cache headers", async () => {
+  it("serves only existing authorized photo variants, reusable only after revalidation", async () => {
     const h = await openDb();
     try {
       await h.db.insert(households).values([{ id: "owned", name: "Owned" }, { id: "foreign", name: "Foreign" }]);
@@ -136,7 +141,7 @@ describe("direct private route boundaries", () => {
       uncached(await photo(request(), context), 404);
       await store.put(photoKeys(uid).thumb, new Uint8Array([82, 73, 70, 70]), "image/webp");
       const response = await photo(request(), context);
-      uncached(response, 200);
+      revalidated(response);
       expect(response.headers.get("content-type")).toBe("image/webp");
       expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([82, 73, 70, 70]));
       const get = vi.spyOn(store, "get");
@@ -147,7 +152,7 @@ describe("direct private route boundaries", () => {
       }
       await h.db.update(photos).set({ householdId: "owned" }).where(eq(photos.uid, uid));
       await store.put(photoKeys(uid).master, new Uint8Array([1, 2]), "image/webp");
-      uncached(await photo(request(), { params: Promise.resolve({ uid, variant: "master" }) }), 200);
+      revalidated(await photo(request(), { params: Promise.resolve({ uid, variant: "master" }) }));
       get.mockClear();
       await h.db.update(authUsers).set({ emailVerified: false }).where(eq(authUsers.id, "cook"));
       uncached(await photo(request(), context), 403);

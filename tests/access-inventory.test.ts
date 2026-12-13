@@ -7,7 +7,7 @@ const files = readdirSync("app", { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile()).map((entry) => path.join(entry.parentPath, entry.name).replaceAll("\\", "/"));
 const publicPages = new Set(["app/sign-in/page.tsx", "app/sign-up/page.tsx", "app/verify-email/page.tsx", "app/reset-password/page.tsx", "app/privacy/page.tsx", "app/account-deleted/page.tsx"]);
 const admissionPages = new Set(["app/onboarding/page.tsx"]);
-const libraryPages = new Set(["app/page.tsx", "app/recipes/page.tsx", "app/recipes/[slug]/page.tsx", "app/ingredients/page.tsx", "app/ingredients/[slug]/page.tsx", "app/credits/page.tsx"]);
+const libraryPages = new Set(["app/page.tsx", "app/recipes/(list)/page.tsx", "app/recipes/[slug]/page.tsx", "app/ingredients/(list)/page.tsx", "app/ingredients/[slug]/page.tsx", "app/credits/page.tsx"]);
 // Household pages that show a visitor without an account a prompt instead of redirecting. No data is read before the guard.
 const anonymousShellPages = new Set(["app/groceries/page.tsx", "app/profiles/page.tsx", "app/plan/page.tsx", "app/plans/page.tsx", "app/plan/new/page.tsx"]);
 // Reads the plan draft from the visitor's own browser. The server part may use library files only.

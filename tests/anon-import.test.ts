@@ -116,6 +116,8 @@ describe("importAnonymousDraft", () => {
       if (!generated.ok) throw new Error(generated.error);
       const draft = generated.draft;
       leftoversSeen += draft.slots.filter((x) => x.isLeftover).length;
+      // 25 imports by one account in a row is far past the plan limit, which is not what this test is about.
+      await h.db.delete(s.authRateLimits);
       const result = await importAnonymousDraft(draft);
       if (!result.ok) throw new Error(result.error);
       const rows = await h.db.select({ date: s.planSlots.date, slot: s.planSlots.slot, slug: s.recipes.slug, locked: s.planSlots.locked })
