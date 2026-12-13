@@ -166,8 +166,19 @@ describe("share controls", () => {
     expect(renderToStaticMarkup(createElement(SharePdf, { url: "/x" }))).toContain("Share week pack (PDF)");
   });
 
+  const sheetProps = { open: true, onClose: vi.fn(), planId: 7, name: null, people: [{ id: 1, name: "Asha" }], weeks: 2, planFailed: false, onRetry: vi.fn() };
+
+  it("offers every download before the week's text has arrived", () => {
+    const html = renderToStaticMarkup(createElement(ShareSheet, { ...sheetProps, plan: null }));
+    expect(html).toContain("Loading the week to share...");
+    expect(html).not.toContain("Copy as text");
+    expect(html).toContain("/api/plan/7/export?format=pdf");
+    expect(html).toContain("/api/plan/7/export?format=xlsx");
+    expect(renderToStaticMarkup(createElement(ShareSheet, { ...sheetProps, plan: null, planFailed: true }))).toContain("Try again");
+  });
+
   it("is in the plan's sheet, with A4 chosen outside a household", () => {
-    const html = renderToStaticMarkup(createElement(ShareSheet, { open: true, onClose: vi.fn(), planId: 7, name: null, plan: plan(14, [[0, "Dinner", "Dal"]]) }));
+    const html = renderToStaticMarkup(createElement(ShareSheet, { ...sheetProps, plan: plan(14, [[0, "Dinner", "Dal"]]) }));
     expect(html).toContain("Paper size follows your household until you pick one on this device.");
     expect(html).toContain('<option value="a4" selected="">A4</option>');
     expect(html).toContain("Week 2");

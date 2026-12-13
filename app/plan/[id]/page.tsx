@@ -13,7 +13,6 @@ import { getRoutineCatalog } from "@/lib/routines/catalog";
 import { planRoutineRows } from "@/lib/routines/view";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { getData } from "@/lib/server/context";
-import { getPlanExport } from "@/lib/server/export";
 import { getCandidates, getHouseholdSettings, getPlanMilestones, getPlanRoutines, getPlanView, listPlans, proteinTargetOf } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 import { getPhotoIndex } from "@/lib/server/queries";
@@ -68,8 +67,6 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   // Each recipe's make-ahead work is done once, however many slots use it. Parts set to Have or Buy are not subtracted.
   const makeAheadWeekMin = [...new Set(view.slots.flatMap((s) => [s.recipeSlug, ...(s.sides ?? []).map((side) => side.recipeSlug)]))].reduce((sum, slug) => sum + (byslug.get(slug)?.makeAheadMin ?? 0), 0);
   const routineRows = planRoutineRows(await getPlanRoutines(planId), getRoutineCatalog(data));
-  const sheet = await getPlanExport(planId);
-  if (!sheet) notFound();
   const household = await getHouseholdSettings();
   const today = todayISO(new Date(), household.timeZone);
   const others = (await listPlans(500)).filter((x) => x.id !== planId);
@@ -96,7 +93,6 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       days={view.days.map((d) => ({ date: d.date, personId: Number(d.personId), proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}
       slots={slots}
       makeAheadWeekMin={makeAheadWeekMin}
-      sheet={sheet}
       routines={routineRows}
       milestones={await getPlanMilestones(planId)}
       allRecipes={candidates.filter((c) => dietAllows(c, view.input.people)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}

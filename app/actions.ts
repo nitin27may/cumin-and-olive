@@ -17,6 +17,8 @@ import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
 import type { IsoWeekday, TimeOfDay } from "@/lib/routines/types";
 import { planRoutineRowsFor, savePersonRoutine } from "@/lib/server/routine-state";
 import { loadNight } from "@/lib/server/prep";
+import { getPlanExport } from "@/lib/server/export";
+import type { PlanExport } from "@/lib/export/model";
 import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
 import { composeChanged } from "@/lib/planner/compose";
 import { applyDietChange, dietAllows, dietFlagsOf, planDiet } from "@/lib/planner/diet";
@@ -819,6 +821,16 @@ export async function adoptBrowserHouseholdDefaults(language: string, timeZone: 
   }
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+// ---------- Spreadsheet and sharing ----------
+
+/** The plan's export model, asked for when the spreadsheet or the share sheet opens. Another household's plan is not found. */
+export async function getPlanSheet(planId: number): Promise<Result<{ sheet: PlanExport }>> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const sheet = await getPlanExport(planId);
+  return sheet ? { ok: true, sheet } : fail("Plan not found");
 }
 
 // ---------- Saved list views ----------

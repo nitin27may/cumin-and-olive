@@ -26,7 +26,7 @@ import { SLOT_LABEL } from "@/lib/format";
 import { inSlotOrder, SLOT_ORDER } from "@/lib/planner/slot-order";
 import { onRovingKeyDown } from "@/lib/ui/roving";
 import { portionText } from "@/lib/nutrition/portion";
-import type { PlanExport } from "@/lib/export/model";
+import { usePlanSheet } from "@/lib/hooks/use-plan-sheet";
 import type { ServingUnit } from "@/lib/schemas";
 import dynamic from "next/dynamic";
 
@@ -100,8 +100,7 @@ export interface PlanProps {
   repeatStart?: string;
   /** What the plan could not do, in sentences. */
   notes?: string[];
-  /** The three below are absent for a plan drafted on the device. */
-  sheet?: PlanExport;
+  /** The two below are absent for a plan drafted on the device. */
   /** Routines this plan was made with, ready to show. */
   routines?: PlanRoutineRow[];
   /** Which of the three after-plan steps are done. */
@@ -128,6 +127,8 @@ export function PlanClient(p: PlanProps) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, start] = useTransition();
   const tabsRef = useRef<HTMLDivElement>(null);
+  // Props are new after every refresh, so an open spreadsheet follows a regenerated plan.
+  const { sheet, failed: sheetFailed, retry: retrySheet } = usePlanSheet(p.planId, view === "sheet" || panel === "share", p.slots);
 
   const current = p.dates[day] ?? p.dates[0]!;
   const todays = p.slots.filter((s) => s.date === current.iso);
@@ -272,7 +273,13 @@ export function PlanClient(p: PlanProps) {
       </div>}
 
       {view === "sheet" ? (
-        <SheetView planId={p.planId} plan={p.sheet!} />
+        sheet ? <SheetView planId={p.planId} plan={sheet} />
+        : sheetFailed ? (
+          <div className="space-y-2 px-4 pt-4" role="alert">
+            <p className="text-sm text-bad">The spreadsheet could not be loaded.</p>
+            <Button variant="secondary" size="sm" onClick={retrySheet}>Try again</Button>
+          </div>
+        ) : <p className="px-4 pt-4 text-sm text-muted">Loading the spreadsheet...</p>
       ) : view === "week" ? (
         <WeekView dates={p.dates} slots={p.slots} days={p.days} people={p.people} columns={columns} onOpen={(slot) => setMealId(slot.id)} onDay={(i) => { setDay(i); setView("day"); window.scrollTo({ top: 0 }); }} />
       ) : (
@@ -396,7 +403,7 @@ export function PlanClient(p: PlanProps) {
 
       {p.draft ? null : (
         <>
-          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} plan={p.sheet!} />
+          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} people={p.people} weeks={Math.ceil(p.dates.length / 7)} plan={sheet} planFailed={sheetFailed} onRetry={retrySheet} />
           <RenameSheet open={panel === "rename"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} onSaved={() => router.refresh()} />
           <RepeatSheet open={panel === "repeat"} onClose={() => setPanel(null)} planId={p.planId} suggestedStart={p.repeatStart ?? ""} onCopied={(id) => { setPanel(null); router.push(`/plan/${id}`); }} />
         </>
