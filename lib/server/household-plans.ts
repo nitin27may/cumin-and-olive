@@ -6,7 +6,7 @@ import { refreshHouseholdAccess, requireHouseholdProfile, type HouseholdAccess }
 import { HouseholdAccessError } from "../auth/household";
 import { persistIngredientPreferences, persistNewPlan, persistPlanDeletion, persistRegeneratedPlan } from "./plan-persistence";
 import type { PlannedSlot, PlanWarning } from "../planner/types";
-import { PersonInput, personRow, type PersonInputData } from "../schemas/person";
+import { PersonInput, newPersonRow, personRow, type PersonInputData } from "../schemas/person";
 import { deletePersonalFeedbackForPerson } from "../human/personal-feedback";
 
 async function lockHouseholdPeople(tx: Tx, access: HouseholdAccess, ids: readonly number[]) {
@@ -18,8 +18,8 @@ async function lockHouseholdPeople(tx: Tx, access: HouseholdAccess, ids: readonl
   if (people.length !== ids.length) throw new HouseholdAccessError("A selected profile is not in this household.");
 }
 
-function checkPortions(ids: readonly number[], slots: readonly Pick<PlannedSlot, "servings">[], routines: readonly { personId: number }[]) {
-  if (slots.some((slot) => Object.keys(slot.servings).some((id) => !/^[1-9]\d*$/.test(id) || !ids.includes(Number(id)))) ||
+function checkPortions(ids: readonly number[], slots: readonly Pick<PlannedSlot, "servings" | "sides">[], routines: readonly { personId: number }[]) {
+  if (slots.some((slot) => [slot, ...(slot.sides ?? [])].flatMap((dish) => Object.keys(dish.servings)).some((id) => !/^[1-9]\d*$/.test(id) || !ids.includes(Number(id)))) ||
       routines.some((routine) => !ids.includes(routine.personId))) {
     throw new HouseholdAccessError("Plan portions and routines must belong to its selected household profiles.");
   }
@@ -29,7 +29,9 @@ async function checkStoredPortions(tx: Tx, planId: number, ids: readonly number[
   const portions = await tx.select({ personId: s.planSlotPortions.personId }).from(s.planSlotPortions)
     .innerJoin(s.planSlots, eq(s.planSlots.id, s.planSlotPortions.planSlotId)).where(eq(s.planSlots.planId, planId));
   const routines = await tx.select({ personId: s.planRoutines.personId }).from(s.planRoutines).where(eq(s.planRoutines.planId, planId));
-  checkPortions(ids, [], [...portions, ...routines]);
+  const sides = await tx.select({ personId: s.planSlotSides.personId }).from(s.planSlotSides)
+    .innerJoin(s.planSlots, eq(s.planSlots.id, s.planSlotSides.planSlotId)).where(eq(s.planSlots.planId, planId));
+  checkPortions(ids, [], [...portions, ...sides, ...routines]);
 }
 
 async function lockHouseholdPlan(tx: Tx, access: HouseholdAccess, planId: number) {
@@ -158,6 +160,14 @@ export async function saveHouseholdPreferences(
   });
 }
 
+/** Sets one person's diet switches: their own, or anyone's for an owner. */
+export async function saveHouseholdDiet(db: Db, access: HouseholdAccess, personId: number, flags: readonly string[]) {
+  await mutateHouseholdPerson(db, access, personId, async (tx) => {
+    await tx.update(s.people).set({ dietFlags: [...flags] })
+      .where(and(eq(s.people.id, personId), eq(s.people.householdId, access.householdId)));
+  });
+}
+
 export async function saveHouseholdPerson(db: Db, access: HouseholdAccess, input: PersonInputData) {
   const value = PersonInput.parse(input);
   return withTx(db, async (tx) => {
@@ -172,7 +182,7 @@ export async function saveHouseholdPerson(db: Db, access: HouseholdAccess, input
       await tx.update(s.people).set(row).where(and(eq(s.people.id, value.id), eq(s.people.householdId, access.householdId)));
       return { id: value.id };
     }
-    const [created] = await tx.insert(s.people).values({ ...row, householdId: access.householdId }).returning({ id: s.people.id });
+    const [created] = await tx.insert(s.people).values({ ...newPersonRow(value), householdId: access.householdId }).returning({ id: s.people.id });
     return created!;
   });
 }

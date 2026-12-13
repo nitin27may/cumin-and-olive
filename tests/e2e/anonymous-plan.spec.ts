@@ -60,10 +60,15 @@ async function deviceKeys(page: Page) {
 
 async function overview(page: Page) {
   await page.getByRole("radio", { name: "Week", exact: true }).click();
-  // The meals only: the saved profile may word the protein target differently from the device one.
+  // The meals only: the saved profile may word the protein target differently from the device one, and it refits the
+  // sides to the person's own energy need, which the device cannot work out. The note says when that happens.
   const meals = page.getByTestId("week").locator("ul > li button.w-full");
   await expect(meals.first()).toBeVisible();
-  return (await meals.evaluateAll((all) => all.map((button) => button.textContent))).join(" | ");
+  return (await meals.evaluateAll((all) => all.map((button) => {
+    const meal = button.cloneNode(true) as Element;
+    meal.querySelector('[data-testid="sides"]')?.remove();
+    return meal.textContent;
+  }))).join(" | ");
 }
 
 async function withDb<T>(task: (db: ReturnType<typeof openPostgres>["db"]) => Promise<T>) {

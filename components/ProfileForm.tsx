@@ -8,7 +8,8 @@ import type { Result, PersonInputData } from "@/app/actions";
 import { ReminderSettings } from "@/components/ReminderSettings";
 import { RoutinePicker } from "@/components/routines/RoutinePicker";
 import type { PersonRoutineView, RoutineOption } from "@/lib/routines/types";
-import { Banner, Button, Chip, ChoiceCard, Field, Input, SectionCard, Segmented } from "@/components/ui";
+import { Banner, Button, Chip, ChoiceCard, Field, Input, SectionCard, Segmented, SwitchRow } from "@/components/ui";
+import { DIET_FLAGS, DIET_LABEL, type DietFlag } from "@/lib/planner/diet";
 
 export interface ProfileInitial {
   id?: number;
@@ -23,6 +24,7 @@ export interface ProfileInitial {
   kcalTarget: number | "";
   reminderTime: string;
   reminderTimezone?: string;
+  dietFlags?: DietFlag[];
 }
 
 const ACTIVITY: { value: ProfileInitial["activityLevel"]; label: string; hint: string }[] = [
@@ -86,6 +88,7 @@ export function ProfileForm({ initial, nextHref = "/profiles", vapidPublicKey = 
         kcalTarget: v.kcalTarget === "" ? null : v.kcalTarget,
         reminderTime: v.reminderTime === "" ? null : v.reminderTime,
         reminderTimezone: v.reminderTimezone?.trim() || null,
+        dietFlags: v.dietFlags ?? [],
       }).catch(() => ({ ok: false as const, error: "The profile could not be saved. Check your connection and try again.", fields: undefined }));
       if (!res.ok) {
         setError(res.error);
@@ -176,6 +179,15 @@ export function ProfileForm({ initial, nextHref = "/profiles", vapidPublicKey = 
               </Field>
             </div>
             <p className="text-sm text-muted">Anyone with a kidney condition should set protein with a doctor.</p>
+          </div>
+        </SectionCard>
+
+        <SectionCard id="diet" title="Diet" description="Plans that include this person only use recipes that fit. Switches apply to swaps too.">
+          <div className="divide-y divide-line">
+            {DIET_FLAGS.map((flag) => (
+              <SwitchRow key={flag} checked={v.dietFlags?.includes(flag) ?? false} title={DIET_LABEL[flag].title} hint={DIET_LABEL[flag].hint}
+                onChange={(on) => setV((p) => ({ ...p, dietFlags: DIET_FLAGS.filter((f) => (f === flag ? on : p.dietFlags?.includes(f))) }))} />
+            ))}
           </div>
         </SectionCard>
 

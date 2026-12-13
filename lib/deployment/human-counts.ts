@@ -27,6 +27,7 @@ export const HUMAN_OWNED_TABLES = [
   "plans",
   "plan_slots",
   "plan_slot_portions",
+  "plan_slot_sides",
   "habit_log",
   "prep_task_state",
   "grocery_state",

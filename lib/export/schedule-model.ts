@@ -16,6 +16,8 @@ export interface ScheduleEntry {
   leftover: boolean;
   /** Servings or portion for the people shown, short. Empty when nobody has a portion. */
   detail: string;
+  /** Names of the sides, breads and accompaniments served with it. */
+  sides: string[];
 }
 
 export interface ScheduleDay {
@@ -72,13 +74,15 @@ export function cellNames(people: PlanExport["people"]): Map<number, string> {
   return new Map(people.map((p) => [p.id, people.filter((o) => first(o.name) === first(p.name)).length === 1 ? first(p.name) : p.name]));
 }
 
-function entriesFor(rows: MealRow[], everyone: boolean, peopleCount: number, names: Map<number, string>): ScheduleEntry[] {
+function entriesFor(all: MealRow[], everyone: boolean, peopleCount: number, names: Map<number, string>): ScheduleEntry[] {
+  const rows = all.filter((r) => !r.side);
+  const sides = [...new Set(all.filter((r) => r.side).map((r) => r.recipe))];
   const byRecipe = new Map<string, MealRow[]>();
   for (const r of rows) {
     const key = `${r.leftover ? "L" : "F"}|${r.recipe}`;
     byRecipe.set(key, [...(byRecipe.get(key) ?? []), r]);
   }
-  return [...byRecipe.values()].map((group) => {
+  return [...byRecipe.values()].map((group, index, groups) => {
     const first = group[0]!;
     const portion = short(first.portion);
     const perPerson = group.map((g) => `${names.get(g.personId) ?? g.person}: ${short(g.portion)}`);
@@ -86,7 +90,8 @@ function entriesFor(rows: MealRow[], everyone: boolean, peopleCount: number, nam
     if (!everyone || peopleCount <= 1) detail = portion;
     else if (group.length === peopleCount && group.every((g) => g.portion === first.portion)) detail = `Each: ${portion}`;
     else detail = perPerson.join(" · ");
-    return { name: first.recipe, leftover: first.leftover, detail };
+    // Sides are listed once, under the last main of the cell.
+    return { name: first.recipe, leftover: first.leftover, detail, sides: index === groups.length - 1 ? sides : [] };
   });
 }
 

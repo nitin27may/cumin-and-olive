@@ -173,7 +173,7 @@ export function ChoiceCard({ type, name, checked, onChange, title, hint }: { typ
 }
 
 /** On or off. Reads as a switch, with the explanation beside it. */
-export function SwitchRow({ checked, onChange, title, hint }: { checked: boolean; onChange: (v: boolean) => void; title: string; hint?: string }) {
+export function SwitchRow({ checked, onChange, title, hint, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; title: string; hint?: string; disabled?: boolean }) {
   return (
     <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-2">
       <span className="min-w-0">
@@ -181,7 +181,7 @@ export function SwitchRow({ checked, onChange, title, hint }: { checked: boolean
         {hint ? <span className="block text-sm text-muted">{hint}</span> : null}
       </span>
       <span className="relative inline-flex shrink-0 items-center">
-        <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+        <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
         <span className="h-7 w-12 rounded-full border border-strong bg-surface2 transition-colors peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary" />
         <span className="pointer-events-none absolute left-1 size-5 rounded-full bg-fg/70 transition-transform peer-checked:translate-x-5 peer-checked:bg-primaryfg" />
       </span>

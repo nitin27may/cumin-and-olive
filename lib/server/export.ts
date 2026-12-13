@@ -14,7 +14,7 @@ export async function getPlanExport(planId: number): Promise<PlanExport | undefi
     endDate: view.endDate,
     generatedOn: todayISO(),
     people: view.people.map((p) => ({ id: p.id, name: p.name, proteinTargetG: proteinTargetOf(p), kcalTarget: p.kcalTarget ?? null })),
-    slots: view.slots.map((s) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, servings: s.servings, isLeftover: s.isLeftover })),
+    slots: view.slots.map((s) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, servings: s.servings, sides: s.sides, isLeftover: s.isLeftover })),
     recipes: data.recipes,
     ingredients: data.ingredients,
     micros: data.micros,

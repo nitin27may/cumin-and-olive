@@ -2,6 +2,7 @@
 
 import type { PlanProps, PlanSlotView } from "@/components/PlanClient";
 import { SLOT_LABEL } from "@/lib/format";
+import { energyShortKcal } from "@/lib/plan/meal-amounts";
 
 export const SKIP_LABEL = { skipped: "Skipped", out: "Eating out" } as const;
 
@@ -19,11 +20,20 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
   const weeks = Array.from({ length: Math.ceil(dates.length / 7) }, (_, w) => dates.slice(w * 7, w * 7 + 7));
   const at = (date: string, slot: string) => slots.filter((s) => s.date === date && s.slot === slot);
 
+  // A day with a meal left out on purpose is not short of anything.
+  const lowEnergy = (date: string, personId: number) => !slots.some((s) => s.date === date && s.skip)
+    && energyShortKcal(days.find((d) => d.date === date && d.personId === personId)) > 0;
+
   const protein = (date: string) => (
     <ul className="text-xs font-normal text-muted tabular-nums">
       {people.map((person) => {
-        const got = Math.round(days.find((d) => d.date === date && d.personId === person.id)?.proteinG ?? 0);
-        return <li key={person.id} className="[overflow-wrap:anywhere]">{people.length > 1 ? `${person.name}: ` : ""}{got} of {Math.round(person.target)} g protein</li>;
+        const day = days.find((d) => d.date === date && d.personId === person.id);
+        return (
+          <li key={person.id} className="[overflow-wrap:anywhere]">
+            {people.length > 1 ? `${person.name}: ` : ""}{Math.round(day?.proteinG ?? 0)} of {Math.round(person.target)} g protein, {Math.round(day?.kcal ?? 0)} kcal
+            {lowEnergy(date, person.id) ? <span className="font-semibold text-warn"> · low energy</span> : null}
+          </li>
+        );
       })}
     </ul>
   );
@@ -37,6 +47,8 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
         {withSlot ? <span className="w-20 shrink-0 text-sm font-semibold text-primary">{SLOT_LABEL[s.slot]}</span> : <span className="sr-only">{SLOT_LABEL[s.slot]} </span>}
         <span className="min-w-0 flex-1">
           <span className={`block text-sm font-semibold leading-snug [overflow-wrap:anywhere] ${s.skip ? "text-muted line-through" : ""}`}>{s.recipeName}</span>
+          {s.sides?.length ? <span data-testid="sides" className={`block text-xs text-muted [overflow-wrap:anywhere] ${s.skip ? "line-through" : ""}`}>with {s.sides.map((side) => side.name).join(", ")}</span> : null}
+          {s.offDiet ? <span className="block text-xs font-semibold text-bad">Not in your diet</span> : null}
           {tags.length ? <span className="block text-xs font-medium text-muted">{tags.join(" · ")}</span> : null}
           <span className="sr-only">, {longDate}</span>
         </span>

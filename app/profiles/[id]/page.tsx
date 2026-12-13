@@ -2,6 +2,7 @@ import { requirePageMember } from "@/lib/auth/access";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProfileForm } from "@/components/ProfileForm";
+import { dietFlagsOf } from "@/lib/planner/diet";
 import { PageTitle } from "@/components/ui";
 import { getRoutineCatalog } from "@/lib/routines/catalog";
 import { getData, getDb } from "@/lib/server/context";
@@ -42,6 +43,7 @@ export default async function EditProfile({ params }: { params: Promise<{ id: st
           kcalTarget: p.kcalTarget ?? "",
           reminderTime: p.reminderTime ?? "",
           reminderTimezone: p.reminderTimezone ?? "",
+          dietFlags: [...dietFlagsOf(p.dietFlags)],
         }}
       />
     </>

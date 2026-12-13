@@ -1,5 +1,6 @@
 import type { PickerIngredient, PrefSet } from "@/components/IngredientPicker";
-import type { StepProblem, WizardDraft } from "@/lib/plan/wizard";
+import type { StepProblem, TimeChoice, WizardDraft } from "@/lib/plan/wizard";
+import type { DietFlag } from "@/lib/planner/diet";
 import type { PersonRoutineView, RoutineOption } from "@/lib/routines/types";
 
 export interface SetupPerson {
@@ -7,6 +8,9 @@ export interface SetupPerson {
   name: string;
   proteinTarget: number;
   kcalTarget: number | null;
+  diet?: DietFlag[];
+  /** False when this member may not change that person's profile. */
+  editable?: boolean;
 }
 
 export interface PinRecipe {
@@ -34,7 +38,8 @@ export interface SetupProps {
     end: string;
     meals: string[];
     cuisineBalance: number;
-    timeLimit: "weeknights" | "always20" | "none";
+    weekdayLimit: TimeChoice;
+    weekendLimit: TimeChoice;
     health: { nutrientDense: boolean; lowSugar: boolean; light: boolean };
     prepStyle: "variety" | "leftovers" | "batch";
     prefs: Record<number, PrefSet>;

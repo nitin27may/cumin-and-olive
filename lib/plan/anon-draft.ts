@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIET_FLAGS } from "../planner/diet";
 import { safeAuthReturn } from "../safe-return";
 import type { GeneratedPlan, PersonTarget, PlannedSlot, Slot } from "../planner/types";
 import { MAX_PLAN_DAYS, MEAL_SLOTS } from "../schemas";
@@ -36,6 +37,8 @@ export const DraftSlotSchema = z.object({
   recipeSlug,
   locked: z.boolean(),
   isLeftover: z.boolean().optional(),
+  /** Sides served with the meal and the one anonymous person's portion of each. */
+  sides: z.array(z.object({ recipeSlug, servings: z.number().min(0.25).max(4).multipleOf(0.25) }).strict()).max(4).optional(),
 }).strict();
 
 export const portionKey = (date: string, slot: string) => `${date}|${slot}`;
@@ -68,6 +71,8 @@ export const AnonProfileSchema = z.object({
   kcalTarget: z.number().int().min(1000).max(6000).nullable().optional().transform((value) => value ?? null),
   liked: z.array(recipeSlug).max(200).default([]),
   avoided: z.array(recipeSlug).max(200).default([]),
+  /** Diet switches. */
+  diet: z.array(z.enum(DIET_FLAGS)).max(DIET_FLAGS.length).optional(),
 }).strict();
 
 export type AnonProfile = z.output<typeof AnonProfileSchema>;
@@ -87,6 +92,7 @@ export function anonProfileToTarget(profile: AnonProfile): PersonTarget {
     kcalTarget: profile.kcalTarget,
     liked: new Set(profile.liked.filter((slug) => !avoided.has(slug))),
     avoided,
+    diet: new Set(profile.diet ?? []),
   };
 }
 
@@ -112,6 +118,15 @@ export type PendingIntentInput = PendingIntent extends infer T ? (T extends unkn
 
 // ---------- Draft <-> plan ----------
 
+/** A planned meal's sides as the draft stores them: nothing at all when the person has none. */
+export function draftSides(sides: PlannedSlot["sides"]): { sides?: { recipeSlug: string; servings: number }[] } {
+  const mine = (sides ?? []).flatMap((side) => {
+    const servings = side.servings[ANON_PERSON_ID];
+    return servings ? [{ recipeSlug: side.recipeSlug, servings }] : [];
+  });
+  return mine.length ? { sides: mine } : {};
+}
+
 /** Turns a generated plan into the storable draft. `now` is passed in so the result is testable. */
 export function buildAnonDraft(args: {
   setup: z.input<typeof CreatePlanInput>;
@@ -130,6 +145,7 @@ export function buildAnonDraft(args: {
     seed: args.seed,
     slots: args.plan.slots.map((s) => ({
       date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, locked: s.locked, ...(s.isLeftover ? { isLeftover: true } : {}),
+      ...draftSides(s.sides),
     })),
     portions,
     profileRef: args.profileRef ?? ANON_PROFILE_REF,
@@ -143,6 +159,7 @@ export function draftToPlannedSlots(draft: AnonDraft): PlannedSlot[] {
     date: s.date, slot: s.slot as Slot, recipeSlug: s.recipeSlug, locked: s.locked, reasons: [],
     servings: { [ANON_PERSON_ID]: draft.portions[portionKey(s.date, s.slot)] ?? 1 },
     ...(s.isLeftover ? { isLeftover: true } : {}),
+    ...(s.sides ? { sides: s.sides.map((side) => ({ recipeSlug: side.recipeSlug, servings: { [ANON_PERSON_ID]: side.servings } })) } : {}),
   }));
 }
 
@@ -152,12 +169,15 @@ export function draftToPlannedSlots(draft: AnonDraft): PlannedSlot[] {
  */
 export function planMatchesDraft(draft: AnonDraft, slots: readonly PlannedSlot[], personId: string): boolean {
   if (slots.length !== draft.slots.length) return false;
-  const key = (date: string, slot: string, recipe: string, locked: boolean, leftover: boolean, servings: number) =>
-    `${date}|${slot}|${recipe}|${locked}|${leftover}|${servings}`;
+  const plate = (sides: readonly { recipeSlug: string; servings: number }[]) =>
+    sides.map((side) => `${side.recipeSlug}x${side.servings}`).sort().join(",");
+  const key = (date: string, slot: string, recipe: string, locked: boolean, leftover: boolean, servings: number, sides: string) =>
+    `${date}|${slot}|${recipe}|${locked}|${leftover}|${servings}|${sides}`;
   const wanted = new Set(draft.slots.map((s) =>
-    key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, draft.portions[portionKey(s.date, s.slot)] ?? 1)));
+    key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, draft.portions[portionKey(s.date, s.slot)] ?? 1, plate(s.sides ?? []))));
   if (wanted.size !== draft.slots.length) return false;
-  return slots.every((s) => wanted.has(key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, s.servings[personId] ?? 1)));
+  return slots.every((s) => wanted.has(key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, s.servings[personId] ?? 1,
+    plate((s.sides ?? []).flatMap((side) => (side.servings[personId] ? [{ recipeSlug: side.recipeSlug, servings: side.servings[personId] }] : []))))));
 }
 
 export function draftExpiresAt(draft: Pick<AnonDraft, "createdAt">): number {

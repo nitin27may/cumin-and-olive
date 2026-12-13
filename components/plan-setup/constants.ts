@@ -1,5 +1,6 @@
 import type { IsoWeekday } from "@/lib/routines/types";
-import type { MealType, PrepStyle, TimeLimit } from "@/lib/plan/wizard";
+import { NO_LIMIT } from "@/lib/plan/wizard";
+import type { MealType, PrepStyle, TimeChoice } from "@/lib/plan/wizard";
 
 export const MEALS: { id: MealType; label: string }[] = [
   { id: "breakfast", label: "Breakfast" },
@@ -17,13 +18,12 @@ export const STYLE_OPTIONS: [PrepStyle, string, string][] = [
   ["batch", "Batch cook", "Each lunch repeats for 2 to 3 days. Least cooking."],
 ];
 
-export const TIME_LIMIT_LABEL: Record<TimeLimit, string> = { weeknights: "Weeknights 20 minutes or less", always20: "Every day 20 minutes or less", none: "No time limit" };
+export const timeChoiceLabel = (limit: TimeChoice): string => (limit === NO_LIMIT ? "No limit" : `${limit} minutes`);
 
-export const TIME_HINT: Record<TimeLimit, string> = {
-  weeknights: "Weeknights keep active cooking to 20 minutes or less. Weekends can be longer.",
-  always20: "Every meal is 20 minutes or less of active cooking.",
-  none: "Any recipe can be picked, however long it takes.",
-};
+export function timeLimitSummary(weekday: TimeChoice, weekend: TimeChoice): string {
+  const of = (limit: TimeChoice) => (limit === NO_LIMIT ? "no limit" : `${limit} minutes or less`);
+  return weekday === weekend ? `Every day ${of(weekday)}` : `Weekdays ${of(weekday)}, weekends ${of(weekend)}`;
+}
 
 export const WEEKDAY_NAME: Record<IsoWeekday, string> = { 1: "Monday", 2: "Tuesday", 3: "Wednesday", 4: "Thursday", 5: "Friday", 6: "Saturday", 7: "Sunday" };
 

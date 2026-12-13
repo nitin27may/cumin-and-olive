@@ -2,8 +2,11 @@ import type { Db } from "../db/client";
 import { requireHouseholdProfile, type HouseholdAccess } from "../auth/household-access";
 import { planMatchesDraft, type AnonDraft } from "../plan/anon-draft";
 import { datesBetween } from "../planner/dates";
+import { eligibleForLeftover } from "../planner/leftovers";
 import { generatePlan, portionsFor, slotShares } from "../planner/generate";
-import type { Candidate, PersonTarget, PlannedSlot, Slot } from "../planner/types";
+import { composeChanged } from "../planner/compose";
+import { acceptable, suitsSlot } from "../planner/rules";
+import type { Candidate, PersonTarget, PlanInput, PlannedSlot, Slot } from "../planner/types";
 import { PlanSetupSchema } from "../schemas";
 import { persistHouseholdPlan } from "./household-plans";
 import { planRoutineRowsFor } from "./routine-state";
@@ -15,9 +18,7 @@ export type ImportDraftResult =
 /** Same rules as the swap action: a known, allowed recipe for that slot that the target does not avoid. */
 function usableForSlot(c: Candidate | undefined, slot: Slot, target: PersonTarget): c is Candidate {
   if (!c || c.banned || (c.rating !== null && c.rating <= 2)) return false;
-  if (c.family === "sides" || c.family === "breads") return false;
-  if (slot === "shake" ? c.family !== "shakes" : c.family === "shakes" || !c.mealSlots.includes(slot)) return false;
-  return ![...target.avoided].some((a) => c.ingredients.has(a));
+  return suitsSlot(c, slot) && acceptable(c, [target]);
 }
 
 /**
@@ -25,7 +26,9 @@ function usableForSlot(c: Candidate | undefined, slot: Slot, target: PersonTarge
  * checked against the household's own candidates and the same slot rules as a swap; anything that fails keeps the
  * server's meal. Portions are never taken from the draft: a swapped meal is sized like a swap, the rest stay as built.
  */
-function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], candidates: readonly Candidate[], target: PersonTarget, mealTypes: readonly Slot[]): PlannedSlot[] {
+function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], candidates: readonly Candidate[], input: PlanInput): PlannedSlot[] {
+  const target = input.people[0]!;
+  const mealTypes = input.mealTypes;
   const byslug = new Map(candidates.map((c) => [c.slug, c]));
   const chosen = new Map(draft.slots.map((d) => [`${d.date}|${d.slot}`, d]));
   const shares = slotShares(mealTypes);
@@ -44,7 +47,7 @@ function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], cand
     const yesterday = previousDay(slot.date);
     const dinner = slot.slot === "lunch" ? resolved.get(`${yesterday}|dinner`) : undefined;
     const source = pick.isLeftover ? [dinner, resolved.get(`${yesterday}|${slot.slot}`)].find((from) => from?.recipeSlug === candidate?.slug) : undefined;
-    if (source && candidate && !candidate.banned && ![...target.avoided].some((a) => candidate.ingredients.has(a))) {
+    if (source && candidate && eligibleForLeftover(candidate, [target])) {
       put(slot, {
         ...slot, recipeSlug: candidate.slug, locked: pick.locked, isLeftover: true, servings: portionsFor(candidate, [target], shares[slot.slot] ?? 0.25),
         reasons: [source === dinner ? "leftover from last night, no cooking" : "reheated from the last cook, no cooking"],
@@ -58,13 +61,16 @@ function applyDraftChoices(draft: AnonDraft, built: readonly PlannedSlot[], cand
     });
   });
   // Swaps may have taken away what a meal was reheating; such a meal is now cooked.
-  return built.map((slot) => {
+  const merged = built.map((slot) => {
     const meal = resolved.get(`${slot.date}|${slot.slot}`) ?? slot;
     if (!meal.isLeftover) return meal;
     const yesterday = previousDay(meal.date);
     const sources = [meal.slot === "lunch" ? resolved.get(`${yesterday}|dinner`) : undefined, resolved.get(`${yesterday}|${meal.slot}`)];
     return sources.some((from) => from?.recipeSlug === meal.recipeSlug) ? meal : { ...meal, isLeftover: false };
   });
+  // Meals whose recipe changed need their own sides and portions; the rest keep what the server built.
+  const changed = merged.filter((meal, i) => meal.recipeSlug !== built[i]!.recipeSlug);
+  return composeChanged(merged, changed, input, candidates);
 }
 
 /**
@@ -92,14 +98,16 @@ export async function importDraftPlan(args: {
   });
   if (!check.success) return { ok: false, error: check.error.issues[0]?.message ?? "Check the dates" };
 
-  const plan = generatePlan({
+  const input: PlanInput = {
     dates: datesBetween(v.startDate, v.endDate), mealTypes: v.mealTypes as Slot[], people: [target],
-    cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
+    cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin,
+    weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
     pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed: draft.seed,
-  }, args.candidates);
+  };
+  const plan = generatePlan(input, args.candidates);
   if (plan.slots.length === 0) return { ok: false, error: "No recipes match these choices. Remove an avoided ingredient or relax the time limit." };
 
-  const slots = applyDraftChoices(draft, plan.slots, args.candidates, target, v.mealTypes as Slot[]);
+  const slots = applyDraftChoices(draft, plan.slots, args.candidates, input);
   const libraryChanged = draft.libraryVersion !== args.libraryVersion;
   const changed = !planMatchesDraft(draft, slots, target.id);
   const routines = await planRoutineRowsFor(args.db, [personId], v.startDate, v.endDate, 0);
@@ -107,6 +115,7 @@ export async function importDraftPlan(args: {
     setup: {
       personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance,
       maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
+      weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null,
       shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: args.now.toISOString(),
     },
     seed: draft.seed, slots, routines, recipeIds: args.recipeIds, warnings: plan.warnings,

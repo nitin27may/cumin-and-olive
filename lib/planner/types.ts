@@ -1,4 +1,6 @@
-import type { Macros } from "../schemas";
+import type { DietProfile } from "../nutrition/diet";
+import type { Course, Cuisine, Macros } from "../schemas";
+import type { DietFlag } from "./diet";
 
 export type Slot = "breakfast" | "lunch" | "dinner" | "snack" | "shake";
 
@@ -6,6 +8,16 @@ export interface Candidate {
   slug: string;
   name: string;
   family: string;
+  course: Course;
+  cuisine: Cuisine;
+  /** What the ingredients allow. Hard filters for the diet switches. */
+  diet: DietProfile;
+  /** Carbohydrate from grain in one serving, so the planner knows whether a dish still needs rice or bread. */
+  grainCarbsG: number;
+  /** Sweetened or fruit-based, so no chutney goes beside it. */
+  sweet: boolean;
+  /** A chutney is already one of its parts. */
+  hasChutney: boolean;
   mealSlots: readonly string[];
   isIndian: boolean;
   activeMin: number;
@@ -47,6 +59,10 @@ export interface PersonTarget {
   name: string;
   proteinTargetG: number;
   kcalTarget: number | null;
+  /** Energy need estimated from the profile. Used for the daily floor when no calorie target is chosen. */
+  estimatedKcal?: number | null;
+  /** Diet switches. Any person's switch applies to the whole plan. */
+  diet?: ReadonlySet<DietFlag>;
   liked: ReadonlySet<string>;
   avoided: ReadonlySet<string>;
 }
@@ -55,6 +71,16 @@ export interface LockedSlot {
   date: string;
   slot: Slot;
   recipeSlug: string;
+  /** Stored portions and companions of the locked meal, which a new generation leaves as they are. */
+  servings?: Record<string, number>;
+  sides?: readonly PlannedSide[];
+}
+
+/** A side, bread or accompaniment served with a meal. */
+export interface PlannedSide {
+  recipeSlug: string;
+  /** Portion per person id, in quarter servings. A person without one does not get this dish. */
+  servings: Record<string, number>;
 }
 
 export interface PlanInput {
@@ -69,6 +95,10 @@ export interface PlanInput {
   cuisineBalance: number;
   /** Applies to every day when set. Otherwise weekdays use 20. */
   maxActiveMin: number | null;
+  /** Hands-on minutes on Monday to Friday. Wins over `maxActiveMin`. */
+  weekdayMaxActiveMin?: number | null;
+  /** Hands-on minutes on Saturday and Sunday. Wins over `maxActiveMin`. */
+  weekendMaxActiveMin?: number | null;
   pinnedRecipes: readonly string[];
   locked: readonly LockedSlot[];
   /** Meals nobody is cooking (skipped or eating out). They are left empty. */
@@ -84,6 +114,8 @@ export interface PlannedSlot {
   recipeSlug: string;
   /** Portion per person id, in quarter servings. */
   servings: Record<string, number>;
+  /** Sides, breads and accompaniments served with it. */
+  sides?: PlannedSide[];
   locked: boolean;
   /** Eaten again from an earlier cook, not cooked fresh. */
   isLeftover?: boolean;
@@ -99,10 +131,16 @@ export interface DayPersonSummary {
   proteinTargetG: number;
   /** met: at or above target; near: within 15 percent; short: below that. */
   status: "met" | "near" | "short";
+  /** The share of the person's daily energy that the planned meals stand for, and the least they should reach. */
+  energyTargetKcal: number;
+  energyFloorKcal: number;
+  energyStatus: "met" | "under";
 }
 
 export type PlanWarning =
   | { type: "protein_gap"; date: string; personId: string; gapG: number; suggestion: "add_shake" | "choose_proteins" }
+  | { type: "energy_gap"; date: string; personId: string; gapKcal: number }
+  | { type: "off_diet"; date: string; slot: Slot; recipeSlug: string }
   | { type: "few_options"; date: string; slot: Slot; options: number }
   | { type: "liked_unused"; personId: string; ingredient: string }
   | { type: "pinned_unplaced"; recipeSlug: string };

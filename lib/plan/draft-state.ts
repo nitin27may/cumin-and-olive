@@ -26,7 +26,7 @@ export function draftScreen(load: DraftLoad | { status: "loading" }, profile: An
     return { kind: "message", title: "Your profile is missing", body: "The target this plan was made for is no longer on this device. Make the plan again.", primary: "restart" };
   }
   if (!library) return null;
-  const missing = load.draft.slots.some((s) => !library.candidates.some((c) => c.slug === s.recipeSlug));
+  const missing = load.draft.slots.some((s) => [s, ...(s.sides ?? [])].some((dish) => !library.candidates.some((c) => c.slug === dish.recipeSlug)));
   if (load.status === "library-mismatch") {
     if (missing) {
       return { kind: "message", title: "The recipe library changed", body: "Some meals in this plan are no longer available. Make the plan again to use the current recipes.", primary: "regenerate" };

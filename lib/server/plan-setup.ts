@@ -12,6 +12,8 @@ export interface PlanSetupValues {
   mealTypes: string[];
   cuisineBalance: number;
   maxActiveMin: number | null;
+  weekdayMaxActiveMin?: number | null;
+  weekendMaxActiveMin?: number | null;
   healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean };
   prepStyle: "variety" | "leftovers" | "batch";
   /** ISO weekdays 1 to 7. Anything else is stored as none. */
@@ -34,6 +36,8 @@ export async function insertPlanSetup(tx: Tx, v: PlanSetupValues): Promise<numbe
       mealTypes: v.mealTypes,
       cuisineBalance: v.cuisineBalance,
       maxActiveMin: v.maxActiveMin,
+      weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null,
+      weekendMaxActiveMin: v.weekendMaxActiveMin ?? null,
       healthFocus: v.healthFocus,
       prepStyle: v.prepStyle,
       shoppingDay: isIsoWeekday(v.shoppingDay) ? v.shoppingDay : null,

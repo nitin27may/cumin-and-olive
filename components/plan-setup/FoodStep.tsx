@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { IngredientPicker, PrefChip, stateOf, TriState } from "@/components/IngredientPicker";
 import type { PickerIngredient, PrefSet, PrefState } from "@/components/IngredientPicker";
 import { Button, SectionCard, SwitchRow } from "@/components/ui";
+import { effectiveDiet } from "@/lib/plan/wizard";
+import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
 import { PinSheet } from "./PinSheet";
 import type { PinRecipe, StepProps } from "./types";
 
@@ -15,6 +17,7 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
   const selected = people.filter((p) => draft.personIds.includes(p.id));
   const anchorPeople = selected.length ? selected : people.slice(0, 1);
   const firstId = anchorPeople[0]?.id ?? 0;
+  const diet = effectiveDiet(draft.diet, anchorPeople);
   const prefs = draft.prefs;
   const nameOf = useMemo(() => new Map(ingredients.map((i) => [i.slug, i.name])), [ingredients]);
 
@@ -40,6 +43,19 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
 
   return (
     <div className="space-y-4">
+      <SectionCard id="diet" title="Diet" description={selected.length > 1 ? "One pot feeds everyone, so a switch applies to the whole plan. Changes are saved to the profiles." : "Only recipes that fit are planned or offered as swaps."}>
+        <div className="divide-y divide-line">
+          {DIET_FLAGS.map((flag) => {
+            const holder = anchorPeople.find((p) => p.editable === false && p.diet?.includes(flag));
+            return (
+              <SwitchRow key={flag} checked={diet.has(flag)} disabled={!!holder} title={DIET_LABEL[flag].title}
+                hint={holder ? `On in ${holder.name}'s profile.` : DIET_LABEL[flag].hint}
+                onChange={(on) => setDraft({ diet: DIET_FLAGS.filter((f) => (f === flag ? on : diet.has(f))) })} />
+            );
+          })}
+        </div>
+      </SectionCard>
+
       <SectionCard id="likes" title="Likes and avoids" description="Staples you cook with. Like the ones you want more of, avoid the ones you will not eat."
         action={<Button variant="secondary" size="sm" onClick={() => setPickerOpen(true)}>All ingredients</Button>}>
         <ul className="grid gap-x-6 gap-y-2 md:grid-cols-2">

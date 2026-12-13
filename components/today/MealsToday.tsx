@@ -5,11 +5,12 @@ import { SLOT_LABEL } from "@/lib/format";
 import type { MealView } from "./types";
 
 /** `planId` carries the plan into the recipe page so Make / Buy / Have choices for parts are saved to it. */
-export function MealsToday({ title, meals, planId }: { title: string; meals: MealView[]; planId?: number | null }) {
+export function MealsToday({ title, meals, planId, eater }: { title: string; meals: MealView[]; planId?: number | null; /** Whose plate the figures describe. */ eater: string }) {
   if (meals.length === 0) return <p className="px-1 text-sm text-muted">No meals planned for this day.</p>;
   return (
     <section aria-labelledby="meals-h">
-      <h2 id="meals-h" className="mb-2 text-lg font-semibold">{title}</h2>
+      <h2 id="meals-h" className="text-lg font-semibold">{title}</h2>
+      <p className="mb-2 text-sm text-muted">Amounts are {eater}&apos;s plate, sides included.</p>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {meals.map((m) => (
           <li key={m.id}>
@@ -18,6 +19,8 @@ export function MealsToday({ title, meals, planId }: { title: string; meals: Mea
               <div className="min-w-0 flex-1 p-3">
                 <p className="text-sm font-semibold text-primary">{SLOT_LABEL[m.slot] ?? m.slot}</p>
                 <p className="text-base font-semibold leading-snug">{m.name}</p>
+                {m.sides.length ? <p className="text-sm text-muted [overflow-wrap:anywhere]">with {m.sides.join(", ")}</p> : null}
+                <p className="text-sm">{m.portion}</p>
                 <MacroLine protein={m.proteinG} kcal={m.kcal} minutes={m.leftover ? undefined : m.activeMin} />
                 {m.leftover ? <p className="mt-1 text-sm text-muted">Leftover, no cooking</p> : null}
               </div>

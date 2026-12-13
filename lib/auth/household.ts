@@ -10,7 +10,7 @@ import { detachPersonFromFoods } from "../human/household-foods";
 import { deleteHousehold } from "../human/reset";
 import { consumeEmailCode } from "./email-code";
 import { secretsMatch, tokenHash } from "./tokens";
-import { PersonInput, personRow, type PersonInputData } from "../schemas/person";
+import { PersonInput, newPersonRow, type PersonInputData } from "../schemas/person";
 import { refreshHouseholdAccess, resolveHouseholdAccess, type HouseholdAccess } from "./household-access";
 
 export class HouseholdAccessError extends Error {
@@ -223,7 +223,7 @@ export async function createMemberProfile(db: Db, userId: string, input: PersonI
     const member = await selectedMembership(tx, userId, access);
     if (!member || member.householdId === null) throw new HouseholdAccessError("Join the household before creating your profile.");
     if (member.personId !== null) throw new HouseholdAccessError("Your account already has a profile.");
-    const [person] = await tx.insert(people).values({ ...personRow(v), householdId: member.householdId }).returning({ id: people.id });
+    const [person] = await tx.insert(people).values({ ...newPersonRow(v), householdId: member.householdId }).returning({ id: people.id });
     await tx.update(householdMembers).set({ personId: person!.id, updatedAt: new Date() })
       .where(and(eq(householdMembers.userId, userId), eq(householdMembers.householdId, member.householdId)));
     return person!;

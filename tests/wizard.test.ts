@@ -33,7 +33,9 @@ const draft = (patch: Partial<WizardDraft> = {}): WizardDraft => ({
   prepDay: null,
   meals: ["breakfast", "lunch", "dinner", "snack"],
   prepStyle: "leftovers",
-  timeLimit: "weeknights",
+  weekdayLimit: 20,
+  weekendLimit: 999,
+  diet: null,
   cuisine: 0.6,
   health: { nutrientDense: true, lowSugar: true, light: true },
   pinned: [],
@@ -188,13 +190,13 @@ describe("shake fix", () => {
 
 describe("mapping to the actions", () => {
   it("builds the feasibility input with the active time limit and the people's preferences", () => {
-    const input = toFeasibilityInput(draft({ timeLimit: "always20", personIds: [1, 2], prefs: { 1: { liked: ["paneer"], avoided: [] } } }));
-    expect(input.maxActiveMin).toBe(20);
+    const input = toFeasibilityInput(draft({ weekendLimit: 20, personIds: [1, 2], prefs: { 1: { liked: ["paneer"], avoided: [] } } }));
+    expect(input).toMatchObject({ weekdayMaxActiveMin: 20, weekendMaxActiveMin: 20 });
     expect(input.endDate).toBe("2026-11-08");
     expect(input.prefs["1"]).toEqual({ liked: ["paneer"], avoided: [] });
     expect(input.prefs["2"]).toEqual({ liked: [], avoided: [] });
-    expect(toFeasibilityInput(draft({ timeLimit: "none" })).maxActiveMin).toBe(999);
-    expect(toFeasibilityInput(draft({ timeLimit: "weeknights" })).maxActiveMin).toBeNull();
+    expect(toFeasibilityInput(draft({ weekdayLimit: 999 })).weekdayMaxActiveMin).toBe(999);
+    expect(toFeasibilityInput(draft({ weekdayLimit: 45 }))).toMatchObject({ maxActiveMin: null, weekdayMaxActiveMin: 45, weekendMaxActiveMin: 999 });
   });
 
   it("adds the shopping and prep day to the create input", () => {

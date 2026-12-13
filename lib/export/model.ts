@@ -5,6 +5,7 @@ import { perServing } from "../nutrition/macros";
 import { microsPerServing } from "../nutrition/micros";
 import { portionText, servingWeightG } from "../nutrition/portion";
 import { qualityPerServing } from "../nutrition/quality";
+import { dishesOf } from "../plan/dishes";
 import { datesBetween, formatDay } from "../planner/dates";
 import { SLOT_ORDER } from "../planner/slot-order";
 import { buildPrepGuide } from "../prep/session";
@@ -71,6 +72,8 @@ export interface MealRow extends Nutrients {
   servings: number;
   weightG: number;
   leftover: boolean;
+  /** True for a side, bread or accompaniment served with the meal. */
+  side: boolean;
   /** True when some ingredient had no reported value for a micronutrient, so those columns are lower bounds. */
   partial: boolean;
 }
@@ -123,6 +126,7 @@ export interface ExportSlot {
   slot: string;
   recipeSlug: string;
   servings: Record<string, number>;
+  sides?: readonly { recipeSlug: string; servings: Record<string, number> }[];
   isLeftover?: boolean;
 }
 
@@ -214,12 +218,12 @@ export function buildPlanExport(i: ExportInput): PlanExport {
 
   const ordered = [...i.slots].sort((a, b) => a.date.localeCompare(b.date) || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot));
   const meals: MealRow[] = [];
-  for (const s of ordered) {
+  for (const s of dishesOf(ordered)) {
     const recipe = i.recipes.get(s.recipeSlug);
     if (!recipe) continue;
     const base = perServingNutrients(s.recipeSlug, i, cache);
     for (const person of i.people) {
-      const servings = s.servings[String(person.id)] ?? 0;
+      const servings = s.portions[String(person.id)] ?? 0;
       if (servings <= 0) continue;
       const scaled = Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, r1(base.n[k] * servings, NUTRIENT_COLS.find((c) => c.key === k)!.digits + 1)])) as Nutrients;
       meals.push({
@@ -233,7 +237,8 @@ export function buildPlanExport(i: ExportInput): PlanExport {
         portion: portionText(servings, base.weightG, recipe.serving_unit).amount,
         servings,
         weightG: Math.round((servings * base.weightG) / 5) * 5,
-        leftover: s.isLeftover ?? false,
+        leftover: s.leftover,
+        side: s.side,
         partial: base.partial,
         ...scaled,
       });
@@ -257,7 +262,8 @@ export function buildPlanExport(i: ExportInput): PlanExport {
         proteinTargetG: person.proteinTargetG,
         proteinPct: Math.round((total.protein_g / person.proteinTargetG) * 100),
         kcalTarget: person.kcalTarget,
-        meals: rows.length,
+        // Meals eaten, not dishes: a side belongs to its meal.
+        meals: rows.filter((r) => !r.side).length,
         ...total,
       });
     }
@@ -271,12 +277,11 @@ export function buildPlanExport(i: ExportInput): PlanExport {
     return [{ week: 0, date: "", day: "Daily average", personId: person.id, person: person.name, proteinTargetG: person.proteinTargetG, proteinPct: Math.round((avg.protein_g / person.proteinTargetG) * 100), kcalTarget: person.kcalTarget, meals: Math.round((rows.reduce((s, r) => s + r.meals, 0) / rows.length) * 10) / 10, ...avg }];
   });
 
-  const mealRefs = (from: string, to: string) =>
-    i.slots.filter((s) => s.date >= from && s.date <= to).map((s) => ({ recipeSlug: s.recipeSlug, servings: Object.values(s.servings).reduce((a, b) => a + b, 0) }));
+  const mealRefs = (from: string, to: string) => dishesOf(i.slots.filter((s) => s.date >= from && s.date <= to));
   const routineRefs = (from: string, to: string) => (i.routines ? routineMealRefs(i.routines.choices, datesBetween(from, to), i.routines.catalog) : []);
   const whole = buildGroceryList(mealRefs(i.startDate, i.endDate), i.recipes, i.ingredients, i.partModes, routineRefs(i.startDate, i.endDate));
   const cooked = buildPrepGuide(
-    i.slots.map((s) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, servings: Object.values(s.servings).reduce((a, b) => a + b, 0), leftover: s.isLeftover ?? false })),
+    dishesOf(i.slots),
     i.recipes,
     { earliest: i.startDate, partModes: i.partModes, prepDay: i.prepDay },
   ).events;
