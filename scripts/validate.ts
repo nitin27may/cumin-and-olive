@@ -22,6 +22,7 @@ import {
   stepsRepeatingParts,
   techniqueRefs,
   timesInconsistent,
+  unscaledAmounts,
   weeknightTooLong,
 } from "../lib/data/rules";
 import { dietProfile, dietTextProblems } from "../lib/nutrition/diet";
@@ -130,6 +131,7 @@ for (const [slug, recipe] of data.recipes) {
   }
   if (missingTechniqueLinks(recipe)) errors.push(`${file}: non-Indian recipe must link at least one technique card`);
   if (timesInconsistent(recipe)) errors.push(`${file}: total_min is less than active_min`);
+  for (const text of unscaledAmounts(recipe)) errors.push(`${file}: the amount is wrong when scaled; name the ingredient or add "for each serving": "${text}"`);
   if (recipe.status !== "draft" && recipe.rating === undefined) warnings.push(`${file}: status "${recipe.status}" is set by a human only`);
   for (const ing of missingSoakDeep(recipe, data.recipes)) warnings.push(`${file}: uses dry ${ing} (directly or in a part) without a soak entry in advance_prep`);
   if (weeknightTooLong(recipe, data.recipes)) {

@@ -85,12 +85,6 @@ describe("buildWeekPack", () => {
     expect(second.prep.flatMap((p) => p.fromFridge)).toEqual([`Lunch: ${data.recipes.get(lunch)!.name} (cooked Sun 8 Nov, the week before)`]);
     expect(buildWeekPack(two, data)!.prep.flatMap((p) => p.cook)).toHaveLength(1);
   });
-  it("warns when the steps quote amounts the scaled table has changed", () => {
-    const quoting = pack.cards.filter((c) => c.steps.some((t) => /\d\s?(g|ml|tbsp|tsp|litres?)\b/.test(t.text)));
-    expect(quoting.length).toBeGreaterThan(0);
-    expect(quoting.some((c) => c.stepsNote.includes("in the table"))).toBe(true);
-    for (const c of pack.cards.filter((c) => !quoting.includes(c))) if (!c.steps.some((t) => /\d\s?(g|kg|l|cups?)\b/i.test(t.text))) expect(c.stepsNote).toBe("");
-  });
   it("has a card for everything cooked, scaled to the planned servings", () => {
     for (const name of names(d)) expect(pack.cards.map((c) => c.name)).toContain(name);
     expect(new Set(pack.cards.map((c) => c.id)).size).toBe(pack.cards.length);

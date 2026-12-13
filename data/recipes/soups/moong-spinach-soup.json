@@ -79,7 +79,7 @@
   ],
   "steps": [
     {
-      "text": "Pressure cook soaked moong with turmeric and 1.2 litres of water, 4 whistles.",
+      "text": "Pressure cook soaked moong with turmeric and water (about 300 ml for each serving), 4 whistles.",
       "technique": "cook-legumes",
       "timer_sec": 900,
       "cue": "A moong bean crushes easily between two fingers."
@@ -96,7 +96,7 @@
       "cue": "The soup is creamy where it was blended and the spinach is tender."
     },
     {
-      "text": "Top each bowl with 80 g Greek yoghurt just before serving. It adds protein and cools the heat.",
+      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
       "cue": "The yogurt is cold and the soup is hot. Serve at once."
     }
   ]

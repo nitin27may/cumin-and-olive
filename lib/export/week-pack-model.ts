@@ -109,8 +109,6 @@ export interface RecipeCard {
   columns: { title: string; sub: string }[];
   ingredients: CardIngredient[];
   ahead: string[];
-  /** Set when the steps quote amounts but the table is scaled, so the two do not match. */
-  stepsNote: string;
   steps: { text: string; cue: string | null; tip: string | null; minutes: number | null }[];
   storage: string;
 }
@@ -250,8 +248,6 @@ function columnsOf(batches: Batch[]): { factors: number[]; columns: RecipeCard["
   };
 }
 
-const STEP_AMOUNT = /\d\s?(g|kg|ml|l|litres?|tbsp|tsp|cups?)\b/i;
-
 function cardBody(recipe: Recipe, batches: Batch[], lib: Library, partModes: PartModes) {
   const { factors, columns } = columnsOf(batches);
   return {
@@ -267,9 +263,6 @@ function cardBody(recipe: Recipe, batches: Batch[], lib: Library, partModes: Par
       const grams = a.grams && factors.length === 1 ? ` (${weightText(scaled(a.grams * factors[0]!))})` : "";
       return `${a.instruction}${grams}, ${a.lead_hours} h ahead`;
     }),
-    stepsNote: factors.some((f) => Math.abs(f - 1) > 0.01) && recipe.steps.some((s) => STEP_AMOUNT.test(s.text))
-      ? "Amounts written in the steps are for the recipe as first written. Cook with the amounts in the table."
-      : "",
     steps: recipe.steps.map((s) => ({ text: s.text, cue: s.cue ?? null, tip: s.tip ?? null, minutes: s.timer_sec ? Math.round(s.timer_sec / 60) || 1 : null })),
     storage: recipe.kind === "routine" ? "" : storageAdvice(recipe),
   };

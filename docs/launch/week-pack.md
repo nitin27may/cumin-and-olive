@@ -33,4 +33,4 @@ Unchanged: `routeAccess` first, household scoping through `getPlanView`, reads o
 - The prep guide on screen rounds a part up to whole batches. The pack and the fridge sheet scale parts, and their soak and marinade weights, to what the plan needs, so they agree with the shopping list.
 - Ticks on the grocery list are per plan, not per week, so a ticked item shows as ticked in every week's list.
 - A new script needs a fallback font in `lib/export/fonts.ts` and its files in `PDF_FONT_GLOBS`.
-- Method steps in `/data` quote amounts for the recipe as written. When a card is scaled it says to use the table; scaling the step text needs structured quantities in the data.
+- Cards scale the ingredient table, not the method text, so method text names the ingredient ("add the water") or gives the amount for each serving. `pnpm validate` rejects any other weight, volume or piece count in recipe and component text (`unscaledAmounts` in `lib/data/rules.ts`). Routines are exempt. Loose measures (a spoon, a pinch, a handful) and counts of whole ingredients are not checked.
