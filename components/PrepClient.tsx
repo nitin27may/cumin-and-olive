@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { setPrepDone } from "@/app/actions";
 import { ChevronDownIcon } from "@/components/icons";
+import { Tick } from "@/components/Tick";
 import { Banner, Button, Card, Pill } from "@/components/ui";
 import { round1, SLOT_LABEL } from "@/lib/format";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
@@ -150,7 +151,7 @@ export function PrepClient(p: PrepProps) {
             {night.map((t) => (
               <li key={t.key} className={t.done ? "bg-surface2/60" : ""}>
                 <label className="flex min-h-14 cursor-pointer items-center gap-3 px-3 py-2">
-                  <input type="checkbox" disabled={!hydrated} checked={t.done} onChange={(e) => tickNight(t.key, t.dueDate, e.target.checked)} className="size-6 shrink-0 accent-[var(--primary)]" />
+                  <Tick disabled={!hydrated} checked={t.done} onChange={(e) => tickNight(t.key, t.dueDate, e.target.checked)} />
                   <span className="min-w-0 flex-1">
                     <span className={`block text-base ${t.done ? "text-muted line-through" : "font-medium"}`}>{t.text}</span>
                     <span className="block text-xs text-muted">for {t.forName}</span>
@@ -165,6 +166,11 @@ export function PrepClient(p: PrepProps) {
       </div>
 
       <div className="space-y-6">
+      {sessions.length ? (
+        <Banner tone="info" title={sessions.length === 1 ? "Finish the session" : "Finish every session"}>
+          Cool everything within 2 hours, then portion into airtight containers and label each with the date and its use-by day. Hot food sealed in a container spoils faster.
+        </Banner>
+      ) : null}
       {sessions.map((s) => (
         <section key={s.date} aria-labelledby={`s-${s.date}`}>
           <h2 id={`s-${s.date}`} className="text-lg font-semibold">{s.label}</h2>
@@ -176,14 +182,17 @@ export function PrepClient(p: PrepProps) {
               <li key={e.id} className={`overflow-hidden rounded-card border bg-surface ${e.done ? "border-ok/50" : "border-line"}`}>
                 <div className="flex gap-3 p-3">
                   <label className="flex size-11 shrink-0 cursor-pointer items-center justify-center">
-                    <input type="checkbox" disabled={!hydrated} aria-label={`Mark ${e.name} done`} checked={e.done} onChange={(ev) => tickEvent(s.date, e.id, ev.target.checked)} className="size-6 accent-[var(--primary)]" />
+                    <Tick disabled={!hydrated} aria-label={`Mark ${e.name} done`} checked={e.done} onChange={(ev) => tickEvent(s.date, e.id, ev.target.checked)} />
                   </label>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primarysoft text-sm font-bold text-primary" aria-hidden="true">{i + 1}</span>
-                      <Link href={`/recipes/${e.slug}`} className={`inline-flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline ${e.done ? "text-muted line-through" : ""}`}>{e.name}</Link>
-                      {e.startFirst ? <Pill tone="warn">Start first</Pill> : null}
-                      {e.kind === "component" ? <Pill>Sauce or dressing</Pill> : null}
+                    {/* The number keeps a column of its own, so it stays beside a name that wraps. */}
+                    <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-x-2">
+                      <span className="mt-2 flex size-7 items-center justify-center rounded-full bg-primarysoft text-sm font-bold text-primary" aria-hidden="true">{i + 1}</span>
+                      <div className="flex flex-wrap items-center gap-x-2">
+                        <Link href={`/recipes/${e.slug}`} className={`inline-flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline ${e.done ? "text-muted line-through" : ""}`}>{e.name}</Link>
+                        {e.startFirst ? <Pill tone="warn">Start first</Pill> : null}
+                        {e.kind === "component" ? <Pill>Sauce or dressing</Pill> : null}
+                      </div>
                     </div>
                     <p className="mt-1 text-base">{e.headline}</p>
                     <p className="text-sm text-muted">{minutes(e.activeMin)} hands-on · {minutes(e.totalMin)} total{e.passiveMin >= 20 ? ` · ${minutes(e.passiveMin)} unattended` : ""}</p>
@@ -226,9 +235,6 @@ export function PrepClient(p: PrepProps) {
               </li>
             ))}
           </ol>
-          <Banner tone="info" title="Finish the session">
-            Cool everything within 2 hours, then portion into airtight containers and label each with the date and its use-by day. Hot food sealed in a container spoils faster.
-          </Banner>
         </section>
       ))}
 
@@ -240,13 +246,13 @@ export function PrepClient(p: PrepProps) {
               <h3 className="text-base font-semibold">{d.label}</h3>
               <ul className="mt-1 divide-y divide-line">
                 {d.meals.map((m) => (
-                  <li key={`${m.slot}-${m.recipeSlug}`} className="flex items-start justify-between gap-3 py-2">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-primary">{SLOT_LABEL[m.slot] ?? m.slot}</p>
-                      <Link href={`/recipes/${m.recipeSlug}`} className="inline-flex min-h-11 items-center text-base font-medium hover:underline">{m.name}</Link>
-                      <p className="text-sm text-muted">{m.note}</p>
-                    </div>
-                    <Pill tone={m.mode === "batch" ? "ok" : "info"}>{m.mode === "batch" ? "Reheat" : `Cook · ${m.activeMin} min`}</Pill>
+                  <li key={`${m.slot}-${m.recipeSlug}`} className="py-2">
+                    <p className="flex items-center gap-2 whitespace-nowrap">
+                      <span className="text-sm font-semibold text-primary">{SLOT_LABEL[m.slot] ?? m.slot}</span>
+                      <Pill tone={m.mode === "batch" ? "ok" : "info"}>{m.mode === "batch" ? "Reheat" : `Cook · ${m.activeMin} min`}</Pill>
+                    </p>
+                    <Link href={`/recipes/${m.recipeSlug}`} className="inline-flex min-h-11 items-center text-base font-medium hover:underline">{m.name}</Link>
+                    <p className="text-sm text-muted">{m.note}</p>
                   </li>
                 ))}
               </ul>

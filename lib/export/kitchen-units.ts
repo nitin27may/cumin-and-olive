@@ -129,6 +129,20 @@ export function purchase(slug: string, needG: number, packSizeG: number | null =
   return { amount: weightText(rounded), detail: "" };
 }
 
+/**
+ * The words printed around a shopping amount, without saying the noun twice: "7 onions" needs no "Onion" after it,
+ * "2 eggplants" keeps only "brinjal", and "3 lemons" bought for "Lemon juice" says what they are for.
+ */
+export function besideAmount(name: string, { amount, detail }: Purchase): Purchase & { name: string } {
+  const noun = /^\d+ (.+)$/.exec(amount)?.[1];
+  const [, base = name, extra = ""] = /^(.*?)(?: \((.*)\))?$/.exec(name) ?? [];
+  const forms = noun ? [noun, noun.replace(/s$/, ""), noun.replace(/es$/, "")] : [];
+  const lower = base.toLowerCase();
+  const juice = forms.some((f) => lower === `${f} juice`);
+  if (!juice && !forms.includes(lower)) return { name, amount, detail };
+  return { name: "", amount, detail: [juice ? "for juice" : extra, detail].filter(Boolean).join(", ") };
+}
+
 function spoons(g: number, perTsp: number): string {
   const tsp = g / perTsp;
   if (tsp < 0.2) return "a pinch";
@@ -141,7 +155,8 @@ function spoons(g: number, perTsp: number): string {
 
 /** A recipe quantity: the weight, with a spoon or count beside it where that is how it is measured. */
 export function measure(slug: string, g: number): string {
-  const weight = weightText(g >= 20 ? Math.round(g / 5) * 5 : g);
+  // Nobody weighs out 4.5 g: whole grams from 1 g up, fives from 20 g.
+  const weight = weightText(g >= 20 ? Math.round(g / 5) * 5 : g >= 1 ? Math.round(g) : g);
   // Above a few spoonfuls, weighing is easier than counting spoons.
   if (TSP[slug] && g <= TSP[slug]! * 12) return `${spoons(g, TSP[slug]!)} (${weight})`;
   const u = COOK_COUNT[slug];
