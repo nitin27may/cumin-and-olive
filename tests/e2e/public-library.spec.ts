@@ -13,7 +13,7 @@ test("a visitor gets the member shell on desktop, with an account slot and the s
   await expect(slot.getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Settings", exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Review photos" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Plan", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Plan your week", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Make a plan", exact: true }).first()).toHaveAttribute("href", "/plan/new");
 
   await nav.getByRole("link", { name: "Recipes", exact: true }).click();
@@ -62,7 +62,7 @@ test("a visitor gets the member shell on desktop, with an account slot and the s
 });
 
 test("household pages show a clear anonymous state instead of redirecting", async ({ page }) => {
-  for (const [url, heading, action] of [["/groceries", "Groceries", "Create a plan"], ["/profiles", "Profiles", "Create a plan"], ["/plan", "Plan", "Create a plan"]] as const) {
+  for (const [url, heading, action] of [["/groceries", "Groceries", "Make a plan"], ["/profiles", "Profiles", "Make a plan"], ["/plan", "Plan", "Make a plan"]] as const) {
     await page.goto(url);
     await expect(page).toHaveURL(new RegExp(`${url}$`));
     await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
@@ -90,7 +90,7 @@ test("the shell fits a 390 px phone: no overflow, 44 px tap targets, account slo
   await page.setViewportSize({ width: 390, height: 844 });
   for (const url of SHELL_PAGES) {
     await page.goto(url);
-    await expect(page.getByRole("link", { name: "Sign in / Create account" })).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Recipes", exact: true })).toBeVisible();
     await noHorizontalScroll(page);
     expect(await smallTargets(page, "header a, header button, nav[aria-label=Main] a, main a[class*=min-h], main button"), url).toEqual([]);
@@ -105,15 +105,15 @@ test("the shell fits a 390 px phone: no overflow, 44 px tap targets, account slo
   await page.keyboard.press("Escape");
   await page.goto("/recipes/tofu-burrito-bowl");
   await page.screenshot({ path: "test-results/library-recipe-phone.png", fullPage: true });
-  await page.getByRole("link", { name: "Sign in / Create account" }).click();
+  await page.locator("header").getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Sign in/ })).toBeVisible();
 });
 
-test("the signed-out header wraps instead of widening the page on a 320 px phone", async ({ page }) => {
+test("the signed-out header fits a 320 px phone on one row", async ({ page }) => {
   // A wider layout viewport makes the browser scroll sideways and slide the fixed action bar away from its buttons.
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/recipes");
-  await expect(page.getByRole("link", { name: "Sign in / Create account" })).toBeVisible();
+  await expect(page.locator("header").getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
   await noHorizontalScroll(page);
 });
 

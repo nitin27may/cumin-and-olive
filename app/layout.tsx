@@ -8,6 +8,7 @@ import { RegisterSW } from "@/components/RegisterSW";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PendingIntentReplay } from "@/components/auth/PendingIntentReplay";
 import { RequireAccountProvider } from "@/components/auth/RequireAccount";
+import { SetupPendingProvider } from "@/components/AccountKind";
 import { isCurator } from "@/lib/auth/curator";
 import { photoReviewEnabled } from "@/lib/photos/review-flag";
 import { shellAccount } from "@/lib/auth/public-access";
@@ -50,6 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <RequireAccountProvider anonymous={anonymous}>
+        <SetupPendingProvider pending={account.kind === "setup"}>
         <div className="lg:flex">
           <Sidebar account={account.kind} photoReview={photoReviewEnabled() && account.kind === "member" && await isCurator(account.member)} />
           <div className="min-w-0 flex-1">
@@ -62,12 +64,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {account.kind === "visitor" ? (
                     <>
                       <ThemeToggle />
-                      <Link href="/sign-in" className="flex min-h-11 min-w-0 items-center rounded-control px-3 text-right text-sm leading-tight font-semibold text-primary">
-                        Sign in / Create account
+                      <Link href="/sign-in" className="flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-sm font-semibold text-primary">
+                        Sign in
                       </Link>
                     </>
                   ) : account.kind === "setup" ? (
-                    <SignOutButton variant="ghost" />
+                    <>
+                      <Link href="/onboarding" className="flex min-h-11 items-center whitespace-nowrap rounded-control px-2 text-sm font-semibold text-primary">
+                        Finish setup
+                      </Link>
+                      <SignOutButton variant="ghost" className="px-2! text-sm" />
+                    </>
                   ) : (
                     <>
                       <Link href="/account" className="flex min-h-11 items-center rounded-control px-2 text-sm font-semibold text-primary">
@@ -86,6 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div>
         <BottomNav />
         {account.kind === "member" ? <PendingIntentReplay /> : null}
+        </SetupPendingProvider>
         </RequireAccountProvider>
         <RegisterSW />
       </body>

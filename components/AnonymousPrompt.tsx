@@ -13,7 +13,7 @@ export function AnonymousPrompt({ title, sub, heading, body }: { title: string; 
         body={body}
         action={
           <div className="flex flex-wrap justify-center gap-2">
-            <LinkButton href="/plan/new">Create a plan</LinkButton>
+            <LinkButton href="/plan/new">Make a plan</LinkButton>
             <LinkButton href="/sign-in" variant="secondary">Sign in</LinkButton>
           </div>
         }

@@ -67,11 +67,11 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
   const profiles = access.role === "owner" ? await db.select({ id: people.id, name: people.name }).from(people)
     .where(eq(people.householdId, access.householdId)) : [];
   return <>
-    <PageTitle title="Your meal profile" sub="Your own portions and targets, on the household's shared plan." />
+    <PageTitle title="Your meal profile" sub="The last step. These size your portions, and you can change them later." />
     {associations.length ? <div className="mx-4 mb-6"><EmailAssociationPrompt associations={associations} /></div> : null}
     {profiles.length ? <section className="mx-4 mb-6 space-y-3 rounded-card border border-line p-4">
       <h2 className="text-lg font-semibold">Already have a profile?</h2>
-      <p className="text-sm text-muted">Link it instead of creating a duplicate. Unavailable or reserved profiles cannot be linked.</p>
+      <p className="text-sm text-muted">Link it instead of making a second one.</p>
       <LinkProfile profiles={profiles} />
     </section> : null}
     <OnboardingProfileForm nextHref={next}

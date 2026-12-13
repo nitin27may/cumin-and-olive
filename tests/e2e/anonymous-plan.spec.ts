@@ -230,6 +230,11 @@ test("the anonymous plan survives reopening the page and is cleared once it is i
   await expect(page.getByText("This plan is on this device only")).toBeVisible();
   expect(await overview(page)).toBe(planned);
 
+  // The home page offers the device plan first, rather than asking for another one.
+  await page.goto("/");
+  await expect(page.getByRole("main").getByRole("link", { name: "Open plan", exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Make a plan", exact: true })).toHaveCount(0);
+
   await page.goto("/plan");
   await expect(page.getByText("Your plan is on this device")).toBeVisible();
   await page.getByRole("link", { name: "Open plan", exact: true }).click();

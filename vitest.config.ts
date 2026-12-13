@@ -82,6 +82,7 @@ export default defineConfig({
         "lib/auth/create.ts": { statements: 95, branches: 90, functions: 100, lines: 95 },
         "lib/auth/access.ts": { statements: 100, branches: 100, functions: 100, lines: 100 },
         "lib/auth/browser.ts": { statements: 100, branches: 100, functions: 100, lines: 100 },
+        "lib/safe-return.ts": { statements: 100, branches: 100, functions: 100, lines: 100 },
         "app/onboarding/actions.ts": { statements: 100, branches: 100, functions: 100, lines: 100 },
         "lib/schemas/person.ts": { statements: 100, branches: 100, functions: 100, lines: 100 },
         "app/api/auth/**/route.ts": { statements: 100, branches: 100, functions: 100, lines: 100 },
