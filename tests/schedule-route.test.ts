@@ -82,4 +82,12 @@ describe("GET /api/plan/[id]/schedule", () => {
     expect(res.status).toBe(500);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
   });
+  it("logs only the error code, never the message", async () => {
+    vi.mocked(buildSchedulePdf).mockRejectedValue(Object.assign(new Error("open /srv/private/font.ttf"), { code: "ENOENT" }));
+    expect((await get("1")).status).toBe(500);
+    expect(console.error).toHaveBeenLastCalledWith("Schedule export failed.", { code: "ENOENT" });
+    vi.mocked(buildSchedulePdf).mockRejectedValue(null);
+    expect((await get("1")).status).toBe(500);
+    expect(console.error).toHaveBeenLastCalledWith("Schedule export failed.", { code: "unknown" });
+  });
 });

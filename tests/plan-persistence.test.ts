@@ -163,6 +163,10 @@ describe("atomic plan persistence", () => {
     const [before] = await h.db.select().from(s.planSlots);
     await persistRegeneratedPlan(h.db, id, 2, [slot("fixture", true)], recipes);
     expect(await h.db.select().from(s.planSlots)).toEqual([{ ...before!, isLeftover: false }]);
+    // An omitted flag means cooked, the same as for new meals.
+    await persistRegeneratedPlan(h.db, id, 3, [{ ...slot("fixture", true), isLeftover: true }], recipes);
+    await persistRegeneratedPlan(h.db, id, 4, [{ ...slot("fixture", true), isLeftover: undefined }], recipes);
+    expect((await h.db.select().from(s.planSlots))[0]!.isLeftover).toBe(false);
   });
 
   it("refuses regeneration after a plan was removed", async () => {
