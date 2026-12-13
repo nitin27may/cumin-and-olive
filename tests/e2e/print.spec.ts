@@ -5,7 +5,10 @@ import { readPdf } from "../helpers/pdf-text";
 
 const SIZES = { A4: [595, 842], Letter: [612, 792] } as const;
 
-/** The page as the browser prints it, on both paper sizes. Returns the A4 text. */
+/** Chromium on Linux puts spaces inside words in the PDF's text, so text is compared with all of them removed. */
+const squash = (text: string) => text.replace(/\s+/g, "");
+
+/** The page as the browser prints it, on both paper sizes. Returns the A4 text, squashed. */
 async function printed(page: Page, name: string): Promise<string> {
   let text = "";
   for (const format of ["A4", "Letter"] as const) {
@@ -15,7 +18,7 @@ async function printed(page: Page, name: string): Promise<string> {
     // Chromium rounds A4 up by a point.
     expect(Math.abs(pages[0]!.width - SIZES[format][0]) + Math.abs(pages[0]!.height - SIZES[format][1]), `${name} ${format}`).toBeLessThanOrEqual(2);
     expect(pages.filter((p) => !p.text), `${name} ${format} blank pages`).toHaveLength(0);
-    if (format === "A4") text = pages.map((p) => p.text).join(" ");
+    if (format === "A4") text = squash(pages.map((p) => p.text).join(""));
   }
   return text;
 }
@@ -37,7 +40,7 @@ test("the plan, grocery list, prep guide and a recipe print without the app arou
   await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/, { timeout: 60_000 });
   const planPath = new URL(page.url()).pathname;
   const side = (await page.getByTestId("sides").first().textContent())!.replace(/^with /, "").split(", ")[0]!;
-  const dish = await page.getByTestId("week").locator('button[data-print="keep"] span.font-semibold:visible').first().textContent();
+  const dish = await page.getByTestId("week").locator('button[data-print="keep"] span.block.font-semibold:visible').first().textContent();
 
   // The dark theme prints as the light one does.
   await page.evaluate(() => localStorage.setItem("pk-theme", "dark"));
@@ -53,18 +56,18 @@ test("the plan, grocery list, prep guide and a recipe print without the app arou
   if (process.env.SHOTS_DIR) await page.pdf({ path: `${process.env.SHOTS_DIR}/print-plan-landscape.pdf`, format: "A4", landscape: true });
   await page.setViewportSize({ width: 700, height: 1000 });
   const plan = await printed(page, "plan");
-  expect(plan).toContain(dish!.slice(0, 12));
-  expect(plan).toContain(side.slice(0, 12));
-  expect(plan).not.toContain("Print or share");
-  expect(plan).not.toContain("Open grocery list");
+  expect(plan).toContain(squash(dish!.slice(0, 12)));
+  expect(plan).toContain(squash(side.slice(0, 12)));
+  expect(plan).not.toContain(squash("Print or share"));
+  expect(plan).not.toContain(squash("Open grocery list"));
 
   // The day view adds each person's portion of the meal and of its sides.
   await page.emulateMedia({ media: null });
   await page.getByRole("radio", { name: "Day", exact: true }).click();
   await expectNoChrome(page);
   const day = await printed(page, "plan-day");
-  expect(day).toContain("Protein and energy today");
-  expect(day).not.toContain("Lock");
+  expect(day).toContain(squash("Protein and energy today"));
+  expect(day).not.toContain(squash("Lock"));
 
   await page.emulateMedia({ media: null });
   await page.goto("/groceries");
@@ -73,29 +76,29 @@ test("the plan, grocery list, prep guide and a recipe print without the app arou
   const pantry = page.locator('details[data-print="open"]');
   await expect(pantry).not.toHaveAttribute("open", "");
   const groceries = await printed(page, "groceries");
-  expect(groceries).toContain("to buy");
-  expect(groceries).not.toContain("Copy list");
+  expect(groceries).toContain(squash("to buy"));
+  expect(groceries).not.toContain(squash("Copy list"));
   // The cupboard check is printed even though it was closed on screen, and closes again.
   const staple = await pantry.locator("label span").last().textContent();
-  expect(groceries).toContain(staple!.slice(0, 8));
+  expect(groceries).toContain(squash(staple!.slice(0, 8)));
   await expect(pantry).not.toHaveAttribute("open", "");
 
   await page.goto(`${planPath}/prep`);
   await expectNoChrome(page);
   const prep = await printed(page, "prep");
-  expect(prep).toContain("Night before");
-  expect(prep).not.toContain("Copy checklist");
+  expect(prep).toContain(squash("Night before"));
+  expect(prep).not.toContain(squash("Copy checklist"));
 
   await page.emulateMedia({ media: null });
   await page.goto("/recipes/falafel-bowl");
   await expectNoChrome(page);
   const recipe = await printed(page, "recipe");
-  expect(recipe).toContain("Ingredients");
-  expect(recipe).not.toContain("Start cooking");
-  expect(recipe).not.toContain("Never suggest this");
-  expect(recipe).not.toContain("How to read this");
+  expect(recipe).toContain(squash("Ingredients"));
+  expect(recipe).not.toContain(squash("Start cooking"));
+  expect(recipe).not.toContain(squash("Never suggest this"));
+  expect(recipe).not.toContain(squash("How to read this"));
   // Sections that were closed on screen are on paper: what each part is made of, and its steps.
-  expect(recipe).toContain("Made from");
-  expect(recipe).toContain("Whisk tahini");
+  expect(recipe).toContain(squash("Made from"));
+  expect(recipe).toContain(squash("Whisk tahini"));
   await page.evaluate(() => localStorage.removeItem("pk-theme"));
 });
