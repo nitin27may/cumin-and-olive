@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { ReactNode } from "react";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
-import { deletePlan, setSkip, enableShake, getSwapOptions, regeneratePlan, setPortion, swapSlot, toggleLock } from "@/app/actions";
-import type { SwapOption } from "@/app/actions";
+import { changeSide, deletePlan, setSkip, enableShake, getSideOptions, getSwapOptions, regeneratePlan, setPortion, swapSlot, toggleLock } from "@/app/actions";
+import type { SideOption, SwapOption } from "@/app/actions";
+import { SideSwapSheet, type SideRef } from "@/components/plan/SideSwapSheet";
 import { RecipeThumb } from "@/components/RecipeThumb";
 import { announcePlanStep, NextSteps } from "@/components/plan/NextSteps";
 import { Plate } from "@/components/plan/Plate";
@@ -76,6 +77,9 @@ export interface DraftBindings {
   swap: (slot: PlanSlotView, recipeSlug: string) => EditResult;
   lock: (slot: PlanSlotView, locked: boolean) => EditResult;
   portion: (slot: PlanSlotView, personId: number, servings: number) => EditResult;
+  sideOptions: (slot: PlanSlotView, side: string) => SideOption[];
+  /** `next` null removes the side. */
+  side: (slot: PlanSlotView, side: string, next: string | null) => EditResult;
   addShake: () => EditResult;
   /** Shown above the day strip, for the "on this device only" notice. */
   banner: ReactNode;
@@ -122,6 +126,10 @@ export function PlanClient(p: PlanProps) {
   const [panel, setPanel] = useState<"share" | "rename" | "repeat" | null>(null);
   const [swapFor, setSwapFor] = useState<PlanSlotView | null>(null);
   const [portionFor, setPortionFor] = useState<PlanSlotView | null>(null);
+  const [sideFor, setSideFor] = useState<SideRef | null>(null);
+  /** The side waiting for a second tap before it is removed. */
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [swapFailed, setSwapFailed] = useState(false);
   const [options, setOptions] = useState<SwapOption[] | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [q, setQ] = useState("");
@@ -145,7 +153,7 @@ export function PlanClient(p: PlanProps) {
   const locked = p.slots.filter((s) => s.locked && !s.skip).length;
   const replaceable = p.slots.filter((s) => !s.locked && !s.skip).length;
   // A dialog covers the page, so an error raised from one is shown inside it.
-  const sheetOpen = mealId !== null || !!swapFor || !!portionFor;
+  const sheetOpen = mealId !== null || !!swapFor || !!portionFor || !!sideFor;
   const sheetError = message?.tone === "bad" ? <Banner tone="bad">{message.text}</Banner> : null;
 
   useEffect(() => {
@@ -155,7 +163,8 @@ export function PlanClient(p: PlanProps) {
   function run(fn: () => Promise<EditResult>, success?: string, reviewed = false) {
     setMessage(null);
     start(async () => {
-      const res = await fn();
+      // A server action that never gets through rejects; without this it would replace the page with the error screen.
+      const res = await fn().catch(() => ({ ok: false, error: "Could not reach the server. Check your connection and try again." }) as EditResult);
       if (!res.ok) setMessage({ tone: "bad", text: res.error ?? "Something went wrong" });
       else {
         if (success) setMessage({ tone: "ok", text: success });
@@ -175,9 +184,54 @@ export function PlanClient(p: PlanProps) {
     setQ("");
     setSwapTime("any");
     setSwapSort("protein");
-    if (p.draft) setOptions(p.draft.swapOptions(slot));
-    else getSwapOptions(p.planId, slot.id).then((r) => setOptions(r.ok ? r.options : []));
+    loadSwaps(slot);
   }
+
+  function loadSwaps(slot: PlanSlotView) {
+    setSwapFailed(false);
+    setOptions(null);
+    if (p.draft) setOptions(p.draft.swapOptions(slot));
+    else getSwapOptions(p.planId, slot.id).then((r) => (r.ok ? setOptions(r.options) : setSwapFailed(true)), () => setSwapFailed(true));
+  }
+
+  async function loadSides(side: SideRef): Promise<SideOption[] | null> {
+    const slot = p.slots.find((x) => x.id === side.slotId);
+    if (!slot) return null;
+    if (p.draft) return p.draft.sideOptions(slot, side.slug);
+    const r = await getSideOptions(p.planId, side.slotId, side.slug);
+    return r.ok ? r.options : null;
+  }
+
+  function editSide(side: SideRef, next: string | null, done: string, after: () => void) {
+    const slot = p.slots.find((x) => x.id === side.slotId);
+    if (!slot) return;
+    run(async () => {
+      const r = p.draft ? p.draft.side(slot, side.slug, next) : await changeSide(p.planId, side.slotId, side.slug, next);
+      if (r.ok) after();
+      return r;
+    }, done, true);
+  }
+
+  const openMeal = (id: number | null) => { setRemoving(null); setMealId(id); };
+
+  /** Swap and remove, under each side in the meal sheet. A locked meal keeps its sides. */
+  const sideControls = (slot: PlanSlotView) => slot.locked ? undefined : function controls(side: SideView) {
+    const ref = { slotId: slot.id, slug: side.slug, name: side.name };
+    return removing === side.slug ? (
+      <div role="alertdialog" aria-label={`Confirm removing ${side.name}`} className="mt-2 space-y-2">
+        <p className="font-semibold">Remove {side.name}? It cannot be added back to this meal.</p>
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="danger" loading={pending} onClick={() => editSide(ref, null, `${side.name} removed.`, () => setRemoving(null))}>Remove</Button>
+          <Button variant="secondary" disabled={pending} onClick={() => setRemoving(null)}>Keep it</Button>
+        </div>
+      </div>
+    ) : (
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <Button variant="secondary" size="sm" aria-label={`Swap side: ${side.name}`} disabled={pending} onClick={() => { openMeal(null); setSideFor(ref); }}>Swap side</Button>
+        <Button variant="ghost" size="sm" aria-label={`Remove side: ${side.name}`} disabled={pending} onClick={() => setRemoving(side.slug)}>Remove side</Button>
+      </div>
+    );
+  };
 
   const gaps = p.people
     .map((person) => {
@@ -301,7 +355,7 @@ export function PlanClient(p: PlanProps) {
           </div>
         ) : <p className="px-4 pt-4 text-sm text-muted">Loading the spreadsheet...</p>
       ) : view === "week" ? (
-        <WeekView dates={p.dates} slots={p.slots} days={p.days} people={p.people} columns={columns} onOpen={(slot) => setMealId(slot.id)} onDay={(i) => { setDay(i); setView("day"); window.scrollTo({ top: 0 }); }} />
+        <WeekView dates={p.dates} slots={p.slots} days={p.days} people={p.people} columns={columns} onOpen={(slot) => openMeal(slot.id)} onDay={(i) => { setDay(i); setView("day"); window.scrollTo({ top: 0 }); }} />
       ) : (
         <div className="space-y-4 px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_23rem]">
           <aside aria-label="Protein and energy today" className="space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
@@ -373,7 +427,7 @@ export function PlanClient(p: PlanProps) {
                       <Button variant="secondary" size="sm" className={`flex-1 ${s.locked ? "border-primary bg-primarysoft text-primary" : ""}`} aria-pressed={s.locked} disabled={pending} onClick={() => toggleLockOf(s)}>
                         {s.locked ? <CheckIcon className="size-4" /> : null}{s.locked ? "Locked" : "Lock"}
                       </Button>
-                      <Button variant="ghost" size="sm" aria-label={`More for ${s.recipeName}`} onClick={() => setMealId(s.id)}>More</Button>
+                      <Button variant="ghost" size="sm" aria-label={`More for ${s.recipeName}`} onClick={() => openMeal(s.id)}>More</Button>
                     </>
                   )}
                 </div>
@@ -390,7 +444,7 @@ export function PlanClient(p: PlanProps) {
       <div className={`mt-6 space-y-4 px-4 ${view === "day" ? "lg:hidden" : "lg:max-w-md"}`}><div data-print="hide">{actions}</div>{routinesCard}</div>
 
       {/* Everything that can be done to one meal */}
-      <Sheet open={!!meal} onClose={() => setMealId(null)} title="Meal">
+      <Sheet open={!!meal} onClose={() => openMeal(null)} title="Meal">
         {meal ? (
           <div className="space-y-3 p-4">
             {sheetError}
@@ -402,7 +456,8 @@ export function PlanClient(p: PlanProps) {
               {meal.skip ? <p className="mt-1 text-sm font-semibold">{SKIP_LABEL[meal.skip]}. It is not counted in protein or energy, and is not on the grocery list or in the prep guide.</p> : null}
               {meal.leftover ? <p className="mt-1 text-sm text-muted">Leftover, no cooking</p> : null}
               {!meal.skip && meal.reasons?.length ? <p className="mt-1 text-sm text-muted">Why it is here: {meal.reasons.join(", ")}.</p> : null}
-              {meal.skip ? null : <div className="mt-2"><Plate meal={meal} people={p.people} recipeHref={recipeHref} /></div>}
+              {meal.locked && !meal.skip && meal.sides?.length ? <p className="mt-1 text-sm text-muted">Unlock this meal to change its sides.</p> : null}
+              {meal.skip ? null : <div className="mt-2"><Plate meal={meal} people={p.people} recipeHref={recipeHref} sideActions={sideControls(meal)} /></div>}
             </div>
             {meal.skip ? (
               <Button className="w-full" disabled={pending} onClick={() => setSkipped(meal, null)}>Cook it after all</Button>
@@ -442,8 +497,14 @@ export function PlanClient(p: PlanProps) {
             {swapFor.reasons?.length ? <p className="text-sm text-muted">Why it is here: {swapFor.reasons.join(", ")}.</p> : null}
             {!showAll ? (
               <>
-                <ul className="mt-3 space-y-2" aria-busy={options === null}>
-                  {options === null ? <li className="p-4 text-center text-muted">Finding good swaps…</li> : null}
+                <ul className="mt-3 space-y-2" aria-busy={options === null && !swapFailed}>
+                  {options === null && !swapFailed ? <li className="p-4 text-center text-muted">Finding good swaps…</li> : null}
+                  {swapFailed ? (
+                    <li role="alert" className="space-y-2">
+                      <p className="text-sm text-bad">Suggestions could not be loaded. Check your connection and try again.</p>
+                      <Button variant="secondary" size="sm" onClick={() => loadSwaps(swapFor)}>Try again</Button>
+                    </li>
+                  ) : null}
                   {options?.length === 0 ? <li className="rounded-card border border-dashed border-line p-4 text-center text-muted">No close matches. Choose any recipe below.</li> : null}
                   {options?.map((o) => (
                     <li key={o.slug} className="rounded-card border border-strong p-3">
@@ -485,6 +546,9 @@ export function PlanClient(p: PlanProps) {
           </div>
         ) : null}
       </Sheet>
+
+      <SideSwapSheet side={sideFor} onClose={() => setSideFor(null)} load={loadSides} pending={pending} error={sheetError}
+        onPick={(side, o) => editSide(side, o.slug, `Swapped to ${o.name}.`, () => setSideFor(null))} />
 
       {/* Portions sheet */}
       <Sheet open={!!portionFor} onClose={() => setPortionFor(null)} title="Portions">

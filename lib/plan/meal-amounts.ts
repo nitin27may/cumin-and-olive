@@ -29,6 +29,22 @@ export function plateTotals(meal: DishAmounts & { sides?: readonly DishAmounts[]
   return { proteinG, kcal };
 }
 
+/**
+ * Protein on the plate and hands-on time, in one line for a week view cell. People who eat different amounts are shown
+ * as a range. A leftover is not cooked, so it has no time.
+ */
+export function cellNumbers(meal: DishAmounts & { sides?: readonly DishAmounts[]; activeMin: number; leftover: boolean }, people: readonly { id: number }[]): string {
+  const grams = people.filter((p) => (meal.servings[String(p.id)] ?? 0) > 0).map((p) => Math.round(plateTotals(meal, p.id).proteinG));
+  const parts: string[] = [];
+  if (grams.length) {
+    const low = Math.min(...grams);
+    const high = Math.max(...grams);
+    parts.push(`${low === high ? low : `${low} to ${high}`} g protein${grams.length > 1 ? " each" : ""}`);
+  }
+  if (!meal.leftover) parts.push(`${meal.activeMin} min hands-on`);
+  return parts.join(" · ");
+}
+
 /** How far a day is under its energy floor, or 0 when it is not meaningfully short or nothing is known. */
 export function energyShortKcal(day: { kcal: number; energyFloorKcal?: number } | undefined): number {
   const gap = day?.energyFloorKcal === undefined ? 0 : day.energyFloorKcal - day.kcal;

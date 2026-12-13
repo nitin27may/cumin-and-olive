@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/googl
 import { headers } from "next/headers";
 import Link from "next/link";
 import { BottomNav } from "@/components/BottomNav";
+import { OfflineNotice } from "@/components/OfflineNotice";
 import { HeaderSettingsLink, HeaderSignInLink, Sidebar } from "@/components/Sidebar";
 import { RegisterSW } from "@/components/RegisterSW";
 import { PrintPreparer } from "@/components/PrintPreparer";
@@ -93,6 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </header>
             <main id="main" className="mx-auto max-w-2xl lg:max-w-[88rem] lg:px-6">
+              <OfflineNotice />
               {children}
             </main>
           </div>

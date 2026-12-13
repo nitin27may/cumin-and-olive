@@ -14,7 +14,7 @@ import { aisleLabel, grams } from "@/lib/format";
 import {
   anonProteinTargetG, browserStores, clearAllAnonState, type AnonDraft, type AnonProfile,
 } from "@/lib/plan/anon-draft";
-import { draftDays, draftPlanInput, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
+import { draftDays, draftPlanInput, changeDraftSide, draftSideOptions, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
 import { deviceGroceryLines } from "@/lib/plan/anon-groceries";
 import { sideViews } from "@/lib/plan/meal-amounts";
 import { dietAllows } from "@/lib/planner/diet";
@@ -127,6 +127,8 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
     swap: (slot, recipe) => apply(swapDraftSlot(draft, profile, library, ref(slot), recipe)),
     lock: (slot, locked) => apply(toggleDraftLock(draft, ref(slot), locked)),
     portion: (slot, _person, servings) => apply(setDraftPortion(draft, ref(slot), servings)),
+    sideOptions: (slot, side) => draftSideOptions(draft, profile, library, ref(slot), side),
+    side: (slot, side, next) => apply(changeDraftSide(draft, profile, library, ref(slot), side, next)),
     addShake: () => apply(enableDraftShake(draft, profile, library, seed(), new Date())),
     banner: (
       <div className="space-y-3" data-testid="device-banner">

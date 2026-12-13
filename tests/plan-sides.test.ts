@@ -1,12 +1,12 @@
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createPlan, getSwapOptions, importAnonymousDraft, previewFeasibility, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock, getPlanSheet } from "../app/actions";
+import { changeSide, createPlan, getSideOptions, getSwapOptions, importAnonymousDraft, previewFeasibility, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock, getPlanSheet } from "../app/actions";
 import { requireMember, actionDenial } from "../lib/auth/access";
 import { loadData } from "../lib/data/load";
 import { seedDatabase } from "../lib/db/seed";
 import * as s from "../lib/db/schema";
 import { AnonProfileSchema } from "../lib/plan/anon-draft";
-import { swapDraftSlot } from "../lib/plan/anon-edit";
+import { changeDraftSide, draftSideOptions, swapDraftSlot, toggleDraftLock } from "../lib/plan/anon-edit";
 import { draftMeals, generateAnonPlan } from "../lib/plan/anon-generate";
 import { hydrateAnonLibrary } from "../lib/plan/anon-library";
 import { anonLibrary } from "../lib/server/anon-library";
@@ -14,7 +14,7 @@ import { dietProfile } from "../lib/nutrition/diet";
 import { getData, getDb } from "../lib/server/context";
 import { getPlanExport } from "../lib/server/export";
 import { loadNight, mealsOf } from "../lib/server/prep";
-import { getPlanView, groceryProgress } from "../lib/server/queries";
+import { getPlanView, groceryProgress, planAvailable } from "../lib/server/queries";
 import { openDb, type DbHandle } from "./helpers/db";
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
@@ -118,6 +118,57 @@ describe("stored sides", () => {
     const swapped = (await getPlanView(planId))!.slots.find((slot) => slot.id === dinner.id)!;
     expect(swapped.recipeSlug).toBe("dal-tadka");
     expect(swapped.sides?.length).toBeGreaterThan(0);
+  });
+});
+
+describe("changing a side by hand", () => {
+  /** A dinner with a side that has something to take its place. */
+  async function withAlternative(planId: number) {
+    for (const slot of (await getPlanView(planId))!.slots) {
+      for (const side of slot.sides ?? []) {
+        const found = await getSideOptions(planId, slot.id, side.recipeSlug);
+        if (found.ok && found.options[0]) return { slot, from: side.recipeSlug, to: found.options[0].slug };
+      }
+    }
+    throw new Error("No side has an alternative.");
+  }
+  const slugs = async (planId: number, slotId: number) => (await getPlanView(planId))!.slots.find((x) => x.id === slotId)!.sides!.map((side) => side.recipeSlug);
+
+  it("swaps one side, and only for one that was offered", async () => {
+    const planId = await makePlan();
+    const { slot, from, to } = await withAlternative(planId);
+    expect(await changeSide(planId, slot.id, from, "palak-paneer")).toEqual({ ok: false, error: "That side does not fit this meal's time limit or the plan's diet switches." });
+    expect(await changeSide(planId, slot.id, from, to)).toEqual({ ok: true });
+    const after = await slugs(planId, slot.id);
+    expect(after).toContain(to);
+    expect(after).not.toContain(from);
+    expect(await changeSide(planId, slot.id, from, null)).toEqual({ ok: false, error: "That side is not on this meal any more." });
+    expect(await getSideOptions(planId, slot.id, from)).toEqual({ ok: false, error: "That side is not on this meal any more." });
+  });
+
+  it("removes a side, which takes it off the grocery maths, and refuses a locked meal", async () => {
+    const planId = await makePlan();
+    const { slot, from } = await withAlternative(planId);
+    const before = mealsOf((await getPlanView(planId))!).length;
+    await toggleLock(planId, slot.id, true);
+    expect(await changeSide(planId, slot.id, from, null)).toEqual({ ok: false, error: "Unlock this meal to change its sides." });
+    await toggleLock(planId, slot.id, false);
+    expect(await changeSide(planId, slot.id, from, null)).toEqual({ ok: true });
+    expect(await slugs(planId, slot.id).catch(() => [])).not.toContain(from);
+    expect(mealsOf((await getPlanView(planId))!).length).toBeLessThan(before);
+  });
+
+  it("is only for a signed-in member, and only on their own plan", async () => {
+    const planId = await makePlan();
+    const { slot, from } = await withAlternative(planId);
+    expect(await planAvailable(planId)).toBe(true);
+    expect(await planAvailable(planId + 100)).toBe(false);
+    expect(await planAvailable(Number.NaN)).toBe(false);
+    expect(await planAvailable(-1)).toBe(false);
+    expect((await changeSide(planId + 100, slot.id, from, null)).ok).toBe(false);
+    vi.mocked(actionDenial).mockResolvedValue({ ok: false, error: "Sign in before continuing." });
+    expect(await getSideOptions(planId, slot.id, from)).toEqual({ ok: false, error: "Sign in before continuing." });
+    expect(await changeSide(planId, slot.id, from, null)).toEqual({ ok: false, error: "Sign in before continuing." });
   });
 });
 
@@ -249,6 +300,25 @@ describe("a plan drafted on the device", () => {
     expect(swapDraftSlot(made, anon, lib, dinner, "palak-paneer")).toEqual({ ok: false, error: "That recipe does not fit your diet switches." });
     const swapped = swapDraftSlot(made, anon, lib, dinner, "rajma-masala");
     expect(swapped.ok && swapped.draft.slots.find((slot) => slot.date === dinner.date && slot.slot === "dinner")!.sides?.length).toBeGreaterThan(0);
+  });
+
+  it("swaps and removes a side on the device within the diet, and not on a locked meal", () => {
+    const made = draft();
+    const lib = library();
+    const found = made.slots.flatMap((slot) => (slot.sides ?? []).map((side) => ({ slot, from: side.recipeSlug })))
+      .find(({ slot, from }) => draftSideOptions(made, anon, lib, slot, from).length > 0)!;
+    const [option] = draftSideOptions(made, anon, lib, found.slot, found.from);
+    expect(dietProfile(option!.slug, data.recipes, data.ingredients).vegan).toBe(true);
+    const at = (d: typeof made) => d.slots.find((slot) => slot.date === found.slot.date && slot.slot === found.slot.slot)!.sides?.map((side) => side.recipeSlug) ?? [];
+    const swapped = changeDraftSide(made, anon, lib, found.slot, found.from, option!.slug);
+    expect(swapped.ok && at(swapped.draft)).toContain(option!.slug);
+    const removed = changeDraftSide(made, anon, lib, found.slot, found.from, null);
+    expect(removed.ok && at(removed.draft)).not.toContain(found.from);
+    expect(changeDraftSide(made, anon, lib, found.slot, found.from, "palak-paneer")).toEqual({ ok: false, error: "That side does not fit this meal's time limit or your diet switches." });
+    expect(changeDraftSide(made, anon, lib, found.slot, "gone", null)).toEqual({ ok: false, error: "That side is not on this meal any more." });
+    expect(draftSideOptions(made, anon, lib, { date: "2000-01-01", slot: "dinner" }, found.from)).toEqual([]);
+    const locked = toggleDraftLock(made, found.slot, true);
+    expect(locked.ok && changeDraftSide(locked.draft, anon, lib, found.slot, found.from, null)).toEqual({ ok: false, error: "Unlock this meal to change its sides." });
   });
 
   it("is saved with the server's own sides", async () => {
