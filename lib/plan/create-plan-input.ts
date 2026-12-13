@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CUISINE_CHOICES } from "../planner/cuisine";
 import { DIET_FLAGS } from "../planner/diet";
 import { MEAL_SLOTS } from "../schemas";
 
@@ -8,7 +9,10 @@ export const CreatePlanInput = z.object({
   startDate: z.string(),
   endDate: z.string(),
   mealTypes: z.array(z.enum(MEAL_SLOTS)).min(1, "Choose at least one meal type"),
-  cuisineBalance: z.number().min(0).max(1),
+  /** The cuisines asked for; empty means all. */
+  cuisines: z.array(z.enum(CUISINE_CHOICES)).max(CUISINE_CHOICES.length).optional(),
+  /** The old Indian/global slider. Read only when `cuisines` is absent: drafts and pages from before the choices. */
+  cuisineBalance: z.number().min(0).max(1).optional(),
   maxActiveMin: z.number().int().positive().nullable(),
   /** Separate hands-on limits for Monday to Friday and the weekend. Omitted or null uses `maxActiveMin`. */
   weekdayMaxActiveMin: z.number().int().positive().nullable().optional(),

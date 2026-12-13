@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { loadData } from "../lib/data/load";
 import { buildCandidates } from "../lib/planner/candidates";
 import { datesBetween } from "../lib/planner/dates";
+import type { CuisineChoice } from "../lib/planner/cuisine";
 import { computeFeasibility } from "../lib/planner/feasibility";
 import { dietAllows, dietFlagsOf, DIET_FLAGS, planDiet, type DietFlag } from "../lib/planner/diet";
 import { dayCoverage, estimateKcal, ENERGY_FLOOR_SHARE } from "../lib/planner/energy";
@@ -29,7 +30,7 @@ const days = (n: number) => datesBetween("2026-12-14", new Date(Date.UTC(2026, 1
 const FULL: Slot[] = ["breakfast", "lunch", "dinner", "snack"];
 
 const input = (over: Partial<PlanInput> = {}): PlanInput => ({
-  dates: days(7), mealTypes: FULL, people: [person()], cuisineBalance: 0.6, maxActiveMin: null, pinnedRecipes: [], locked: [], seed: 1, ...over,
+  dates: days(7), mealTypes: FULL, people: [person()], maxActiveMin: null, pinnedRecipes: [], locked: [], seed: 1, ...over,
 });
 
 const dishes = (plan: GeneratedPlan) => dishesOf(plan.slots).map((d) => ({ ...d, c: bySlug.get(d.recipeSlug)! }));
@@ -51,7 +52,7 @@ function randomInput(seed: number): PlanInput {
   return input({
     dates: days(pick([1, 7, 14])), mealTypes, people, seed,
     prepStyle: pick(["variety", "leftovers", "batch"] as const),
-    cuisineBalance: rng(),
+    cuisines: pick<CuisineChoice[]>([[], [], ["indian"], ["mexican"], ["global"], ["asian"], ["indian", "mediterranean"]]),
     maxActiveMin: pick([null, null, 10]),
     weekdayMaxActiveMin: pick([null, null, 15]),
     weekendMaxActiveMin: pick([null, null, 8]),

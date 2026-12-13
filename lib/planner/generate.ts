@@ -1,4 +1,5 @@
 import { companionMinutes, composeMeals, mealKey } from "./compose";
+import { choiceOf, cuisineApplies, fitsCuisines, type CuisineChoice } from "./cuisine";
 import { cookedMealTypes, dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE } from "./energy";
 import { dietAllows } from "./diet";
 import { eligibleForLeftover } from "./leftovers";
@@ -24,8 +25,8 @@ interface Ctx {
   rng: () => number;
   used: Map<string, number>;
   lastUsedDay: Map<string, number>;
-  indianPlanned: number;
-  totalPlanned: number;
+  /** Meals planned so far from each chosen cuisine. */
+  byCuisine: Map<CuisineChoice, number>;
   served: Served[];
 }
 
@@ -75,9 +76,13 @@ function score(c: Candidate, slot: Slot, dayIdx: number, sameDayAnchors: Set<str
   const uses = ctx.used.get(c.slug) ?? 0;
   v -= uses * 3;
 
-  // Cuisine balance: nudge toward the requested Indian share.
-  const projected = (ctx.indianPlanned + (c.isIndian ? 1 : 0)) / (ctx.totalPlanned + 1);
-  v -= Math.abs(projected - ctx.input.cuisineBalance) * 2;
+  // With several cuisines chosen, nudge toward an even share so the largest library does not take every meal.
+  const chosen = ctx.input.cuisines ?? [];
+  if (chosen.length > 1 && cuisineApplies(slot) && fitsCuisines(c, chosen)) {
+    const planned = chosen.reduce((sum, choice) => sum + (ctx.byCuisine.get(choice) ?? 0), 0);
+    const share = ((ctx.byCuisine.get(choiceOf(c.cuisine)) ?? 0) + 1) / (planned + 1);
+    v -= Math.max(0, share - 1 / chosen.length) * 3;
+  }
 
   // Prefer a dish that leaves time for the rice or chutney it is eaten with.
   const limit = activeLimit(ctx.input.dates[dayIdx]!, ctx.input);
@@ -154,6 +159,13 @@ export function outcomeWarnings(slots: readonly PlannedSlot[], days: readonly Da
   for (const s of slots) {
     if ([s, ...(s.sides ?? [])].some((dish) => offDiet(dish.recipeSlug))) warnings.push({ type: "off_diet", date: s.date, slot: s.slot, recipeSlug: s.recipeSlug });
   }
+  const cuisines = input.cuisines ?? [];
+  const cooked = slots.filter((s) => cuisineApplies(s.slot));
+  const other = cooked.filter((s) => {
+    const c = byslug.get(s.recipeSlug);
+    return !!c && !fitsCuisines(c, cuisines);
+  });
+  if (other.length) warnings.push({ type: "other_cuisine", cuisines, meals: other.length, of: cooked.length });
   for (const p of input.people) {
     for (const liked of p.liked) {
       if (!slots.some((s) => [s, ...(s.sides ?? [])].some((dish) => byslug.get(dish.recipeSlug)?.ingredients.has(liked)))) warnings.push({ type: "liked_unused", personId: p.id, ingredient: liked });
@@ -167,7 +179,8 @@ export function outcomeWarnings(slots: readonly PlannedSlot[], days: readonly Da
 
 export function generatePlan(input: PlanInput, candidates: readonly Candidate[]): GeneratedPlan {
   const byslug = new Map(candidates.map((c) => [c.slug, c]));
-  const ctx: Ctx = { input, byslug, rng: mulberry32(input.seed), used: new Map(), lastUsedDay: new Map(), indianPlanned: 0, totalPlanned: 0, served: [] };
+  const ctx: Ctx = { input, byslug, rng: mulberry32(input.seed), used: new Map(), lastUsedDay: new Map(), byCuisine: new Map(), served: [] };
+  const cuisines = input.cuisines ?? [];
   const shares = slotShares(input.mealTypes);
   const slots: PlannedSlot[] = [];
   const warnings: PlanWarning[] = [];
@@ -187,8 +200,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
     slots.push({ date, slot, recipeSlug: c.slug, servings: portionsFor(c, input.people, shares[slot] ?? 0.25), locked, reasons, isLeftover });
     ctx.used.set(c.slug, (ctx.used.get(c.slug) ?? 0) + 1);
     ctx.lastUsedDay.set(c.slug, dayIdx);
-    ctx.totalPlanned++;
-    if (c.isIndian) ctx.indianPlanned++;
+    if (cuisineApplies(slot)) ctx.byCuisine.set(choiceOf(c.cuisine), (ctx.byCuisine.get(choiceOf(c.cuisine)) ?? 0) + 1);
     ctx.served.push({ dayIdx, slot, candidate: c });
   };
 
@@ -247,6 +259,11 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
         if (open.length < 3) warnings.push({ type: "few_options", date, slot, options: open.length });
         if (open.length === 0) continue;
 
+        // The chosen cuisines, for as long as one of them still passes the rules above; otherwise any cuisine, so no meal
+        // is left empty or repeated sooner than it would be. A batch already being eaten carries on.
+        const mine = cuisineApplies(slot) ? open.filter((c) => c === continuing || fitsCuisines(c, cuisines)) : open;
+        const usable = mine.length ? mine : open;
+
         // One pinned recipe per day at most, in the first slot it fits, so pins spread across the plan.
         const pinIdx = pinnedToday ? -1 : pins.findIndex((p) => open.some((c) => c.slug === p));
         if (pinIdx >= 0) {
@@ -257,7 +274,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
         }
         if (!chosen) {
           let best = -Infinity;
-          for (const c of open) {
+          for (const c of usable) {
             const sc = score(c, slot, dayIdx, sameDayAnchors, lunchAnchors, shares[slot] ?? 0.25, ctx);
             if (continuing && c === continuing) {
               sc.value += 12;
@@ -270,6 +287,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
           }
         }
         if (!chosen) continue;
+        if (cuisineApplies(slot) && !fitsCuisines(chosen, cuisines) && !reasons.includes("pinned by you")) reasons = [...reasons, "another cuisine, as too few of yours fit"];
         const reheat = chosen === continuing;
         if (reheat) reasons = [...reasons.filter((r) => r === "pinned by you"), "reheated from the last cook, no cooking"];
         place(date, slot, dayIdx, chosen, false, reasons, reheat);
@@ -305,7 +323,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
     const better = candidates
       .filter((c) => eligible(c, "snack", day.date, input) && c.slug !== snack.recipeSlug && fitsVariety(c.slug))
       .filter((c) => !current || c.perServing.protein_g > current.perServing.protein_g)
-      .sort((a, b) => b.perServing.protein_g - a.perServing.protein_g)[0];
+      .sort((a, b) => Number(fitsCuisines(b, cuisines)) - Number(fitsCuisines(a, cuisines)) || b.perServing.protein_g - a.perServing.protein_g)[0];
     if (better) {
       snack.recipeSlug = better.slug;
       snack.servings = portionsFor(better, input.people, shares.snack ?? 0.15);
@@ -343,6 +361,6 @@ export function suggestSwaps(
   return candidates
     .filter((c) => eligible(c, slotRef.slot, slotRef.date, input) && !recent.has(c.slug))
     .filter((c) => c.perServing.protein_g >= target * 0.85)
-    .sort((a, b) => likedOf(b) - likedOf(a) || Math.abs(a.perServing.protein_g - target) - Math.abs(b.perServing.protein_g - target))
+    .sort((a, b) => Number(fitsCuisines(b, input.cuisines ?? [])) - Number(fitsCuisines(a, input.cuisines ?? [])) || likedOf(b) - likedOf(a) || Math.abs(a.perServing.protein_g - target) - Math.abs(b.perServing.protein_g - target))
     .slice(0, count);
 }

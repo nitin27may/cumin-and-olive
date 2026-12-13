@@ -36,7 +36,7 @@ const draft = (patch: Partial<WizardDraft> = {}): WizardDraft => ({
   weekdayLimit: 20,
   weekendLimit: 999,
   diet: null,
-  cuisine: 0.6,
+  cuisines: [],
   health: { nutrientDense: true, lowSugar: true, light: true },
   pinned: [],
   prefs: { 1: { liked: ["paneer"], avoided: [] } },
@@ -208,7 +208,7 @@ describe("mapping to the actions", () => {
 
   it("changes the feasibility key when a choice that matters changes, and not when one that does not changes", () => {
     const base = feasibilityKey(draft());
-    expect(feasibilityKey(draft({ cuisine: 0.2 }))).not.toBe(base);
+    expect(feasibilityKey(draft({ cuisines: ["mexican"] }))).not.toBe(base);
     expect(feasibilityKey(draft({ meals: ["lunch"] }))).not.toBe(base);
     expect(feasibilityKey(draft({ shoppingDay: 6 }))).toBe(base);
   });
@@ -232,9 +232,9 @@ describe("draft storage", () => {
   });
 
   it("keeps good fields and replaces only the bad ones", () => {
-    const stored = JSON.stringify({ v: 1, draft: { ...draft({ cuisine: 0.3 }), meals: "oops", length: "30" } });
+    const stored = JSON.stringify({ v: 1, draft: { ...draft({ cuisines: ["mexican"] }), meals: "oops", length: "30" } });
     const out = parseDraft(stored, fallback);
-    expect(out.cuisine).toBe(0.3);
+    expect(out.cuisines).toEqual(["mexican"]);
     expect(out.meals).toEqual(fallback.meals);
     expect(out.length).toBe(fallback.length);
   });

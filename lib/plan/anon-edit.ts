@@ -2,7 +2,7 @@ import { datesBetween } from "../planner/dates";
 import { dietAllows } from "../planner/diet";
 import { leftoverChanges } from "../planner/leftovers";
 import { swapReason } from "../planner/swap-reason";
-import { generatePlan, summariseDays, suggestSwaps } from "../planner/generate";
+import { generatePlan, outcomeWarnings, summariseDays, suggestSwaps } from "../planner/generate";
 import { composeChanged } from "../planner/compose";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PlanInput, PlannedSlot, Slot } from "../planner/types";
 import {
@@ -11,6 +11,7 @@ import {
 } from "./anon-draft";
 import { planInputFor } from "./anon-generate";
 import type { AnonLibrary } from "./anon-library";
+import { warningSentences, type PlanNote } from "./warnings";
 
 /**
  * Edits to a draft that stay on the device: swap, lock, portions, regenerate, add a shake. Pure functions from a draft to
@@ -45,6 +46,13 @@ export function draftDays(draft: AnonDraft, profile: AnonProfile, library: AnonL
   const slots = draftToPlannedSlots(draft);
   const input = draftPlanInput(draft, profile);
   return { slots, days: summariseDays(slots, input.people, bySlug(library), input.dates, input.mealTypes) };
+}
+
+/** Says on the plan how much of it could not come from the chosen cuisines, as a saved plan does. */
+export function draftCuisineNotes(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary): PlanNote[] {
+  const { slots, days } = draftDays(draft, profile, library);
+  const found = outcomeWarnings(slots, days, draftPlanInput(draft, profile), bySlug(library)).filter((w) => w.type === "other_cuisine");
+  return warningSentences(found, [], String, String);
 }
 
 export function draftSwapOptions(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }): DraftSwapOption[] {

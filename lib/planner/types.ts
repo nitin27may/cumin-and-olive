@@ -1,5 +1,6 @@
 import type { DietProfile } from "../nutrition/diet";
 import type { Course, Cuisine, Macros } from "../schemas";
+import type { CuisineChoice } from "./cuisine";
 import type { DietFlag } from "./diet";
 
 export type Slot = "breakfast" | "lunch" | "dinner" | "snack" | "shake";
@@ -91,8 +92,8 @@ export interface PlanInput {
   prepStyle?: PrepStyle;
   /** Gentle nudges toward nutrient-dense, low-sugar and lighter meals. Omitted means no nudge. */
   healthFocus?: HealthFocus;
-  /** 0 = all global, 1 = all Indian. */
-  cuisineBalance: number;
+  /** The cuisines asked for. Empty or omitted means all. */
+  cuisines?: readonly CuisineChoice[];
   /** Applies to every day when set. Otherwise weekdays use 20. */
   maxActiveMin: number | null;
   /** Hands-on minutes on Monday to Friday. Wins over `maxActiveMin`. */
@@ -143,7 +144,9 @@ export type PlanWarning =
   | { type: "off_diet"; date: string; slot: Slot; recipeSlug: string }
   | { type: "few_options"; date: string; slot: Slot; options: number }
   | { type: "liked_unused"; personId: string; ingredient: string }
-  | { type: "pinned_unplaced"; recipeSlug: string };
+  | { type: "pinned_unplaced"; recipeSlug: string }
+  /** Meals, shakes aside, from outside the chosen cuisines, out of `of`. */
+  | { type: "other_cuisine"; cuisines: readonly CuisineChoice[]; meals: number; of: number };
 
 export interface GeneratedPlan {
   slots: PlannedSlot[];

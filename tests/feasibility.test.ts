@@ -16,7 +16,6 @@ const input = (over: Partial<FeasibilityInput> = {}): FeasibilityInput => ({
   startDate: "2026-11-02", // a Monday
   endDate: "2026-11-08",
   mealTypes: ["breakfast", "lunch", "dinner", "snack"],
-  cuisineBalance: 0.6,
   maxActiveMin: null,
   pinned: [],
   healthFocus: { nutrientDense: true, lowSugar: true, light: true },

@@ -14,7 +14,7 @@ import { aisleLabel, grams } from "@/lib/format";
 import {
   anonProteinTargetG, browserStores, clearAllAnonState, type AnonDraft, type AnonProfile,
 } from "@/lib/plan/anon-draft";
-import { draftDays, draftPlanInput, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
+import { draftCuisineNotes, draftDays, draftPlanInput, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
 import { deviceGroceryLines } from "@/lib/plan/anon-groceries";
 import { sideViews } from "@/lib/plan/meal-amounts";
 import { dietAllows } from "@/lib/planner/diet";
@@ -173,6 +173,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
         days={days.map((d) => ({ date: d.date, personId: 1, proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}
         slots={slots}
         makeAheadWeekMin={0}
+        notes={draftCuisineNotes(draft, profile, library)}
         allRecipes={library.candidates.filter((c) => dietAllows(c, eating)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
       />
       <BuyList draft={draft} library={library} />

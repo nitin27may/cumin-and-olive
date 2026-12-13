@@ -26,7 +26,6 @@ const input = (over: Partial<PlanInput> = {}): PlanInput => ({
   dates: week,
   mealTypes: ["breakfast", "lunch", "dinner", "snack"],
   people: [person()],
-  cuisineBalance: 0.6,
   maxActiveMin: null,
   pinnedRecipes: [],
   locked: [],
