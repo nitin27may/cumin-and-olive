@@ -1,0 +1,89 @@
+{
+  "slug": "gobi-paratha",
+  "name": "Gobi paratha (cauliflower flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 220
+    },
+    {
+      "ingredient": "cauliflower",
+      "grams": 300
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grate the cauliflower fine, salt it, wait and squeeze out the water.",
+      "timer_sec": 600,
+      "cue": "The shreds feel dry in your fist."
+    },
+    {
+      "text": "Mix with chilli, ginger, coriander and spices.",
+      "cue": "A loose, dry filling."
+    },
+    {
+      "text": "Knead the dough, stuff each round and roll with light pressure.",
+      "cue": "No wet patches showing through."
+    },
+    {
+      "text": "Cook on a hot tawa, turning two or three times and pressing with a cloth. Brush with ghee.",
+      "cue": "Both sides have brown spots and no raw, pale patches.",
+      "tip": "A medium-high flame cooks it through without drying it out."
+    }
+  ],
+  "serving_unit": {
+    "singular": "paratha",
+    "plural": "parathas",
+    "per_serving": 2
+  }
+}

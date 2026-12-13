@@ -1,0 +1,84 @@
+{
+  "slug": "missi-roti",
+  "name": "Missi roti (gram flour flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 120
+    },
+    {
+      "ingredient": "besan",
+      "grams": 100
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Mix the flours, spices, coriander and chilli and knead with water into a firm, smooth dough; rest 15 minutes.",
+      "timer_sec": 900,
+      "cue": "The dough holds together and does not stick to your hands."
+    },
+    {
+      "text": "Divide into 8 and roll each about 15 cm across with a dusting of flour.",
+      "cue": "An even round without cracks at the edge."
+    },
+    {
+      "text": "Cook on a hot tawa, turning two or three times and pressing with a cloth. Brush with ghee.",
+      "cue": "Both sides have brown spots and no raw, pale patches.",
+      "tip": "A medium-high flame cooks it through without drying it out."
+    }
+  ],
+  "serving_unit": {
+    "singular": "roti",
+    "plural": "rotis",
+    "per_serving": 2
+  }
+}
