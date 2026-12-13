@@ -1,0 +1,116 @@
+{
+  "slug": "tomato-rasam",
+  "name": "Tomato rasam with lentils",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 100
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 400
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 4
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 12
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 900
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the dal with turmeric and whisk into water.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1080,
+      "cue": "A thin, yellow lentil stock."
+    },
+    {
+      "text": "Crush pepper, cumin, coriander seed and garlic coarsely.",
+      "cue": "Broken, not powdered."
+    },
+    {
+      "text": "Simmer crushed tomato and tamarind with the spices and salt.",
+      "timer_sec": 600,
+      "cue": "The tomato has softened and the sharp raw smell is gone."
+    },
+    {
+      "text": "Add the lentil water and heat until it froths, without a hard boil.",
+      "timer_sec": 300,
+      "cue": "A ring of foam rises round the edge.",
+      "tip": "Boiling hard after this dulls the aroma."
+    },
+    {
+      "text": "Temper mustard, asafoetida and curry leaves in ghee; pour over with coriander.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "Fragrant the moment it hits."
+    }
+  ]
+}

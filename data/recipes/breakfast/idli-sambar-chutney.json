@@ -1,0 +1,65 @@
+{
+  "slug": "idli-sambar-chutney",
+  "name": "Idli with sambar and coconut chutney",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [
+    "steamer"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "component": "idli-dosa-batter",
+      "grams": 700
+    },
+    {
+      "component": "tiffin-sambar",
+      "grams": 900
+    },
+    {
+      "component": "coconut-chutney",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Stir the fermented batter gently and fill greased idli moulds.",
+      "cue": "Each cup is about three quarters full.",
+      "tip": "Do not beat out the bubbles."
+    },
+    {
+      "text": "Steam over boiling water with the lid on.",
+      "technique": "steaming-basics",
+      "timer_sec": 720,
+      "cue": "A clean spoon handle comes out without wet batter."
+    },
+    {
+      "text": "Rest briefly, scoop out and serve with hot sambar and the chutney.",
+      "timer_sec": 180,
+      "cue": "The idlis lift away whole and feel springy."
+    }
+  ],
+  "serving_unit": {
+    "singular": "idli",
+    "plural": "idlis",
+    "per_serving": 3
+  }
+}

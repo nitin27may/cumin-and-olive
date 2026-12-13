@@ -1,0 +1,97 @@
+{
+  "slug": "ven-pongal",
+  "name": "Ven pongal (rice and moong porridge)",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "lunch"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 150
+    },
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 100
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 25
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 4
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "cashews",
+      "grams": 25
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 900
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 100,
+      "lead_hours": 4,
+      "instruction": "Soak the whole moong for 4 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Toast the soaked moong lightly, then pressure cook with rice, salt and water.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1320,
+      "cue": "The mixture is soft and porridge-like."
+    },
+    {
+      "text": "Fry cashews in ghee until golden, then add pepper, cumin, ginger, curry leaves and asafoetida.",
+      "technique": "tadka-tempering",
+      "timer_sec": 180,
+      "cue": "The cashews are gold and the pepper smells sharp."
+    },
+    {
+      "text": "Stir the tempering into the hot pongal and loosen with water if needed.",
+      "cue": "It drops softly from a spoon."
+    }
+  ]
+}
