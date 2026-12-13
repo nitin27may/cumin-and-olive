@@ -2,13 +2,14 @@ import { aisleLabel, SLOT_LABEL } from "../format";
 import type { PartModes } from "../parts/mode";
 import { resolverFor } from "../parts/resolve";
 import { datesBetween } from "../planner/dates";
+import { SLOT_ORDER } from "../planner/slot-order";
 import { quarterLabel } from "../nutrition/portion";
 import { buildNight, type RoutineInput } from "../prep/night";
 import type { CookEvent, MealRef } from "../prep/session";
 import { storageAdvice } from "../recipes/storage";
 import type { IsoWeekday } from "../routines/types";
 import { displayName, type Ingredient, type Recipe } from "../schemas";
-import { measure, purchase, weightText } from "./kitchen-units";
+import { besideAmount, measure, purchase, weightText } from "./kitchen-units";
 import { neededWeights, soakGrams } from "./prep-weights";
 import { NUTRIENT_KEYS, type DayRow, type ExportWeek, type MealRow, type Nutrients, type PlanExport } from "./model";
 import { buildScheduleModel, cellNames, shortDate, type ScheduleModel } from "./schedule-model";
@@ -57,10 +58,13 @@ export interface PackOptions {
 }
 
 export interface ShoppingItem {
+  /** Empty when the amount already names it: "7 onions". */
   name: string;
   amount: string;
   detail: string;
   done: boolean;
+  /** A cupboard staple that still has to be bought. The app lists it under "Check pantry" and does not count it. */
+  staple: boolean;
 }
 
 export interface ShoppingWeek {
@@ -142,8 +146,8 @@ const LONG_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "
 const dow = (iso: string) => new Date(`${iso}T00:00:00Z`).getUTCDay();
 const day = (iso: string) => `${WEEKDAYS[dow(iso)]} ${shortDate(iso)}`;
 const longDay = (iso: string) => `${LONG_WEEKDAYS[dow(iso)]} ${shortDate(iso)}`;
-const SLOT_ORDER = ["breakfast", "lunch", "dinner", "snack", "shake"];
-const bySlot = (a: { date: string; slot: string }, b: { date: string; slot: string }) => a.date.localeCompare(b.date) || SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot);
+const SLOTS: readonly string[] = SLOT_ORDER;
+const bySlot = (a: { date: string; slot: string }, b: { date: string; slot: string }) => a.date.localeCompare(b.date) || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot);
 const unique = <T>(list: T[]) => [...new Set(list)];
 const slotLabel = (slot: string) => SLOT_LABEL[slot] ?? slot;
 const mealName = (m: { date: string; slot: string }) => `${WEEKDAYS[dow(m.date)]} ${slotLabel(m.slot).toLowerCase()}`;
@@ -164,7 +168,7 @@ function shoppingWeeks(data: WeekPackData, weeks: readonly ExportWeek[], options
       title: weekTitle(w),
       aisles: unique(buy.map((r) => r.g.aisle)).map((aisle) => ({
         aisle,
-        items: buy.filter((r) => r.g.aisle === aisle).map((r) => ({ name: r.g.item, done: r.done, ...purchase(r.g.slug, r.need, r.g.packSizeG) })),
+        items: buy.filter((r) => r.g.aisle === aisle).map((r) => ({ done: r.done, staple: r.g.pantry, ...besideAmount(r.g.item, purchase(r.g.slug, r.need, r.g.packSizeG)) })),
       })),
       pantry: rows.filter((r) => r.check).map((r) => ({ name: r.g.item, need: r.need >= 100 ? weightText(Math.ceil(r.need / 10) * 10) : "", done: r.done })),
       extra: i === 0 ? data.manual.filter((m) => !(options.toBuyOnly && m.checked)).map((m) => ({ text: m.text, done: m.checked })) : [],

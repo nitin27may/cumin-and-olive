@@ -6,6 +6,7 @@ import { microsPerServing } from "../nutrition/micros";
 import { portionText, servingWeightG } from "../nutrition/portion";
 import { qualityPerServing } from "../nutrition/quality";
 import { datesBetween, formatDay } from "../planner/dates";
+import { SLOT_ORDER } from "../planner/slot-order";
 import { buildPrepGuide } from "../prep/session";
 import { routineMealRefs } from "../routines/schedule";
 import type { IsoWeekday, PlanRoutineView, RoutineOption } from "../routines/types";
@@ -143,7 +144,7 @@ export interface ExportInput {
 }
 
 const SLOT_LABEL: Record<string, string> = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack", shake: "Shake" };
-const SLOT_ORDER = ["breakfast", "lunch", "dinner", "snack", "shake"];
+const SLOTS: readonly string[] = SLOT_ORDER;
 const r1 = (n: number, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
 
 export function dayLabel(iso: string): string {
@@ -211,7 +212,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
   const weekOf = (date: string) => Math.min(weeks.length, Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${i.startDate}T00:00:00Z`)) / 86_400_000 / 7) + 1);
   const cache = new Map<string, PerServingNutrients>();
 
-  const ordered = [...i.slots].sort((a, b) => a.date.localeCompare(b.date) || SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+  const ordered = [...i.slots].sort((a, b) => a.date.localeCompare(b.date) || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot));
   const meals: MealRow[] = [];
   for (const s of ordered) {
     const recipe = i.recipes.get(s.recipeSlug);
