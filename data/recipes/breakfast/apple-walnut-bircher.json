@@ -1,0 +1,76 @@
+{
+  "slug": "apple-walnut-bircher",
+  "name": "Apple and walnut bircher muesli",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rolled-oats",
+      "grams": 90
+    },
+    {
+      "ingredient": "milk-2pct",
+      "grams": 200
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 250
+    },
+    {
+      "ingredient": "apple",
+      "grams": 200
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 30
+    },
+    {
+      "ingredient": "raisins",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "overnight",
+      "lead_hours": 6,
+      "instruction": "Soak the muesli in the fridge overnight"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Grate the apple and toss with lemon juice.",
+      "technique": "high-protein-snacks",
+      "cue": "It stays pale."
+    },
+    {
+      "text": "Mix with oats, milk, yogurt, raisins and cinnamon and chill.",
+      "cue": "The oats have softened and thickened."
+    },
+    {
+      "text": "Top with walnuts.",
+      "cue": "Creamy with some crunch."
+    }
+  ]
+}

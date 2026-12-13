@@ -1,0 +1,132 @@
+{
+  "slug": "vegetable-sambar",
+  "name": "Drumstick and vegetable sambar",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 45,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 200
+    },
+    {
+      "ingredient": "drumstick",
+      "grams": 150
+    },
+    {
+      "ingredient": "eggplant",
+      "grams": 150
+    },
+    {
+      "ingredient": "pumpkin",
+      "grams": 150
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 18
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 15
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 10
+    },
+    {
+      "ingredient": "fenugreek-seed",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 5
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 8
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the toor dal with turmeric and mash.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1080,
+      "cue": "Creamy and smooth."
+    },
+    {
+      "text": "Roast coriander, chana dal, fenugreek and cumin and grind with chilli powder.",
+      "timer_sec": 240,
+      "cue": "The dal in the mix is golden and it smells rich."
+    },
+    {
+      "text": "Simmer the vegetables in tamarind water with the powder and salt.",
+      "timer_sec": 1080,
+      "cue": "The drumstick pulp is soft when a piece is scraped."
+    },
+    {
+      "text": "Add the dal and simmer.",
+      "timer_sec": 480,
+      "cue": "The sambar thickens slightly and froths."
+    },
+    {
+      "text": "Temper mustard, asafoetida and curry leaves in oil, pour over and add coriander.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "It sizzles as it goes in."
+    }
+  ]
+}

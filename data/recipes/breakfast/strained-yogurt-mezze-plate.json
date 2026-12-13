@@ -1,0 +1,82 @@
+{
+  "slug": "strained-yogurt-mezze-plate",
+  "name": "Breakfast mezze plate with herbed yogurt and chickpeas",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 12,
+  "active_min": 12,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 200
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "olives-black",
+      "grams": 40
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 15
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 8
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 120
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Stir chopped mint, salt and half the lemon into the yogurt.",
+      "technique": "salad-formula",
+      "cue": "Thick and flecked with green."
+    },
+    {
+      "text": "Dress the chickpeas with oil, oregano and the rest of the lemon.",
+      "cue": "Glossy and seasoned."
+    },
+    {
+      "text": "Arrange yogurt, chickpeas, vegetables, olives and warm pita.",
+      "cue": "Separate little piles, easy to scoop."
+    }
+  ]
+}

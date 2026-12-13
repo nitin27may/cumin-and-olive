@@ -1,0 +1,62 @@
+{
+  "slug": "lemon-herb-marinated-beans",
+  "name": "Lemon and herb marinated white beans",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 300
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 25
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk oil, lemon, thyme, pepper and salt.",
+      "technique": "vinaigrette-ratio",
+      "cue": "Cloudy and well mixed."
+    },
+    {
+      "text": "Fold in the beans and parsley and leave to soak up the dressing.",
+      "cue": "The beans taste seasoned to the middle."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "misal-usal",
+  "name": "Misal (spicy sprouted bean curry)",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moth-bean",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 12
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "coconut-desiccated",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 25
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 8
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "cloves-ground",
+      "grams": 0.5
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moth-bean",
+      "grams": 200,
+      "lead_hours": 8,
+      "instruction": "Soak the moth beans overnight"
+    },
+    {
+      "kind": "sprout",
+      "ingredient": "moth-bean",
+      "lead_hours": 24,
+      "instruction": "Sprout the drained beans in a damp cloth"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Toast coconut, coriander and cumin, then grind with half the onion, garlic and ginger.",
+      "timer_sec": 300,
+      "cue": "The coconut is light brown and the paste is thick."
+    },
+    {
+      "text": "Pop mustard in oil, fry the paste with chilli powder and the sweet spices.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "Red oil floats to the top."
+    },
+    {
+      "text": "Add tomato, sprouted beans, salt and plenty of water and simmer.",
+      "timer_sec": 1320,
+      "cue": "The beans are tender and the gravy thin and spicy."
+    },
+    {
+      "text": "Serve with raw onion, coriander and lemon.",
+      "cue": "Hot broth with a crunchy top."
+    }
+  ]
+}

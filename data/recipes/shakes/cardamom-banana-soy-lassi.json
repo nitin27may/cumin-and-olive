@@ -1,0 +1,58 @@
+{
+  "slug": "cardamom-banana-soy-lassi",
+  "name": "Cardamom banana soy lassi",
+  "kind": "recipe",
+  "family": "shakes",
+  "meal_slots": [
+    "shake"
+  ],
+  "course": "drink",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 4,
+  "active_min": 4,
+  "total_min": 4,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-yogurt-plain",
+      "grams": 200
+    },
+    {
+      "ingredient": "soy-milk-unsweetened",
+      "grams": 120
+    },
+    {
+      "ingredient": "soy-protein-isolate",
+      "grams": 20
+    },
+    {
+      "ingredient": "banana",
+      "grams": 100
+    },
+    {
+      "ingredient": "cardamom-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "almonds",
+      "grams": 10
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Put the liquid in the blender first, add the rest and blend.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 60,
+      "cue": "Smooth and frothy with no dry powder on the sides.",
+      "tip": "Drink soon; it separates on standing."
+    }
+  ]
+}

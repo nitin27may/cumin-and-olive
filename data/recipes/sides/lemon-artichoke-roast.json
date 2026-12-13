@@ -1,0 +1,62 @@
+{
+  "slug": "lemon-artichoke-roast",
+  "name": "Roasted artichokes with lemon and oregano",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 30,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "artichoke-canned",
+      "grams": 600
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 25
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse, halve and dry the artichokes.",
+      "cue": "No pooled brine."
+    },
+    {
+      "text": "Toss with oil, oregano and pepper and roast at 220C.",
+      "technique": "oven-basics",
+      "timer_sec": 1320,
+      "cue": "Crisp, browned leaf tips."
+    },
+    {
+      "text": "Squeeze lemon over.",
+      "cue": "Juicy inside."
+    }
+  ]
+}

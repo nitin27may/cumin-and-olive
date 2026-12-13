@@ -1,0 +1,71 @@
+{
+  "slug": "peanut-cucumber-chaat",
+  "name": "Peanut and cucumber chaat",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 70
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 120
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Dice the vegetables and toast the cumin.",
+      "timer_sec": 120,
+      "cue": "Small dice and a nutty smell."
+    },
+    {
+      "text": "Toss everything just before eating.",
+      "cue": "The peanuts are still crunchy."
+    }
+  ]
+}

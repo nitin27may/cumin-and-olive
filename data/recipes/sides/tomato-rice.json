@@ -1,0 +1,97 @@
+{
+  "slug": "tomato-rice",
+  "name": "Tomato rice",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 400
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 18
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cook the rice and cool slightly.",
+      "technique": "cook-rice",
+      "timer_sec": 1080,
+      "cue": "Fluffy and not sticky."
+    },
+    {
+      "text": "Pop mustard in oil, fry curry leaves, onion, ginger, garlic and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 420,
+      "cue": "The onion is golden."
+    },
+    {
+      "text": "Add tomato, chilli powder, turmeric and salt and cook to a thick mash.",
+      "timer_sec": 720,
+      "cue": "Oil separates and no watery juice remains."
+    },
+    {
+      "text": "Fold the rice through the masala.",
+      "cue": "Every grain is coated red."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and eat by the next day. Reheat until steaming hot all through, once only."
+}

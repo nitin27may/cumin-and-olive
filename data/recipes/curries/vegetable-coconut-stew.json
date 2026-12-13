@@ -1,0 +1,100 @@
+{
+  "slug": "vegetable-coconut-stew",
+  "name": "Vegetable and chickpea coconut stew",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "potato",
+      "grams": 400
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 250
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 250
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 12
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 2
+    },
+    {
+      "ingredient": "cardamom-green",
+      "grams": 1
+    },
+    {
+      "ingredient": "cloves-ground",
+      "grams": 0.3
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 240
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Warm the whole and ground spices in coconut oil with curry leaves, ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 180,
+      "cue": "Fragrant without browning."
+    },
+    {
+      "text": "Add potato, carrot, salt and water; cover and cook.",
+      "timer_sec": 840,
+      "cue": "The potato is nearly tender."
+    },
+    {
+      "text": "Add peas, chickpeas and coconut milk and simmer gently.",
+      "timer_sec": 480,
+      "cue": "A pale, lightly thick stew.",
+      "tip": "Keep it below a boil once the coconut milk is in."
+    }
+  ]
+}

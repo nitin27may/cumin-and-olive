@@ -1,0 +1,102 @@
+{
+  "slug": "whole-wheat-spaghetti-lentil-ragu",
+  "name": "Spaghetti with lentil ragu",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "spaghetti-whole-wheat-dry",
+      "grams": 280
+    },
+    {
+      "ingredient": "lentils-green-brown-dry",
+      "grams": 140
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "tomato-paste",
+      "grams": 30
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "celery",
+      "grams": 80
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 12
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cook onion, carrot and celery gently in oil.",
+      "timer_sec": 480,
+      "cue": "The vegetables are soft and sweet, with no hard bits."
+    },
+    {
+      "text": "Add garlic, herbs and tomato paste and fry briefly.",
+      "timer_sec": 120,
+      "cue": "The paste turns a brick colour."
+    },
+    {
+      "text": "Add lentils, tomatoes, salt and water and simmer covered, stirring.",
+      "technique": "cook-legumes",
+      "timer_sec": 1800,
+      "cue": "The lentils are soft and the sauce is thick."
+    },
+    {
+      "text": "Boil the spaghetti in salted water until just firm.",
+      "timer_sec": 600,
+      "cue": "A strand has a little bite at the centre.",
+      "tip": "Save a cup of pasta water to loosen the ragu."
+    },
+    {
+      "text": "Toss the pasta with the ragu and some pasta water.",
+      "cue": "The sauce clings to the strands."
+    }
+  ]
+}

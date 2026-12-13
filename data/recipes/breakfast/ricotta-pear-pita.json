@@ -1,0 +1,59 @@
+{
+  "slug": "ricotta-pear-pita",
+  "name": "Ricotta, pear and walnut pitas",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "ricotta-part-skim",
+      "grams": 250
+    },
+    {
+      "ingredient": "pear",
+      "grams": 200
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 160
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 25
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 0.5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the pitas and split them.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 180,
+      "cue": "Warm and crisp outside."
+    },
+    {
+      "text": "Spread ricotta, lay on pear slices and add walnuts, cinnamon and pepper.",
+      "cue": "Creamy, juicy and crunchy."
+    }
+  ]
+}

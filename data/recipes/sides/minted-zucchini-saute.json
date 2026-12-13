@@ -1,0 +1,56 @@
+{
+  "slug": "minted-zucchini-saute",
+  "name": "Minted zucchini",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 8,
+  "active_min": 10,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "zucchini",
+      "grams": 600
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 12
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sear thick half-moons in a hot pan in one layer.",
+      "timer_sec": 480,
+      "cue": "Golden on the flat sides."
+    },
+    {
+      "text": "Toss with mint, lemon and salt off the heat.",
+      "technique": "salad-formula",
+      "cue": "Still a little firm."
+    }
+  ]
+}

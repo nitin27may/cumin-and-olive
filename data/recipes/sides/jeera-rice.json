@@ -1,0 +1,69 @@
+{
+  "slug": "jeera-rice",
+  "name": "Jeera rice",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 260
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "bay-leaf",
+      "grams": 1
+    },
+    {
+      "ingredient": "cloves-ground",
+      "grams": 0.3
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse and soak the rice.",
+      "timer_sec": 900,
+      "cue": "The grains have turned chalky white."
+    },
+    {
+      "text": "Fry cumin, bay leaf and clove in ghee.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "Cumin is brown and crackling."
+    },
+    {
+      "text": "Add drained rice and toss, then add water and salt and cook covered on low.",
+      "technique": "cook-rice",
+      "timer_sec": 840,
+      "cue": "The water is gone and the grains stand separate."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and use within 3 days. Reheat until steaming hot all through, once only."
+}

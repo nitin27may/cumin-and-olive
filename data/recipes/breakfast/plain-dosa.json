@@ -1,0 +1,68 @@
+{
+  "slug": "plain-dosa",
+  "name": "Plain dosa with sambar and chutney",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "component": "idli-dosa-batter",
+      "grams": 700
+    },
+    {
+      "component": "tiffin-sambar",
+      "grams": 700
+    },
+    {
+      "component": "coconut-chutney",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat a flat pan until a sprinkle of water skitters, then wipe it.",
+      "cue": "The water sizzles away in a second or two."
+    },
+    {
+      "text": "Pour a ladle of batter in the centre and spread outward in circles.",
+      "cue": "A thin, even round with a lacy edge.",
+      "tip": "If the ladle drags, loosen only the portion you are using."
+    },
+    {
+      "text": "Drizzle oil at the edges and cook until crisp underneath; fold.",
+      "timer_sec": 180,
+      "cue": "The underside is golden and the edge lifts by itself."
+    },
+    {
+      "text": "Serve at once with sambar and chutney.",
+      "cue": "The dosa is still crisp."
+    }
+  ],
+  "serving_unit": {
+    "singular": "dosa",
+    "plural": "dosas",
+    "per_serving": 2
+  }
+}

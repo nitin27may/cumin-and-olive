@@ -1,0 +1,67 @@
+{
+  "slug": "makki-roti",
+  "name": "Makki roti (maize flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cornmeal-yellow",
+      "grams": 200
+    },
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 40
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 12
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Mix the flours, ajwain and salt and knead with hot water until smooth.",
+      "cue": "No gritty dry spots when pinched."
+    },
+    {
+      "text": "Pat out between two sheets of greased paper.",
+      "cue": "Rounds about 12 cm across with tidy edges."
+    },
+    {
+      "text": "Cook slowly on a medium tawa and finish with ghee.",
+      "cue": "Golden with crisp brown patches and cooked in the middle.",
+      "tip": "Cornmeal needs longer on lower heat than wheat."
+    }
+  ],
+  "serving_unit": {
+    "singular": "roti",
+    "plural": "rotis",
+    "per_serving": 2
+  }
+}

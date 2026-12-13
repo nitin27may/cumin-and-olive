@@ -1,0 +1,107 @@
+{
+  "slug": "vegetable-coconut-upma",
+  "name": "Vegetable upma with coconut",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "semolina-suji",
+      "grams": 180
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 80
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 120
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 40
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 45
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 450
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the semolina dry, stirring, and set aside.",
+      "timer_sec": 240,
+      "cue": "Nutty smelling and sandy."
+    },
+    {
+      "text": "Temper mustard, urad dal, peanuts and curry leaves; add ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 240,
+      "cue": "The dal is golden."
+    },
+    {
+      "text": "Add vegetables, salt and water and boil.",
+      "timer_sec": 360,
+      "cue": "Peas and carrot are soft."
+    },
+    {
+      "text": "Rain in the semolina while stirring, cover, then fold in coconut and lemon.",
+      "timer_sec": 180,
+      "cue": "The water is gone and the grains are fluffy."
+    }
+  ]
+}
