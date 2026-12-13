@@ -9,7 +9,7 @@ import { e2eTarget } from "../tests/e2e/target";
 import { prepareBrowserDatabase } from "../tests/e2e/setup";
 import { fixtureConfiguration as state, githubFixture } from "../tests/helpers/github-state";
 import { pushProvider } from "../tests/helpers/push-provider";
-import webpush from "web-push";
+import { generateVAPIDKeys } from "web-push";
 
 /** Parallel worktrees can run browser tests side by side by choosing different ports. */
 const port = process.env.E2E_PORT ?? "3112";
@@ -21,7 +21,7 @@ const controlSecret = randomBytes(32).toString("base64url");
 const pushSecret = randomBytes(32).toString("base64url");
 const reminderSecret = randomBytes(32).toString("base64url");
 const pushFixture = await pushProvider(pushSecret);
-const vapid = webpush.generateVAPIDKeys();
+const vapid = generateVAPIDKeys();
 let failStateRequests = false;
 const control = (request: IncomingMessage, response: ServerResponse, body: Record<string, unknown> | undefined): boolean => {
     if (request.url === "/__browser_control") {
