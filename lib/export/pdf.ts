@@ -6,7 +6,7 @@ import { fitSchedule, gridContent, MARGIN } from "./schedule-pdf";
 import { duration, SECTIONS, type PrepDayPlan, type RecipeCard, type Section, type ShoppingWeek, type WeekPack } from "./week-pack-model";
 
 /**
- * The week pack: the week on one landscape page, then portrait pages to shop and cook from (shopping list, prep plan,
+ * The week pack: the week on one landscape page, then portrait pages to shop and cook from (grocery list, prep plan,
  * recipe cards), and the nutrition tables as a landscape appendix. Black and grey only where it matters, so it prints
  * on any printer.
  */
@@ -106,7 +106,7 @@ function twoColumns(blocks: Block[]): Content {
 }
 
 /**
- * The count line under "Shopping list". The app's "to buy" number leaves out ticked items, its "Check pantry" staples
+ * The count line under "Groceries". The app's "to buy" number leaves out ticked items, its "Check pantry" staples
  * and the household's own lines, so say which of those are in this count.
  */
 export function shoppingSummary(week: ShoppingWeek): string {
@@ -127,7 +127,7 @@ function shoppingContent(week: ShoppingWeek): Content[] {
   const blocks = shoppingBlocks(week);
   const body: Content[] = [...(blocks.length ? [twoColumns(blocks)] : []), ...(week.pantry.length ? [pantryContent(week.pantry)] : [])];
   return [
-    heading("Shopping list", `${week.title}. ${shoppingSummary(week)} Weights are as the recipes weigh them.`),
+    heading("Groceries", `${week.title}. ${shoppingSummary(week)} Weights are as the recipes weigh them.`),
     ...(body.length ? body : [{ text: "Nothing left to buy.", fontSize: 11 }]),
   ];
 }

@@ -90,7 +90,7 @@ function ShareOptions({ planId, name, plan }: ShareProps) {
       <div className="space-y-2 border-t border-line pt-3">
         <a className={row} href={workbookUrl(planId, paper)}>Excel workbook<span className="text-sm font-normal text-muted">Whole plan</span></a>
         <Link className={row} href={`/plan/${planId}/prep`}>Prep guide<span className="text-sm font-normal text-muted">What to cook when</span></Link>
-        <Link className={row} href={`/groceries?plan=${planId}`}>Grocery list<span className="text-sm font-normal text-muted">Copy or share it there</span></Link>
+        <Link className={row} href={`/groceries?plan=${planId}`}>Groceries<span className="text-sm font-normal text-muted">Copy or share it there</span></Link>
       </div>
     </div>
   );

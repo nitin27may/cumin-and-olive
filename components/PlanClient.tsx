@@ -24,6 +24,7 @@ import { filterPickRecipes, PICK_DEFAULT, PICK_SORTS, PICK_TIMES, pickIsFiltered
 import type { PickSort, PickTime } from "@/lib/filters/lists";
 import { SLOT_LABEL } from "@/lib/format";
 import { inSlotOrder, SLOT_ORDER } from "@/lib/planner/slot-order";
+import { onRovingKeyDown } from "@/lib/ui/roving";
 import { portionText } from "@/lib/nutrition/portion";
 import type { PlanExport } from "@/lib/export/model";
 import type { ServingUnit } from "@/lib/schemas";
@@ -202,9 +203,9 @@ export function PlanClient(p: PlanProps) {
   const actions = p.draft ? p.draft.actions : (
     <Card className="space-y-3">
       <h2 className="text-base font-semibold">This plan</h2>
-      <LinkButton href={`/groceries?plan=${p.planId}`} size="lg" className="w-full">Open grocery list</LinkButton>
+      <LinkButton href={`/groceries?plan=${p.planId}`} size="lg" className="w-full">Groceries</LinkButton>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-        <LinkButton href={`/plan/${p.planId}/prep`} variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Meal prep guide</LinkButton>
+        <LinkButton href={`/plan/${p.planId}/prep`} variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Prep guide</LinkButton>
         <RegenerateButton pending={pending} onConfirm={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")} />
         <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
         <Button variant="secondary" onClick={() => setPanel("repeat")}>Repeat this plan</Button>
@@ -257,11 +258,11 @@ export function PlanClient(p: PlanProps) {
       {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
 
       {/* Date strip */}
-      {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" className={`sticky top-14 z-10 border-b border-line bg-bg/95 py-2 backdrop-blur lg:top-0 lg:px-4 ${p.dates.length <= 14 ? "grid grid-cols-7 gap-1 px-2" : "flex gap-1.5 overflow-x-auto px-3"}`}>
+      {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" onKeyDown={(e) => onRovingKeyDown(e, "tab")} className={`sticky top-14 z-10 border-b border-line bg-bg/95 py-2 backdrop-blur lg:top-0 lg:px-4 ${p.dates.length <= 14 ? "grid grid-cols-7 gap-1 px-2" : "flex gap-1.5 overflow-x-auto px-3"}`}>
         {p.dates.map((d, i) => {
           const on = i === day;
           return (
-            <button key={d.iso} role="tab" type="button" aria-selected={i === day} onClick={() => setDay(i)}
+            <button key={d.iso} role="tab" type="button" aria-selected={i === day} tabIndex={on ? 0 : -1} onClick={() => setDay(i)}
               className={`flex min-h-14 flex-col items-center justify-center rounded-control border text-sm transition-colors ${p.dates.length <= 14 ? "min-w-0 px-0.5" : "min-w-14 shrink-0 px-2 lg:min-w-16"} ${on ? "border-primary bg-primarysoft font-semibold text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
               <span>{d.short}</span>
               <span className="font-display text-lg font-semibold tabular-nums leading-tight">{d.dayNum}</span>
@@ -415,7 +416,7 @@ export function PlanClient(p: PlanProps) {
                   {options?.map((o) => (
                     <li key={o.slug} className="rounded-card border border-strong p-3">
                       <p className="text-base font-semibold">{o.name}</p>
-                      <p className="text-sm text-muted tabular-nums">Per serving: {o.proteinG} g protein · {o.kcal} kcal · {o.reason}</p>
+                      <p className="text-sm text-muted tabular-nums">Per serving: {Math.round(o.proteinG)} g protein · {Math.round(o.kcal)} kcal · {o.reason}</p>
                       <Button className="mt-2 w-full" disabled={pending} onClick={() => run(async () => { const r = p.draft ? p.draft.swap(swapFor, o.slug) : await swapSlot(p.planId, swapFor.id, o.slug); if (r.ok) setSwapFor(null); return r; }, `Swapped to ${o.name}.`, true)}>Pick this</Button>
                     </li>
                   ))}
@@ -432,7 +433,7 @@ export function PlanClient(p: PlanProps) {
                   </div>
                   <p className="flex items-center gap-3 text-sm text-muted" aria-live="polite">
                     <span>{allForSlot.length} of {forSlot.length} {SLOT_LABEL[swapFor.slot]?.toLowerCase() ?? "meal"} recipes. Protein is per serving.</span>
-                    {pickIsFiltered(swapState, true) ? <button type="button" onClick={() => { setQ(""); setSwapTime("any"); }} className="min-h-11 font-semibold text-primary underline-offset-2 hover:underline lg:min-h-9">Clear filters</button> : null}
+                    {pickIsFiltered(swapState, true) ? <button type="button" onClick={() => { setQ(""); setSwapTime("any"); }} className="min-h-11 font-semibold text-primary underline-offset-2 hover:underline lg:pointer-fine:min-h-9">Clear filters</button> : null}
                   </p>
                 </div>
                 <ul className="mt-1 divide-y divide-line">

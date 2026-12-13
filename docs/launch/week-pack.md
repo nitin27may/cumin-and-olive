@@ -7,7 +7,7 @@ Stage record for audit Phase 2, export engine (2.1, 2.2, 2.3, 2.6, 2.7). The "Pr
 `GET /api/plan/<id>/export?format=pdf` returns, in order:
 
 1. The week grid, one landscape page per week (the fridge sheet layout).
-2. A shopping list per week, portrait, two columns, tick boxes, kitchen units with the weight beside them. Cupboard staples are a "Check you have" list. The household's own grocery items are included.
+2. A grocery list per week, portrait, two columns, tick boxes, kitchen units with the weight beside them. Cupboard staples are a "Check you have" list. The household's own grocery items are included.
 3. The prep plan by day: what to cook (with the page of its card), what comes from the fridge, what to start that evening.
 4. A card for everything cooked, parts and routines included, with amounts for what the plan cooks, the method with "Done when" cues, and storage.
 5. Appendix: nutrition tables, landscape. People with the same portion share a row.
@@ -30,7 +30,7 @@ Unchanged: `routeAccess` first, household scoping through `getPlanView`, reads o
 ## Gotchas
 
 - Shop and count sizes (a 350 g block of tofu, a 150 g onion, grams per teaspoon) live in `lib/export/kitchen-units.ts`. They are typical sizes, not sourced data, and never feed nutrition. `pack_size_g` in `/data` overrides them.
-- The prep guide on screen rounds a part up to whole batches. The pack and the fridge sheet scale parts, and their soak and marinade weights, to what the plan needs, so they agree with the shopping list.
+- The prep guide on screen rounds a part up to whole batches. The pack and the fridge sheet scale parts, and their soak and marinade weights, to what the plan needs, so they agree with the grocery list.
 - Ticks on the grocery list are per plan, not per week, so a ticked item shows as ticked in every week's list.
 - Weeks are cut by the day food is cooked, not the day it is eaten, on the shopping lists, the grocery sheet's week columns, the Groceries page and the prep plan (`buildCookedGroceryList`). A pot cooked on the last day of week 1 for week 2 is week 1's shopping and week 1's cooking. A night-before soak for a week's first day falls on the last evening of the week before, so buy those a day early.
 - The cooking days come from the prep guide counted from the plan's first day. The on-screen prep guide counts from today, so it can differ once a plan is under way.

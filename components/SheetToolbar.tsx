@@ -29,7 +29,7 @@ const PdfFileIcon = () => (
   <svg viewBox="0 0 24 24" className={icon} aria-hidden="true" {...stroke}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 14h5M10 17.5h5" /></svg>
 );
 
-const btn = "inline-flex size-11 items-center lg:size-10 justify-center gap-0.5 rounded-control text-fg hover:bg-surface2 focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-primarysoft aria-expanded:text-primary aria-pressed:bg-primarysoft aria-pressed:text-primary";
+const btn = "inline-flex size-11 items-center lg:pointer-fine:size-10 justify-center gap-0.5 rounded-control text-fg hover:bg-surface2 focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-primarysoft aria-expanded:text-primary aria-pressed:bg-primarysoft aria-pressed:text-primary";
 
 /** Closes a popover on outside click or Escape. */
 function usePopover() {
@@ -104,7 +104,7 @@ export function SheetToolbar({ planId, full, onToggleFull }: { planId: number; f
             </a>
             <a role="menuitem" className={item} href={weekPackUrl(planId, { paper })} download onClick={() => dl.setOpen(false)}>
               <PdfFileIcon />
-              <span><span className="block font-semibold">Week pack</span><span className="block text-xs text-muted">.pdf, week grid, shopping, prep and recipes</span></span>
+              <span><span className="block font-semibold">Week pack</span><span className="block text-xs text-muted">.pdf, week grid, groceries, prep and recipes</span></span>
             </a>
           </Menu>
         ) : null}

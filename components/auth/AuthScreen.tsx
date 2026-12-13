@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Banner, Button, Field, Input } from "@/components/ui";
 import { authRequest, safeAuthReturn } from "@/lib/auth/browser";
+import { authFieldErrors, type AuthFieldErrors } from "@/lib/auth/form-errors";
 
 type Stage = "password" | "verify" | "code" | "reset" | "link";
 const titles: Record<Stage, string> = {
@@ -32,9 +33,10 @@ export function AuthScreen({ initial, next = "/", invite, emailLinkError = false
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(emailLinkError ? "This email link is invalid, expired or already used. Request a new link to sign in." : "");
   const [notice, setNotice] = useState("");
+  const [fields, setFields] = useState<AuthFieldErrors>({});
 
   function change(nextStage: Stage, message = "") {
-    setStage(nextStage); setPassword(""); setOtp(""); setError(""); setNotice(message);
+    setStage(nextStage); setPassword(""); setOtp(""); setError(""); setNotice(message); setFields({});
     setSent(nextStage === "verify");
   }
   async function run(task: () => Promise<void>) {
@@ -80,6 +82,16 @@ export function AuthScreen({ initial, next = "/", invite, emailLinkError = false
 
   const needsPassword = stage === "password" || (stage === "reset" && sent);
   const needsCode = sent && ["verify", "code", "reset"].includes(stage);
+  /** Shows each problem under its field, in the app's words, and takes the person to the first one. */
+  function check(form: HTMLFormElement): boolean {
+    const found = authFieldErrors({ email, ...(needsCode ? { otp } : {}), ...(needsPassword ? { password, newPassword: stage === "reset" } : {}) });
+    setFields(found);
+    const first = found.email ? "account-email" : found.otp ? "email-code" : found.password ? "account-password" : null;
+    if (!first) return true;
+    setError("");
+    form.querySelector<HTMLInputElement>(`#${first}`)?.focus();
+    return false;
+  }
   const label = stage === "link" ? "Email me a link" : stage === "password" ? "Sign in" :
     !sent ? "Email me a code" : stage === "verify" ? "Verify email" : stage === "code" ? "Continue" : "Update password";
   const privacy = <a href="/privacy" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline">How we use your email</a>;
@@ -91,19 +103,19 @@ export function AuthScreen({ initial, next = "/", invite, emailLinkError = false
       {inviteOnly && !embedded ? <p className="text-sm text-muted">Sign-up is invite-only for now.</p> : null}
       {error ? <Banner tone="bad">{error}</Banner> : null}
       {notice ? <Banner>{notice}</Banner> : null}
-      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void run(submit); }}>
+      <form className="space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); if (check(e.currentTarget)) void run(submit); }}>
         <fieldset disabled={pending} className="space-y-4">
-          <Field label="Email" htmlFor="account-email">
+          <Field label="Email" htmlFor="account-email" error={fields.email}>
             <Input id="account-email" type="email" autoComplete="email" required maxLength={254} value={email}
-              onChange={(e) => { setEmail(e.target.value); setOtp(""); }} />
+              onChange={(e) => { setEmail(e.target.value); setOtp(""); setFields({}); }} />
           </Field>
-          {needsCode ? <Field label="Six-digit email code" htmlFor="email-code">
-            <Input id="email-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value)} />
+          {needsCode ? <Field label="Six-digit email code" htmlFor="email-code" error={fields.otp}>
+            <Input id="email-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => { setOtp(e.target.value); setFields({}); }} />
           </Field> : null}
-          {needsPassword ? <Field label={stage === "reset" ? "New password" : "Password"} htmlFor="account-password"
+          {needsPassword ? <Field label={stage === "reset" ? "New password" : "Password"} htmlFor="account-password" error={fields.password}
             hint={stage === "password" ? undefined : "Use 12 to 128 characters."}>
             <Input id="account-password" type="password" autoComplete={stage === "password" ? "current-password" : "new-password"}
-              required minLength={stage === "password" ? 1 : 12} maxLength={128} value={password} onChange={(e) => setPassword(e.target.value)} />
+              required minLength={stage === "password" ? 1 : 12} maxLength={128} value={password} onChange={(e) => { setPassword(e.target.value); setFields({}); }} />
           </Field> : null}
           <Button type="submit" size="lg" className="w-full" loading={pending}>{pending ? "Please wait" : label}</Button>
         </fieldset>

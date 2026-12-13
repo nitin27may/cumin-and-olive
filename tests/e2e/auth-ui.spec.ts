@@ -23,14 +23,14 @@ async function signup(page: Page, email: string, options: { invite?: string; wro
   await expect(page.getByLabel(/bootstrap key/i)).toHaveCount(0);
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByRole("button", { name: "Email me a code", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Check your email to continue");
+  await expect(page.getByRole("status").filter({ hasText: "Check your email to continue" })).toBeVisible();
   if (options.wrongCodeFirst) {
     const original = await code(email, "sign-in");
     await page.getByLabel("Six-digit email code").fill(original === "000000" ? "111111" : "000000");
     await page.getByRole("button", { name: "Continue", exact: true }).click();
     await expect(page.getByRole("main").getByRole("alert")).toBeVisible();
     await page.getByRole("button", { name: "Send a new code" }).click();
-    await expect(page.getByRole("status")).toContainText("Check your email to continue");
+    await expect(page.getByRole("status").filter({ hasText: "Check your email to continue" })).toBeVisible();
   }
   await page.getByLabel("Six-digit email code").fill(await code(email, "sign-in"));
   await page.getByRole("button", { name: "Continue", exact: true }).click();
@@ -270,7 +270,7 @@ test("owner and invited cook finish UI onboarding, keep separate profiles and sh
     const replacement = "Synthetic-ui-reset-password-456!";
     await page.getByLabel("New password", { exact: true }).fill(replacement);
     await page.getByRole("button", { name: "Update password", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("Password updated");
+    await expect(page.getByRole("status").filter({ hasText: "Password updated" })).toBeVisible();
     await signIn(page, owner, replacement);
     await second.goto("/account");
     await expect(second.getByRole("link", { name: "Profile: Synthetic import fixture" })).toBeVisible();

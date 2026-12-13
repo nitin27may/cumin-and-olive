@@ -129,10 +129,10 @@ export function LinkEditor({ recipeSlug, parts, mealStepCount, link, preset, onC
           <fieldset>
             <legend className="mb-1 text-sm font-semibold">Start at (optional)</legend>
             <div className="flex items-end gap-2">
-              <Field label="Minutes" htmlFor="link-min"><Input id="link-min" inputMode="numeric" className="w-24" value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ""))} /></Field>
-              <Field label="Seconds" htmlFor="link-sec"><Input id="link-sec" inputMode="numeric" className="w-24" value={sec} onChange={(e) => setSec(e.target.value.replace(/\D/g, ""))} /></Field>
+              <Field label="Minutes" htmlFor="link-min"><Input id="link-min" aria-describedby={fields.startSec ? "link-start-error" : undefined} aria-invalid={fields.startSec ? true : undefined} inputMode="numeric" className="w-24" value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ""))} /></Field>
+              <Field label="Seconds" htmlFor="link-sec"><Input id="link-sec" aria-describedby={fields.startSec ? "link-start-error" : undefined} aria-invalid={fields.startSec ? true : undefined} inputMode="numeric" className="w-24" value={sec} onChange={(e) => setSec(e.target.value.replace(/\D/g, ""))} /></Field>
             </div>
-            {fields.startSec ? <p className="mt-1 text-sm text-bad" role="alert">{fields.startSec}</p> : null}
+            {fields.startSec ? <p id="link-start-error" className="mt-1 text-sm text-bad" role="alert">{fields.startSec}</p> : null}
           </fieldset>
         ) : null}
 

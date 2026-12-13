@@ -27,12 +27,12 @@ export function WhoStep({ draft, setDraft, people, problems, whoSection }: StepP
       {whoSection ?? <SectionCard id="who" title="Who is eating" description="Protein targets come from each profile.">
         <div className="flex flex-wrap gap-2" role="group" aria-label="People">
           {people.map((p) => <Chip key={p.id} on={draft.personIds.includes(p.id)} onClick={() => toggle(p.id)}>{p.name}</Chip>)}
-          <a href="/profiles/new?next=/plan/new" className="inline-flex min-h-11 items-center gap-1 rounded-full border border-dashed border-strong px-3.5 text-sm font-semibold text-primary hover:bg-primarysoft lg:min-h-9"><PlusIcon className="size-4" />Add person</a>
+          <a href="/profiles/new?next=/plan/new" className="inline-flex min-h-11 items-center gap-1 rounded-full border border-dashed border-strong px-3.5 text-sm font-semibold text-primary hover:bg-primarysoft lg:pointer-fine:min-h-9"><PlusIcon className="size-4" />Add person</a>
         </div>
         {peopleProblem ? <p className="mt-2 text-sm text-bad" role="alert">{peopleProblem.message}</p> : null}
         <ul className="mt-3 space-y-1 text-sm text-muted">
           {selected.map((p) => (
-            <li key={p.id} className="[overflow-wrap:anywhere]"><strong className="text-fg">{p.name}</strong>: {p.proteinTarget} g protein{p.kcalTarget ? `, ${p.kcalTarget} kcal` : ""} a day. <a className="inline-flex min-h-11 items-center px-1 font-semibold text-primary underline-offset-2 hover:underline" href={`/profiles/${p.id}`}>Edit</a></li>
+            <li key={p.id} className="[overflow-wrap:anywhere]"><strong className="text-fg">{p.name}</strong>: {p.proteinTarget} g protein{p.kcalTarget ? `, ${p.kcalTarget} kcal` : ""} a day. <a className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 font-semibold text-primary underline-offset-2 hover:underline" href={`/profiles/${p.id}`}>Edit</a></li>
           ))}
         </ul>
       </SectionCard>}
@@ -40,10 +40,10 @@ export function WhoStep({ draft, setDraft, people, problems, whoSection }: StepP
       <SectionCard id="len" title="When" description="Plans start on a Monday by default.">
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
           <Segmented<PlanLength> value={draft.length} onChange={(length) => setDraft({ length, ...(length === "custom" ? { customEnd: addDays(draft.start, 2) } : {}) })} label="Plan length" options={[{ value: "7", label: "7 days" }, { value: "14", label: "14 days" }, { value: "custom", label: "Custom" }]} />
-          <Field label="Start" htmlFor="start"><Input id="start" type="date" value={draft.start} onChange={(e) => setDraft({ start: e.target.value })} className="w-44" /></Field>
-          <Field label="End" htmlFor="end"><Input id="end" type="date" value={end} disabled={draft.length !== "custom"} onChange={(e) => setDraft({ customEnd: e.target.value })} className="w-44" /></Field>
+          <Field label="Start" htmlFor="start"><Input id="start" type="date" aria-describedby="dates-note" aria-invalid={dates ? true : undefined} value={draft.start} onChange={(e) => setDraft({ start: e.target.value })} className="w-44" /></Field>
+          <Field label="End" htmlFor="end"><Input id="end" type="date" aria-describedby="dates-note" aria-invalid={dates ? true : undefined} value={end} disabled={draft.length !== "custom"} onChange={(e) => setDraft({ customEnd: e.target.value })} className="w-44" /></Field>
         </div>
-        <p className={`mt-3 text-sm ${dates ? "text-bad" : "text-muted"}`} role={dates ? "alert" : undefined}>
+        <p id="dates-note" className={`mt-3 text-sm ${dates ? "text-bad" : "text-muted"}`} role={dates ? "alert" : undefined}>
           {dates ?? <>{fmtRange(draft.start, end)}, <strong className="text-fg">{dayCount} {dayCount === 1 ? "day" : "days"}</strong>.{dayCount > 14 ? " Long plans make a long grocery list; you can shop week by week from it." : ""}</>}
         </p>
       </SectionCard>

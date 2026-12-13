@@ -14,7 +14,7 @@ import { loadNight } from "@/lib/server/prep";
 import { getBatchPrepTicks, getPlanView } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 
-export const metadata: Metadata = { title: "Meal prep guide" };
+export const metadata: Metadata = { title: "Prep guide" };
 export const dynamic = "force-dynamic";
 
 const dayLabel = (iso: string) => formatDay(iso).long;
@@ -92,7 +92,7 @@ export default async function PrepPage({ params }: { params: Promise<{ id: strin
 
   return (
     <>
-      <PageTitle title="Meal prep guide" sub="What to soak, batch-cook and cook fresh, in order." action={<LinkButton href={`/plan/${planId}`} variant="secondary">Back to plan</LinkButton>} />
+      <PageTitle title="Prep guide" sub="What to soak, batch-cook and cook fresh, in order." action={<LinkButton href={`/plan/${planId}`} variant="secondary">Back to plan</LinkButton>} />
       <PrepClient planId={planId} rangeLabel={`${dayLabel(view.startDate)} to ${dayLabel(view.endDate)}`} night={night} sessions={sessions} eat={eat} freshCount={guide.eat.filter((l) => l.mode === "fresh").length} />
     </>
   );

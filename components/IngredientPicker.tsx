@@ -6,6 +6,7 @@ import { CheckIcon, MinusIcon, XIcon } from "@/components/icons";
 import { Sheet } from "@/components/Sheet";
 import { Button, Chip, SearchField, Segmented } from "@/components/ui";
 import { pickerChips } from "@/lib/filters/lists";
+import { onRovingKeyDown } from "@/lib/ui/roving";
 
 export interface PickerIngredient {
   slug: string;
@@ -49,7 +50,7 @@ export function PrefChip({ name, state, onClick }: { name: string; state: PrefSt
   const style = state === "like" ? "border-ok bg-oksoft text-ok" : state === "avoid" ? "border-bad bg-badsoft text-bad" : "border-strong bg-surface text-fg hover:bg-surface2";
   return (
     <button type="button" onClick={onClick} aria-label={`${name}: ${STATE_LABEL[state]}. Tap to change.`}
-      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors lg:min-h-9 ${style}`}>
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors lg:pointer-fine:min-h-9 ${style}`}>
       {state === "like" ? <CheckIcon className="size-4" /> : state === "avoid" ? <XIcon className="size-4" /> : null}
       {name}
       {state !== "none" ? <span className="text-xs font-medium opacity-80">{state === "like" ? "liked" : "avoided"}</span> : null}
@@ -60,14 +61,14 @@ export function PrefChip({ name, state, onClick }: { name: string; state: PrefSt
 /** Three explicit choices for one ingredient. Each button names its action, so nothing depends on counting taps. */
 export function TriState({ name, value, onChange, labelled = false }: { name: string; value: PrefState; onChange: (v: PrefState) => void; /** Show the words on phones too. */ labelled?: boolean }) {
   const btn = (v: PrefState, label: string, icon: React.ReactNode, on: string) => (
-    <button type="button" role="radio" aria-checked={value === v} aria-label={`${label} ${name}`} onClick={() => onChange(v)}
-      className={`flex min-h-11 flex-1 items-center justify-center gap-1 rounded-[0.5rem] px-1 text-xs font-semibold transition-colors lg:min-h-8 ${value === v ? on : "text-muted hover:text-fg"}`}>
+    <button type="button" role="radio" aria-checked={value === v} tabIndex={value === v ? 0 : -1} aria-label={`${label} ${name}`} onClick={() => onChange(v)}
+      className={`flex min-h-11 flex-1 items-center justify-center gap-1 rounded-[0.5rem] px-1 text-xs font-semibold transition-colors lg:pointer-fine:min-h-8 ${value === v ? on : "text-muted hover:text-fg"}`}>
       {icon}
       {labelled ? <span>{label}</span> : <><span className="hidden sm:inline">{label}</span><span className="sr-only sm:hidden">{label}</span></>}
     </button>
   );
   return (
-    <div role="radiogroup" aria-label={`${name} preference`} className="flex rounded-control border border-strong bg-surface2 p-0.5">
+    <div role="radiogroup" aria-label={`${name} preference`} onKeyDown={(e) => onRovingKeyDown(e, "radio")} className="flex rounded-control border border-strong bg-surface2 p-0.5">
       {btn("like", "Like", <CheckIcon className="size-4" />, "bg-oksoft text-ok ring-1 ring-ok/50")}
       {btn("none", "Okay", <MinusIcon className="size-4" />, "bg-surface text-fg ring-1 ring-line")}
       {btn("avoid", "Avoid", <XIcon className="size-4" />, "bg-badsoft text-bad ring-1 ring-bad/50")}
@@ -137,7 +138,7 @@ export function IngredientPicker({
           <nav aria-label="Aisle" className="hidden w-52 shrink-0 space-y-0.5 overflow-y-auto border-r border-line p-3 lg:block">
             {["All", ...groups].map((g) => (
               <button key={g} type="button" aria-current={group === g ? "true" : undefined} onClick={() => setGroup(g)}
-                className={`flex min-h-10 w-full items-center justify-between rounded-control px-3 text-left text-sm font-semibold ${group === g ? "bg-primarysoft text-primary" : "hover:bg-surface2"}`}>
+                className={`flex min-h-11 w-full items-center justify-between rounded-control px-3 text-left text-sm font-semibold lg:pointer-fine:min-h-10 ${group === g ? "bg-primarysoft text-primary" : "hover:bg-surface2"}`}>
                 {g}<span className="text-xs font-medium tabular-nums text-muted">{countIn(g)}</span>
               </button>
             ))}
@@ -151,7 +152,7 @@ export function IngredientPicker({
                     {chips.map((c) => (
                       <Chip key={c.key} on removable label={c.label} onClick={() => (c.key === "group" ? setGroup("All") : c.key === "view" ? setView("all") : setQ(""))}>{c.label}</Chip>
                     ))}
-                    <button type="button" onClick={clearNarrowing} className="min-h-11 px-1 text-sm font-semibold text-primary underline-offset-2 hover:underline lg:min-h-9">Clear all</button>
+                    <button type="button" onClick={clearNarrowing} className="min-h-11 px-1 text-sm font-semibold text-primary underline-offset-2 hover:underline lg:pointer-fine:min-h-9">Clear all</button>
                   </div>
                 ) : null}
                 <p className="text-sm text-muted lg:ml-auto" aria-live="polite">{chips.length ? `${shown.length} of ${items.length}` : items.length} ingredients</p>
@@ -204,7 +205,7 @@ export function IngredientPicker({
                     {names(slugs).map((i) => (
                       <li key={i.slug}>
                         <button type="button" onClick={() => pick(i.slug, "none")} aria-label={`Remove ${i.name} from ${title.toLowerCase()}`}
-                          className={`inline-flex min-h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold ${kind === "like" ? "border-ok bg-oksoft text-ok" : "border-bad bg-badsoft text-bad"}`}>
+                          className={`inline-flex min-h-11 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold lg:pointer-fine:min-h-8 ${kind === "like" ? "border-ok bg-oksoft text-ok" : "border-bad bg-badsoft text-bad"}`}>
                           {i.name}<XIcon className="size-3.5" />
                         </button>
                       </li>

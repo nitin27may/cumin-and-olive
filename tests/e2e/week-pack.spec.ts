@@ -14,7 +14,7 @@ test("a member downloads the week pack on A4 or Letter", async ({ page, request 
   expect(res.headers()["cache-control"]).toBe("private, no-store");
   const pages = await readPdf(await res.body());
   expect([pages[0]!.width, pages[0]!.height]).toEqual([842, 595]);
-  for (const title of ["Shopping list", "Prep plan", "Appendix: nutrition"]) {
+  for (const title of ["Groceries", "Prep plan", "Appendix: nutrition"]) {
     expect(pages.some((p) => p.text.startsWith(title)), title).toBe(true);
   }
   // The cards may carry on under the end of the prep plan.
@@ -23,7 +23,7 @@ test("a member downloads the week pack on A4 or Letter", async ({ page, request 
   // The shopping list's count is the Groceries page's, plus what it says it adds.
   await page.goto("/groceries");
   const app = Number(/(\d+)\s*to buy/.exec(await page.getByRole("complementary", { name: "Shopping summary" }).innerText())![1]);
-  const summary = pages.find((p) => p.text.startsWith("Shopping list"))!.text;
+  const summary = pages.find((p) => p.text.startsWith("Groceries"))!.text;
   const count = Number(/(\d+) things? to buy/.exec(summary)![1]);
   const added = Number(/Includes (\d+) from/.exec(summary)?.[1] ?? 0);
   expect(count - added).toBe(app);

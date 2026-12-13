@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 
 export default async function GroceriesPage({ searchParams }: { searchParams: Promise<{ plan?: string; w?: string }> }) {
   if (!await optionalPageMember() && !await hasSessionCookie()) {
-    return <AnonymousGroceries title="Groceries" heading="Your shopping list builds from a plan" body="Create a plan and the list is grouped by aisle, with pack sizes. Sign in to see lists you already saved." />;
+    return <AnonymousGroceries title="Groceries" heading="Your grocery list builds from a plan" body="Make a plan and the list is grouped by aisle, with amounts rounded up. Sign in to see lists you already saved." />;
   }
   await requirePageMember();
   const sp = await searchParams;

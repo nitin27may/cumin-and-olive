@@ -16,7 +16,8 @@ import type { PartAdvance, PartView } from "@/lib/recipes/timeline";
 export function PartsSection({ parts, initialModes, planId, factor, makeAheadMin, mealAdvancePrep }: { parts: PartView[]; initialModes: PartModes; planId: number | null; factor: number; makeAheadMin: number; mealAdvancePrep: PartAdvance[] }) {
   const [modes, setModes] = useState<PartModes>(initialModes);
   const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
+  // Choices stay pressable while one is saving, so focus is not lost mid-way through the options. Saves run in turn.
+  const [, start] = useTransition();
 
   const timeline = useMemo(() => buildTimeline(parts, modes, { mealAdvancePrep, finalStep: "put it together" }), [parts, modes, mealAdvancePrep]);
 
@@ -57,7 +58,7 @@ export function PartsSection({ parts, initialModes, planId, factor, makeAheadMin
       {error ? <div className="mt-3"><Banner tone="bad">{error}</Banner></div> : null}
 
       <ul className="mt-4 space-y-3">
-        {parts.map((p) => <PartCard key={p.slug} part={p} modes={modes} factor={factor} onMode={change} busy={pending} />)}
+        {parts.map((p) => <PartCard key={p.slug} part={p} modes={modes} factor={factor} onMode={change} />)}
       </ul>
     </section>
   );

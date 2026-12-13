@@ -18,8 +18,8 @@ const hiddenKey = (planId: number) => `pk-next-steps-hidden-${planId}`;
 
 const ITEMS: { step: PlanStep; title: string; hint: string }[] = [
   { step: "reviewed", title: "Review and swap", hint: "Look through the days. Swap or lock any meal you do not want." },
-  { step: "shopping", title: "What to buy", hint: "The grocery list is grouped by aisle, with your routines included." },
-  { step: "prep", title: "Prep tonight", hint: "Soaks and make-ahead jobs for the next day or two." },
+  { step: "shopping", title: "Groceries", hint: "The list is grouped by aisle, with your routines included." },
+  { step: "prep", title: "Prep guide", hint: "Soaks and make-ahead jobs for the next day or two." },
 ];
 
 /**
@@ -92,8 +92,8 @@ export function NextSteps({ planId, milestones, className = "" }: { planId: numb
               {!isDone ? (
                 <div className="mt-2 md:mt-3">
                   {item.step === "reviewed" ? <Button size="sm" onClick={() => mark("reviewed")}>Looks good</Button> : null}
-                  {item.step === "shopping" ? <Link href={`/groceries?plan=${planId}`} onClick={() => mark("shopping")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:min-h-9">Open grocery list</Link> : null}
-                  {item.step === "prep" ? <Link href={`/plan/${planId}/prep`} onClick={() => mark("prep")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:min-h-9">Open prep guide</Link> : null}
+                  {item.step === "shopping" ? <Link href={`/groceries?plan=${planId}`} onClick={() => mark("shopping")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:pointer-fine:min-h-9">Groceries</Link> : null}
+                  {item.step === "prep" ? <Link href={`/plan/${planId}/prep`} onClick={() => mark("prep")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:pointer-fine:min-h-9">Prep guide</Link> : null}
                 </div>
               ) : null}
             </li>

@@ -9,7 +9,7 @@ export function GroceryStatusCard({ progress, shopBy, today }: { progress: Groce
     return (
       <p className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3 text-sm">
         <span className="font-semibold text-ok">Shopping done</span>
-        <a href="/groceries" className="min-h-11 content-center font-semibold text-primary underline-offset-2 hover:underline lg:min-h-0">View list</a>
+        <a href="/groceries" className="min-h-11 content-center font-semibold text-primary underline-offset-2 hover:underline lg:pointer-fine:min-h-0">Groceries</a>
       </p>
     );
   }
@@ -25,7 +25,7 @@ export function GroceryStatusCard({ progress, shopBy, today }: { progress: Groce
         <div className="h-full rounded-full bg-primary" style={{ width: `${(ticked / progress.total) * 100}%` }} />
       </div>
       {by ? <p className="text-sm text-muted">Shop by <span className="font-semibold text-fg">{by}</span>.</p> : null}
-      <LinkButton href="/groceries" variant="secondary" className="w-full">Open list</LinkButton>
+      <LinkButton href="/groceries" variant="secondary" className="w-full">Groceries</LinkButton>
     </Card>
   );
 }

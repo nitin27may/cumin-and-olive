@@ -30,7 +30,7 @@ export function PlanRoutinesCard({ rows, people }: { rows: PlanRoutineRow[]; peo
               <li key={`${r.personId}-${r.habitSlug}`} className="py-2">
                 <p className="font-semibold leading-snug">{r.title}</p>
                 <p className="text-sm text-muted">
-                  {r.timeLabel}, {r.daysPhrase}, {servingsLabel(r.servings)} {r.servings === 1 ? "serving" : "servings"}
+                  {r.timeLabel}, {r.daysPhrase}, {servingsLabel(r.servings)} {r.servings <= 1 ? "serving" : "servings"}
                   {r.soak ? <> · <strong className="font-semibold text-fg">Soak the night before</strong></> : null}
                 </p>
                 <div className="mt-1 flex flex-wrap gap-1" aria-label={`Days: ${r.daysLabel}`} role="group">
@@ -41,7 +41,7 @@ export function PlanRoutinesCard({ rows, people }: { rows: PlanRoutineRow[]; peo
               </li>
             ))}
           </ul>
-          <Link href={link(person.id)} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline lg:min-h-9">Change routines for {person.name}</Link>
+          <Link href={link(person.id)} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline lg:pointer-fine:min-h-9">Change routines for {person.name}</Link>
         </section>
       ))}
       <p className="text-sm text-muted">A plan keeps the routines it was made with. Changes on a profile apply to plans made from now on.</p>

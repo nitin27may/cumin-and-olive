@@ -25,8 +25,8 @@ export default async function Account() {
     <p className="capitalize">{member.role}</p>
     <div className="flex flex-wrap gap-3">
       <LinkButton href={`/profiles/${profile!.id}`} variant="secondary" className="max-w-full"><span className="min-w-0 truncate">Profile: {profile!.name}</span></LinkButton>
-      <LinkButton href="/">Shared meal plan</LinkButton>
-      <LinkButton href="/groceries" variant="secondary">Shared shopping list</LinkButton>
+      <LinkButton href="/" variant="secondary">Today</LinkButton>
+      <LinkButton href="/groceries" variant="secondary">Groceries</LinkButton>
       <LinkButton href="/households" variant="secondary">Switch household</LinkButton>
     </div>
     <p className="text-sm"><Link href="/privacy" className="font-semibold text-primary underline-offset-2 hover:underline">How we use your data</Link></p>
