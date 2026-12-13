@@ -75,7 +75,7 @@ export function FeasibilityPanel({ state, meals, onShake, canShake }: { state: F
 }
 
 /** The last step: one card per step with Change, then the feasibility check and the one action. */
-export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, canShake, blockers, onGenerate, pending, error }: {
+export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, canShake, blockers, onGenerate, pending, error, clashes = [] }: {
   summary: DraftSummary;
   onChange: (step: WizardStep) => void;
   state: FeasibilityState;
@@ -87,11 +87,14 @@ export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, c
   onGenerate: () => void;
   pending: boolean;
   error: string | null;
+  /** Saved plans covering some of the chosen days, as sentences. */
+  clashes?: string[];
 }) {
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-6">
+    <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-6">
       <div className="space-y-4">
         {error ? <Banner tone="bad" title="Could not make the plan">{error}</Banner> : null}
+        {clashes.length ? <Banner tone="warn" title="You already have a plan for some of these days">{clashes.join(". ")}. You can still generate; Today will follow the newest one.</Banner> : null}
         {repeat ? <Banner tone="info" title="Same as last time">This is the setup from your last plan. Generate it as it is, or change any card.</Banner> : null}
 
         <Card step="who" title="Who and when" onChange={onChange}>
@@ -122,7 +125,7 @@ export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, c
         </Card>
       </div>
 
-      <div className="mt-4 space-y-4 lg:sticky lg:top-4 lg:mt-0">
+      <div className="space-y-4 max-lg:order-first max-lg:mb-4 lg:sticky lg:top-4">
         <FeasibilityPanel state={state} meals={meals} onShake={onShake} canShake={canShake} />
         <div className="hidden lg:block">
           {blockers.length ? <p className="mb-2 text-sm text-bad" role="alert">{blockers[0]}</p> : null}

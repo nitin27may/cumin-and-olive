@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { NAV_ICONS } from "./Sidebar";
 
 const tabs = [
-  { href: "/", label: "Plan", icon: NAV_ICONS.plan, match: (p: string) => p === "/" || p.startsWith("/plan") },
+  { href: "/", label: "Today", icon: NAV_ICONS.plan, match: (p: string) => p === "/" || p.startsWith("/plan") },
   { href: "/recipes", label: "Recipes", icon: NAV_ICONS.recipes, match: (p: string) => p.startsWith("/recipes") },
-  { href: "/ingredients", label: "Foods", icon: NAV_ICONS.ingredients, match: (p: string) => p.startsWith("/ingredients") },
+  { href: "/ingredients", label: "Ingredients", icon: NAV_ICONS.ingredients, match: (p: string) => p.startsWith("/ingredients") },
   { href: "/groceries", label: "Groceries", icon: NAV_ICONS.groceries, match: (p: string) => p.startsWith("/groceries") },
 ];
 

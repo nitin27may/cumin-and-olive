@@ -58,12 +58,12 @@ export function PrefChip({ name, state, onClick }: { name: string; state: PrefSt
 }
 
 /** Three explicit choices for one ingredient. Each button names its action, so nothing depends on counting taps. */
-function TriState({ name, value, onChange }: { name: string; value: PrefState; onChange: (v: PrefState) => void }) {
+export function TriState({ name, value, onChange, labelled = false }: { name: string; value: PrefState; onChange: (v: PrefState) => void; /** Show the words on phones too. */ labelled?: boolean }) {
   const btn = (v: PrefState, label: string, icon: React.ReactNode, on: string) => (
     <button type="button" role="radio" aria-checked={value === v} aria-label={`${label} ${name}`} onClick={() => onChange(v)}
       className={`flex min-h-11 flex-1 items-center justify-center gap-1 rounded-[0.5rem] px-1 text-xs font-semibold transition-colors lg:min-h-8 ${value === v ? on : "text-muted hover:text-fg"}`}>
       {icon}
-      <span className="hidden sm:inline">{label}</span><span className="sr-only sm:hidden">{label}</span>
+      {labelled ? <span>{label}</span> : <><span className="hidden sm:inline">{label}</span><span className="sr-only sm:hidden">{label}</span></>}
     </button>
   );
   return (

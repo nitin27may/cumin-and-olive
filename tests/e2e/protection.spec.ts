@@ -284,6 +284,7 @@ test("owners cannot read or mutate another household's newer plan, prep, groceri
     restoreLock = { id: ownedSlot!.id, locked: ownedSlot!.locked };
     await page.goto(`/plan/${process.env.E2E_PREP_PLAN_ID}`);
     const weekday = new Date(`${ownedSlot!.date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+    await page.getByRole("radio", { name: "Day", exact: true }).click();
     await page.getByRole("tab", { name: `${weekday} ${ownedSlot!.date.slice(-2)}`, exact: true }).click();
     const capturing = page.waitForRequest((request) => request.method() === "POST" && request.headers()["next-action"] !== undefined);
     await page.getByRole("button", { name: ownedSlot!.locked ? "Locked" : "Lock", exact: true }).first().click();

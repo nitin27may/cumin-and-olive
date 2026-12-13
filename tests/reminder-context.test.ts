@@ -207,3 +207,20 @@ it("refuses manual test sends for a null-owned membership", async () => {
   expect(await sendToPerson(1, { title: "Synthetic", body: "Synthetic", url: "/" })).toMatchObject({ sent: 0 });
   expect(provider.send).not.toHaveBeenCalled();
 });
+
+it("keeps this week's plan when a later one exists, adds that one's first tasks only when it is close, and ignores finished plans", async () => {
+  const later = async (start: string) => persistNewPlan(h.db, {
+    setup: {
+      householdId: "a", personIds: [1], startDate: start, endDate: start, mealTypes: ["dinner"], cuisineBalance: 0.5,
+      maxActiveMin: 20, healthFocus: { nutrientDense: false, lowSugar: true, light: true }, prepStyle: "variety", createdAt: now.toISOString(),
+    },
+    seed: 1, slots: [{ date: start, slot: "dinner", recipeSlug: "second", servings: { 1: 1 }, locked: false, reasons: [] }], routines: [], recipeIds,
+  });
+  await plan();
+  await later("2026-11-20");
+  expect(await householdReminderTasks(h.db, data, "a", date)).toEqual(["Soak first (100 g), for first"]);
+  await later("2026-11-04");
+  // The night before 4 November is after this plan ends and three days or less from now.
+  expect(await householdReminderTasks(h.db, data, "a", "2026-11-03")).toEqual(["Soak second (100 g), for second"]);
+  expect(await householdReminderTasks(h.db, data, "a", "2027-01-01")).toEqual([]);
+});

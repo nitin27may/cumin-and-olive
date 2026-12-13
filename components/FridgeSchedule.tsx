@@ -11,7 +11,7 @@ export function FridgeSchedule({ planId, people }: { planId: number; people: { i
   const selectId = useId();
   const [person, setPerson] = useState<number | null>(null);
   return (
-    <div className="space-y-2 border-t border-line pt-3">
+    <div className="space-y-2">
       <h3 className="text-sm font-semibold">Fridge schedule</h3>
       {people.length > 1 ? (
         <div>

@@ -44,6 +44,7 @@ export function planInputFor(setup: z.output<typeof CreatePlanInput>, profile: A
     healthFocus: setup.healthFocus,
     prepStyle: setup.prepStyle,
     pinnedRecipes: setup.pinned,
+    sameBreakfast: setup.sameBreakfast,
     locked: [],
     seed,
   };

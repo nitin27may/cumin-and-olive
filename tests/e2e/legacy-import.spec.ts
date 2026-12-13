@@ -64,6 +64,7 @@ test("an owner checks a bundle, sees the dry run, imports it into their own hous
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/settings");
+    await page.getByText("Advanced", { exact: true }).click();
     const panel = page.getByRole("region", { name: "Import from the old app" });
     await expect(panel.getByRole("heading", { name: "Import from the old app" })).toBeVisible();
     await noHorizontalScroll(page);

@@ -21,7 +21,8 @@ test("a member generates a plan and gets a one-page A4 landscape fridge schedule
   await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/, { timeout: 60_000 });
   const id = /\/plan\/(\d+)/.exec(page.url())![1]!;
 
-  // The plan page offers the sheet: new tab, no opener, 44 px target, print hint.
+  // The plan header offers the sheet: new tab, no opener, 44 px target, print hint.
+  await page.getByRole("button", { name: "Print or share", exact: true }).click();
   const print = page.getByRole("link", { name: "Print schedule", exact: true });
   await expect(print).toBeVisible();
   await expect(print).toHaveAttribute("target", "_blank");

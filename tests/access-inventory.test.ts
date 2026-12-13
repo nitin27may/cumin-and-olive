@@ -9,7 +9,7 @@ const publicPages = new Set(["app/sign-in/page.tsx", "app/sign-up/page.tsx", "ap
 const admissionPages = new Set(["app/onboarding/page.tsx"]);
 const libraryPages = new Set(["app/page.tsx", "app/recipes/page.tsx", "app/recipes/[slug]/page.tsx", "app/ingredients/page.tsx", "app/ingredients/[slug]/page.tsx", "app/credits/page.tsx"]);
 // Household pages that show a visitor without an account a prompt instead of redirecting. No data is read before the guard.
-const anonymousShellPages = new Set(["app/groceries/page.tsx", "app/profiles/page.tsx", "app/plan/page.tsx", "app/plan/new/page.tsx"]);
+const anonymousShellPages = new Set(["app/groceries/page.tsx", "app/profiles/page.tsx", "app/plan/page.tsx", "app/plans/page.tsx", "app/plan/new/page.tsx"]);
 // Reads the plan draft from the visitor's own browser. The server part may use library files only.
 const devicePages = new Set(["app/plan/draft/page.tsx"]);
 // The only functions a library page may call before its membership guard: no database, no household, no photos.
@@ -156,7 +156,7 @@ describe("application authorization inventory", () => {
   }
   it("all legacy actions check membership first, including read-only previews", () => {
     const actions = source("app/actions.ts").statements.filter((node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && !!exported(node));
-    expect(actions).toHaveLength(33);
+    expect(actions).toHaveLength(36);
     for (const action of actions) expect(firstCall(action), action.name?.getText()).toBe("actionDenial");
   });
   it("library photo review actions pass the curator gate before validating or working", () => {
