@@ -231,7 +231,7 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   // Routine choices of the people in the plan are copied into the plan, so its groceries and prep stay stable if a choice changes later.
   const routineRows = await planRoutineRowsFor(db, v.personIds, v.startDate, v.endDate, 0);
   const planId = await persistHouseholdPlan(db, access, {
-    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, createdAt: now },
+    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: now },
     seed, slots: plan.slots, routines: routineRows, recipeIds: (await recipeIds()).bySlug,
   });
   refresh(planId);

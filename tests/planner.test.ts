@@ -353,3 +353,20 @@ describe("locked meals that were leftovers", () => {
     expect(kept.slots.filter((s) => s.date === leftover.date && s.slot === leftover.slot)).toHaveLength(1);
   });
 });
+
+describe("pinned recipes", () => {
+  const snack = () => candidates.filter((c) => c.mealSlots.includes("snack") && c.family === "snacks").sort((a, b) => a.perServing.protein_g - b.perServing.protein_g)[0]!;
+
+  it("are not placed a second time beside a locked meal that already serves them", () => {
+    const pinned = snack().slug;
+    const plan = generatePlan(input({ pinnedRecipes: [pinned], locked: [{ date: week[6]!, slot: "snack", recipeSlug: pinned }] }), candidates);
+    expect(plan.slots.filter((s) => s.reasons.includes("pinned by you"))).toEqual([]);
+    expect(plan.warnings.filter((w) => w.type === "pinned_unplaced")).toEqual([]);
+  });
+
+  it("are not replaced by the higher-protein snack pass", () => {
+    const pinned = snack().slug;
+    const plan = generatePlan(input({ pinnedRecipes: [pinned], people: [person({ proteinTargetG: 200 })] }), candidates);
+    expect(plan.slots.map((s) => s.recipeSlug)).toContain(pinned);
+  });
+});

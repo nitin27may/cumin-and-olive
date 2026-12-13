@@ -17,6 +17,7 @@ export interface PlanSetupValues {
   /** ISO weekdays 1 to 7. Anything else is stored as none. */
   shoppingDay?: number | null;
   prepDay?: number | null;
+  pinnedRecipes?: string[];
   createdAt: string;
 }
 
@@ -36,6 +37,7 @@ export async function insertPlanSetup(tx: Tx, v: PlanSetupValues): Promise<numbe
       prepStyle: v.prepStyle,
       shoppingDay: isIsoWeekday(v.shoppingDay) ? v.shoppingDay : null,
       prepDay: isIsoWeekday(v.prepDay) ? v.prepDay : null,
+      pinnedRecipes: v.pinnedRecipes ?? [],
       createdAt: v.createdAt,
     })
     .returning({ id: s.planSetups.id }))[0];

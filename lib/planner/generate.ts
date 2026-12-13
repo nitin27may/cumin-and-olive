@@ -176,7 +176,8 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
   const slots: PlannedSlot[] = [];
   const warnings: PlanWarning[] = [];
   const mealOrder = SLOT_ORDER.filter((s) => input.mealTypes.includes(s));
-  const pins = [...input.pinnedRecipes];
+  // A pin that a locked meal already serves has been placed.
+  const pins = input.pinnedRecipes.filter((p) => !input.locked.some((l) => l.recipeSlug === p));
   const style = input.prepStyle ?? "variety";
   /** Batch style: the recipe last used in each slot, on which day, and for how many days running. */
   const lastBySlot = new Map<Slot, { slug: string; dayIdx: number; run: number }>();
@@ -272,7 +273,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
   let days = summariseDays(slots, input.people, byslug, input.dates);
   for (const day of days) {
     if (day.status === "met") continue;
-    const snack = slots.find((s) => s.date === day.date && s.slot === "snack" && !s.locked);
+    const snack = slots.find((s) => s.date === day.date && s.slot === "snack" && !s.locked && !s.reasons.includes("pinned by you"));
     if (!snack) continue;
     const dayIdx = input.dates.indexOf(day.date);
     const current = byslug.get(snack.recipeSlug);

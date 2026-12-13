@@ -234,7 +234,7 @@ export async function getPlanView(planId: number, candidates?: Candidate[]): Pro
     maxActiveMin: row.setup.maxActiveMin,
     healthFocus: row.setup.healthFocus ?? undefined,
     prepStyle: row.setup.prepStyle ?? undefined,
-    pinnedRecipes: [],
+    pinnedRecipes: row.setup.pinnedRecipes ?? [],
     locked: slots.filter((x) => x.locked).map((x) => ({ date: x.date, slot: x.slot, recipeSlug: x.recipeSlug })),
     seed: row.plan.seed,
   };

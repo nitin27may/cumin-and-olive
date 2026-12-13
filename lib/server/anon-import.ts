@@ -107,7 +107,7 @@ export async function importDraftPlan(args: {
     setup: {
       personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance,
       maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
-      shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, createdAt: args.now.toISOString(),
+      shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: args.now.toISOString(),
     },
     seed: draft.seed, slots, routines, recipeIds: args.recipeIds,
   });
