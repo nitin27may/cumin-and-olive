@@ -1,6 +1,8 @@
+import { cloneElement, isValidElement } from "react";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 import Link from "next/link";
 import { CheckIcon, SearchIcon, SlidersIcon, XIcon } from "@/components/icons";
+import { onRovingKeyDown } from "@/lib/ui/roving";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
@@ -8,10 +10,10 @@ type Size = "sm" | "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
-/** Phones keep a 44 px tap target; wide screens with a pointer can be a little tighter. */
+/** A 44 px tap target wherever a finger may be used; only a wide screen with a mouse or trackpad is a little tighter. */
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-3 text-sm lg:min-h-9",
-  md: "min-h-11 px-4 text-base lg:min-h-10 lg:text-[0.95rem]",
+  sm: "min-h-11 px-3 text-sm lg:pointer-fine:min-h-9",
+  md: "min-h-11 px-4 text-base lg:pointer-fine:min-h-10 lg:text-[0.95rem]",
   lg: "min-h-12 px-6 text-base lg:min-h-12 lg:text-lg",
 };
 const variants: Record<Variant, string> = {
@@ -133,7 +135,7 @@ export function Chip({ on, onClick, children, count, className = "", removable =
   return (
     <button type="button" onClick={onClick} disabled={disabled}
       {...(removable ? { "aria-label": name ? `Remove ${name}` : "Remove filter" } : { "aria-pressed": on })}
-      className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-left text-sm font-semibold [overflow-wrap:anywhere] transition-colors disabled:cursor-not-allowed disabled:opacity-45 lg:min-h-9 ${on ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface text-fg hover:bg-surface2"} ${className}`}>
+      className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-left text-sm font-semibold [overflow-wrap:anywhere] transition-colors disabled:cursor-not-allowed disabled:opacity-45 lg:pointer-fine:min-h-9 ${on ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface text-fg hover:bg-surface2"} ${className}`}>
       {on && !removable ? <CheckIcon className="size-4" /> : null}
       {children}
       {count !== undefined ? <span className={`tabular-nums text-xs font-medium ${on ? "text-primary" : "text-muted"}`}>{count}</span> : null}
@@ -144,13 +146,15 @@ export function Chip({ on, onClick, children, count, className = "", removable =
 
 /** Pick exactly one of a few short options. */
 export function Segmented<T extends string>({ value, onChange, options, label, className = "" }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; wideOnly?: boolean }[]; label: string; className?: string }) {
+  // One tab stop for the group: the chosen option, or the first when none is chosen yet.
+  const stop = Math.max(0, options.findIndex((o) => o.value === value));
   return (
-    <div role="radiogroup" aria-label={label} className={`inline-flex max-w-full flex-wrap rounded-control border border-strong bg-surface2 p-0.5 ${className}`}>
-      {options.map((o) => {
+    <div role="radiogroup" aria-label={label} onKeyDown={(e) => onRovingKeyDown(e, "radio")} className={`inline-flex max-w-full flex-wrap rounded-control border border-strong bg-surface2 p-0.5 ${className}`}>
+      {options.map((o, i) => {
         const on = o.value === value;
         return (
-          <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
-            className={`min-h-11 min-w-0 max-w-full flex-auto rounded-[0.5rem] px-4 text-sm [overflow-wrap:anywhere] font-semibold transition-colors lg:min-h-8 ${o.wideOnly ? "max-lg:hidden" : ""} ${on ? "bg-surface text-primary shadow-sm ring-1 ring-primary/40" : "text-muted hover:text-fg"}`}>
+          <button key={o.value} type="button" role="radio" aria-checked={on} tabIndex={i === stop ? 0 : -1} onClick={() => onChange(o.value)}
+            className={`min-h-11 min-w-0 max-w-full flex-auto rounded-[0.5rem] px-4 text-sm [overflow-wrap:anywhere] font-semibold transition-colors lg:pointer-fine:min-h-8 ${o.wideOnly ? "max-lg:hidden" : ""} ${on ? "bg-surface text-primary shadow-sm ring-1 ring-primary/40" : "text-muted hover:text-fg"}`}>
             {o.label}
           </button>
         );
@@ -189,14 +193,25 @@ export function SwitchRow({ checked, onChange, title, hint, disabled = false }: 
   );
 }
 
-export const inputClass = "min-h-11 w-full rounded-control border border-strong bg-surface px-3 text-base placeholder:text-muted disabled:opacity-60 lg:min-h-10";
+export const inputClass = "min-h-11 w-full rounded-control border border-strong bg-surface px-3 text-base placeholder:text-muted disabled:opacity-60 lg:pointer-fine:min-h-10";
 
+/**
+ * A labelled control with its hint or error. The control is the single child whose `id` is `htmlFor`; it is described by
+ * the message shown and marked invalid while there is an error.
+ */
 export function Field({ label, htmlFor, hint, error, children }: { label: string; htmlFor: string; hint?: string; error?: string | null; children: ReactNode }) {
+  const messageId = error ? `${htmlFor}-error` : hint ? `${htmlFor}-hint` : undefined;
+  const control = isValidElement<{ id?: string; "aria-describedby"?: string; "aria-invalid"?: boolean }>(children) && children.props.id === htmlFor
+    ? cloneElement(children, {
+        ...(messageId ? { "aria-describedby": [children.props["aria-describedby"], messageId].filter(Boolean).join(" ") } : {}),
+        ...(error ? { "aria-invalid": true } : {}),
+      })
+    : children;
   return (
     <div>
       <label htmlFor={htmlFor} className="mb-1 block text-sm font-semibold">{label}</label>
-      {children}
-      {error ? <p className="mt-1 text-sm text-bad" role="alert">{error}</p> : hint ? <p className="mt-1 text-sm text-muted">{hint}</p> : null}
+      {control}
+      {error ? <p id={messageId} className="mt-1 text-sm text-bad" role="alert">{error}</p> : hint ? <p id={messageId} className="mt-1 text-sm text-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -262,7 +277,7 @@ export function ListToolbar({ children }: { children: ReactNode }) {
 export function FilterButton({ count, onClick, expanded }: { count: number; onClick: () => void; expanded?: boolean }) {
   return (
     <button type="button" onClick={onClick} aria-haspopup="dialog" aria-expanded={expanded}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-control border px-3.5 text-base font-semibold transition-colors lg:min-h-10 lg:text-[0.95rem] ${count ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
+      className={`inline-flex min-h-11 items-center gap-2 rounded-control border px-3.5 text-base font-semibold transition-colors lg:pointer-fine:min-h-10 lg:text-[0.95rem] ${count ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
       <SlidersIcon className="size-5" />
       Filters
       {count ? <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold tabular-nums text-primaryfg" aria-label={`${count} on`}>{count}</span> : null}
@@ -311,7 +326,7 @@ export function ActiveFilters({ chips, onRemove, onClear, presets, onPreset, sho
       {chips.length ? (
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Active filters">
           {chips.map((c) => <Chip key={`${c.facet}:${c.value}`} on removable onClick={() => onRemove(c.facet, c.value)}>{c.label}</Chip>)}
-          <button type="button" onClick={onClear} className="min-h-11 px-1 text-sm font-semibold text-primary underline-offset-2 hover:underline lg:min-h-9">Clear all</button>
+          <button type="button" onClick={onClear} className="min-h-11 px-1 text-sm font-semibold text-primary underline-offset-2 hover:underline lg:pointer-fine:min-h-9">Clear all</button>
         </div>
       ) : presets.length ? (
         <PresetChips presets={presets} onApply={onPreset} />
@@ -345,7 +360,7 @@ export function FilterSection({ title, hint, options, onToggle, showFirst = 6 }:
       <div className="mt-2 flex flex-wrap gap-2">{head.map(chip)}</div>
       {rest.length ? (
         <details className="mt-2" open={restSelected}>
-          <summary className="min-h-9 cursor-pointer text-sm font-semibold text-primary">Show {rest.length} more</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary lg:pointer-fine:min-h-9">Show {rest.length} more</summary>
           <div className="mt-2 flex flex-wrap gap-2">{rest.map(chip)}</div>
         </details>
       ) : null}
@@ -377,7 +392,7 @@ export function Stepper({ steps, current, onSelect, label }: { steps: { id: stri
           return (
             <li key={s.id} className="flex flex-1 items-center gap-2 last:flex-none">
               <button type="button" aria-current={on ? "step" : undefined} onClick={() => onSelect?.(s.id)}
-                className={`flex min-h-10 items-center gap-2 rounded-control px-2 text-sm font-semibold transition-colors hover:bg-surface2 ${on ? "text-primary" : done ? "text-fg" : "text-muted"}`}>
+                className={`flex min-h-11 items-center gap-2 rounded-control px-2 text-sm font-semibold transition-colors hover:bg-surface2 lg:pointer-fine:min-h-10 ${on ? "text-primary" : done ? "text-fg" : "text-muted"}`}>
                 <span className={`flex size-7 shrink-0 items-center justify-center rounded-full border text-xs tabular-nums ${on ? "border-primary bg-primary text-primaryfg" : done ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface"}`}>
                   {done ? <CheckIcon className="size-4" /> : i + 1}
                 </span>

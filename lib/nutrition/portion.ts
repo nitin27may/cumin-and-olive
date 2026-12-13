@@ -50,7 +50,7 @@ export interface PortionText {
  */
 export function portionText(servings: number, servingG: number, unit?: ServingUnit | null): PortionText {
   const g = Math.round((servings * servingG) / 5) * 5;
-  const servingsText = `${quarterLabel(servings)} ${servings === 1 ? "serving" : "servings"}`;
+  const servingsText = `${quarterLabel(servings)} ${servings <= 1 ? "serving" : "servings"}`;
   if (unit) {
     const count = servings * unit.per_serving;
     const label = count <= 1.01 ? unit.singular : unit.plural;

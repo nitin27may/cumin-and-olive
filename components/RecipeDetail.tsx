@@ -197,9 +197,9 @@ export function RecipeDetail(p: DetailProps) {
               <p className="text-sm text-muted">Ingredient weights scale with this.</p>
             </div>
             <div className="flex items-center gap-1" role="group" aria-label="Servings">
-              <Button variant="secondary" size="sm" aria-label="Fewer servings" disabled={servings <= 0.5} onClick={() => setServings((x) => Math.max(0.5, x - 0.5))} className="size-11 px-0 lg:size-9"><MinusIcon className="size-5" /></Button>
+              <Button variant="secondary" size="sm" aria-label="Fewer servings" disabled={servings <= 0.5} onClick={() => setServings((x) => Math.max(0.5, x - 0.5))} className="size-11 px-0 lg:pointer-fine:size-9"><MinusIcon className="size-5" /></Button>
               <span className="w-12 text-center font-display text-2xl font-bold tabular-nums" aria-live="polite">{servings}</span>
-              <Button variant="secondary" size="sm" aria-label="More servings" disabled={servings >= 24} onClick={() => setServings((x) => x + 0.5)} className="size-11 px-0 lg:size-9"><PlusIcon className="size-5" /></Button>
+              <Button variant="secondary" size="sm" aria-label="More servings" disabled={servings >= 24} onClick={() => setServings((x) => x + 0.5)} className="size-11 px-0 lg:pointer-fine:size-9"><PlusIcon className="size-5" /></Button>
             </div>
           </section>
 
@@ -230,7 +230,7 @@ export function RecipeDetail(p: DetailProps) {
               </ul>
             </SectionCard>
           ) : null}
-          <SectionCard id="ing" title="Ingredients" description={`For ${servings} ${servings === 1 ? "serving" : "servings"}. Weights are grams; dry means weighed before soaking or cooking.`}>
+          <SectionCard id="ing" title="Ingredients" description={`For ${servings} ${servings <= 1 ? "serving" : "servings"}. Weights are grams; dry means weighed before soaking or cooking.`}>
             <ul className="grid gap-x-8 lg:grid-cols-2">
               {p.items.map((it, i) => (
                 <li key={`${it.name}-${i}`} className="border-b border-line py-2 last:border-b-0">
@@ -317,13 +317,14 @@ export function RecipeDetail(p: DetailProps) {
                   <PhotoUpload recipeSlug={p.slug} label="Add a photo of what you made" />
                 </div>
               ) : null}
-              <fieldset disabled={pending}>
+              {/* The options stay enabled while saving: a disabled option would drop keyboard focus between two arrow presses. */}
+              <div>
                 <p className="mb-1 text-sm font-semibold">Your rating</p>
                 <Segmented value={fb.rating ? String(fb.rating) : ""} onChange={(v) => update({ rating: Number(v) }, { rating: Number(v), tested: true })} label="Rating out of 5" className="w-full"
                   options={[1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: String(n) }))} />
                 <p className="mt-1 text-sm text-muted">1 or 2 stops the recipe being suggested for plans that include you.</p>
                 {fb.rating !== null ? <Button variant="secondary" size="sm" disabled={pending} onClick={() => update({ rating: null }, { rating: null })}>Clear your rating</Button> : null}
-              </fieldset>
+              </div>
               {confirmBan || fb.banned ? (
                 fb.banned ? (
                   <Button variant="secondary" size="sm" disabled={pending} onClick={() => update({ banned: false }, { banned: false })}>Allow this recipe again</Button>

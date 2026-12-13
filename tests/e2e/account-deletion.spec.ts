@@ -15,7 +15,7 @@ async function signInByCode(page: Page, email: string) {
   await page.goto("/sign-in");
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByRole("button", { name: "Email me a code", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Check your email to continue");
+  await expect(page.getByRole("status").filter({ hasText: "Check your email to continue" })).toBeVisible();
   await page.getByLabel("Six-digit email code").fill(await mailedCode(email, "sign-in"));
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page).toHaveURL(/\/onboarding/);
@@ -58,7 +58,7 @@ test("a passwordless sole owner deletes the account and household with an email 
     await expect(page.getByText("You are the only member of this household", { exact: false })).toBeVisible();
     await expect(page.getByLabel("Current password", { exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Email me a code", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText(`We sent a six-digit code to ${email}`);
+    await expect(page.getByRole("status").filter({ hasText: `We sent a six-digit code to ${email}` })).toBeVisible();
     const submit = page.getByRole("button", { name: "Permanently delete my account", exact: true });
     await expect(submit).toBeDisabled();
     const code = await mailedCode(email, "email-verification");

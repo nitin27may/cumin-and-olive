@@ -29,7 +29,7 @@ test("a new person signs up by email code, gets a kitchen with no household form
     await page.screenshot({ path: "test-results/signup-phone.png", fullPage: true });
     await page.getByLabel("Email", { exact: true }).fill(email);
     await page.getByRole("button", { name: "Email me a code", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("Check your email to continue");
+    await expect(page.getByRole("status").filter({ hasText: "Check your email to continue" })).toBeVisible();
     const mail = z.object({ otp: z.string().regex(/^\d{6}$/) }).parse(JSON.parse(await readFile(testMailPath(email, "sign-in"), "utf8")));
     await page.getByLabel("Six-digit email code").fill(mail.otp);
     await page.getByRole("button", { name: "Continue", exact: true }).click();

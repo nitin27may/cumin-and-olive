@@ -16,7 +16,7 @@ const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
  * One part of a meal: what it is, how long it takes, how it is sourced for this plan, and, when it is being made,
  * its ingredients and steps. Parts nested inside it are drawn inside its card.
  */
-export function PartCard({ part, modes, factor, onMode, busy, depth = 0 }: { part: PartView; modes: PartModes; factor: number; onMode: (slug: string, mode: PartMode) => void; busy: boolean; depth?: number }) {
+export function PartCard({ part, modes, factor, onMode, depth = 0 }: { part: PartView; modes: PartModes; factor: number; onMode: (slug: string, mode: PartMode) => void; depth?: number }) {
   const mode = effectiveMode(part, modes);
   const chosen = modes[part.slug] ?? "make";
   const qty = part.displayQty ? `${part.displayQty * factor % 1 === 0 ? part.displayQty * factor : round1(part.displayQty * factor)} ${part.displayUnit ?? ""}`.trim() : null;
@@ -37,15 +37,15 @@ export function PartCard({ part, modes, factor, onMode, busy, depth = 0 }: { par
             <Pill tone="info">Adds {Math.round(part.protein)} g protein</Pill>
           </div>
         </div>
-        <ModeSwitch name={part.name} value={chosen === "buy" && !part.hasAlt ? "make" : chosen} onChange={(m) => onMode(part.slug, m)} canBuy={part.hasAlt} disabled={busy} />
+        <ModeSwitch name={part.name} value={chosen === "buy" && !part.hasAlt ? "make" : chosen} onChange={(m) => onMode(part.slug, m)} canBuy={part.hasAlt} />
       </div>
 
-      {mode === "have" ? <p className="mt-3 text-sm text-muted">Already made. Left out of the shopping list and the prep plan.</p> : null}
+      {mode === "have" ? <p className="mt-3 text-sm text-muted">Already made. Left out of the grocery list and the prep guide.</p> : null}
 
       {mode === "buy" ? (
         <div className="mt-3 rounded-control bg-primarysoft px-3 py-2 text-sm">
           <p className="font-semibold text-primary">Buy store-bought {part.altName ? part.altName.charAt(0).toLowerCase() + part.altName.slice(1) : part.name.toLowerCase()}</p>
-          <p className="text-muted">About {fmtGrams(part.grams * factor)} goes on the shopping list in place of the ingredients and steps below.</p>
+          <p className="text-muted">About {fmtGrams(part.grams * factor)} goes on the grocery list in place of the ingredients and steps below.</p>
         </div>
       ) : null}
 
@@ -98,7 +98,7 @@ export function PartCard({ part, modes, factor, onMode, busy, depth = 0 }: { par
             <div>
               <p className="mb-2 text-sm font-semibold">Made inside {part.name.toLowerCase()}</p>
               <ul className="space-y-3">
-                {part.children.map((c) => <PartCard key={c.slug} part={c} modes={modes} factor={factor} onMode={onMode} busy={busy} depth={depth + 1} />)}
+                {part.children.map((c) => <PartCard key={c.slug} part={c} modes={modes} factor={factor} onMode={onMode} depth={depth + 1} />)}
               </ul>
             </div>
           ) : null}

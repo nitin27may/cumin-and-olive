@@ -7,8 +7,8 @@ import { LINK_KIND_LABEL } from "@/lib/links/types";
 import { describeStartTime, describeTarget } from "@/lib/recipes/linkview";
 import type { OwnedLink } from "@/lib/recipes/linkview";
 
-const anchorClass = "inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface px-3 text-sm font-semibold hover:bg-surface2 lg:min-h-9";
-const iconButton = "size-11 px-0 lg:size-9";
+const anchorClass = "inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface px-3 text-sm font-semibold hover:bg-surface2 lg:pointer-fine:min-h-9";
+const iconButton = "size-11 px-0 lg:pointer-fine:size-9";
 
 export interface LinkItemActions {
   onPlay: (link: OwnedLink) => void;

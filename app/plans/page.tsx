@@ -33,7 +33,7 @@ export default async function PlansPage() {
 
   return (
     <>
-      <PageTitle title="Plans" sub="Today and the grocery list follow the dates." action={<LinkButton href="/plan/new">New plan</LinkButton>} />
+      <PageTitle title="Plans" sub="Today and the grocery list follow the dates." action={plans.length === 0 ? undefined : <LinkButton href="/plan/new">New plan</LinkButton>} />
       <div className="space-y-6 px-4 pb-6">
         {plans.length === 0 ? <EmptyState title="No plans yet" body="Make a plan and it is listed here." action={<LinkButton href="/plan/new">Make a plan</LinkButton>} /> : null}
         {GROUPS.map((group) => {
@@ -57,7 +57,7 @@ export default async function PlansPage() {
                         <p className="text-sm text-muted [overflow-wrap:anywhere]">{plan.name ? `${range(plan)}. ` : ""}{names(plan.personIds)}</p>
                         <div className="flex flex-wrap gap-2">
                           <LinkButton href={`/plan/${plan.id}`} variant="secondary">Open plan</LinkButton>
-                          {group.timing === "past" ? null : <Link href={`/groceries?plan=${plan.id}`} className="inline-flex min-h-11 items-center px-2 font-semibold text-primary underline-offset-2 hover:underline">Grocery list</Link>}
+                          {group.timing === "past" ? null : <Link href={`/groceries?plan=${plan.id}`} className="inline-flex min-h-11 items-center px-2 font-semibold text-primary underline-offset-2 hover:underline">Groceries</Link>}
                         </div>
                       </Card>
                     </li>

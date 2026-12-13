@@ -127,7 +127,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
     banner: (
       <div className="space-y-3" data-testid="device-banner">
         <Banner tone="warn" title="This plan is on this device only">
-          <p>It is not saved to an account yet. Save it to keep it, share the shopping list and open the prep guide.</p>
+          <p>It is not saved to an account yet. Save it to keep it, share the grocery list and open the prep guide.</p>
           <Button className="mt-2" size="lg" onClick={savePlan} loading={saving}>Save plan</Button>
         </Banner>
         {warning ? <Banner tone="info">{warning}</Banner> : null}
@@ -137,10 +137,10 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
     actions: (
       <Card className="space-y-3">
         <h2 className="text-base font-semibold">This plan</h2>
-        <Button size="lg" className="w-full" onClick={savePlan} loading={saving}>Save plan</Button>
+        <Button variant="secondary" size="lg" className="w-full" onClick={savePlan} loading={saving}>Save plan</Button>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          <LinkButton href="/groceries" variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Open grocery list</LinkButton>
-          <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2" onClick={needAccount}>Meal prep guide</Button>
+          <LinkButton href="/groceries" variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Groceries</LinkButton>
+          <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2" onClick={needAccount}>Prep guide</Button>
           <Button variant="secondary" onClick={needAccount}>Export PDF</Button>
           <Button variant="secondary" onClick={needAccount}>Export spreadsheet</Button>
           <RegenerateButton onConfirm={() => { const r = apply(regenerateDraft(draft, profile, library, seed(), new Date())); setNote(r.ok ? { tone: "ok", text: "New plan made. Locked meals were kept." } : { tone: "bad", text: r.error ?? "Something went wrong" }); }} />
@@ -185,14 +185,14 @@ function BuyList({ draft, library }: { draft: AnonDraft; library: AnonLibrary })
   const list = useMemo(() => {
     try { return deviceGroceryLines(draft, library); } catch { return null; }
   }, [draft, library]);
-  if (!list) return <div className="px-4 pb-8"><Banner tone="bad">The shopping list could not be built for this plan. Regenerate the plan to fix it.</Banner></div>;
+  if (!list) return <div className="px-4 pb-8"><Banner tone="bad">The grocery list could not be built for this plan. Regenerate the plan to fix it.</Banner></div>;
   const groups = new Map<string, typeof list.lines>();
   for (const l of list.lines.filter((x) => !x.pantry)) groups.set(l.aisle, [...(groups.get(l.aisle) ?? []), l]);
   const sorted = [...groups.entries()].sort((a, b) => aisleLabel(a[0]).localeCompare(aisleLabel(b[0])));
   return (
     <section id="buy" aria-labelledby="buy-h" className="px-4 pb-10 pt-2 lg:px-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="buy-h" className="text-xl font-bold">What to buy</h2>
+        <h2 id="buy-h" className="text-xl font-bold">Groceries</h2>
         <Link href="/groceries" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary">Tick items off</Link>
       </div>
       <p className="mb-3 text-sm text-muted">For the whole plan, rounded up so you do not run short. Pantry staples are on the full list.</p>

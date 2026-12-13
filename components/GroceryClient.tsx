@@ -218,7 +218,7 @@ export function GroceryClient(p: GroceryProps) {
             <SearchField id="grocery-q" label="Search the list" value={q} onChange={setQ} placeholder="Search the list" />
             <div className="flex flex-wrap items-center gap-2">
               <Chip on={hideTicked} onClick={() => setHideTicked((v) => !v)}>Hide ticked</Chip>
-              {narrowed ? <button type="button" onClick={() => { setQ(""); setHideTicked(false); }} className="min-h-11 px-1 text-sm font-semibold text-primary underline-offset-2 hover:underline lg:min-h-9">Clear filters</button> : null}
+              {narrowed ? <button type="button" onClick={() => { setQ(""); setHideTicked(false); }} className="min-h-11 px-1 text-sm font-semibold text-primary underline-offset-2 hover:underline lg:pointer-fine:min-h-9">Clear filters</button> : null}
             </div>
             {narrowed ? <p className="text-sm text-muted" aria-live="polite">{visibleCount} of {total} items shown</p> : null}
           </div>
@@ -228,7 +228,7 @@ export function GroceryClient(p: GroceryProps) {
               <p className="mb-1.5 text-sm font-semibold">Jump to</p>
               <ul className="flex flex-wrap gap-1.5">
                 {visibleGroups.map(([aisle, ls]) => (
-                  <li key={aisle}><a href={`#a-${aisle}`} className="inline-flex min-h-9 items-center rounded-full border border-strong bg-surface px-3 text-sm font-semibold hover:bg-surface2">{labelFor(aisle)} <span className="ml-1 text-xs font-medium tabular-nums text-muted">{ls.length}</span></a></li>
+                  <li key={aisle}><a href={`#a-${aisle}`} className="inline-flex min-h-11 items-center rounded-full border border-strong bg-surface px-3 text-sm font-semibold hover:bg-surface2 lg:pointer-fine:min-h-9">{labelFor(aisle)} <span className="ml-1 text-xs font-medium tabular-nums text-muted">{ls.length}</span></a></li>
                 ))}
               </ul>
             </nav>
@@ -240,7 +240,7 @@ export function GroceryClient(p: GroceryProps) {
               <div className="flex flex-wrap gap-2" role="group" aria-label="Shop by week">
                 {p.weeks.map((w) => (
                   <a key={w.href} href={w.href} aria-current={w.active ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold lg:min-h-9 ${w.active ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold lg:pointer-fine:min-h-9 ${w.active ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
                     {w.active ? <CheckIcon className="size-4" /> : null}{w.label}
                   </a>
                 ))}
@@ -306,7 +306,7 @@ export function GroceryClient(p: GroceryProps) {
                     <li key={m.id} className="flex min-h-14 items-center gap-3 px-3">
                       <Tick aria-label={m.text} disabled={!hydrated} checked={m.checked} onChange={async (e) => { const v = e.target.checked; setManual((c) => c.map((x) => (x.id === m.id ? { ...x, checked: v } : x))); await setManualChecked(m.id, v); }} />
                       <span className={`flex-1 text-base ${m.checked ? "text-muted line-through" : ""}`}>{m.text}</span>
-                      <button type="button" disabled={!hydrated} aria-label={`Remove ${m.text}`} onClick={async () => { setManual((c) => c.filter((x) => x.id !== m.id)); await removeManualItem(m.id); }} className="flex size-11 items-center justify-center rounded-control text-muted hover:bg-surface2 hover:text-fg lg:size-9"><XIcon className="size-4" /></button>
+                      <button type="button" disabled={!hydrated} aria-label={`Remove ${m.text}`} onClick={async () => { setManual((c) => c.filter((x) => x.id !== m.id)); await removeManualItem(m.id); }} className="flex size-11 items-center justify-center rounded-control text-muted hover:bg-surface2 hover:text-fg lg:pointer-fine:size-9"><XIcon className="size-4" /></button>
                     </li>
                   ))}
                 </ul>

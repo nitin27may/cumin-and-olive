@@ -19,9 +19,9 @@ interface Option {
 
 const OPTIONS: Option[] = [
   { scope: "plans", title: "Plans", clears: "All meal plans, their grocery ticks and manual items, prep ticks and next-step ticks.", keeps: "Profiles, ratings and favourites.", count: (c) => `${c.plans} saved, ${c.planSteps} next-step ticks`, typed: false },
-  { scope: "groceries", title: "Grocery lists", clears: "Ticked items, items you added by hand and the pantry (what you have at home).", keeps: "Plans, profiles and ratings.", count: (c) => `${c.groceryItems} entries`, typed: false },
+  { scope: "groceries", title: "Groceries", clears: "Ticked items, items you added by hand and the pantry (what you have at home).", keeps: "Plans, profiles and ratings.", count: (c) => `${c.groceryItems} entries`, typed: false },
   { scope: "progress", title: "Daily habits and prep ticks", clears: "Habit check-offs, night-before prep ticks and reminder history.", keeps: "Plans, profiles and ratings.", count: (c) => `${c.progressTicks} ticks`, typed: false },
-  { scope: "ratings", title: "Ratings and favourites", clears: "Star ratings, favourites, banned recipes, notes, and the tested flag. Every recipe goes back to draft.", keeps: "Plans, profiles and the recipes themselves.", count: (c) => `${c.ratings} recipes`, typed: false },
+  { scope: "ratings", title: "Ratings and favourites", clears: "Star ratings, favourites, banned recipes, notes, and the tested flag. Every recipe goes back to draft.", keeps: "Plans, profiles and the recipes themselves.", count: (c) => `${c.ratings} ${c.ratings === 1 ? "recipe" : "recipes"}`, typed: false },
   { scope: "profiles", title: "Profiles", clears: "Every household profile, their likes and avoids, personal ratings, reminder subscriptions, habit history, and all household plans.", keeps: "Shared recipe history, account sign-ins and household membership.", count: (c) => `${c.profiles} people, ${c.plans} plans`, typed: true },
   { scope: "all", title: "Everything", clears: "All of the above, plus this household's recipe links, photos, saved views and daily routine choices.", keeps: "Account sign-ins, household membership and the recipe, ingredient and technique library.", count: () => "start from zero", typed: true },
 ];

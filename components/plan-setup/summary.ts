@@ -43,7 +43,7 @@ export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (sl
     diet: diet.size ? DIET_FLAGS.filter((f) => diet.has(f)).map((f) => DIET_LABEL[f].title).join(", ") : "No restrictions",
     likes: listNames(names("liked")),
     avoids: listNames(names("avoided")),
-    focus: focus || "None",
+    focus: focus ? focus.charAt(0).toUpperCase() + focus.slice(1) : "None",
     cuisine: `${Math.round(draft.cuisine * 100)}% Indian`,
     pinned: draft.pinned.length ? listNames(draft.pinned.map(recipeName)) : "None",
     days: dayBits.length ? dayBits.join(", ") : "No shopping or prep day set",

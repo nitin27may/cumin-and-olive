@@ -44,7 +44,7 @@ export function VideoSheet({ link, onClose }: { link: RecipeLinkView; onClose: (
           <Pill>Needs internet</Pill>
           {link.source ? <span className="text-sm text-muted">{link.source}</span> : null}
         </div>
-        <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface px-4 text-sm font-semibold hover:bg-surface2 lg:min-h-9">
+        <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-control border border-line bg-surface px-4 text-sm font-semibold hover:bg-surface2 lg:pointer-fine:min-h-9">
           Open on the website
         </a>
       </div>
