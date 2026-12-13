@@ -1,4 +1,5 @@
 import { buildPlanExport, type PlanExport } from "@/lib/export/model";
+import { effectivePrepDay } from "@/lib/prep/session";
 import { getData } from "./context";
 import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
 import { getPartModes, getPlanRoutines, getPlanView, proteinTargetOf } from "./queries";
@@ -18,6 +19,7 @@ export async function getPlanExport(planId: number): Promise<PlanExport | undefi
     ingredients: data.ingredients,
     micros: data.micros,
     partModes: await getPartModes(planId),
+    prepDay: effectivePrepDay(view.prepDay, view.input.prepStyle),
     routines: { choices: await getPlanRoutines(planId), catalog: catalogByHabit(getRoutineCatalog(data)) },
   });
 }

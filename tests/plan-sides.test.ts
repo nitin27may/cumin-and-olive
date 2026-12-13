@@ -153,3 +153,16 @@ describe("a plan drafted on the device", () => {
     expect(view.slots.flatMap((slot) => slot.sides ?? []).length).toBeGreaterThan(5);
   });
 });
+
+describe("the export's weekly shopping", () => {
+  it("counts a side in the week it is cooked", async () => {
+    const planId = await makePlan();
+    const view = (await getPlanView(planId))!;
+    const sideOnly = view.slots.flatMap((slot) => slot.sides ?? []).map((side) => side.recipeSlug)
+      .find((slug) => !view.slots.some((slot) => slot.recipeSlug === slug))!;
+    const sheet = (await getPlanExport(planId))!;
+    const rows = sheet.grocery.filter((row) => row.usedIn.split(", ").includes(data.recipes.get(sideOnly)!.name));
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((row) => row.weekG.reduce((sum, g) => sum + g, 0) > 0)).toBe(true);
+  });
+});

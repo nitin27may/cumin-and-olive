@@ -1,14 +1,15 @@
 import { aisleLabel } from "../format";
 import type { PartModes } from "../parts/mode";
-import { buildGroceryList } from "../grocery/aggregate";
+import { buildCookedGroceryList, buildGroceryList } from "../grocery/aggregate";
 import { perServing } from "../nutrition/macros";
 import { microsPerServing } from "../nutrition/micros";
 import { portionText, servingWeightG } from "../nutrition/portion";
 import { qualityPerServing } from "../nutrition/quality";
 import { dishesOf } from "../plan/dishes";
 import { datesBetween, formatDay } from "../planner/dates";
+import { buildPrepGuide } from "../prep/session";
 import { routineMealRefs } from "../routines/schedule";
-import type { PlanRoutineView, RoutineOption } from "../routines/types";
+import type { IsoWeekday, PlanRoutineView, RoutineOption } from "../routines/types";
 import type { Ingredient, MicrosFile, Recipe } from "../schemas";
 
 /** Everything the three outputs (spreadsheet grid, Excel, PDF) show. Plain data, safe to send to the client. */
@@ -93,7 +94,7 @@ export interface GroceryRow {
   aisle: string;
   item: string;
   state: string;
-  /** Grams needed in each week, in week order. */
+  /** Grams to buy for what is cooked in each week, in week order. */
   weekG: number[];
   needG: number;
   buyG: number;
@@ -139,6 +140,8 @@ export interface ExportInput {
   micros: MicrosFile;
   /** The plan's part modes. The grocery sheet leaves out parts you already have and swaps in ready-made ones you buy. */
   partModes?: PartModes;
+  /** Batch cooking weekday, already filtered with `effectivePrepDay`. It decides which week a food is cooked in. */
+  prepDay?: IsoWeekday | null;
   /** The plan's routines: their groceries are added to the grocery sheet, per week like the meals. */
   routines?: { choices: readonly PlanRoutineView[]; catalog: ReadonlyMap<string, Pick<RoutineOption, "recipeSlug">> };
 }
@@ -276,7 +279,15 @@ export function buildPlanExport(i: ExportInput): PlanExport {
   const mealRefs = (from: string, to: string) => dishesOf(i.slots.filter((s) => s.date >= from && s.date <= to));
   const routineRefs = (from: string, to: string) => (i.routines ? routineMealRefs(i.routines.choices, datesBetween(from, to), i.routines.catalog) : []);
   const whole = buildGroceryList(mealRefs(i.startDate, i.endDate), i.recipes, i.ingredients, i.partModes, routineRefs(i.startDate, i.endDate));
-  const perWeek = weeks.map((w) => new Map(buildGroceryList(mealRefs(w.from, w.to), i.recipes, i.ingredients, i.partModes, routineRefs(w.from, w.to)).lines.map((l) => [l.ingredient, l.grams])));
+  const cooked = buildPrepGuide(
+    dishesOf(i.slots),
+    i.recipes,
+    { earliest: i.startDate, partModes: i.partModes, prepDay: i.prepDay },
+  ).events;
+  const perWeek = weeks.map((w) => {
+    const events = cooked.filter((e) => e.cookDate >= w.from && e.cookDate <= w.to);
+    return new Map(buildCookedGroceryList(events, i.recipes, i.ingredients, i.partModes, routineRefs(w.from, w.to)).lines.map((l) => [l.ingredient, l.grams]));
+  });
   const grocery: GroceryRow[] = whole.lines.map((l) => {
     const ing = i.ingredients.get(l.ingredient)!;
     return {
@@ -314,7 +325,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
       "Nutrition is computed from the Canadian Nutrient File, USDA FoodData Central and IFCT 2017. Values are estimates, not medical advice.",
       "Micronutrient columns are lower bounds where a source did not report a value for an ingredient. Missing values are never counted as zero.",
       "Portions are approximate plate weights. Dry grains and lentils count at their cooked weight. Pieces (rotis, chillas) follow each recipe.",
-      "Grocery quantities are raw weights as listed in the recipes. To buy rounds up to whole packs where the pack size is known.",
+      "Grocery quantities are raw weights as listed in the recipes. To buy rounds up to whole packs where the pack size is known. Week columns count food in the week it is cooked.",
     ],
   };
 }

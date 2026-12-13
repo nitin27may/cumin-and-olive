@@ -89,7 +89,7 @@
       "technique": "soup-basics"
     },
     {
-      "text": "Add the beans with 1 litre of water and simmer 15 minutes.",
+      "text": "Add the beans with water (about 250 ml for each serving) and simmer 15 minutes.",
       "technique": "soup-basics",
       "timer_sec": 900,
       "cue": "The vegetables are soft and the broth has a little body."
@@ -99,7 +99,7 @@
       "technique": "soup-basics"
     },
     {
-      "text": "Top each bowl with 80 g Greek yoghurt just before serving. It adds protein and cools the heat.",
+      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
       "cue": "The yogurt is cold and the soup is hot. Serve at once."
     }
   ]

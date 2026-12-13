@@ -72,7 +72,7 @@
       "timer_sec": 480
     },
     {
-      "text": "Add cubed pumpkin, lentils and 1 litre of water and simmer 20 minutes.",
+      "text": "Add cubed pumpkin, lentils and water (about 250 ml for each serving) and simmer 20 minutes.",
       "technique": "soup-basics",
       "timer_sec": 1200,
       "cue": "A fork slides into the pumpkin and the lentils have fallen apart."
@@ -82,7 +82,7 @@
       "technique": "soup-basics"
     },
     {
-      "text": "Top each bowl with 80 g Greek yoghurt just before serving. It adds protein and cools the heat.",
+      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
       "cue": "The yogurt is cold and the soup is hot. Serve at once."
     }
   ]

@@ -76,7 +76,7 @@
       "timer_sec": 480
     },
     {
-      "text": "Add chickpeas and 1 litre of water and simmer 15 minutes, lightly mashing some chickpeas.",
+      "text": "Add chickpeas and water (about 250 ml for each serving) and simmer 15 minutes, lightly mashing some chickpeas.",
       "technique": "soup-basics",
       "timer_sec": 900,
       "cue": "The soup is thick and the chickpeas are soft. Mashing a few makes it creamy."
@@ -86,7 +86,7 @@
       "technique": "soup-basics"
     },
     {
-      "text": "Top each bowl with 80 g Greek yoghurt just before serving. It adds protein and cools the heat.",
+      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
       "cue": "The yogurt is cold and the soup is hot. Serve at once."
     }
   ]
