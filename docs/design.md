@@ -59,6 +59,11 @@ A button that goes somewhere is a `LinkButton`. Tap targets are at least 44 px.
 Pick one of a few short options: `Segmented`. Pick several: `Chip`. On or off: `SwitchRow`. A choice that needs a line of
 explanation: `ChoiceCard`. Text: `Field` with `Input`, `Select` or `SearchField`.
 
+## Without a photo
+
+Most recipes and ingredients have none, so no card reserves room for one. A recipe in the library gets a small course icon
+on a cuisine tint (`CourseTile`); an ingredient gets its aisle icon; meal cards and list rows show text only.
+
 ## States
 
 Every list has an empty state that says why it is empty and what to do (`EmptyState`). Every action answers next to where
@@ -80,6 +85,5 @@ offered that plan first.
 - Buttons shrink below 44 px from `lg` upwards whatever the pointer. The rule should follow `pointer: coarse`.
 - Segmented controls and tabs do not move with the arrow keys.
 - `Field` does not link its hint and error to the input with `aria-describedby`.
-- Most recipes have no photo, and the empty tile is not designed.
 - The member's Today page shows both "New plan" and "Make a plan" before the first plan.
 - There is no print stylesheet.

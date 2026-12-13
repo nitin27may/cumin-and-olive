@@ -4,20 +4,20 @@ import { aisleLabel } from "@/lib/format";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-/** One icon and tint per aisle: the stand-in for an ingredient that has no approved photo. */
+/** One icon and tint per aisle: the stand-in for an ingredient that has no approved photo. Never the red state tone. */
 const AISLE_LOOK: Record<string, { icon: Icon; tint: string }> = {
   vegetables: { icon: LeafIcon, tint: "bg-oksoft text-ok" },
-  fruit: { icon: FruitIcon, tint: "bg-badsoft text-bad" },
+  fruit: { icon: FruitIcon, tint: "bg-accentsoft text-accent" },
   grains: { icon: WheatIcon, tint: "bg-warnsoft text-warn" },
   flours: { icon: SackIcon, tint: "bg-warnsoft text-warn" },
   legumes: { icon: BeanIcon, tint: "bg-accentsoft text-accent" },
   "soy-protein": { icon: BlockIcon, tint: "bg-accentsoft text-accent" },
   "nuts-seeds": { icon: NutIcon, tint: "bg-warnsoft text-warn" },
-  "dried-fruit": { icon: RaisinIcon, tint: "bg-badsoft text-bad" },
+  "dried-fruit": { icon: RaisinIcon, tint: "bg-accentsoft text-accent" },
   dairy: { icon: MilkIcon, tint: "bg-primarysoft text-primary" },
   oils: { icon: DropIcon, tint: "bg-warnsoft text-warn" },
   fats: { icon: DropIcon, tint: "bg-warnsoft text-warn" },
-  spices: { icon: FlameIcon, tint: "bg-badsoft text-bad" },
+  spices: { icon: FlameIcon, tint: "bg-accentsoft text-accent" },
   supplements: { icon: CapsuleIcon, tint: "bg-surface2 text-muted" },
   pantry: { icon: JarIcon, tint: "bg-surface2 text-muted" },
 };

@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FilterToolbar } from "@/components/FilterToolbar";
-import { RecipeThumb } from "@/components/RecipeThumb";
+import { SavedViewNote } from "@/components/SavedViewNote";
+import { CourseTile, hasPicture, RecipeThumb } from "@/components/RecipeThumb";
 import { Button, Pill } from "@/components/ui";
 import { anonymousRecipeFilters, COURSE_LABELS, CUISINE_LABELS, recipeFilters } from "@/lib/filters/recipes";
 import type { RecipeCardData } from "@/lib/filters/recipes";
 import { pageCount, visiblePage } from "@/lib/filters/paging";
-import { MIN_COLLAGE_PHOTOS } from "@/lib/recipes/thumbs";
 
 export type { RecipeCardData } from "@/lib/filters/recipes";
 
@@ -17,8 +17,13 @@ export function RecipesClient({ recipes, savedDefault, mode = "member" }: { reci
   const anonymous = mode === "anonymous";
   return (
     <FilterToolbar list="recipes" def={anonymous ? anonymousRecipeFilters : recipeFilters} items={recipes} savedDefault={anonymous ? null : savedDefault} canSaveView
-      noun={{ one: "recipe", many: "recipes" }} searchLabel="Search recipes" searchPlaceholder="Search recipes, ingredients or cuisines">
-      {(shown, { query }) => <RecipeList recipes={shown} query={query} anonymous={anonymous} />}
+      noun={{ one: "recipe", many: "recipes" }} searchLabel="Search recipes" searchPlaceholder="Search recipes">
+      {(shown, { query, clear }) => (
+        <>
+          {anonymous ? null : <SavedViewNote savedDefault={savedDefault} query={query} onClear={clear} />}
+          <RecipeList recipes={shown} query={query} anonymous={anonymous} />
+        </>
+      )}
     </FilterToolbar>
   );
 }
@@ -66,12 +71,13 @@ function RecipeList({ recipes, query, anonymous }: { recipes: RecipeCardData[]; 
   );
 }
 
-/** A compact row. The picture takes space only when there is one to show. */
+/** A compact row: the picture when there is one, otherwise a small course tile. */
 function RecipeCard({ recipe: r, anonymous }: { recipe: RecipeCardData; anonymous: boolean }) {
-  const pictured = r.image !== null || r.thumbs.length >= MIN_COLLAGE_PHOTOS;
   return (
     <Link href={`/recipes/${r.slug}`} className="group flex h-full gap-3 rounded-card border border-line bg-surface p-3 transition-colors hover:border-primary">
-      {pictured ? <RecipeThumb image={r.image} thumbs={r.thumbs} label={r.family} className="size-20 shrink-0 self-start rounded-control" /> : null}
+      {hasPicture(r.image, r.thumbs)
+        ? <RecipeThumb image={r.image} thumbs={r.thumbs} className="size-20 shrink-0 self-start rounded-control" />
+        : <CourseTile course={r.course} cuisine={r.cuisine} />}
       <div className="min-w-0 flex-1">
         <h2 className="text-base font-semibold leading-snug group-hover:underline">{r.name}</h2>
         <p className="mt-0.5 text-sm text-muted">{CUISINE_LABELS[r.cuisine]}, {r.course ? COURSE_LABELS[r.course].toLowerCase() : "part of a meal"}</p>

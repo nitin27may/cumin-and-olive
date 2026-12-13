@@ -127,7 +127,7 @@ export function RecipeDetail(p: DetailProps) {
   }
 
   const stat = (label: string, value: number, unit: string, accent = false) => (
-    <div key={label} className="rounded-control bg-surface2 px-2 py-2.5 text-center">
+    <div key={label} className="whitespace-nowrap rounded-control bg-surface2 px-1 py-2.5 text-center">
       <dd className={`font-display text-2xl font-bold tabular-nums leading-none ${accent ? "text-accent" : ""}`}>{Math.round(value)}<span className="text-sm font-medium text-muted">{unit}</span></dd>
       <dt className="mt-1 text-xs text-muted">{label}</dt>
     </div>
@@ -145,7 +145,7 @@ export function RecipeDetail(p: DetailProps) {
     <div className="pb-10">
       {p.image || p.thumbs.length ? <RecipeThumb image={p.image} thumbs={p.thumbs} label="" className="aspect-[4/3] w-full lg:hidden" /> : null}
 
-      <div className="px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-2 lg:pt-5 xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]">
+      <div className="px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-4 lg:pt-5 xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]">
         {/* Left: what it is and how much. Stays in view while the method scrolls. */}
         <aside className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:pb-2">
           {p.image || p.thumbs.length ? <RecipeThumb image={p.image} thumbs={p.thumbs} label="" className="hidden aspect-[4/3] w-full rounded-card lg:flex" /> : null}
@@ -169,9 +169,9 @@ export function RecipeDetail(p: DetailProps) {
 
           {anonymous ? <LinkButton href="/sign-up" size="lg" className="w-full">Create an account to cook and save</LinkButton> : <LinkButton href={`/recipes/${p.slug}/cook${p.planId ? `?plan=${p.planId}` : ""}`} size="lg" className="w-full">Start cooking</LinkButton>}
 
-          <section aria-labelledby="per" className="rounded-card border border-line bg-surface p-4">
-            <h2 id="per" className="mb-3 text-base font-semibold">Per serving</h2>
-            <dl className="grid grid-cols-5 gap-1.5">
+          <section aria-labelledby="per" className="@container rounded-card border border-line bg-surface p-4">
+            <h2 id="per" className="mb-3 text-lg font-semibold">Per serving</h2>
+            <dl className="grid grid-cols-3 gap-1.5 @[27rem]:grid-cols-5">
               {stat("Protein", p.macros.protein, " g", true)}
               {stat("Energy", p.macros.kcal, " kcal")}
               {stat("Carbs", p.macros.carbs, " g")}
@@ -183,7 +183,7 @@ export function RecipeDetail(p: DetailProps) {
 
           <section aria-labelledby="serv" className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface p-4">
             <div>
-              <h2 id="serv" className="text-base font-semibold">Servings</h2>
+              <h2 id="serv" className="text-lg font-semibold">Servings</h2>
               <p className="text-sm text-muted">Ingredient weights scale with this.</p>
             </div>
             <div className="flex items-center gap-1" role="group" aria-label="Servings">
@@ -275,7 +275,7 @@ export function RecipeDetail(p: DetailProps) {
               <LinksCard />
             </div>
             <section aria-labelledby="notes" className="space-y-3 rounded-card border border-line bg-surface p-4">
-              <h2 id="notes" className="text-base font-semibold">Your recipe feedback</h2>
+              <h2 id="notes" className="text-lg font-semibold">Your recipe feedback</h2>
               <p className="text-sm text-muted">{anonymous ? "Ratings, favourites, photos and links are saved to your account. Tap one and we will ask for your email first, then save it." : "Favourites and ratings are yours. Cooked status and hidden recipes are shared with your household."}</p>
               {p.earlierFeedback ? <p className="text-sm text-muted">Earlier household feedback (no author recorded): {p.earlierFeedback.favourite ? "favourite" : ""}{p.earlierFeedback.favourite && p.earlierFeedback.rating !== null ? ", " : ""}{p.earlierFeedback.rating !== null ? `${p.earlierFeedback.rating}/5` : ""}. This is not your personal rating.</p> : null}
               <div className="flex flex-wrap gap-2">
