@@ -1,6 +1,15 @@
+export { safeAuthReturn } from "../safe-return";
+
 type AuthPath = "/sign-in/email" | "/sign-in/email-otp" | "/sign-in/magic-link" | "/sign-out" | "/delete-household-account" |
   "/email-otp/send-verification-otp" | "/email-otp/verify-email" |
   "/email-otp/request-password-reset" | "/email-otp/reset-password";
+
+/** The provider's own wording for these is for developers ("Invalid OTP"). */
+const CODE_MESSAGES: Record<string, string> = {
+  INVALID_OTP: "That code is not right. Check the email, or send a new code.",
+  OTP_EXPIRED: "That code has expired. Send a new code.",
+  TOO_MANY_ATTEMPTS: "Too many wrong codes. Send a new code.",
+};
 
 export async function authRequest(path: AuthPath, body: object, headers: Record<string, string> = {}) {
   let response: Response;
@@ -14,8 +23,9 @@ export async function authRequest(path: AuthPath, body: object, headers: Record<
   }
   if (!response.ok) {
     const data: unknown = await response.json().catch(() => null);
-    const message = data && typeof data === "object" && "message" in data && typeof data.message === "string"
-      ? data.message : "Authentication failed. Please try again.";
+    const code = data && typeof data === "object" && "code" in data && typeof data.code === "string" ? data.code : "";
+    const message = CODE_MESSAGES[code] ?? (data && typeof data === "object" && "message" in data && typeof data.message === "string"
+      ? data.message : "Authentication failed. Please try again.");
     throw new Error(response.status === 429 ? "Too many attempts. Wait a minute before trying again." : message);
   }
   if (path === "/delete-household-account") {
@@ -29,11 +39,4 @@ export async function authRequest(path: AuthPath, body: object, headers: Record<
 /** Legacy invitation tokens are 43 URL-safe characters; anything else is dropped. */
 export function legacyInviteToken(value?: string) {
   return typeof value === "string" && /^[A-Za-z0-9_-]{43}$/.test(value) ? value : undefined;
-}
-
-export function safeAuthReturn(value?: string) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || /[\\\x00-\x20]/.test(value)) return "/";
-  const url = new URL(value, "https://return.invalid");
-  if (["/sign-in", "/sign-up", "/verify-email", "/reset-password", "/onboarding"].includes(url.pathname)) return "/";
-  return `${url.pathname}${url.search}${url.hash}`;
 }

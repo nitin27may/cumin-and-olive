@@ -172,7 +172,7 @@ describe("browser bundle safety", () => {
         if (resolved) expect(bannedPaths.test(resolved), `${file} imports ${spec}`).toBe(false);
       }
     }
-    expect([...seen.keys()]).toEqual(expect.arrayContaining(["lib/planner/generate.ts", "lib/grocery/aggregate.ts", "lib/auth/browser.ts"]));
+    expect([...seen.keys()]).toEqual(expect.arrayContaining(["lib/planner/generate.ts", "lib/grocery/aggregate.ts", "lib/safe-return.ts"]));
   });
 
   it("has no top-level use of process, fs or globals that only exist on a server", () => {

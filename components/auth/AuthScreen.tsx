@@ -8,7 +8,14 @@ import { authRequest, safeAuthReturn } from "@/lib/auth/browser";
 type Stage = "password" | "verify" | "code" | "reset" | "link";
 const titles: Record<Stage, string> = {
   password: "Sign in with a password", verify: "Verify your email",
-  code: "Sign in or create an account", reset: "Reset your password", link: "Sign in or create an account with an email link",
+  code: "Sign in or create an account", reset: "Reset your password", link: "Get a sign-in link",
+};
+const intros: Record<Stage, string> = {
+  code: "We will email you a six-digit code. If you are new, this also creates your account and your kitchen.",
+  link: "We will email you a link that signs you in. If you are new, it also creates your account and your kitchen.",
+  password: "Use the password you set for your account.",
+  reset: "We will email you a six-digit code. Enter it with your new password.",
+  verify: "Enter the six-digit code we emailed you. No code yet? Enter your email and send a new one.",
 };
 
 /**
@@ -75,10 +82,12 @@ export function AuthScreen({ initial, next = "/", invite, emailLinkError = false
   const needsCode = sent && ["verify", "code", "reset"].includes(stage);
   const label = stage === "link" ? "Email me a link" : stage === "password" ? "Sign in" :
     !sent ? "Email me a code" : stage === "verify" ? "Verify email" : stage === "code" ? "Continue" : "Update password";
+  const privacy = <a href="/privacy" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline">How we use your email</a>;
+  const other = (target: Stage, text: string) => <Button variant="ghost" className="-ml-4" disabled={pending} onClick={() => change(target)}>{text}</Button>;
   return (
-    <section className={embedded ? "space-y-4 p-4" : "mx-auto max-w-lg space-y-5 px-4 pb-28 pt-8"}>
-      {embedded ? null : <h1 className="text-2xl font-bold">{titles[stage]}</h1>}
-      <p className="text-muted">{embedded ? "Enter your email and we will send you a six-digit code. New here? It creates your account and your kitchen, and your work on this device comes with you." : stage === "code" || stage === "link" ? `Enter your email and we will send you a ${stage === "code" ? "six-digit code" : "sign-in link"}. New here? It also creates your account and your kitchen.` : "Separate accounts, one shared meal plan and shopping list. Your meal profile keeps your own targets."}</p>
+    <section className={embedded ? "space-y-4 p-4" : "mx-auto max-w-md space-y-5 px-4 pb-10 pt-8 lg:my-10 lg:rounded-card lg:border lg:border-line lg:bg-surface lg:p-8"}>
+      {embedded ? null : <h1 className="text-2xl font-bold leading-tight">{titles[stage]}</h1>}
+      <p className="text-muted">{embedded ? "We will email you a six-digit code. If you are new, this creates your account and your kitchen, and your work on this device comes with you." : intros[stage]}</p>
       {inviteOnly && !embedded ? <p className="text-sm text-muted">Sign-up is invite-only for now.</p> : null}
       {error ? <Banner tone="bad">{error}</Banner> : null}
       {notice ? <Banner>{notice}</Banner> : null}
@@ -101,20 +110,26 @@ export function AuthScreen({ initial, next = "/", invite, emailLinkError = false
       </form>
       {needsCode ? <Button variant="secondary" className="w-full" disabled={pending || !email}
         onClick={() => void run(sendCode)}>Send a new code</Button> : null}
-      <p className="text-sm"><a href="/privacy" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">How we use your email</a></p>
-      {embedded ? <a href="/sign-in" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline">I have a password</a> : null}
-      {embedded ? null : <nav aria-label="Account options" className="flex flex-col items-start">
-        {stage === "password" ? <>
-          <Button variant="ghost" disabled={pending} onClick={() => change("code")}>Use an email code instead</Button>
-          <Button variant="ghost" disabled={pending} onClick={() => change("reset")}>Forgot password?</Button>
-          <Button variant="ghost" disabled={pending} onClick={() => change("verify")}>Verify an existing account</Button>
-        </> : <>
-          {stage !== "code" ? <Button variant="ghost" disabled={pending} onClick={() => change("code")}>Use an email code</Button> : null}
-          {stage !== "link" ? <Button variant="ghost" disabled={pending} onClick={() => change("link")}>Email me a link instead</Button> : null}
-          <Button variant="ghost" disabled={pending} onClick={() => change("password")}>I have a password</Button>
-        </>}
-        <p className="mt-2 text-sm text-muted">After a reload, enter your email again to resume. Codes are not saved in this browser.</p>
-      </nav>}
+      {embedded ? <div className="flex flex-col items-start">
+        <a href="/sign-in" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline">I have a password</a>
+        {privacy}
+      </div> : <>
+        <nav aria-label="Account options" className="border-t border-line pt-4">
+          <p className="text-sm font-semibold text-muted">Other ways to sign in</p>
+          <div className="flex flex-col items-start">
+            {stage === "password" ? <>
+              {other("code", "Use an email code instead")}
+              {other("reset", "Forgot password?")}
+              {other("verify", "Verify an existing account")}
+            </> : <>
+              {stage !== "code" ? other("code", "Use an email code") : null}
+              {stage !== "link" ? other("link", "Email me a link instead") : null}
+              {other("password", "I have a password")}
+            </>}
+          </div>
+        </nav>
+        <p>{privacy}</p>
+      </>}
     </section>
   );
 }
