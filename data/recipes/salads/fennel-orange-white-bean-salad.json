@@ -1,0 +1,80 @@
+{
+  "slug": "fennel-orange-white-bean-salad",
+  "name": "Fennel, orange and white bean salad",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 320
+    },
+    {
+      "ingredient": "fennel-bulb",
+      "grams": 250
+    },
+    {
+      "ingredient": "orange",
+      "grams": 250
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 60
+    },
+    {
+      "ingredient": "olives-black",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 30
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Shave the fennel thin and segment the orange over a bowl to catch the juice.",
+      "technique": "salad-formula",
+      "cue": "Paper-thin fennel and clean orange pieces."
+    },
+    {
+      "text": "Whisk the caught juice with oil, lemon, salt and pepper.",
+      "technique": "vinaigrette-ratio",
+      "cue": "A light, cloudy dressing."
+    },
+    {
+      "text": "Toss beans and fennel in it, then add leaves, orange, olives and seeds.",
+      "cue": "Crisp, juicy and glossy."
+    }
+  ]
+}

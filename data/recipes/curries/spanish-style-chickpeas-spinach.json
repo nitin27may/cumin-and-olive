@@ -1,0 +1,88 @@
+{
+  "slug": "spanish-style-chickpeas-spinach",
+  "name": "Chickpeas and spinach with paprika and cumin",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 25,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 480
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 400
+    },
+    {
+      "ingredient": "tomato-puree",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 15
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "vinegar-red-wine",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 200
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Fry garlic and cumin in oil until golden, then take off the heat and stir in paprika.",
+      "technique": "salad-formula",
+      "timer_sec": 180,
+      "cue": "The oil turns red and smells warm, not burnt."
+    },
+    {
+      "text": "Return to the heat with tomato puree and cook down.",
+      "timer_sec": 300,
+      "cue": "Thick and jammy."
+    },
+    {
+      "text": "Add chickpeas and spinach in handfuls with a splash of water.",
+      "timer_sec": 480,
+      "cue": "All the spinach has collapsed."
+    },
+    {
+      "text": "Season with vinegar and salt and serve with pita.",
+      "cue": "Saucy but not soupy."
+    }
+  ]
+}

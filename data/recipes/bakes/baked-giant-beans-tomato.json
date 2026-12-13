@@ -1,0 +1,94 @@
+{
+  "slug": "baked-giant-beans-tomato",
+  "name": "Baked white beans in tomato sauce",
+  "kind": "recipe",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 75,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 720
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "tomato-paste",
+      "grams": 30
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 80
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 12
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 40
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 200
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soften onion, carrot and garlic in half the oil, then add tomatoes, paste, oregano and salt.",
+      "technique": "soup-basics",
+      "timer_sec": 720,
+      "cue": "A thick, chunky sauce."
+    },
+    {
+      "text": "Mix with the beans in a baking dish, add a splash of water and drizzle the remaining oil.",
+      "timer_sec": 180,
+      "cue": "The beans are just submerged."
+    },
+    {
+      "text": "Bake until the top is browned and the sauce has thickened.",
+      "technique": "oven-basics",
+      "timer_sec": 3300,
+      "cue": "Bubbling at the edges with darkened patches on top."
+    },
+    {
+      "text": "Rest, scatter with parsley and serve with pita.",
+      "timer_sec": 600,
+      "cue": "The sauce no longer runs."
+    }
+  ]
+}

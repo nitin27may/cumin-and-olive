@@ -1,0 +1,84 @@
+{
+  "slug": "white-bean-spinach-pasta",
+  "name": "Pasta with white beans, spinach and lemon",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 20,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "spaghetti-whole-wheat-dry",
+      "grams": 280
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 400
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 250
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 12
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 2
+    },
+    {
+      "ingredient": "ricotta-part-skim",
+      "grams": 160
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the pasta until just firm, keeping a cup of the water.",
+      "timer_sec": 600,
+      "cue": "A little bite remains."
+    },
+    {
+      "text": "Warm garlic in oil until it just colours, then add beans and crush a few.",
+      "technique": "salad-formula",
+      "timer_sec": 180,
+      "cue": "The garlic is pale gold and smells sweet."
+    },
+    {
+      "text": "Wilt the spinach into the beans.",
+      "timer_sec": 180,
+      "cue": "Dark green and collapsed."
+    },
+    {
+      "text": "Toss in pasta, lemon juice, pepper and pasta water, and spoon ricotta on top.",
+      "cue": "A light creamy coating on the strands."
+    }
+  ]
+}
