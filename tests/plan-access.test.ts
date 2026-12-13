@@ -62,7 +62,7 @@ describe("plan child consistency", () => {
   });
 });
 describe("device ownership", () => {
-  const sub = { endpoint: "https://push.example.test/device", p256dh: "synthetic-p256dh", auth: "synthetic-auth" };
+  const sub = { endpoint: "https://fcm.googleapis.com/fcm/send/device", p256dh: "synthetic-p256dh", auth: "synthetic-auth" };
   it("atomically creates and refreshes its own registration but never transfers an endpoint", async () => {
     expect(await personExists(personId)).toBe(true);
     expect(await personExists(personId + 1)).toBe(false);

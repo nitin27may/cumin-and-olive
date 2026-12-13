@@ -1,0 +1,72 @@
+{
+  "slug": "tomato-white-bean-toast",
+  "name": "Tomato and white bean sourdough toast",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "lunch"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 8,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bread-sourdough",
+      "grams": 140
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 240
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "basil-fresh",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Warm the beans with oil, lemon and salt and crush half of them.",
+      "timer_sec": 240,
+      "cue": "Creamy with some whole beans."
+    },
+    {
+      "text": "Toast the bread.",
+      "cue": "Crisp outside with a soft middle."
+    },
+    {
+      "text": "Pile on the beans, tomato and basil and grind pepper over.",
+      "technique": "salad-formula",
+      "cue": "The toast holds without going soggy."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "methi-thepla",
+  "name": "Methi thepla",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 200
+    },
+    {
+      "ingredient": "besan",
+      "grams": 40
+    },
+    {
+      "ingredient": "methi-leaves",
+      "grams": 120
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 8
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Knead the flours, chopped methi, dahi, spices and a little oil into a soft dough, adding water only if needed.",
+      "cue": "Soft, green-flecked and not sticky.",
+      "tip": "Salt draws water from the leaves, so add water last."
+    },
+    {
+      "text": "Roll thin rounds with a dusting of flour.",
+      "cue": "About 16 cm, evenly thin."
+    },
+    {
+      "text": "Cook on a hot tawa, brushing both sides with oil.",
+      "cue": "Golden spots on each side and soft to fold."
+    }
+  ],
+  "serving_unit": {
+    "singular": "thepla",
+    "plural": "theplas",
+    "per_serving": 3
+  }
+}

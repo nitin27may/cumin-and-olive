@@ -1,0 +1,55 @@
+{
+  "slug": "minted-soy-yogurt-sauce",
+  "name": "Minted soy yogurt sauce",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 6,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 5,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-yogurt-plain",
+      "grams": 300
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Chop the mint and crush toasted cumin.",
+      "cue": "Fragrant."
+    },
+    {
+      "text": "Stir into the soy yogurt with lemon and salt.",
+      "technique": "salad-formula",
+      "cue": "Smooth and speckled green."
+    }
+  ]
+}

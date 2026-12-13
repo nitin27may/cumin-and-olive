@@ -1,0 +1,108 @@
+{
+  "slug": "semiya-upma",
+  "name": "Vermicelli upma",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "snack"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "seviyan-wheat-vermicelli",
+      "grams": 180
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 120
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 80
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "cashews",
+      "grams": 25
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 360
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the vermicelli in a little of the oil.",
+      "timer_sec": 240,
+      "cue": "Evenly light golden."
+    },
+    {
+      "text": "Temper mustard, chana dal, cashews and curry leaves; add onion, chilli and ginger.",
+      "technique": "tadka-tempering",
+      "timer_sec": 240,
+      "cue": "The onion is translucent."
+    },
+    {
+      "text": "Add vegetables, salt and water and bring to the boil.",
+      "timer_sec": 300,
+      "cue": "The carrot is nearly tender."
+    },
+    {
+      "text": "Stir in the vermicelli, cover and cook on low.",
+      "timer_sec": 300,
+      "cue": "No water remains and the strands are soft but separate."
+    },
+    {
+      "text": "Fluff with lemon juice.",
+      "cue": "Loose, not clumped."
+    }
+  ]
+}

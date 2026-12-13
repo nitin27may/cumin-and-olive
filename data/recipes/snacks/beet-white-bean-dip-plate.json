@@ -1,0 +1,77 @@
+{
+  "slug": "beet-white-bean-dip-plate",
+  "name": "Beetroot and white bean dip with pita",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 40,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "beetroot",
+      "grams": 200
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 200
+    },
+    {
+      "ingredient": "tahini",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 25
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 4
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 120
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 120
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the beetroot until tender, cool and peel.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 1800,
+      "cue": "A knife slides through."
+    },
+    {
+      "text": "Blend with beans, tahini, lemon, garlic, cumin and salt.",
+      "cue": "Smooth, deep pink and thick."
+    },
+    {
+      "text": "Serve with pita wedges and cucumber.",
+      "cue": "Scoopable without running."
+    }
+  ]
+}

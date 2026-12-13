@@ -1,0 +1,55 @@
+{
+  "slug": "lemon-tahini-parsley-sauce",
+  "name": "Lemon tahini parsley sauce",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 6,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 5,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tahini",
+      "grams": 90
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 45
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 25
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 80
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk tahini with lemon; it will stiffen.",
+      "technique": "vinaigrette-ratio",
+      "cue": "A thick paste."
+    },
+    {
+      "text": "Beat in water a little at a time, then parsley and salt.",
+      "cue": "Smooth and pourable."
+    }
+  ]
+}

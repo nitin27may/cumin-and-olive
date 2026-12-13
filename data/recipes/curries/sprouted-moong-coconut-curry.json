@@ -1,0 +1,104 @@
+{
+  "slug": "sprouted-moong-coconut-curry",
+  "name": "Sprouted moong coconut curry",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-sprouts",
+      "grams": 600
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "potato",
+      "grams": 250
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 50
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Temper mustard and curry leaves; add ginger, chilli and tomato.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The tomato is soft."
+    },
+    {
+      "text": "Add potato, turmeric, ground coriander, salt and water; cover.",
+      "timer_sec": 720,
+      "cue": "The potato is nearly done."
+    },
+    {
+      "text": "Add sprouts and coconut milk and simmer gently.",
+      "timer_sec": 480,
+      "cue": "The sprouts are tender with a slight bite."
+    },
+    {
+      "text": "Top with crushed peanuts and lime.",
+      "cue": "Creamy with crunch."
+    }
+  ]
+}

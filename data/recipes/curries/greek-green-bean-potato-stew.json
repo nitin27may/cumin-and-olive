@@ -1,0 +1,84 @@
+{
+  "slug": "greek-green-bean-potato-stew",
+  "name": "Green bean, potato and white bean stew",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 55,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "green-beans",
+      "grams": 400
+    },
+    {
+      "ingredient": "potato",
+      "grams": 300
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 400
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 45
+    },
+    {
+      "ingredient": "dill-weed-fresh",
+      "grams": 10
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soften onion and garlic in plenty of olive oil.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Sweet and translucent."
+    },
+    {
+      "text": "Add beans, potato wedges, tomatoes, salt and a little water; cover and simmer low.",
+      "timer_sec": 2400,
+      "cue": "The green beans are very soft and the potato yields."
+    },
+    {
+      "text": "Stir in the white beans and herbs and simmer uncovered.",
+      "timer_sec": 480,
+      "cue": "The sauce is thick and the oil shows on top."
+    }
+  ]
+}

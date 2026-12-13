@@ -186,22 +186,22 @@ it("dispatches each household's own task text to its devices and never repeats a
   await plan();
   await plan("b", "second", [2]);
   await h.db.insert(s.pushSubscriptions).values([1, 2].map((personId) => ({
-    personId, endpoint: `https://push.example.test/${personId}`, p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
+    personId, endpoint: `https://fcm.googleapis.com/fcm/send/${personId}`, p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
   })));
   expect(await dispatchReminders(now)).toMatchObject({ sent: 2 });
   expect(provider.send).toHaveBeenCalledTimes(2);
   const messages = new Map(provider.send.mock.calls.map(([sub, json]) => [sub.endpoint, JSON.parse(json).body]));
-  expect(messages.get("https://push.example.test/1")).toContain("Soak first");
-  expect(messages.get("https://push.example.test/1")).not.toContain("Soak second");
-  expect(messages.get("https://push.example.test/2")).toContain("Soak second");
-  expect(messages.get("https://push.example.test/2")).not.toContain("Soak first");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/1")).toContain("Soak first");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/1")).not.toContain("Soak second");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/2")).toContain("Soak second");
+  expect(messages.get("https://fcm.googleapis.com/fcm/send/2")).not.toContain("Soak first");
   expect(await dispatchReminders(now)).toMatchObject({ sent: 0 });
   expect(provider.send).toHaveBeenCalledTimes(2);
 });
 
 it("refuses manual test sends for a null-owned membership", async () => {
   await h.db.insert(s.pushSubscriptions).values({
-    personId: 1, endpoint: "https://push.example.test/1", p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
+    personId: 1, endpoint: "https://fcm.googleapis.com/fcm/send/1", p256dh: "synthetic", auth: "synthetic", createdAt: now.toISOString(),
   });
   await h.db.update(s.householdMembers).set({ householdId: null }).where(eq(s.householdMembers.userId, "a"));
   expect(await sendToPerson(1, { title: "Synthetic", body: "Synthetic", url: "/" })).toMatchObject({ sent: 0 });

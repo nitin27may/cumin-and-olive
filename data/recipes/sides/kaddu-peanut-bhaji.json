@@ -1,0 +1,78 @@
+{
+  "slug": "kaddu-peanut-bhaji",
+  "name": "Pumpkin and peanut bhaji",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "pumpkin",
+      "grams": 600
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 50
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 12
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sizzle cumin in ghee with chilli and ginger.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The cumin darkens a shade."
+    },
+    {
+      "text": "Add pumpkin and salt, cover and cook.",
+      "timer_sec": 900,
+      "cue": "Soft but still in pieces."
+    },
+    {
+      "text": "Stir in crushed peanuts, lime and coriander.",
+      "cue": "Crunchy, sour and sweet."
+    }
+  ]
+}

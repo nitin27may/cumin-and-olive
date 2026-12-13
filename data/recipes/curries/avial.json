@@ -1,0 +1,102 @@
+{
+  "slug": "avial",
+  "name": "Avial (vegetables in coconut and yogurt)",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "drumstick",
+      "grams": 120
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "green-beans",
+      "grams": 150
+    },
+    {
+      "ingredient": "plantain-raw",
+      "grams": 150
+    },
+    {
+      "ingredient": "pumpkin",
+      "grams": 150
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 100
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 250
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 15
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 240
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cut all the vegetables into batons and cook with turmeric, salt and a little water, longest first.",
+      "timer_sec": 900,
+      "cue": "Tender but each piece keeps its shape."
+    },
+    {
+      "text": "Grind coconut, chilli and cumin coarsely.",
+      "cue": "A rough, moist paste."
+    },
+    {
+      "text": "Fold the paste and chickpeas into the vegetables and heat through.",
+      "timer_sec": 300,
+      "cue": "The coconut no longer tastes raw."
+    },
+    {
+      "text": "Off the heat stir in dahi, then coconut oil and curry leaves.",
+      "cue": "Thick and creamy, not runny.",
+      "tip": "Boiling after the dahi goes in can split it."
+    }
+  ]
+}

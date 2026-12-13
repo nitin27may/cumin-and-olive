@@ -1,0 +1,46 @@
+{
+  "slug": "brown-rice-plain",
+  "name": "Steamed brown rice",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 45,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 260
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the rice and simmer covered in plenty of salted water.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The grains are tender with a chew."
+    },
+    {
+      "text": "Drain, return to the pot, cover and steam off the heat.",
+      "timer_sec": 480,
+      "cue": "Fluffy, with no water at the bottom."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and use within 3 days. Reheat until steaming hot all through, once only."
+}

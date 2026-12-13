@@ -1660,5 +1660,112 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Canned whole tomatoes"
+  },
+  {
+    "slug": "artichoke-canned",
+    "name": "Artichoke, canned",
+    "aliases": [
+      "artichoke hearts"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 50,
+      "protein_g": 3.5,
+      "carbs_g": 11.1,
+      "fat_g": 0.2,
+      "fibre_g": 3.9
+    },
+    "source": "CNF",
+    "source_id": "6618",
+    "aisle": "vegetables",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Canned artichoke hearts"
+  },
+  {
+    "slug": "swiss-chard",
+    "name": "Chard, swiss, raw",
+    "aliases": [
+      "chard",
+      "silverbeet"
+    ],
+    "state": "raw",
+    "per100g": {
+      "kcal": 19,
+      "protein_g": 1.8,
+      "carbs_g": 3.7,
+      "fat_g": 0.2,
+      "fibre_g": 1.6
+    },
+    "source": "CNF",
+    "source_id": "2052",
+    "aisle": "vegetables",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Swiss chard"
+  },
+  {
+    "slug": "rapini",
+    "name": "Broccoli raab (rapini), raw",
+    "aliases": [
+      "broccoli rabe",
+      "broccoli raab",
+      "cime di rapa"
+    ],
+    "state": "raw",
+    "per100g": {
+      "kcal": 22,
+      "protein_g": 3.2,
+      "carbs_g": 2.9,
+      "fat_g": 0.5,
+      "fibre_g": 2.7
+    },
+    "source": "CNF",
+    "source_id": "5410",
+    "aisle": "vegetables",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Rapini"
+  },
+  {
+    "slug": "butternut-squash",
+    "name": "Squash, winter, butternut, raw",
+    "aliases": [
+      "butternut"
+    ],
+    "state": "raw",
+    "per100g": {
+      "kcal": 42,
+      "protein_g": 1.1,
+      "carbs_g": 10.5,
+      "fat_g": 0.1,
+      "fibre_g": 1.2
+    },
+    "source": "CNF",
+    "source_id": "2451",
+    "aisle": "vegetables",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Butternut squash"
   }
 ]

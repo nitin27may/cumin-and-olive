@@ -1,0 +1,63 @@
+{
+  "slug": "minted-edamame-pea-cup",
+  "name": "Minted edamame and pea cup",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 8,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 200
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 100
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 10
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 8
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Steam the edamame and peas.",
+      "technique": "steaming-basics",
+      "timer_sec": 300,
+      "cue": "Bright green and tender."
+    },
+    {
+      "text": "Toss with torn mint, lemon, oil, pepper and salt.",
+      "cue": "Fresh and glossy."
+    }
+  ]
+}

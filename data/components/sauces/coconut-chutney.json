@@ -1,0 +1,77 @@
+{
+  "slug": "coconut-chutney",
+  "name": "Coconut chutney",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "snack"
+  ],
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 100
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 3
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 100
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the chana dal in a dry pan, then blend with coconut, chilli, ginger, salt and water.",
+      "timer_sec": 180,
+      "cue": "A thick, fine paste that still has a little grain."
+    },
+    {
+      "text": "Temper mustard and curry leaves in coconut oil and pour over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The leaves crackle on contact."
+    }
+  ],
+  "storage": "Refrigerate at once and eat within 2 days. Do not leave it out with a warm meal for more than an hour."
+}
