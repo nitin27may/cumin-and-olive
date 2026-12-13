@@ -61,6 +61,8 @@ export interface MealRow extends Nutrients {
   day: string;
   slot: string;
   recipe: string;
+  /** Rows are matched on the id: two profiles may share a name. */
+  personId: number;
   person: string;
   /** What to eat: pieces for countable recipes, grams otherwise. */
   portion: string;
@@ -75,6 +77,7 @@ export interface DayRow extends Nutrients {
   week: number;
   date: string;
   day: string;
+  personId: number;
   person: string;
   proteinTargetG: number;
   proteinPct: number;
@@ -220,6 +223,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
         day: dayLabel(s.date),
         slot: SLOT_LABEL[s.slot] ?? s.slot,
         recipe: recipe.name,
+        personId: person.id,
         person: person.name,
         portion: portionText(servings, base.weightG, recipe.serving_unit).amount,
         servings,
@@ -234,7 +238,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
   const days: DayRow[] = [];
   for (const date of datesBetween(i.startDate, i.endDate)) {
     for (const person of i.people) {
-      const rows = meals.filter((m) => m.date === date && m.person === person.name);
+      const rows = meals.filter((m) => m.date === date && m.personId === person.id);
       if (!rows.length) continue;
       const total = zero();
       for (const r of rows) for (const k of NUTRIENT_KEYS) total[k] += r[k];
@@ -243,6 +247,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
         week: weekOf(date),
         date,
         day: dayLabel(date),
+        personId: person.id,
         person: person.name,
         proteinTargetG: person.proteinTargetG,
         proteinPct: Math.round((total.protein_g / person.proteinTargetG) * 100),
@@ -254,11 +259,11 @@ export function buildPlanExport(i: ExportInput): PlanExport {
   }
 
   const averages: DayRow[] = i.people.flatMap((person) => {
-    const rows = days.filter((d) => d.person === person.name);
+    const rows = days.filter((d) => d.personId === person.id);
     if (!rows.length) return [];
     const avg = zero();
     for (const k of NUTRIENT_KEYS) avg[k] = r1(rows.reduce((s, r) => s + r[k], 0) / rows.length, NUTRIENT_COLS.find((c) => c.key === k)!.digits);
-    return [{ week: 0, date: "", day: "Daily average", person: person.name, proteinTargetG: person.proteinTargetG, proteinPct: Math.round((avg.protein_g / person.proteinTargetG) * 100), kcalTarget: person.kcalTarget, meals: Math.round((rows.reduce((s, r) => s + r.meals, 0) / rows.length) * 10) / 10, ...avg }];
+    return [{ week: 0, date: "", day: "Daily average", personId: person.id, person: person.name, proteinTargetG: person.proteinTargetG, proteinPct: Math.round((avg.protein_g / person.proteinTargetG) * 100), kcalTarget: person.kcalTarget, meals: Math.round((rows.reduce((s, r) => s + r.meals, 0) / rows.length) * 10) / 10, ...avg }];
   });
 
   const mealRefs = (from: string, to: string) =>

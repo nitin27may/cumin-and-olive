@@ -7,7 +7,7 @@ const LONG = "Slow roasted spiced cauliflower and chickpea tray bake with whippe
 const addDay = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 function meal(date: string, slot: string, recipe: string, person: string, portion: string, extra: Partial<MealRow> = {}): MealRow {
-  return { week: 1, date, day: date, slot, recipe, person, portion, servings: 1, weightG: 300, leftover: false, partial: false, ...extra } as MealRow;
+  return { week: 1, date, day: date, slot, recipe, personId: 1, person, portion, servings: 1, weightG: 300, leftover: false, partial: false, ...extra } as MealRow;
 }
 
 function plan(days: number, opts: { names?: (i: number, slot: string) => string; shake?: boolean; start?: string; people?: string[] } = {}): PlanExport {
@@ -17,7 +17,7 @@ function plan(days: number, opts: { names?: (i: number, slot: string) => string;
   for (let i = 0; i < days; i++) {
     const date = addDay(start, i);
     for (const slot of ["Breakfast", "Lunch", "Snack", "Dinner", ...(opts.shake ? ["Shake"] : [])]) {
-      people.forEach((p, k) => meals.push(meal(date, slot, opts.names?.(i, slot) ?? `${slot} dish ${i}`, p, k === 0 ? "2 rotis" : "1 roti", { week: Math.floor(i / 7) + 1 })));
+      people.forEach((p, k) => meals.push(meal(date, slot, opts.names?.(i, slot) ?? `${slot} dish ${i}`, p, k === 0 ? "2 rotis" : "1 roti", { week: Math.floor(i / 7) + 1, personId: k + 1 })));
     }
   }
   const weeks = Array.from({ length: Math.ceil(days / 7) }, (_, w) => ({ n: w + 1, from: addDay(start, w * 7), to: addDay(start, Math.min(w * 7 + 6, days - 1)), label: `Week ${w + 1}` }));

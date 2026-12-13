@@ -39,7 +39,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       },
     });
   } catch (err) {
-    console.error("[schedule] failed", err);
+    // Log a code only: error messages can carry file system paths.
+    const code = (err as NodeJS.ErrnoException | null)?.code;
+    console.error("Schedule export failed.", { code: typeof code === "string" ? code : "unknown" });
     return privateJson({ ok: false, error: "Could not build the schedule" }, 500);
   }
 }

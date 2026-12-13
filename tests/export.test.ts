@@ -41,6 +41,14 @@ describe("buildPlanExport", () => {
     expect(plan.meals.length).toBe(14 * 3);
     expect(plan.meals.filter((m) => m.person === "B" && m.slot === "Breakfast")).toHaveLength(0);
   });
+  it("keeps two people who share a name apart", () => {
+    const i = input(2);
+    const same = buildPlanExport({ ...i, people: i.people.map((p) => ({ ...p, name: "Sam" })) });
+    for (const id of [1, 2]) {
+      expect(same.days.filter((d) => d.personId === id).map((d) => d.protein_g)).toEqual(buildPlanExport(i).days.filter((d) => d.personId === id).map((d) => d.protein_g));
+      expect(same.averages.find((a) => a.personId === id)!.protein_g).toBe(buildPlanExport(i).averages.find((a) => a.personId === id)!.protein_g);
+    }
+  });
   it("assigns weeks and totals each day per person", () => {
     expect(plan.weeks).toHaveLength(2);
     expect(plan.meals.filter((m) => m.week === 2)).toHaveLength(7 * 3);

@@ -60,7 +60,7 @@ export async function buildWorkbook(plan: PlanExport): Promise<Buffer> {
   const sum = wb.addWorksheet("Summary", { properties: { tabColor: { argb: TEAL } } });
   titleBlock(sum, plan.title, `${plan.weeks.length} ${plan.weeks.length === 1 ? "week" : "weeks"}. Generated ${plan.generatedOn}.`);
   const peopleRows = plan.people.map((p) => {
-    const avg = plan.averages.find((a) => a.person === p.name);
+    const avg = plan.averages.find((a) => a.personId === p.id);
     return [p.name, p.proteinTargetG, avg?.protein_g ?? 0, (avg?.proteinPct ?? 0) / 100, p.kcalTarget, avg?.kcal ?? 0, avg?.fibre_g ?? 0, avg?.freeSugar_g ?? 0, avg?.sodium_mg ?? 0];
   });
   addTable(sum, "People", 4, ["Person", "Protein target (g)", "Avg protein (g/day)", "Avg % of target", "Energy target (kcal)", "Avg energy (kcal/day)", "Avg fibre (g/day)", "Avg free sugars (g/day)", "Avg sodium (mg/day)"], peopleRows);

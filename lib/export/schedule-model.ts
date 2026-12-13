@@ -90,7 +90,7 @@ export function buildScheduleModel(plan: PlanExport, prep: readonly SchedulePrep
   const chosen = options.week == null ? plan.weeks : plan.weeks.filter((w) => w.n === options.week);
   if (chosen.length === 0) return undefined;
 
-  const meals = person ? plan.meals.filter((m) => m.person === person.name) : plan.meals;
+  const meals = person ? plan.meals.filter((m) => m.personId === person.id) : plan.meals;
   const slots = plan.meals.some((m) => m.slot === "Shake") ? [...BASE_SLOTS, "Shake"] : BASE_SLOTS;
   const audience = person ? `For ${person.name}` : plan.people.length > 1 ? `For everyone: ${plan.people.map((p) => p.name).join(", ")}` : plan.people.length === 1 ? `For ${plan.people[0]!.name}` : "For everyone";
 

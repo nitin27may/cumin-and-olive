@@ -82,7 +82,7 @@ export async function buildPdf(plan: PlanExport): Promise<Buffer> {
         body: [
           [th("Person", "left"), th("Protein target"), th("Avg protein/day"), th("% of target"), th("Avg energy/day"), th("Avg fibre/day")],
           ...plan.people.map((p) => {
-            const a = plan.averages.find((x) => x.person === p.name);
+            const a = plan.averages.find((x) => x.personId === p.id);
             return [
               { text: p.name, fontSize: 9 },
               { text: `${p.proteinTargetG} g`, fontSize: 9, alignment: "right" as const },
