@@ -1,0 +1,109 @@
+{
+  "slug": "tempeh-curry-south",
+  "name": "Tempeh coconut curry",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian-fusion",
+  "is_indian": false,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tempeh",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 150
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 120
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "curry-powder",
+      "grams": 6
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Brown the tempeh cubes in half the oil and set aside.",
+      "timer_sec": 360,
+      "cue": "Two or three sides of each cube are golden."
+    },
+    {
+      "text": "Pop mustard in the rest of the oil with curry leaves, then soften onion, ginger and garlic.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The onion is translucent."
+    },
+    {
+      "text": "Add tomato, curry powder and turmeric and cook down.",
+      "timer_sec": 240,
+      "cue": "The tomato has broken up and the spices smell toasted."
+    },
+    {
+      "text": "Pour in coconut milk and a little water, add the tempeh and simmer.",
+      "timer_sec": 600,
+      "cue": "The sauce has thickened and the tempeh has taken on colour."
+    },
+    {
+      "text": "Stir in spinach and lime juice.",
+      "timer_sec": 120,
+      "cue": "The spinach has just wilted."
+    }
+  ]
+}
