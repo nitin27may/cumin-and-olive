@@ -3,6 +3,7 @@ import * as s from "@/lib/db/schema";
 import { withTx } from "@/lib/db/tx";
 import { buildNight, migrateTickKey } from "@/lib/prep/night";
 import type { NightTask } from "@/lib/prep/night";
+import { dishesOf } from "@/lib/plan/dishes";
 import { effectivePrepDay } from "@/lib/prep/session";
 import type { PrepGuide } from "@/lib/prep/session";
 import { getData, getDb } from "./context";
@@ -21,7 +22,7 @@ export interface NightView {
 
 /** Total servings cooked for each planned meal, across everyone eating it. */
 export function mealsOf(view: PlanView) {
-  return view.slots.map((sl) => ({ date: sl.date, slot: sl.slot, recipeSlug: sl.recipeSlug, servings: Object.values(sl.servings).reduce((a, b) => a + b, 0), leftover: sl.isLeftover ?? false }));
+  return dishesOf(view.slots).map(({ date, slot, recipeSlug, servings, leftover }) => ({ date, slot, recipeSlug, servings, leftover }));
 }
 
 async function planHousehold(db: Db, planId: number): Promise<string> {

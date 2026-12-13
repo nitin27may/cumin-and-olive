@@ -1,5 +1,7 @@
 import type { FeasibilityInput, FeasibilityResult, OptionalDay } from "../planner/feasibility-types";
 import { addDays, datesBetween } from "../planner/dates";
+import { dietFlagsOf } from "../planner/diet";
+import type { DietFlag } from "../planner/diet";
 import { ALL_DAYS } from "../routines/types";
 import { MAX_PLAN_DAYS } from "../schemas";
 import type { IsoWeekday } from "../routines/types";
@@ -24,7 +26,17 @@ export const DRAFT_VERSION = 1;
 export const DRAFT_KEY = "pk-plan-draft";
 
 export type PlanLength = "7" | "14" | "custom";
-export type TimeLimit = "weeknights" | "always20" | "none";
+/** Hands-on minutes for one meal. `NO_LIMIT` is a large number because a missing limit means the planner's default. */
+export const NO_LIMIT = 999;
+export const TIME_CHOICES = [15, 20, 30, 45, NO_LIMIT] as const;
+export type TimeChoice = (typeof TIME_CHOICES)[number];
+export const DEFAULT_WEEKDAY_LIMIT: TimeChoice = 20;
+
+/** A stored limit as one of the offered choices: the nearest one that is not stricter than what was saved. */
+export function timeChoice(minutes: number | null | undefined, fallback: TimeChoice): TimeChoice {
+  if (minutes === null || minutes === undefined) return fallback;
+  return TIME_CHOICES.find((c) => c >= minutes) ?? NO_LIMIT;
+}
 export type PrepStyle = "variety" | "leftovers" | "batch";
 export interface PrefLists { liked: string[]; avoided: string[] }
 export interface HealthFocus { nutrientDense: boolean; lowSugar: boolean; light: boolean }
@@ -39,7 +51,10 @@ export interface WizardDraft {
   prepDay: OptionalDay;
   meals: MealType[];
   prepStyle: PrepStyle;
-  timeLimit: TimeLimit;
+  weekdayLimit: TimeChoice;
+  weekendLimit: TimeChoice;
+  /** Diet switches chosen here, for everyone eating. Null follows the profiles as they are. */
+  diet: DietFlag[] | null;
   cuisine: number;
   health: HealthFocus;
   pinned: string[];
@@ -79,6 +94,11 @@ export const canSkip = (step: WizardStep): boolean => step !== "who" && step !==
 /** With no ?step in the address: a repeat run opens on the review, the first run starts at the beginning. */
 export function openingStep(requested: string | null | undefined, hasLastPlan: boolean): WizardStep {
   return parseStep(requested) ?? (hasLastPlan ? "review" : "who");
+}
+
+/** The switches the plan will follow: what was chosen here, or else what the people eating already have. */
+export function effectiveDiet(chosen: DietFlag[] | null, eating: readonly { diet?: readonly DietFlag[] }[]): Set<DietFlag> {
+  return new Set(chosen ?? eating.flatMap((person) => person.diet ?? []));
 }
 
 // ---------- Dates ----------
@@ -166,11 +186,14 @@ export function toFeasibilityInput(d: WizardDraft): FeasibilityInput {
     endDate: draftEnd(d),
     mealTypes: [...d.meals],
     cuisineBalance: d.cuisine,
-    maxActiveMin: d.timeLimit === "always20" ? 20 : d.timeLimit === "none" ? 999 : null,
+    maxActiveMin: null,
+    weekdayMaxActiveMin: d.weekdayLimit,
+    weekendMaxActiveMin: d.weekendLimit,
     pinned: d.pinned,
     healthFocus: d.health,
     prepStyle: d.prepStyle,
     prefs: Object.fromEntries(d.personIds.map((id) => [String(id), d.prefs[id] ?? { liked: [], avoided: [] }])),
+    ...(d.diet ? { diet: d.diet } : {}),
   };
 }
 
@@ -190,6 +213,7 @@ export function serializeDraft(d: WizardDraft): string {
 }
 
 const isStringArray = (x: unknown): x is string[] => Array.isArray(x) && x.every((v) => typeof v === "string");
+const isTimeChoice = (x: unknown): x is TimeChoice => (TIME_CHOICES as readonly unknown[]).includes(x);
 const isDay = (x: unknown): x is IsoWeekday => typeof x === "number" && (ALL_DAYS as number[]).includes(x);
 const isDate = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
 
@@ -237,7 +261,9 @@ export function parseDraft(raw: string | null | undefined, fallback: WizardDraft
     prepDay: d.prepDay === null ? null : isDay(d.prepDay) ? d.prepDay : fallback.prepDay,
     meals: meals ?? fallback.meals,
     prepStyle: d.prepStyle === "variety" || d.prepStyle === "leftovers" || d.prepStyle === "batch" ? d.prepStyle : fallback.prepStyle,
-    timeLimit: d.timeLimit === "weeknights" || d.timeLimit === "always20" || d.timeLimit === "none" ? d.timeLimit : fallback.timeLimit,
+    weekdayLimit: isTimeChoice(d.weekdayLimit) ? d.weekdayLimit : fallback.weekdayLimit,
+    weekendLimit: isTimeChoice(d.weekendLimit) ? d.weekendLimit : fallback.weekendLimit,
+    diet: d.diet === null ? null : isStringArray(d.diet) ? [...dietFlagsOf(d.diet)] : fallback.diet,
     cuisine: typeof d.cuisine === "number" && d.cuisine >= 0 && d.cuisine <= 1 ? d.cuisine : fallback.cuisine,
     health:
       health && typeof health.nutrientDense === "boolean" && typeof health.lowSugar === "boolean" && typeof health.light === "boolean"

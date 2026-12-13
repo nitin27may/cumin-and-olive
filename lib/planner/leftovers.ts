@@ -1,4 +1,5 @@
 import { addDays } from "./dates";
+import { dietAllows } from "./diet";
 import type { Candidate, PersonTarget } from "./types";
 
 /** A meal as the leftover rules see it; plan views, device drafts and generated plans all fit. */
@@ -17,9 +18,9 @@ export interface LeftoverChange {
   isLeftover: boolean;
 }
 
-/** Leftovers are not cooked, so only bans and dislikes apply to them. */
+/** Leftovers are not cooked, so only bans, dislikes and diet switches apply to them. */
 export function eligibleForLeftover(c: Candidate, people: readonly PersonTarget[]): boolean {
-  if (c.banned) return false;
+  if (c.banned || !dietAllows(c, people)) return false;
   return people.every((p) => [...p.avoided].every((a) => !c.ingredients.has(a)));
 }
 

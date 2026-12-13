@@ -24,7 +24,8 @@ const setup = {
   personIds: [1], startDate: "2026-11-02", endDate: "2026-11-08", mealTypes: ["breakfast", "lunch", "dinner"] as ("breakfast" | "lunch" | "dinner")[],
   cuisineBalance: 0.5, maxActiveMin: null, pinned: [], prefs: { "1": { liked: [], avoided: [] } },
 };
-const profile = AnonProfileSchema.parse({ protein: { mode: "fixed", grams: 110 } });
+// The same calorie target on the device and in the household, so both size portions alike.
+const profile = AnonProfileSchema.parse({ protein: { mode: "fixed", grams: 110 }, kcalTarget: 2000 });
 let h: DbHandle;
 
 function makeDraft(extra: Partial<typeof setup> = {}, seed = 31337): AnonDraft {
@@ -38,8 +39,8 @@ beforeEach(async () => {
   await seedDatabase(h.db, data);
   await h.db.insert(s.households).values([{ id: "a", name: "First" }, { id: "b", name: "Second" }]);
   await h.db.insert(s.people).values([
-    { id: 1, householdId: "a", name: "A", sex: "other", birthDate: "2000-01-01", heightCm: 170, weightKg: 70, activityLevel: "light", proteinTargetG: 110, dietFlags: [] },
-    { id: 2, householdId: "b", name: "B", sex: "other", birthDate: "2000-01-01", heightCm: 170, weightKg: 70, activityLevel: "light", proteinTargetG: 110, dietFlags: [] },
+    { id: 1, householdId: "a", name: "A", sex: "other", birthDate: "2000-01-01", heightCm: 170, weightKg: 70, activityLevel: "light", proteinTargetG: 110, kcalTarget: 2000, dietFlags: [] },
+    { id: 2, householdId: "b", name: "B", sex: "other", birthDate: "2000-01-01", heightCm: 170, weightKg: 70, activityLevel: "light", proteinTargetG: 110, kcalTarget: 2000, dietFlags: [] },
   ]);
   await h.db.insert(s.authUsers).values(["a", "b"].map((id) => ({ id, name: id, email: `${id}@example.test`, emailVerified: true })));
   await h.db.insert(s.householdMembers).values([

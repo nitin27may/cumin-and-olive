@@ -66,16 +66,24 @@ async function readPlanTasks(db: Db, data: DataSet, householdId: string, planId:
   const portions = await db.select({ personId: s.planSlotPortions.personId, slotId: s.planSlotPortions.planSlotId, servings: s.planSlotPortions.servings })
     .from(s.planSlotPortions).innerJoin(s.planSlots, eq(s.planSlots.id, s.planSlotPortions.planSlotId))
     .where(eq(s.planSlots.planId, plan.id));
+  const sides = await db.select({ slotId: s.planSlotSides.planSlotId, slug: s.recipes.slug, personId: s.planSlotSides.personId, servings: s.planSlotSides.servings })
+    .from(s.planSlotSides).innerJoin(s.planSlots, eq(s.planSlots.id, s.planSlotSides.planSlotId))
+    .innerJoin(s.recipes, eq(s.recipes.id, s.planSlotSides.recipeId)).where(eq(s.planSlots.planId, plan.id));
   const routines = await readPlanRoutines(db, plan.id);
-  if ([...portions, ...routines].some((entry) => !ids.includes(entry.personId))) {
+  if ([...portions, ...sides, ...routines].some((entry) => !ids.includes(entry.personId))) {
     throw new Error("Reminder portions or routines are outside the selected household profiles.");
   }
   const { tasks } = buildNight({
     planId: plan.id, earliest: date, recipes: data.recipes,
-    meals: slots.map(({ slot, slug }) => ({
-      date: slot.date, slot: slot.slot, recipeSlug: slug, leftover: slot.isLeftover,
-      servings: portions.filter((portion) => portion.slotId === slot.id).reduce((sum, portion) => sum + portion.servings, 0),
-    })),
+    meals: slots.flatMap(({ slot, slug }) => {
+      const meal = { date: slot.date, slot: slot.slot, leftover: slot.isLeftover };
+      const sum = (rows: readonly { servings: number }[]) => rows.reduce((total, r) => total + r.servings, 0);
+      const mine = sides.filter((side) => side.slotId === slot.id);
+      return [
+        { ...meal, recipeSlug: slug, servings: sum(portions.filter((portion) => portion.slotId === slot.id)) },
+        ...[...new Set(mine.map((side) => side.slug))].map((recipeSlug) => ({ ...meal, recipeSlug, servings: sum(mine.filter((side) => side.slug === recipeSlug)) })),
+      ];
+    }),
     partModes: await readPartModes(db, plan.id),
     prepDay: effectivePrepDay(isIsoWeekday(setup.prepDay) ? setup.prepDay : null, setup.prepStyle),
     routines: routineInputs(routines, datesBetween(setup.startDate, setup.endDate), catalogByHabit(getRoutineCatalog(data))),

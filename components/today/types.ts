@@ -36,6 +36,10 @@ export interface MealView {
   kcal: number;
   activeMin: number;
   leftover: boolean;
+  /** Names of the breads, grains and accompaniments on the same plate. */
+  sides: string[];
+  /** This person's portion of the main dish, in words. */
+  portion: string;
   image: string | null;
   thumbs: string[];
 }

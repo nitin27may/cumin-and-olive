@@ -38,6 +38,14 @@ export interface DetailItem {
   parts?: { name: string; state: string; grams: number }[];
 }
 
+/** One meal of the plan in the URL that includes this recipe. */
+export interface PlanOccurrence {
+  key: string;
+  when: string;
+  with: { slug: string; name: string }[];
+  portions: string[];
+}
+
 export interface DetailProps {
   slug: string;
   name: string;
@@ -71,6 +79,8 @@ export interface DetailProps {
   partModes: PartModes;
   /** The plan the choices are saved to, from `?plan=` in the URL. */
   planId: number | null;
+  /** Where that plan uses this recipe, with portions and what is served beside it. */
+  inPlan?: PlanOccurrence[];
   /** Hands-on minutes that can be done ahead because the parts keep. */
   makeAheadMin: number;
   /** The meal's own advance prep (not its parts'). */
@@ -202,6 +212,24 @@ export function RecipeDetail(p: DetailProps) {
 
         {/* Right: the cooking content, using the full width. */}
         <div className="mt-6 space-y-5 lg:mt-0">
+          {p.inPlan?.length ? (
+            <SectionCard id="in-plan" title="In this plan" description="Portions for each meal, and what goes on the same plate.">
+              <ul className="divide-y divide-line">
+                {p.inPlan.map((meal) => (
+                  <li key={meal.key} className="py-2 first:pt-0 last:pb-0">
+                    <p className="font-semibold">{meal.when}</p>
+                    <p className="text-sm">{meal.portions.join(" · ")}</p>
+                    {meal.with.length ? (
+                      <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+                        <span>With</span>
+                        {meal.with.map((other) => <a key={other.slug} href={`/recipes/${other.slug}?plan=${p.planId}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">{other.name}</a>)}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+          ) : null}
           <SectionCard id="ing" title="Ingredients" description={`For ${servings} ${servings === 1 ? "serving" : "servings"}. Weights are grams; dry means weighed before soaking or cooking.`}>
             <ul className="grid gap-x-8 lg:grid-cols-2">
               {p.items.map((it, i) => (

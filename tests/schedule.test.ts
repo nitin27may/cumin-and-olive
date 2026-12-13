@@ -99,6 +99,16 @@ describe("buildScheduleModel", () => {
     const shared = buildScheduleModel(plan(7, { people: ["Sam Lee", "Sam Cho"] }), [])!;
     expect(shared.weeks[0]!.days[0]!.cells.Lunch![0]!.detail).toBe("Sam Lee: 2 rotis · Sam Cho: 1 roti");
   });
+  it("lists a meal's sides once, under the last main of the cell", () => {
+    const p = plan(7, { people: ["Asha", "Ben"] });
+    const lunch = p.meals.filter((m) => m.date === "2026-11-02" && m.slot === "Lunch");
+    p.meals.push(...lunch.map((m) => ({ ...m, recipe: "Steamed rice", side: true })));
+    p.meals.push({ ...lunch[0]!, recipe: "Leftover dal", leftover: true });
+    const cell = buildScheduleModel(p, [])!.weeks[0]!.days[0]!.cells.Lunch!;
+    expect(cell.map((e) => e.name)).not.toContain("Steamed rice");
+    expect(cell.map((e) => e.sides)).toEqual([[], ["Steamed rice"]]);
+  });
+
   it("keeps leftovers apart from fresh meals in the same slot", () => {
     const p = plan(7, { people: ["Asha"] });
     p.meals.push(meal("2026-11-02", "Lunch", "Dal", "Asha", "1 bowl", { leftover: true }));

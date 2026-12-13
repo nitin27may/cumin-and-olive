@@ -229,7 +229,7 @@ export const PersonSchema = z
     kcal_target: z.number().min(1000).max(6000).optional(),
     /** Local time for the nightly prep reminder. Per profile. Omitted means no reminder. */
     reminder_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use HH:MM").optional(),
-    diet_flags: z.array(z.enum(["no_onion_garlic"])),
+    diet_flags: z.array(z.enum(["no_onion_garlic", "vegan", "dairy_free"])),
     liked_ingredients: z.array(slug),
     avoided_ingredients: z.array(slug),
   })

@@ -1,6 +1,7 @@
 import { datesBetween } from "./dates";
+import { planDiet } from "./diet";
 import type { FeasibilityInput, FeasibilityResult, PersonReach, SlotFeasibility } from "./feasibility-types";
-import { eligible, isWeeknight, portionsFor, slotShares } from "./generate";
+import { eligible, isWeeknight, portionsFor, slotShares, suitsSlot, activeLimit } from "./rules";
 import type { Candidate, PersonTarget, PlanInput, Slot } from "./types";
 
 /**
@@ -31,12 +32,6 @@ function median(values: readonly number[]): number {
   return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 }
 
-/** Same slot rules as the generator, before any filter: shakes are only for the shake slot, sides and breads never stand alone. */
-function existsForSlot(c: Candidate, slot: Slot): boolean {
-  if (c.family === "sides" || c.family === "breads") return false;
-  return slot === "shake" ? c.family === "shakes" : c.family !== "shakes" && c.mealSlots.includes(slot);
-}
-
 export function computeFeasibility(input: FeasibilityInput, candidates: readonly Candidate[], people: readonly PersonTarget[]): FeasibilityResult {
   const dates = datesBetween(input.startDate, input.endDate);
   const mealTypes = SLOT_ORDER.filter((s) => input.mealTypes.includes(s));
@@ -46,14 +41,19 @@ export function computeFeasibility(input: FeasibilityInput, candidates: readonly
     people,
     cuisineBalance: input.cuisineBalance,
     maxActiveMin: input.maxActiveMin,
+    weekdayMaxActiveMin: input.weekdayMaxActiveMin,
+    weekendMaxActiveMin: input.weekendMaxActiveMin,
     healthFocus: input.healthFocus,
     prepStyle: input.prepStyle,
     pinnedRecipes: input.pinned,
     locked: [],
     seed: 0,
   };
-  // The strictest day decides what is always possible: weeknights carry the 20 minute limit unless a limit was chosen.
-  const refDate = dates.find(isWeeknight) ?? dates[0] ?? input.startDate;
+  // The strictest day decides what is always possible: a weekday and a weekend day may carry different limits.
+  const first = dates[0] ?? input.startDate;
+  const refDates = [dates.find(isWeeknight), dates.find((d) => !isWeeknight(d))].filter((d): d is string => d !== undefined);
+  const strictness = (d: string) => activeLimit(d, planInput) ?? Number.POSITIVE_INFINITY;
+  const refDate = refDates.sort((a, b) => strictness(a) - strictness(b))[0] ?? first;
   const withoutAvoids: PlanInput = { ...planInput, people: people.map((p) => ({ ...p, avoided: new Set<string>() })) };
 
   const pool = new Map<Slot, Candidate[]>();
@@ -66,7 +66,7 @@ export function computeFeasibility(input: FeasibilityInput, candidates: readonly
     slots.push({
       slot,
       eligible: passing.length,
-      total: candidates.filter((c) => existsForSlot(c, slot)).length,
+      total: candidates.filter((c) => suitsSlot(c, slot)).length,
       bestProteinG: round1(Math.max(0, ...proteins)),
       medianProteinG: round1(median(proteins)),
     });
@@ -77,6 +77,12 @@ export function computeFeasibility(input: FeasibilityInput, candidates: readonly
       const n = passing.length;
       notes.push(`Only ${n} ${n === 1 ? slot : PLURAL[slot]} ${n === 1 ? "passes" : "pass"} your ${ignoringAvoids > n ? "avoids" : "choices"}.`);
     }
+  }
+
+  const diet = planDiet(people);
+  if (diet.size) {
+    const names = { no_onion_garlic: "no onion or garlic", vegan: "vegan", dairy_free: "dairy-free" } as const;
+    notes.push(`Only recipes that are ${[...diet].map((f) => names[f]).join(" and ")} are used.`);
   }
 
   const shares = slotShares(mealTypes);

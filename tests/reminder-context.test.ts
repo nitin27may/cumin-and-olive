@@ -162,6 +162,16 @@ it("refuses foreign portions and foreign routine snapshots before building any m
   await expect(householdReminderTasks(h.db, data, "a", date)).rejects.toThrow("portions or routines");
 });
 
+it("includes the prep a meal's sides need and refuses a side for someone outside the household", async () => {
+  const id = await plan();
+  const [slot] = await h.db.select().from(s.planSlots).where(eq(s.planSlots.planId, id));
+  const side = { planSlotId: slot!.id, recipeId: recipeIds.get("second")!, personId: 1, servings: 1 };
+  await h.db.insert(s.planSlotSides).values(side);
+  expect(await householdReminderTasks(h.db, data, "a", date)).toEqual(["Soak first (100 g), for first", "Soak second (100 g), for second"]);
+  await h.db.insert(s.planSlotSides).values({ ...side, personId: 2 });
+  await expect(householdReminderTasks(h.db, data, "a", date)).rejects.toThrow("portions or routines");
+});
+
 it("reuses part modes and routine snapshots when deriving the household's tasks", async () => {
   const id = await plan("a", "meal-with-part", [1], 1);
   expect(await householdReminderTasks(h.db, data, "a", date)).toEqual([

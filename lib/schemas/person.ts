@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIET_FLAGS } from "../planner/diet";
 import { ACTIVITY_LEVELS, SEXES } from "./index";
 
 export const ReminderTimezone = z.string().trim().max(100).refine((zone) => {
@@ -19,6 +20,8 @@ export const PersonInput = z.object({
   kcalTarget: z.number().min(1000, "Calories look too low").max(6000, "Calories look too high").nullable(),
   reminderTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use HH:MM").nullable(),
   reminderTimezone: ReminderTimezone.nullable().optional(),
+  /** Omitted leaves the stored switches as they are. */
+  dietFlags: z.array(z.enum(DIET_FLAGS)).max(DIET_FLAGS.length).optional(),
 }).refine((v) => v.proteinMode !== "per_kg" || (v.proteinValue >= 0.6 && v.proteinValue <= 3), {
   message: "Grams per kg should be between 0.6 and 3", path: ["proteinValue"],
 }).refine((v) => v.proteinMode !== "fixed" || (v.proteinValue >= 30 && v.proteinValue <= 400), {
@@ -27,6 +30,11 @@ export const PersonInput = z.object({
 
 export type PersonInputData = z.input<typeof PersonInput>;
 
+/** A person row for an insert: a new profile starts with no diet switches unless it names some. */
+export function newPersonRow(v: PersonInputData) {
+  return { ...personRow(v), dietFlags: [...new Set(v.dietFlags ?? [])] as string[] };
+}
+
 export function personRow(v: PersonInputData) {
   return {
     name: v.name, sex: v.sex, birthDate: v.birthDate, heightCm: v.heightCm, weightKg: v.weightKg,
@@ -34,6 +42,7 @@ export function personRow(v: PersonInputData) {
     proteinTargetG: v.proteinMode === "fixed" ? v.proteinValue : null,
     proteinGPerKg: v.proteinMode === "per_kg" ? v.proteinValue : null,
     kcalTarget: v.kcalTarget, reminderTime: v.reminderTime,
-    reminderTimezone: v.reminderTimezone ?? null, dietFlags: [] as string[],
+    reminderTimezone: v.reminderTimezone ?? null,
+    ...(v.dietFlags ? { dietFlags: [...new Set(v.dietFlags)] as string[] } : {}),
   };
 }

@@ -5,8 +5,9 @@ import { generatePlan } from "../planner/generate";
 import type { GeneratedPlan, Slot } from "../planner/types";
 import { buildGroceryList, type GroceryList, type PlanMealRef } from "../grocery/aggregate";
 import { PlanSetupSchema } from "../schemas";
-import { anonProfileToTarget, buildAnonDraft, draftToPlannedSlots, portionKey, type AnonDraft, type AnonProfile } from "./anon-draft";
+import { anonProfileToTarget, buildAnonDraft, draftToPlannedSlots, type AnonDraft, type AnonProfile } from "./anon-draft";
 import type { AnonLibrary } from "./anon-library";
+import { dishesOf } from "./dishes";
 import { CreatePlanInput } from "./create-plan-input";
 import type { z } from "zod";
 
@@ -41,6 +42,8 @@ export function planInputFor(setup: z.output<typeof CreatePlanInput>, profile: A
     people: [anonProfileToTarget(profile)],
     cuisineBalance: setup.cuisineBalance,
     maxActiveMin: setup.maxActiveMin,
+    weekdayMaxActiveMin: setup.weekdayMaxActiveMin,
+    weekendMaxActiveMin: setup.weekendMaxActiveMin,
     healthFocus: setup.healthFocus,
     prepStyle: setup.prepStyle,
     pinnedRecipes: setup.pinned,
@@ -75,10 +78,7 @@ export function generateAnonPlan(args: {
 
 /** Meals for the grocery maths: servings are the one person's portion of each slot. */
 export function draftMeals(draft: AnonDraft): PlanMealRef[] {
-  return draftToPlannedSlots(draft).map((slot) => ({
-    recipeSlug: slot.recipeSlug,
-    servings: draft.portions[portionKey(slot.date, slot.slot)] ?? 1,
-  }));
+  return dishesOf(draftToPlannedSlots(draft)).map(({ recipeSlug, servings }) => ({ recipeSlug, servings }));
 }
 
 /** Groceries for a draft, using only the library payload. Throws if the draft names a recipe the library lacks. */

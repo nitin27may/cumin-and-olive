@@ -1,3 +1,4 @@
+import type { DietFlag } from "../planner/diet";
 import { AnonProfileSchema, type AnonProfile } from "./anon-draft";
 
 /** The "You" profile form for a visitor: text fields in, a validated device profile or field messages out. */
@@ -8,6 +9,8 @@ export interface AnonProfileForm {
   weightKg: string;
   grams: string;
   kcal: string;
+  /** Diet switches already saved on this device. */
+  diet?: DietFlag[];
 }
 
 export const DEFAULT_ANON_FORM: AnonProfileForm = { name: "", mode: "perKg", gPerKg: "1.2", weightKg: "", grams: "", kcal: "" };
@@ -44,6 +47,7 @@ export function formToProfile(form: AnonProfileForm, prefs: { liked: string[]; a
   const avoided = prefs.avoided.filter(slugOk);
   const parsed = AnonProfileSchema.safeParse({
     name: form.name, protein, kcalTarget: kcal, liked: prefs.liked.filter(slugOk).filter((s) => !avoided.includes(s)), avoided,
+    ...(form.diet?.length ? { diet: form.diet } : {}),
   });
   if (!parsed.success) return { ok: false, errors: { gPerKg: "Check the protein target." } };
   return { ok: true, profile: parsed.data };
@@ -57,5 +61,6 @@ export function profileToForm(profile: AnonProfile): AnonProfileForm {
     weightKg: profile.protein.mode === "perKg" ? String(profile.protein.weightKg) : "",
     grams: profile.protein.mode === "fixed" ? String(profile.protein.grams) : "",
     kcal: profile.kcalTarget === null ? "" : String(profile.kcalTarget),
+    ...(profile.diet?.length ? { diet: profile.diet } : {}),
   };
 }

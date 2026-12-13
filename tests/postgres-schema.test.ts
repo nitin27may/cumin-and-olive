@@ -13,7 +13,7 @@ import * as sqlite from "../lib/db/sqlite-schema";
 type PostgresRows = { [K in keyof typeof sqlite]: K extends "syncState"
   ? Omit<(typeof pg)[K]["$inferSelect"], "revision" | "exportedRevision" | "householdId">
   : K extends "people" ? Omit<(typeof pg)[K]["$inferSelect"], "reminderTimezone" | "householdId">
-  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "sameBreakfast" | "householdId">
+  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "sameBreakfast" | "weekdayMaxActiveMin" | "weekendMaxActiveMin" | "householdId">
   : K extends "plans" ? Omit<(typeof pg)[K]["$inferSelect"], "name" | "warnings" | "householdId">
   : K extends "planSlots" ? Omit<(typeof pg)[K]["$inferSelect"], "reasons" | "skip">
   : Omit<(typeof pg)[K]["$inferSelect"], "householdId"> };
@@ -21,7 +21,7 @@ type SQLiteRows = { [K in keyof typeof sqlite]: (typeof sqlite)[K]["$inferSelect
 
 /** Columns added since the move to Postgres, which the legacy SQLite tables never had. */
 const POSTGRES_ONLY: Partial<Record<keyof typeof sqlite, string[]>> = {
-  planSetups: ["pinned_recipes", "same_breakfast"], plans: ["name", "warnings"], planSlots: ["reasons", "skip"],
+  planSetups: ["pinned_recipes", "same_breakfast", "weekday_max_active_min", "weekend_max_active_min"], plans: ["name", "warnings"], planSlots: ["reasons", "skip"],
 };
 
 describe("Postgres baseline parity", () => {
@@ -32,7 +32,7 @@ describe("Postgres baseline parity", () => {
   it("preserves all tables, columns, nullability, keys, indexes and foreign-key deletion behavior", () => {
     const postgresOnly = ["libraryState", "authUsers", "authSessions", "authAccounts", "authVerifications", "authRateLimits",
       "householdBootstrap", "householdMembers", "householdInvitations", "personRecipeFeedback", "stateSyncJobs", "stateSyncRequests",
-      "reminderBatches", "reminderDeliveries", "households", "libraryVersions", "mailSends", "libraryPhotos", "libraryPhotoDecisions", "householdFoods", "foodLog", "labelExtractions"];
+      "reminderBatches", "reminderDeliveries", "households", "libraryVersions", "mailSends", "libraryPhotos", "libraryPhotoDecisions", "householdFoods", "foodLog", "labelExtractions", "planSlotSides"];
     expect(Object.keys(pg).filter((key) => !postgresOnly.includes(key)).sort()).toEqual(Object.keys(sqlite).sort());
     for (const name of Object.keys(sqlite) as (keyof typeof sqlite)[]) {
       const source = sqliteConfig(sqlite[name]);
@@ -312,7 +312,7 @@ describe("Postgres migration on PGlite", () => {
     );
     expect(result.rows.map((r) => r.table_name).sort()).toEqual(Object.values(pg).map(getTableName).sort());
     const journal = await client.query("select * from drizzle.__drizzle_migrations");
-    expect(journal.rows).toHaveLength(26);
+    expect(journal.rows).toHaveLength(27);
   });
 
   it("upgrades existing sync timestamps without treating a local export as remote acknowledgement", async () => {

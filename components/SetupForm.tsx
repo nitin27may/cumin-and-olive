@@ -55,7 +55,9 @@ function makeDraft(initial: SetupProps["initial"]): WizardDraft {
     prepDay: null,
     meals: initial.meals.filter((m): m is MealType => (MEAL_TYPES as readonly string[]).includes(m)),
     prepStyle: initial.prepStyle,
-    timeLimit: initial.timeLimit,
+    weekdayLimit: initial.weekdayLimit,
+    weekendLimit: initial.weekendLimit,
+    diet: null,
     cuisine: initial.cuisineBalance,
     health: initial.health,
     pinned: [],
@@ -82,13 +84,16 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
   const initialDraft = useMemo(() => makeDraft(initial), [initial]);
   const [draft, setDraftState] = useState<WizardDraft>(initialDraft);
   const anonPrefs = useMemo(() => draft.prefs[Number(ANON_PERSON_ID)] ?? { liked: [], avoided: [] }, [draft.prefs]);
-  const profileResult = useMemo(() => formToProfile(form, anonPrefs), [form, anonPrefs]);
+  const profileResult = useMemo(
+    () => formToProfile({ ...form, diet: draft.diet ?? form.diet }, anonPrefs),
+    [form, draft.diet, anonPrefs],
+  );
   const people = useMemo(() => {
     if (!anonymous) return memberPeople;
     const profile = profileResult.ok ? profileResult.profile : null;
     const target = profile ? (profile.protein.mode === "fixed" ? profile.protein.grams : Math.round(profile.protein.gPerKg * profile.protein.weightKg)) : 0;
-    return [{ id: 1, name: profile?.name ?? (form.name.trim() || "You"), proteinTarget: target, kcalTarget: profile?.kcalTarget ?? null }];
-  }, [anonymous, memberPeople, profileResult, form.name]);
+    return [{ id: 1, name: profile?.name ?? (form.name.trim() || "You"), proteinTarget: target, kcalTarget: profile?.kcalTarget ?? null, diet: form.diet }];
+  }, [anonymous, memberPeople, profileResult, form.name, form.diet]);
   const [dirty, setDirty] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [showProblems, setShowProblems] = useState(false);
@@ -198,7 +203,8 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
     const now = new Date();
     // The seed is chosen here, so the same plan can be rebuilt after signup.
     const seed = Math.floor(Math.random() * 2 ** 31);
-    const result = generateAnonPlan({ setup: toCreatePlanInput(draft), profile: profileResult.profile, library: library.library, seed, now });
+    // The switches travel with the setup too, so saving the plan to an account keeps them.
+    const result = generateAnonPlan({ setup: { ...toCreatePlanInput(draft), ...(profileResult.profile.diet ? { diet: profileResult.profile.diet } : {}) }, profile: profileResult.profile, library: library.library, seed, now });
     if (!result.ok) {
       setError(result.error);
       window.scrollTo({ top: 0, behavior: "smooth" });

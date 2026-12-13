@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIET_FLAGS } from "../planner/diet";
 import { MEAL_SLOTS } from "../schemas";
 
 /** Shared by the create-plan action, the anonymous draft and the draft import. Pure: safe in the browser. */
@@ -9,10 +10,15 @@ export const CreatePlanInput = z.object({
   mealTypes: z.array(z.enum(MEAL_SLOTS)).min(1, "Choose at least one meal type"),
   cuisineBalance: z.number().min(0).max(1),
   maxActiveMin: z.number().int().positive().nullable(),
+  /** Separate hands-on limits for Monday to Friday and the weekend. Omitted or null uses `maxActiveMin`. */
+  weekdayMaxActiveMin: z.number().int().positive().nullable().optional(),
+  weekendMaxActiveMin: z.number().int().positive().nullable().optional(),
   pinned: z.array(z.string()),
   healthFocus: z.object({ nutrientDense: z.boolean(), lowSugar: z.boolean(), light: z.boolean() }).default({ nutrientDense: true, lowSugar: true, light: true }),
   prepStyle: z.enum(["variety", "leftovers", "batch"]).default("leftovers"),
   sameBreakfast: z.boolean().optional(),
+  /** The diet switches the plan should follow, for everyone eating. Omitted leaves each profile's own switches. */
+  diet: z.array(z.enum(DIET_FLAGS)).max(DIET_FLAGS.length).optional(),
   prefs: z.record(z.string(), z.object({ liked: z.array(z.string()), avoided: z.array(z.string()) })),
   /** ISO weekdays (1 = Monday ... 7 = Sunday): when to finish shopping and when to batch cook. Optional. */
   shoppingDay: z.number().int().min(1, "Choose a day from Monday to Sunday").max(7, "Choose a day from Monday to Sunday").nullable().optional(),

@@ -51,6 +51,7 @@ async function household(id: string, n: number, extra: { role?: "owner" | "membe
   const [plan] = await h.db.insert(s.plans).values({ householdId: id, setupId: setup!.id, seed: 1, createdAt: at }).returning();
   const [slot] = await h.db.insert(s.planSlots).values({ planId: plan!.id, date: "2026-11-02", slot: "lunch", recipeId: 1 }).returning();
   await h.db.insert(s.planSlotPortions).values({ planSlotId: slot!.id, personId, servings: 1 });
+  await h.db.insert(s.planSlotSides).values({ planSlotId: slot!.id, recipeId: 1, personId, servings: 1 });
   await h.db.insert(s.preferences).values({ personId, recipeId: 1, kind: "like" });
   await h.db.insert(s.groceryManual).values({ planId: plan!.id, text: "Synthetic", checked: true });
   await h.db.insert(s.groceryState).values({ planId: plan!.id, ingredientId: 1, checked: true });

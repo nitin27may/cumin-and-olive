@@ -1,4 +1,5 @@
 import type { IsoWeekday } from "../routines/types";
+import type { DietFlag } from "./diet";
 
 /** What the Review step asks the server: the same choices createPlan takes, no plan made. */
 export interface FeasibilityInput {
@@ -8,10 +9,13 @@ export interface FeasibilityInput {
   mealTypes: ("breakfast" | "lunch" | "dinner" | "snack" | "shake")[];
   cuisineBalance: number;
   maxActiveMin: number | null;
+  weekdayMaxActiveMin?: number | null;
+  weekendMaxActiveMin?: number | null;
   pinned: string[];
   healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean };
   prepStyle: "variety" | "leftovers" | "batch";
   prefs: Record<string, { liked: string[]; avoided: string[] }>;
+  diet?: DietFlag[];
 }
 
 export interface SlotFeasibility {

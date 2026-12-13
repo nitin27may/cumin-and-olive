@@ -10,6 +10,8 @@ import { getRoutineCatalog } from "@/lib/routines/catalog";
 import type { PersonRoutineView } from "@/lib/routines/types";
 import { PageTitle } from "@/components/ui";
 import { addDays, nextMonday } from "@/lib/planner/dates";
+import { dietFlagsOf } from "@/lib/planner/diet";
+import { DEFAULT_WEEKDAY_LIMIT, NO_LIMIT, timeChoice } from "@/lib/plan/wizard";
 import { displayName } from "@/lib/schemas";
 import { getData } from "@/lib/server/context";
 import { getPhotoIndex } from "@/lib/server/queries";
@@ -59,7 +61,7 @@ async function AnonymousNewPlan({ stepParam }: { stepParam: Promise<{ step?: str
     routines: { catalog: [], chosen: {}, editablePersonIds: [] },
     initial: {
       personIds: [1], length: "7", start, end: addDays(start, 6), meals: ["breakfast", "lunch", "dinner", "snack"], cuisineBalance: 0.6,
-      prepStyle: "leftovers", health: { nutrientDense: true, lowSugar: true, light: true }, timeLimit: "weeknights", prefs: {},
+      prepStyle: "leftovers", health: { nutrientDense: true, lowSugar: true, light: true }, weekdayLimit: DEFAULT_WEEKDAY_LIMIT, weekendLimit: NO_LIMIT, prefs: {},
     },
   };
   return (
@@ -108,7 +110,10 @@ export default async function NewPlanPage({ searchParams }: { searchParams: Prom
   const personIds = (last?.personIds.filter((id) => validIds.has(id)) ?? []).length ? last!.personIds.filter((id) => validIds.has(id)) : [people[0]!.id];
 
   const props: SetupProps = {
-    people: people.map((p) => ({ id: p.id, name: p.name, proteinTarget: proteinTargetOf(p), kcalTarget: p.kcalTarget })),
+    people: people.map((p) => ({
+      id: p.id, name: p.name, proteinTarget: proteinTargetOf(p), kcalTarget: p.kcalTarget, diet: [...dietFlagsOf(p.dietFlags)],
+      editable: member.role === "owner" || p.id === member.personId,
+    })),
     ingredients,
     anchors: ANCHORS.filter((a) => data.ingredients.has(a.slug)),
     recipes: (await getCandidates()).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name)),
@@ -124,7 +129,8 @@ export default async function NewPlanPage({ searchParams }: { searchParams: Prom
       cuisineBalance: last?.cuisineBalance ?? 0.6,
       prepStyle: last?.prepStyle ?? "leftovers",
       health: last?.healthFocus ?? { nutrientDense: true, lowSugar: true, light: true },
-      timeLimit: last?.maxActiveMin === 20 ? "always20" : last?.maxActiveMin && last.maxActiveMin > 100 ? "none" : "weeknights",
+      weekdayLimit: timeChoice(last?.weekdayMaxActiveMin ?? last?.maxActiveMin, DEFAULT_WEEKDAY_LIMIT),
+      weekendLimit: timeChoice(last?.weekendMaxActiveMin ?? last?.maxActiveMin, NO_LIMIT),
       prefs,
       sameBreakfast: last?.sameBreakfast ?? false,
     },

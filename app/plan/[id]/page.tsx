@@ -6,6 +6,8 @@ import { PlanClient } from "@/components/PlanClient";
 import type { PlanSlotView } from "@/components/PlanClient";
 import { addDays, formatDay, nextMonday } from "@/lib/planner/dates";
 import { overlapping } from "@/lib/plan/current";
+import { sideViews } from "@/lib/plan/meal-amounts";
+import { dietAllows } from "@/lib/planner/diet";
 import { warningSentences } from "@/lib/plan/warnings";
 import { getRoutineCatalog } from "@/lib/routines/catalog";
 import { planRoutineRows } from "@/lib/routines/view";
@@ -31,6 +33,8 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   const data = getData();
   const photos = await getPhotoIndex();
 
+  const serving = (slug: string) => ({ servingG: servingWeightG(slug, data.recipes, data.ingredients), unit: data.recipes.get(slug)?.serving_unit ?? null });
+
   // Skipped meals are shown in place, so they can be put back.
   const slots: PlanSlotView[] = [...view.slots.map((s) => ({ ...s, skip: null })), ...view.skipped].map((s) => {
     const c = byslug.get(s.recipeSlug);
@@ -53,12 +57,16 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       leftover: s.isLeftover ?? false,
       skip: s.skip,
       reasons: s.reasons,
-      servingG: servingWeightG(s.recipeSlug, data.recipes, data.ingredients),
-      unit: data.recipes.get(s.recipeSlug)?.serving_unit ?? null,
+      ...serving(s.recipeSlug),
+      sides: sideViews(s.sides, (slug) => byslug.get(slug), serving),
+      offDiet: [s, ...(s.sides ?? [])].some((dish) => {
+        const found = byslug.get(dish.recipeSlug);
+        return !!found && !dietAllows(found, view.input.people);
+      }),
     };
   });
   // Each recipe's make-ahead work is done once, however many slots use it. Parts set to Have or Buy are not subtracted.
-  const makeAheadWeekMin = [...new Set(view.slots.map((s) => s.recipeSlug))].reduce((sum, slug) => sum + (byslug.get(slug)?.makeAheadMin ?? 0), 0);
+  const makeAheadWeekMin = [...new Set(view.slots.flatMap((s) => [s.recipeSlug, ...(s.sides ?? []).map((side) => side.recipeSlug)]))].reduce((sum, slug) => sum + (byslug.get(slug)?.makeAheadMin ?? 0), 0);
   const routineRows = planRoutineRows(await getPlanRoutines(planId), getRoutineCatalog(data));
   const sheet = await getPlanExport(planId);
   if (!sheet) notFound();
@@ -84,13 +92,13 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       dates={view.dates.map((iso) => ({ iso, ...formatDay(iso), dayNum: iso.slice(8) }))}
       mealTypes={view.mealTypes}
       people={view.people.map((p) => ({ id: p.id, name: p.name, target: proteinTargetOf(p) }))}
-      days={view.days.map((d) => ({ date: d.date, personId: Number(d.personId), proteinG: d.proteinG, kcal: d.kcal }))}
+      days={view.days.map((d) => ({ date: d.date, personId: Number(d.personId), proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}
       slots={slots}
       makeAheadWeekMin={makeAheadWeekMin}
       sheet={sheet}
       routines={routineRows}
       milestones={await getPlanMilestones(planId)}
-      allRecipes={candidates.map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
+      allRecipes={candidates.filter((c) => dietAllows(c, view.input.people)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
     />
   );
 }

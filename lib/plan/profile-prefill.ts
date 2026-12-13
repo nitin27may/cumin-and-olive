@@ -21,5 +21,6 @@ export function profilePrefill(anon: AnonProfile | null, initial: ProfileInitial
     next.proteinValue = anon.protein.grams;
   }
   if (anon.kcalTarget !== null) next.kcalTarget = anon.kcalTarget;
+  if (anon.diet?.length) next.dietFlags = anon.diet;
   return { initial: next, filled: true };
 }

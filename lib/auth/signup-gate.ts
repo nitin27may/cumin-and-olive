@@ -95,7 +95,7 @@ export function describeReplay(intent: PendingIntent, wire: ReplayWire): ReplayO
   const r = wire.replay;
   if (r.ok) {
     if (r.kind === "save-plan") {
-      const note = r.libraryChanged || r.changed ? " Some meals were adjusted to your kitchen's recipes and feedback." : "";
+      const note = r.libraryChanged || r.changed ? " Some meals or portions were adjusted to your profile and your kitchen's feedback." : "";
       return { status: "done", redirectTo: r.redirectTo, message: `Plan saved to your kitchen.${note}`, clear: "all" };
     }
     return { status: "done", redirectTo: r.redirectTo, message: doneMessage(intent), clear: "all" };

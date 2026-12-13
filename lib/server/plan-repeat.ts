@@ -7,7 +7,7 @@ import { daysBetween } from "../plan/phase";
 import { mutateHouseholdPlan } from "./household-plans";
 
 /**
- * Copies a plan onto new dates: the same setup, meals, portions, locks and routines, day for day. Skips are a one-off
+ * Copies a plan onto new dates: the same setup, meals, sides, portions, locks and routines, day for day. Skips are a one-off
  * and are not copied, so every meal in the copy is cooked. The original is not changed.
  */
 export async function repeatHouseholdPlan(db: Db, access: HouseholdAccess, planId: number, startDate: string, createdAt: string): Promise<number> {
@@ -32,10 +32,16 @@ export async function repeatHouseholdPlan(db: Db, access: HouseholdAccess, planI
     const portions = slots.length
       ? await tx.select().from(s.planSlotPortions).where(inArray(s.planSlotPortions.planSlotId, slots.map((x) => x.id)))
       : [];
+    const sides = slots.length
+      ? await tx.select().from(s.planSlotSides).where(inArray(s.planSlotSides.planSlotId, slots.map((x) => x.id)))
+      : [];
     for (const { id, skip: _skip, ...slot } of slots) {
       const [added] = await tx.insert(s.planSlots).values({ ...slot, planId: copy!.id, date: shift(slot.date) }).returning({ id: s.planSlots.id });
       for (const portion of portions.filter((p) => p.planSlotId === id)) {
         await tx.insert(s.planSlotPortions).values({ ...portion, planSlotId: added!.id });
+      }
+      for (const side of sides.filter((x) => x.planSlotId === id)) {
+        await tx.insert(s.planSlotSides).values({ ...side, planSlotId: added!.id });
       }
     }
     const routines = await tx.select().from(s.planRoutines).where(eq(s.planRoutines.planId, planId));

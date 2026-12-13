@@ -23,6 +23,9 @@ import { currentPlan, followingPlan, lastEndedPlan } from "@/lib/plan/current";
 import { dayPart, daysBetween, firstOpenTask, groupNightTasks, layoutFor, planPhase, shopByDate, showNextSteps } from "@/lib/plan/phase";
 import type { PanelId } from "@/lib/plan/phase";
 import { NextSteps } from "@/components/plan/NextSteps";
+import { dietAllows } from "@/lib/planner/diet";
+import { servingWeightG, portionText } from "@/lib/nutrition/portion";
+import { energyShortKcal, plateTotals, sideViews } from "@/lib/plan/meal-amounts";
 import { addDays, formatDay } from "@/lib/planner/dates";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
@@ -118,7 +121,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
 
   // Snack ideas by time available, protein-dense first.
   const target = await toPersonTarget(person);
-  const pool = candidates.filter((c) => c.mealSlots.includes("snack") && c.family !== "shakes" && c.perServing.protein_g >= 10 && ![...target.avoided].some((a) => c.ingredients.has(a)));
+  const pool = candidates.filter((c) => c.mealSlots.includes("snack") && c.family !== "shakes" && c.perServing.protein_g >= 10 && dietAllows(c, [target]) && ![...target.avoided].some((a) => c.ingredients.has(a)));
   const rank = (max: number): SnackView[] =>
     pool
       .filter((c) => c.activeMin <= max)
@@ -132,20 +135,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   const plannedDates = new Set((view?.slots ?? []).map((sl) => sl.date));
   const focusDate = plannedDates.has(today) ? today : ([...plannedDates].filter((d) => d > today).sort()[0] ?? today);
   const isToday = focusDate === today;
+  const serving = (slug: string) => ({ servingG: servingWeightG(slug, data.recipes, data.ingredients), unit: data.recipes.get(slug)?.serving_unit ?? null });
   const mealsOn = (date: string): MealView[] =>
     (view?.slots ?? [])
       .filter((sl) => sl.date === date)
       .sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot))
       .map((sl) => {
         const c = byslug.get(sl.recipeSlug);
-        const servings = sl.servings[String(person.id)] ?? 0;
+        const sides = sideViews(sl.sides, (slug) => byslug.get(slug), serving);
+        const plate = plateTotals({ proteinG: c?.perServing.protein_g ?? 0, kcal: c?.perServing.kcal ?? 0, servings: sl.servings, sides }, person.id);
+        const own = serving(sl.recipeSlug);
         return {
           id: sl.id,
           slot: sl.slot,
           slug: sl.recipeSlug,
           name: c?.name ?? sl.recipeSlug,
-          proteinG: (c?.perServing.protein_g ?? 0) * servings,
-          kcal: (c?.perServing.kcal ?? 0) * servings,
+          proteinG: plate.proteinG,
+          kcal: plate.kcal,
+          sides: sides.filter((side) => (side.servings[String(person.id)] ?? 0) > 0).map((side) => side.name),
+          portion: portionText(sl.servings[String(person.id)] ?? 0, own.servingG, own.unit).amount,
           activeMin: c?.activeMin ?? 0,
           leftover: sl.isLeftover ?? false,
           image: photos.recipes.get(sl.recipeSlug) ?? null,
@@ -160,10 +168,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   // What each person's routines add on the focus day: its own line, never part of the protein bar.
   const routineChoices = (await Promise.all((view?.people ?? []).map(async (pp) => (await getPersonRoutines(pp.id)).filter((r) => r.active).map((r) => ({ habitSlug: r.habitSlug, days: r.days, servings: r.servings, personId: pp.id }))))).flat();
   const routineTotals = routineDayTotals(routineChoices, [focusDate], options, data.recipes, data.ingredients)[focusDate] ?? {};
+  const partDay = (view?.skipped ?? []).some((sl) => sl.date === focusDate);
+  const dayOf = (personId: number) => view?.days.find((d) => d.date === focusDate && Number(d.personId) === personId);
   const bars = (view?.people ?? []).map((pp) => ({
     id: pp.id,
     name: pp.name,
-    proteinG: view?.days.find((d) => d.date === focusDate && Number(d.personId) === pp.id)?.proteinG ?? 0,
+    proteinG: dayOf(pp.id)?.proteinG ?? 0,
+    kcal: dayOf(pp.id)?.kcal ?? 0,
+    lowEnergy: !partDay && energyShortKcal(dayOf(pp.id)) > 0,
     targetG: proteinTargetOf(pp),
     routines: routineTotals[pp.id] ? { proteinG: routineTotals[pp.id]!.protein_g, kcal: routineTotals[pp.id]!.kcal } : null,
   }));
@@ -184,7 +196,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     ),
     morning: <MorningRoutines key={`${person.id}-${today}-${part === "morning"}`} date={today} personId={person.id} items={routineItems} chosenCount={chosenCount} defaultOpen={part === "morning"} />,
     grocery: grocery ? <GroceryStatusCard progress={grocery} shopBy={shopBy} today={today} /> : null,
-    meals: planHasMeals ? <MealsToday title={isToday ? "Today's meals" : `Meals on ${formatDay(focusDate).long}`} meals={meals} planId={view?.id} /> : null,
+    meals: planHasMeals ? <MealsToday title={isToday ? "Today's meals" : `Meals on ${formatDay(focusDate).long}`} meals={meals} planId={view?.id} eater={person.name} /> : null,
     tonight: view ? <TonightCard tonight={grouped.tonight.map(toView)} overdue={grouped.overdue.map(toView)} preview={preview} today={today} /> : null,
     basics: <DailyBasics key={`${person.id}-${part === "morning"}`} date={today} personId={person.id} habits={habits} defaultOpen={part === "morning"} />,
     snack: <SnackNow snacks={snacks} />,

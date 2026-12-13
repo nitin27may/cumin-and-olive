@@ -29,6 +29,21 @@ export function warningSentences(
       ? `No ${SLOT_WORD[slot]} recipe fits your choices on some days, so those are empty. Allow more cooking time or remove an avoided ingredient.`
       : `Few ${SLOT_WORD[slot]} recipes fit your choices (${fewest} on some days), so they repeat more often.`);
   }
+  for (const person of people) {
+    const gaps = warnings.flatMap((w) => (w.type === "energy_gap" && w.personId === String(person.id) ? [w] : []));
+    if (!gaps.length) continue;
+    const worst = Math.max(...gaps.map((g) => g.gapKcal));
+    const when = gaps.length === 1 ? `on ${formatDay(gaps[0]!.date).long}` : `on ${gaps.length} days`;
+    out.push(`${person.name}'s meals are low in energy ${when}, by up to ${worst} kcal. Add a snack or raise a portion.`);
+  }
+  // Turning a switch on after planning can rule out much of a week, so these are gathered into one sentence.
+  const off = warnings.flatMap((w) => (w.type === "off_diet" ? [w] : []));
+  if (off.length === 1) out.push(`${recipeName(off[0]!.recipeSlug)} on ${formatDay(off[0]!.date).long} does not fit the diet switches. Swap it, or turn the switch off.`);
+  if (off.length > 1) {
+    const names = [...new Set(off.map((w) => recipeName(w.recipeSlug)))];
+    const more = names.length > 3 ? ` and ${names.length - 3} more` : "";
+    out.push(`${off.length} meals do not fit the diet switches: ${names.slice(0, 3).join(", ")}${more}. Regenerate the plan or swap them, or turn the switch off. Locked meals stay until you unlock them.`);
+  }
   for (const w of warnings) {
     if (w.type === "liked_unused") out.push(`${ingredientName(w.ingredient)}, which ${nameOf(w.personId)} likes, is not in this plan.`);
     if (w.type === "pinned_unplaced") out.push(`${recipeName(w.recipeSlug)} could not be placed. No meal time or day in this plan fits it.`);

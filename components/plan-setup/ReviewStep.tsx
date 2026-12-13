@@ -113,6 +113,7 @@ export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, c
         </Card>
         <Card step="food" title="Food" onChange={onChange}>
           <dl className="space-y-1.5 text-sm">
+            <Row label="Diet">{summary.diet}</Row>
             <Row label="Likes">{summary.likes}</Row>
             <Row label="Avoids">{summary.avoids}</Row>
             <Row label="Cuisine">{summary.cuisine}</Row>
