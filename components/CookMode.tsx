@@ -114,7 +114,7 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
     <div className="fixed inset-0 z-40 flex flex-col bg-bg">
       <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5 lg:px-6">
         <LinkButton href={`/recipes/${slug}${planId ? `?plan=${planId}` : ""}`} variant="ghost" size="sm"><ArrowLeftIcon className="size-4" />Exit</LinkButton>
-        <p className="min-w-0 truncate text-center font-display text-base font-semibold" title={name}>{name}</p>
+        <h1 className="min-w-0 truncate text-center font-display text-base font-semibold" title={name}>{name}</h1>
         <div className="flex items-center">
           {links.length ? <Button variant="ghost" size="sm" onClick={() => setShowLinks(true)} aria-label={`Links, ${links.length} saved`}>Links ({links.length})</Button> : null}
           <Button variant="ghost" size="sm" onClick={() => setShowIng(true)}>Ingredients</Button>

@@ -144,7 +144,7 @@ test("household chooser retries failures, completes only the selected profile an
     await page.goto("/groceries");
     await expect(page).toHaveURL(/\/onboarding/);
     await expect(page.getByRole("heading", { name: "Choose a household", exact: true })).toBeVisible();
-    const choice = page.getByRole("button", { name: `Use household: ${name}`, exact: true });
+    const choice = page.getByRole("button", { name: `Use this household: ${name}`, exact: true });
     await expect(choice).toBeVisible();
     const bounds = await choice.boundingBox();
     expect(bounds!.height).toBeGreaterThanOrEqual(44);
@@ -185,7 +185,7 @@ test("household chooser retries failures, completes only the selected profile an
     await expect(page.getByRole("heading", { name: "Choose a household", exact: true })).toBeVisible();
     await expect(page.getByText(`${name} (current)`, { exact: true })).toBeVisible();
     const [original] = await handle.db.select().from(s.households).where(eq(s.households.id, "00000000-0000-4000-8000-000000000001"));
-    await page.getByRole("button", { name: `Use household: ${original!.name}`, exact: true }).click();
+    await page.getByRole("button", { name: `Use this household: ${original!.name}`, exact: true }).click();
     await expect(page.getByRole("link", { name: "Profile: Synthetic authorized fixture", exact: true })).toBeVisible();
     expect(await handle.db.select().from(s.people).where(eq(s.people.householdId, householdId)))
       .toMatchObject([{ name: "Synthetic selected profile" }]);
