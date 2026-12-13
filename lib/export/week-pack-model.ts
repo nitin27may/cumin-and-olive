@@ -187,7 +187,7 @@ function cookLine(e: CookEvent): CookLine {
   };
 }
 
-function prepDays(data: WeekPackData, lib: Library, night: ReturnType<typeof buildNight>, meals: readonly MealRef[], carried: ReadonlyMap<string, string>): PrepDayPlan[] {
+function prepDays(lib: Library, night: ReturnType<typeof buildNight>, meals: readonly MealRef[], from: string): PrepDayPlan[] {
   const { guide, tasks } = night;
   const dates = unique([...guide.events.map((e) => e.cookDate), ...tasks.map((t) => t.dueDate), ...meals.map((m) => m.date)]).sort();
   return dates
@@ -201,18 +201,14 @@ function prepDays(data: WeekPackData, lib: Library, night: ReturnType<typeof bui
         .sort(bySlot)
         .flatMap((m) => {
           const name = `${slotLabel(m.slot)}: ${lib.recipes.get(m.recipeSlug)?.name ?? m.recipeSlug}`;
-          const earlier = carried.get(mealKey(m));
-          if (earlier) return [`${name} (cooked ${day(earlier)}, the week before)`];
           const line = guide.eat.find((x) => x.date === m.date && x.slot === m.slot && x.recipeSlug === m.recipeSlug);
           if (!line || line.cookDate === date) return [];
-          return [`${name} (cooked ${day(line.cookDate)})`];
+          return [`${name} (cooked ${day(line.cookDate)}${line.cookDate < from ? ", the week before" : ""})`];
         });
       return { date, label: longDay(date), cook: cooked.map(cookLine), fromFridge, tonight: tasks.filter((t) => t.dueDate === date).map((t) => ({ forName: t.forName, text: t.text })) };
     })
     .filter((d) => d.cook.length || d.fromFridge.length || d.tonight.length);
 }
-
-const mealKey = (m: { date: string; slot: string; recipeSlug: string }) => `${m.date}|${m.slot}|${m.recipeSlug}`;
 
 /** One ingredient list, with an amount for each different batch size. */
 function ingredientRows(recipe: Recipe, factors: readonly number[], lib: Library, partModes: PartModes): CardIngredient[] {
@@ -287,7 +283,7 @@ function portions(rows: MealRow[], data: WeekPackData): string {
     .join("; ");
 }
 
-function recipeCards(data: WeekPackData, lib: Library, night: ReturnType<typeof buildNight>, meals: readonly MealRef[]): RecipeCard[] {
+function recipeCards(data: WeekPackData, lib: Library, night: ReturnType<typeof buildNight>, inRange: (date: string) => boolean): RecipeCard[] {
   const byItem = new Map<string, CookEvent[]>();
   const events = [...night.guide.events].sort((a, b) => a.cookDate.localeCompare(b.cookDate) || Number(a.kind === "recipe") - Number(b.kind === "recipe") || a.name.localeCompare(b.name));
   for (const e of events) byItem.set(`${e.kind}:${e.slug}`, [...(byItem.get(`${e.kind}:${e.slug}`) ?? []), e]);
@@ -308,20 +304,19 @@ function recipeCards(data: WeekPackData, lib: Library, night: ReturnType<typeof 
     const usedFor = component
       ? `Part of ${unique(eaten.map((c) => lib.recipes.get(c.recipeSlug)?.name ?? c.recipeSlug)).join(", ")}`
       : unique(eaten.map((c) => {
-          const leftover = meals.some((m) => m.date === c.date && m.slot === c.slot && m.recipeSlug === c.recipeSlug && m.leftover);
+          const leftover = data.meals.some((m) => m.date === c.date && m.slot === c.slot && m.recipeSlug === c.recipeSlug && m.leftover);
           return `${mealName(c)}${leftover ? " (leftovers)" : ""}`;
         })).join(", ");
     const rows = component ? [] : data.plan.meals.filter((m) => m.recipe === recipe.name && eaten.some((c) => c.date === m.date && slotLabel(c.slot) === m.slot));
     return [{ ...cardBody(recipe, batches, lib, data.partModes), usedFor, serve: portions(rows, data) }];
   });
 
-  const range = new Set(meals.map((m) => m.date));
   const routines = unique(data.routines.map((r) => r.recipeSlug)).flatMap((slug): RecipeCard[] => {
     const recipe = lib.recipes.get(slug);
-    const mine = data.routines.filter((r) => r.recipeSlug === slug && r.dates.some((d) => range.has(d)));
+    const mine = data.routines.filter((r) => r.recipeSlug === slug && r.dates.some(inRange));
     if (!recipe || !mine.length) return [];
     const servings = mine.reduce((n, r) => n + r.servings, 0);
-    const dates = unique(mine.flatMap((r) => r.dates).filter((d) => range.has(d))).sort();
+    const dates = unique(mine.flatMap((r) => r.dates).filter(inRange)).sort();
     return [{ ...cardBody(recipe, [{ factor: servings / recipe.servings, label: servingsText(servings), when: "" }], lib, data.partModes), usedFor: `Daily routine: ${unique(dates.map((d) => WEEKDAYS[dow(d)])).join(", ")}`, serve: "" }];
   });
   return [...cards, ...routines];
@@ -375,25 +370,23 @@ export function buildWeekPack(data: WeekPackData, lib: Library, options: PackOpt
   if (weeks.length === 0) return undefined;
   const from = weeks[0]!.from;
   const to = weeks[weeks.length - 1]!.to;
-  const meals = data.meals.filter((m) => m.date >= from && m.date <= to && m.servings > 0);
-  const nightFor = (list: typeof meals) => buildNight({
+  const inRange = (date: string) => date >= from && date <= to;
+  const meals = data.meals.filter((m) => inRange(m.date) && m.servings > 0);
+  // One guide for the whole plan, then this range's share of it: what is cooked in these weeks, the same as the shopping
+  // lists. Food cooked earlier is already in the fridge, and food cooked here for a later week belongs here.
+  const whole = buildNight({
     planId: data.planId,
-    meals: list,
+    meals: data.meals,
     recipes: lib.recipes,
     earliest: plan.startDate,
     partModes: data.partModes,
     prepDay: data.prepDay,
-    routines: data.routines.map((r) => ({ ...r, dates: r.dates.filter((d) => d >= from && d <= to) })),
+    routines: data.routines.map((r) => ({ ...r, dates: r.dates.filter(inRange) })),
   });
-  // Leftovers of a pot cooked for an earlier week are already in the fridge: they are not cooked again here.
-  const carried = new Map<string, string>();
-  if (from > plan.startDate) {
-    for (const e of nightFor(data.meals.filter((m) => m.date <= to && m.servings > 0)).guide.events) {
-      if (e.kind !== "recipe" || !e.covers.some((c) => c.date < from)) continue;
-      for (const c of e.covers) if (c.date >= from) carried.set(mealKey(c), e.cookDate);
-    }
-  }
-  const built = nightFor(meals.filter((m) => !carried.has(mealKey(m))));
+  const built = {
+    guide: { ...whole.guide, events: whole.guide.events.filter((e) => inRange(e.cookDate)) },
+    tasks: whole.tasks.filter((t) => t.source === "routine" || inRange(t.cookDate)),
+  };
   const night = { guide: built.guide, tasks: neededWeights(built, lib.recipes) };
   const schedule = buildScheduleModel(plan, night.tasks, { week: options.week ?? null })!;
   return {
@@ -401,8 +394,8 @@ export function buildWeekPack(data: WeekPackData, lib: Library, options: PackOpt
     generatedOn: plan.generatedOn,
     schedule,
     shopping: shoppingWeeks(data, weeks, options),
-    prep: prepDays(data, lib, night, meals, carried),
-    cards: recipeCards(data, lib, night, meals),
+    prep: prepDays(lib, night, meals, from),
+    cards: recipeCards(data, lib, night, inRange),
     nutrition: { people: plan.people, averages: plan.averages, days: nutritionDays(plan, from, to), notes: plan.notes.slice(0, 3) },
   };
 }

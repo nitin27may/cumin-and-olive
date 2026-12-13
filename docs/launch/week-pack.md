@@ -15,7 +15,7 @@ Stage record for audit Phase 2, export engine (2.1, 2.2, 2.3, 2.6, 2.7). The "Pr
 | Parameter | Meaning |
 | --- | --- |
 | `paper=a4` or `letter` | Default A4. Also applies to `format=xlsx` and to the fridge schedule. |
-| `week=<n>` | PDF only. That week's meals, shopping and cooking. |
+| `week=<n>` | PDF only. That week's meals, and the shopping and cooking for what is cooked in it. |
 | `sections=week,shopping,prep,recipes,nutrition` | PDF only. Default all. |
 | `tobuy=1` | PDF only. Leave out what is ticked on the grocery list. |
 
@@ -32,5 +32,7 @@ Unchanged: `routeAccess` first, household scoping through `getPlanView`, reads o
 - Shop and count sizes (a 350 g block of tofu, a 150 g onion, grams per teaspoon) live in `lib/export/kitchen-units.ts`. They are typical sizes, not sourced data, and never feed nutrition. `pack_size_g` in `/data` overrides them.
 - The prep guide on screen rounds a part up to whole batches. The pack and the fridge sheet scale parts, and their soak and marinade weights, to what the plan needs, so they agree with the shopping list.
 - Ticks on the grocery list are per plan, not per week, so a ticked item shows as ticked in every week's list.
+- Weeks are cut by the day food is cooked, not the day it is eaten, on the shopping lists, the grocery sheet's week columns, the Groceries page and the prep plan (`buildCookedGroceryList`). A pot cooked on the last day of week 1 for week 2 is week 1's shopping and week 1's cooking. A night-before soak for a week's first day falls on the last evening of the week before, so buy those a day early.
+- The cooking days come from the prep guide counted from the plan's first day. The on-screen prep guide counts from today, so it can differ once a plan is under way.
 - A new script needs a fallback font in `lib/export/fonts.ts` and its files in `PDF_FONT_GLOBS`.
 - Method steps in `/data` quote amounts for the recipe as written. When a card is scaled it says to use the table; scaling the step text needs structured quantities in the data.
