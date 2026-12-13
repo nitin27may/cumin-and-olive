@@ -1,0 +1,57 @@
+{
+  "slug": "green-olive-caper-tapenade",
+  "name": "Green olive and caper tapenade",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 8,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [
+    "food processor"
+  ],
+  "tags": [],
+  "fridge_days": 7,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "olives-green",
+      "grams": 150
+    },
+    {
+      "ingredient": "capers-canned",
+      "grams": 30
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pit the olives if needed and rinse the capers.",
+      "cue": "No stones left."
+    },
+    {
+      "text": "Pulse everything to a coarse paste.",
+      "technique": "vinaigrette-ratio",
+      "cue": "Small visible pieces."
+    }
+  ]
+}

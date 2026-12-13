@@ -1,0 +1,54 @@
+{
+  "slug": "soy-pineapple-mint-shake",
+  "name": "Soy pineapple mint shake",
+  "kind": "recipe",
+  "family": "shakes",
+  "meal_slots": [
+    "shake"
+  ],
+  "course": "drink",
+  "cuisine": "global",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 4,
+  "active_min": 4,
+  "total_min": 4,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-milk-unsweetened",
+      "grams": 300
+    },
+    {
+      "ingredient": "soy-protein-isolate",
+      "grams": 25
+    },
+    {
+      "ingredient": "pineapple",
+      "grams": 150
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 5
+    },
+    {
+      "ingredient": "chia-seeds",
+      "grams": 8
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Put the liquid in the blender first, add the rest and blend.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 60,
+      "cue": "Smooth with no dry powder on the sides.",
+      "tip": "Drink soon; it separates on standing."
+    }
+  ]
+}

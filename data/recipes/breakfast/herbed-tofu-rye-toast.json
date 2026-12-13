@@ -1,0 +1,76 @@
+{
+  "slug": "herbed-tofu-rye-toast",
+  "name": "Herbed tofu scramble on rye",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 80
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 12
+    },
+    {
+      "ingredient": "bread-rye",
+      "grams": 120
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Crumble the drained tofu into hot oil with turmeric and salt.",
+      "technique": "press-tofu",
+      "timer_sec": 360,
+      "cue": "Lightly browned and evenly yellow."
+    },
+    {
+      "text": "Add tomato and spinach and cook until the spinach wilts.",
+      "timer_sec": 180,
+      "cue": "Little liquid is left."
+    },
+    {
+      "text": "Add parsley and pepper and serve on toasted rye.",
+      "cue": "Moist but not watery."
+    }
+  ]
+}

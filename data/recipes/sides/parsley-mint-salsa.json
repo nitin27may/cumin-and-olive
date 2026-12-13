@@ -1,0 +1,59 @@
+{
+  "slug": "parsley-mint-salsa",
+  "name": "Parsley and mint salsa",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 6,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 50
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "capers-canned",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 50
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Chop the herbs and capers finely by hand.",
+      "cue": "Fine and dry, not bruised to a paste."
+    },
+    {
+      "text": "Stir in oil, lemon and salt.",
+      "technique": "vinaigrette-ratio",
+      "cue": "Loose and bright green."
+    }
+  ]
+}

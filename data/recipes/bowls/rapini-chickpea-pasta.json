@@ -1,0 +1,78 @@
+{
+  "slug": "rapini-chickpea-pasta",
+  "name": "Whole wheat spaghetti with rapini and chickpeas",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 15,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "spaghetti-whole-wheat-dry",
+      "grams": 280
+    },
+    {
+      "ingredient": "rapini",
+      "grams": 400
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 360
+    },
+    {
+      "ingredient": "pine-nuts",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 400
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the spaghetti in salted water, adding the rapini for the last minutes; keep some water.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 600,
+      "cue": "The pasta has a little bite and the stems are tender."
+    },
+    {
+      "text": "Toast pine nuts in oil with chilli.",
+      "timer_sec": 180,
+      "cue": "Pale gold."
+    },
+    {
+      "text": "Toss in chickpeas, pasta, greens, a splash of the water and lemon.",
+      "timer_sec": 240,
+      "cue": "A light sauce clings to the strands."
+    }
+  ]
+}

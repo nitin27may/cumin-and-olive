@@ -1,0 +1,60 @@
+{
+  "slug": "date-hazelnut-bites",
+  "name": "Date and hazelnut bites (sweet, a treat)",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 8,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 15,
+  "equipment": [
+    "food processor"
+  ],
+  "tags": [],
+  "fridge_days": 7,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "dates-medjool",
+      "grams": 160
+    },
+    {
+      "ingredient": "hazelnuts",
+      "grams": 80
+    },
+    {
+      "ingredient": "sunflower-seeds",
+      "grams": 40
+    },
+    {
+      "ingredient": "cocoa-powder",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 0.5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pulse the hazelnuts and seeds to a coarse crumb.",
+      "technique": "high-protein-snacks",
+      "cue": "Small pieces, not a paste."
+    },
+    {
+      "text": "Add pitted dates, cocoa and salt and process until it clumps.",
+      "cue": "A pinch holds together."
+    },
+    {
+      "text": "Roll into eight balls and chill.",
+      "cue": "Firm and matte."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "fava-dill-lemon-soup",
+  "name": "Fava bean, zucchini and dill soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 60,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "fava-beans-dry",
+      "grams": 250
+    },
+    {
+      "ingredient": "zucchini",
+      "grams": 300
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "dill-weed-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 40
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1100
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "fava-beans-dry",
+      "grams": 250,
+      "lead_hours": 12,
+      "instruction": "Soak the dried fava beans overnight and drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked, rinsed fava beans with cumin until very soft.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1800,
+      "cue": "A bean collapses when pressed."
+    },
+    {
+      "text": "Add diced carrot and zucchini and simmer.",
+      "timer_sec": 600,
+      "cue": "The vegetables are tender."
+    },
+    {
+      "text": "Mash roughly, then stir in dill, oil, lemon and salt.",
+      "technique": "soup-basics",
+      "timer_sec": 180,
+      "cue": "A thick soup with some texture left."
+    }
+  ]
+}

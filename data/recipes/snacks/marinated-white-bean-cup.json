@@ -1,0 +1,63 @@
+{
+  "slug": "marinated-white-bean-cup",
+  "name": "Marinated white beans with herbs",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 260
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 100
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 14
+    },
+    {
+      "ingredient": "vinegar-red-wine",
+      "grams": 15
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk oil, vinegar, oregano and salt.",
+      "technique": "vinaigrette-ratio",
+      "cue": "It looks cloudy and combined."
+    },
+    {
+      "text": "Fold in beans, diced pepper and parsley and rest briefly.",
+      "timer_sec": 300,
+      "cue": "The beans taste seasoned through."
+    }
+  ]
+}
