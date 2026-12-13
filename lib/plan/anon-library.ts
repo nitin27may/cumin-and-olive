@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { COURSES, CUISINES } from "../schemas";
 import type { DataSet } from "../data/load";
 import type { GroceryIngredient, GroceryRecipe } from "../grocery/aggregate";
 import { buildCandidates } from "../planner/candidates";
@@ -22,7 +23,9 @@ const grams = z.number().positive();
 const MacrosSchema = z.object({ kcal: z.number(), protein_g: z.number(), carbs_g: z.number(), fat_g: z.number(), fibre_g: z.number() });
 
 const CandidateSchema = z.object({
-  slug, name: z.string(), family: z.string(), mealSlots: z.array(z.string()), isIndian: z.boolean(),
+  slug, name: z.string(), family: z.string(), course: z.enum(COURSES), cuisine: z.enum(CUISINES),
+  diet: z.object({ noOnionGarlic: z.boolean(), dairyFree: z.boolean(), vegan: z.boolean() }),
+  grainCarbsG: z.number(), sweet: z.boolean(), hasChutney: z.boolean(), mealSlots: z.array(z.string()), isIndian: z.boolean(),
   activeMin: z.number(), makeAheadMin: z.number(), perServing: MacrosSchema, anchors: z.array(z.string()),
   ingredients: z.array(z.string()), lowSugar: z.boolean(), light: z.boolean(), nutrientDense: z.boolean(),
   freeSugarG: z.number(), nutrientScore: z.number(), batchFriendly: z.boolean(), fridgeDays: z.number(),

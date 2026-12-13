@@ -38,7 +38,9 @@ membership or profile onboarding.
 
 - **Public library:** anonymous home, recipe/component methods and ingredient nutrition/source details, searchable without sign-in. Public top navigation replaces the private sidebar/bottom bar. Household photos, ratings, saved choices, profiles and plans are not published.
 - **Profiles:** one per person, with their own targets, portions and reminders.
-- **Plan generator:** deterministic and seeded. No repeats within 3 days, weeknights capped at 20 active minutes, swap any meal.
+- **Plan generator:** deterministic and seeded. No repeats within 3 days, main proteins spread over neighbouring days, weeknights capped at 20 active minutes (separate weekday and weekend limits are supported), swap any meal.
+- **Whole meals:** lunch and dinner mains are served with rice or bread, a vegetable side, a raita, salad or sauce, and tiffin breakfasts with a chutney. Portions are sized by protein first, then companions bring each day to at least 90% of the person's energy target: their calorie target, or an estimate from their profile (Mifflin-St Jeor) when none is set.
+- **Diet switches:** no onion or garlic, vegan and dairy-free are hard filters on planning and swapping. One person's switch applies to the shared plan. The settings screen for them is not built yet.
 - **Cooking style:** Variety, Cook once and eat twice (default), or Batch cook.
 - **Healthy focus:** low sugar, light and nutrient-dense filters, computed from ingredient data, never hand-labelled.
 - **Meal prep guide** (`/plan/[id]/prep`): night-before tasks, ordered batch sessions with scaled ingredients and use-by dates, a reheat or cook-fresh list per day.

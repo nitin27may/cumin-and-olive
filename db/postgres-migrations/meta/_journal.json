@@ -176,6 +176,13 @@
       "when": 1797126942762,
       "tag": "0024_plan_setup_pins",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797140175712,
+      "tag": "0025_plan_sides_and_time_limits",
+      "breakpoints": true
     }
   ]
 }

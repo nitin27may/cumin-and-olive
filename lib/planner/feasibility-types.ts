@@ -8,6 +8,8 @@ export interface FeasibilityInput {
   mealTypes: ("breakfast" | "lunch" | "dinner" | "snack" | "shake")[];
   cuisineBalance: number;
   maxActiveMin: number | null;
+  weekdayMaxActiveMin?: number | null;
+  weekendMaxActiveMin?: number | null;
   pinned: string[];
   healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean };
   prepStyle: "variety" | "leftovers" | "batch";

@@ -1,9 +1,11 @@
 import { datesBetween } from "../planner/dates";
+import { dietAllows } from "../planner/diet";
 import { leftoverChanges } from "../planner/leftovers";
-import { generatePlan, portionsFor, slotShares, summariseDays, suggestSwaps } from "../planner/generate";
+import { generatePlan, summariseDays, suggestSwaps } from "../planner/generate";
+import { composeChanged } from "../planner/compose";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PlanInput, PlannedSlot, Slot } from "../planner/types";
 import {
-  ANON_PERSON_ID, anonProfileToTarget, buildAnonDraft, draftToPlannedSlots, portionKey, AnonDraftSchema,
+  ANON_PERSON_ID, anonProfileToTarget, buildAnonDraft, draftToPlannedSlots, portionKey, AnonDraftSchema, draftSides,
   type AnonDraft, type AnonProfile,
 } from "./anon-draft";
 import { planInputFor } from "./anon-generate";
@@ -32,7 +34,8 @@ export function draftPlanInput(draft: AnonDraft, profile: AnonProfile): PlanInpu
   const base = planInputFor(draft.setup, profile, draft.seed);
   return {
     ...base,
-    locked: draft.slots.filter((s) => s.locked).map((s) => ({ date: s.date, slot: s.slot as Slot, recipeSlug: s.recipeSlug })),
+    locked: draftToPlannedSlots(draft).filter((s) => s.locked)
+      .map((s) => ({ date: s.date, slot: s.slot, recipeSlug: s.recipeSlug, servings: s.servings, sides: s.sides })),
   };
 }
 
@@ -40,7 +43,7 @@ export function draftPlanInput(draft: AnonDraft, profile: AnonProfile): PlanInpu
 export function draftDays(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary): { slots: PlannedSlot[]; days: DayPersonSummary[] } {
   const slots = draftToPlannedSlots(draft);
   const input = draftPlanInput(draft, profile);
-  return { slots, days: summariseDays(slots, input.people, bySlug(library), input.dates) };
+  return { slots, days: summariseDays(slots, input.people, bySlug(library), input.dates, input.mealTypes) };
 }
 
 export function draftSwapOptions(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }): DraftSwapOption[] {
@@ -69,21 +72,31 @@ function replaceSlot(draft: AnonDraft, ref: { date: string; slot: string }, chan
 export function swapDraftSlot(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }, recipeSlug: string): DraftEdit {
   const candidate: Candidate | undefined = bySlug(library).get(recipeSlug);
   if (!candidate) return { ok: false, error: "Could not swap that meal" };
-  const swapped = replaceSlot(draft, ref, (s) => ({ date: s.date, slot: s.slot, recipeSlug, locked: s.locked }));
-  if (!swapped) return { ok: false, error: "Meal not found in this plan." };
   const target = anonProfileToTarget(profile);
+  if (!dietAllows(candidate, [target])) return { ok: false, error: "That recipe does not fit your diet switches." };
+  const swapped = replaceSlot(draft, ref, (s) => ({ date: s.date, slot: s.slot, recipeSlug, locked: s.locked, ...(s.sides ? { sides: s.sides } : {}) }));
+  if (!swapped) return { ok: false, error: "Meal not found in this plan." };
   const changes = leftoverChanges(draft.slots, ref, candidate, [target]);
   const slots = swapped.map((s) => {
     const change = changes.find((c) => c.date === s.date && c.slot === s.slot);
-    return change ? { date: s.date, slot: s.slot, recipeSlug: change.recipeSlug, locked: s.locked, ...(change.isLeftover ? { isLeftover: true } : {}) } : s;
+    return change
+      ? { date: s.date, slot: s.slot, recipeSlug: change.recipeSlug, locked: s.locked, ...(change.isLeftover ? { isLeftover: true } : {}), ...(s.sides ? { sides: s.sides } : {}) }
+      : s;
   });
-  const shares = slotShares(draft.setup.mealTypes as Slot[]);
+  // The swapped meal and any meal that moved to the new recipe are sized and given sides afresh.
+  const resized = [ref, ...changes.filter((c) => c.recipeSlug === recipeSlug)];
+  const next = { ...draft, slots };
+  const composed = composeChanged(draftToPlannedSlots(next), resized, draftPlanInput(next, profile), library.candidates);
   const portions = { ...draft.portions };
-  // The swapped meal and any meal that moved to the new recipe are sized for it.
-  for (const meal of [ref, ...changes.filter((c) => c.recipeSlug === recipeSlug)]) {
-    portions[portionKey(meal.date, meal.slot)] = clampQuarter(portionsFor(candidate, [target], shares[meal.slot] ?? 0.25)[ANON_PERSON_ID] ?? 1);
-  }
-  return { ok: true, draft: AnonDraftSchema.parse({ ...draft, slots, portions }) };
+  const sized = slots.map((s) => {
+    if (!resized.some((r) => r.date === s.date && r.slot === s.slot)) return s;
+    const meal = composed.find((c) => c.date === s.date && c.slot === s.slot)!;
+    portions[portionKey(s.date, s.slot)] = clampQuarter(meal.servings[ANON_PERSON_ID] ?? 1);
+    const { sides: _old, ...rest } = s;
+    void _old;
+    return { ...rest, ...draftSides(meal.sides) };
+  });
+  return { ok: true, draft: AnonDraftSchema.parse({ ...draft, slots: sized, portions }) };
 }
 
 export function toggleDraftLock(draft: AnonDraft, ref: { date: string; slot: string }, locked: boolean): DraftEdit {
@@ -105,7 +118,7 @@ export function regenerateDraft(draft: AnonDraft, profile: AnonProfile, library:
   const next = { ...draft, setup, seed };
   const input = draftPlanInput(next, profile);
   const plan = generatePlan({ ...input, dates: datesBetween(setup.startDate, setup.endDate) }, library.candidates);
-  if (plan.slots.length === 0) return { ok: false, error: "No recipes match these choices. Remove an avoided ingredient or relax the time limit." };
+  if (plan.slots.length === 0) return { ok: false, error: "No recipes match these choices. Remove an avoided ingredient, turn off a diet switch or relax the time limit." };
   return { ok: true, draft: buildAnonDraft({ setup, seed, plan, libraryVersion: draft.libraryVersion, now, profileRef: draft.profileRef }) };
 }
 

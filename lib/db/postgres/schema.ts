@@ -319,6 +319,9 @@ export const planSetups = pgTable("plan_setups", {
   mealTypes: json<string[]>("meal_types").notNull(),
   cuisineBalance: real("cuisine_balance").notNull(),
   maxActiveMin: integer("max_active_min"),
+  /** Separate hands-on limits for Monday to Friday and the weekend. Null falls back to `maxActiveMin`. */
+  weekdayMaxActiveMin: integer("weekday_max_active_min"),
+  weekendMaxActiveMin: integer("weekend_max_active_min"),
   healthFocus: json<{ nutrientDense: boolean; lowSugar: boolean; light: boolean }>("health_focus"),
   prepStyle: text("prep_style", { enum: ["variety", "leftovers", "batch"] }),
   shoppingDay: integer("shopping_day"),
@@ -357,6 +360,14 @@ export const planSlotPortions = pgTable("plan_slot_portions", {
   personId: integer("person_id").notNull().references(() => people.id, { onDelete: "no action" }),
   servings: real("servings").notNull(),
 }, (t) => [primaryKey({ columns: [t.planSlotId, t.personId] })]);
+
+/** Sides, breads and accompaniments served with a planned meal, with each person's portion. */
+export const planSlotSides = pgTable("plan_slot_sides", {
+  planSlotId: integer("plan_slot_id").notNull().references(() => planSlots.id, { onDelete: "cascade" }),
+  recipeId: integer("recipe_id").notNull().references(() => recipes.id, { onDelete: "no action" }),
+  personId: integer("person_id").notNull().references(() => people.id, { onDelete: "no action" }),
+  servings: real("servings").notNull(),
+}, (t) => [primaryKey({ columns: [t.planSlotId, t.recipeId, t.personId] })]);
 
 export const habits = pgTable("habits", {
   id: id(),

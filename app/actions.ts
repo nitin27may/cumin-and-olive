@@ -18,8 +18,11 @@ import type { IsoWeekday, TimeOfDay } from "@/lib/routines/types";
 import { planRoutineRowsFor, savePersonRoutine } from "@/lib/server/routine-state";
 import { loadNight } from "@/lib/server/prep";
 import { todayISO } from "@/lib/server/time";
-import { generatePlan, portionsFor, slotShares, suggestSwaps } from "@/lib/planner/generate";
+import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
+import { composeChanged } from "@/lib/planner/compose";
+import { dietAllows } from "@/lib/planner/diet";
 import { leftoverChanges } from "@/lib/planner/leftovers";
+import { insertSides } from "@/lib/server/plan-persistence";
 import type { GeneratedPlan, Slot } from "@/lib/planner/types";
 import { PlanSetupSchema } from "@/lib/schemas";
 import { CreatePlanInput } from "@/lib/plan/create-plan-input";
@@ -218,20 +221,20 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   }
 
   const dates = datesBetween(v.startDate, v.endDate);
-  const targets = await Promise.all(people.map(toPersonTarget));
+  const targets = await Promise.all(people.map((person) => toPersonTarget(person, v.startDate)));
   const seed = Math.floor(Math.random() * 2 ** 31);
   const candidates = await getCandidates(v.personIds);
   const plan = generatePlan(
-    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, locked: [], seed },
+    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin, weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, locked: [], seed },
     candidates,
   );
-  if (plan.slots.length === 0) return fail("No recipes match these choices. Remove an avoided ingredient or relax the time limit.");
+  if (plan.slots.length === 0) return fail("No recipes match these choices. Remove an avoided ingredient, turn off a diet switch or relax the time limit.");
 
   const now = new Date().toISOString();
   // Routine choices of the people in the plan are copied into the plan, so its groceries and prep stay stable if a choice changes later.
   const routineRows = await planRoutineRowsFor(db, v.personIds, v.startDate, v.endDate, 0);
   const planId = await persistHouseholdPlan(db, access, {
-    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: now },
+    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: now },
     seed, slots: plan.slots, routines: routineRows, recipeIds: (await recipeIds()).bySlug,
   });
   refresh(planId);
@@ -333,7 +336,7 @@ export async function previewFeasibility(input: FeasibilityInput): Promise<Resul
   const people = (await householdPeople(db, access)).filter((person) => v.personIds.includes(person.id));
   if (people.length !== v.personIds.length) return fail("One of the selected profiles no longer exists");
   // The choices on screen win over what is saved, so the preview follows them before anything is stored.
-  const targets = (await Promise.all(people.map(toPersonTarget))).map((t) => {
+  const targets = (await Promise.all(people.map((person) => toPersonTarget(person, v.startDate)))).map((t) => {
     const pref = v.prefs[t.id];
     return pref ? { ...t, liked: new Set(pref.liked.filter((l) => !pref.avoided.includes(l))), avoided: new Set(pref.avoided) } : t;
   });
@@ -422,26 +425,37 @@ export async function swapSlot(planId: number, slotId: number, recipeSlug: strin
   const rid = await recipeIds();
   const recipeId = rid.bySlug.get(recipeSlug);
   if (recipeId === undefined) return fail("Recipe not found");
-  const shares = slotShares(view.mealTypes);
+  // Diet switches are hard limits, so they hold for a meal picked by hand too.
+  if (!dietAllows(candidate, view.input.people)) return fail("That recipe does not fit this plan's diet switches.");
   // Meals that were eating this one's leftovers change with it.
   const changes = leftoverChanges(view.slots, slot, candidate, view.input.people);
+  const follows = changes.filter((change) => change.recipeSlug === recipeSlug);
+  const next = view.slots.map((meal) => {
+    const change = changes.find((c) => c.date === meal.date && c.slot === meal.slot);
+    if (meal.id === slotId) return { ...meal, recipeSlug, isLeftover: false };
+    return change ? { ...meal, recipeSlug: change.recipeSlug, isLeftover: change.isLeftover } : meal;
+  });
+  // The swapped meal and any meal that moved to the new recipe are sized and given sides afresh.
+  const resized = [slot, ...follows];
+  const composed = composeChanged(next, resized, view.input, await getCandidates(view.people.map((p) => p.id)));
   const written = await planMutation(planId, async (tx) => {
     if (!(await slotBelongsToPlan(tx, planId, slotId))) return fail("Meal not found in this plan.");
-    const resize = async (id: number, slotName: string) => {
-      await tx.delete(s.planSlotPortions).where(eq(s.planSlotPortions.planSlotId, id));
-      const portions = portionsFor(candidate, view.input.people, shares[slotName] ?? 0.25);
-      for (const [pid, servings] of Object.entries(portions)) await tx.insert(s.planSlotPortions).values({ planSlotId: id, personId: Number(pid), servings });
-    };
     // A swapped meal is cooked fresh, so it is no longer a leftover.
     await tx.update(s.planSlots).set({ recipeId, isLeftover: false }).where(and(eq(s.planSlots.id, slotId), eq(s.planSlots.planId, planId)));
-    await resize(slotId, slot.slot);
     for (const change of changes) {
       const meal = view.slots.find((x) => x.date === change.date && x.slot === change.slot);
       if (!meal) continue;
-      const follows = change.recipeSlug === recipeSlug;
-      await tx.update(s.planSlots).set({ isLeftover: change.isLeftover, ...(follows ? { recipeId } : {}) })
+      await tx.update(s.planSlots).set({ isLeftover: change.isLeftover, ...(change.recipeSlug === recipeSlug ? { recipeId } : {}) })
         .where(and(eq(s.planSlots.id, meal.id), eq(s.planSlots.planId, planId)));
-      if (follows) await resize(meal.id, meal.slot);
+    }
+    for (const target of resized) {
+      const meal = composed.find((x) => x.date === target.date && x.slot === target.slot);
+      const stored = view.slots.find((x) => x.date === target.date && x.slot === target.slot);
+      if (!meal || !stored) continue;
+      await tx.delete(s.planSlotPortions).where(eq(s.planSlotPortions.planSlotId, stored.id));
+      for (const [pid, servings] of Object.entries(meal.servings)) await tx.insert(s.planSlotPortions).values({ planSlotId: stored.id, personId: Number(pid), servings });
+      await tx.delete(s.planSlotSides).where(eq(s.planSlotSides.planSlotId, stored.id));
+      await insertSides(tx, stored.id, meal.sides ?? [], rid.bySlug);
     }
     return { ok: true };
   });

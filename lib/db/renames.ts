@@ -72,13 +72,19 @@ export async function applyRenames(db: Db, renames: Record<string, string>): Pro
           .from(s.planSlots)
           .where(eq(s.planSlots.recipeId, oldRow.id))
       )[0]?.n ?? 0;
+      const usedAsSide = (
+        await tx
+          .select({ n: sql<number>`count(*)` })
+          .from(s.planSlotSides)
+          .where(eq(s.planSlotSides.recipeId, oldRow.id))
+      )[0]?.n ?? 0;
       const usedAsPart = (
         await tx
           .select({ n: sql<number>`count(*)` })
           .from(s.recipeItems)
           .where(eq(s.recipeItems.componentId, oldRow.id))
       )[0]?.n ?? 0;
-      if (Number(used) === 0 && Number(usedAsPart) === 0) await tx.delete(s.recipes).where(eq(s.recipes.id, oldRow.id));
+      if (Number(used) === 0 && Number(usedAsSide) === 0 && Number(usedAsPart) === 0) await tx.delete(s.recipes).where(eq(s.recipes.id, oldRow.id));
     }
     return { moved };
   });

@@ -3,10 +3,21 @@ import type { Db } from "../db/client";
 import * as s from "../db/schema";
 import { withTx } from "../db/tx";
 import type { Tx } from "../db/tx";
-import type { PlannedSlot } from "../planner/types";
+import type { PlannedSide, PlannedSlot } from "../planner/types";
 import { insertPlanSetup } from "./plan-setup";
 import type { PlanSetupValues } from "./plan-setup";
 import type { PlanRoutineRow } from "./routine-state";
+
+/** Writes a meal's sides. The caller removes any previous ones first. */
+export async function insertSides(tx: Pick<Db, "insert">, planSlotId: number, sides: readonly PlannedSide[], recipeIds: ReadonlyMap<string, number>): Promise<void> {
+  for (const side of sides) {
+    const recipeId = recipeIds.get(side.recipeSlug);
+    if (recipeId === undefined) throw new Error(`Cannot save plan: recipe "${side.recipeSlug}" is missing.`);
+    for (const [personId, servings] of Object.entries(side.servings)) {
+      await tx.insert(s.planSlotSides).values({ planSlotId, recipeId, personId: Number(personId), servings });
+    }
+  }
+}
 
 async function insertSlots(tx: Tx, planId: number, slots: readonly PlannedSlot[], recipeIds: ReadonlyMap<string, number>): Promise<void> {
   for (const slot of slots) {
@@ -18,6 +29,7 @@ async function insertSlots(tx: Tx, planId: number, slots: readonly PlannedSlot[]
     for (const [personId, servings] of Object.entries(slot.servings)) {
       await tx.insert(s.planSlotPortions).values({ planSlotId: row!.id, personId: Number(personId), servings });
     }
+    await insertSides(tx, row!.id, slot.sides ?? [], recipeIds);
   }
 }
 

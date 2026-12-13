@@ -7,6 +7,7 @@ import { GroceryClient } from "@/components/GroceryClient";
 import type { GroceryLineView } from "@/components/GroceryClient";
 import { EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { buildGroceryList } from "@/lib/grocery/aggregate";
+import { dishesOf } from "@/lib/plan/dishes";
 import { addDays, formatDay } from "@/lib/planner/dates";
 import { getData } from "@/lib/server/context";
 import { getPartModes, getPlanView, groceryChecks, latestPlanId, routineContext } from "@/lib/server/queries";
@@ -37,9 +38,7 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
   const w = sp.w === undefined ? -1 : Math.min(weeksCount - 1, Math.max(0, Number(sp.w) || 0));
   const from = w < 0 ? view.startDate : addDays(view.startDate, w * 7);
   const to = w < 0 ? view.endDate : [addDays(view.startDate, w * 7 + 6), view.endDate].sort()[0]!;
-  const meals = view.slots
-    .filter((s) => s.date >= from && s.date <= to)
-    .map((s) => ({ recipeSlug: s.recipeSlug, servings: Object.values(s.servings).reduce((a, b) => a + b, 0) }));
+  const meals = dishesOf(view.slots.filter((s) => s.date >= from && s.date <= to));
 
   const list = buildGroceryList(meals, data.recipes, data.ingredients, await getPartModes(view.id), (await routineContext(view)).refs);
   const state = await groceryChecks(view.id);

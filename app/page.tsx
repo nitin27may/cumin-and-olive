@@ -22,6 +22,7 @@ import { SLOT_LABEL } from "@/lib/format";
 import { dayPart, firstOpenTask, groupNightTasks, layoutFor, planPhase, shopByDate, showNextSteps } from "@/lib/plan/phase";
 import type { PanelId } from "@/lib/plan/phase";
 import { NextSteps } from "@/components/plan/NextSteps";
+import { dietAllows } from "@/lib/planner/diet";
 import { addDays, formatDay } from "@/lib/planner/dates";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
@@ -107,7 +108,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
 
   // Snack ideas by time available, protein-dense first.
   const target = await toPersonTarget(person);
-  const pool = candidates.filter((c) => c.mealSlots.includes("snack") && c.family !== "shakes" && c.perServing.protein_g >= 10 && ![...target.avoided].some((a) => c.ingredients.has(a)));
+  const pool = candidates.filter((c) => c.mealSlots.includes("snack") && c.family !== "shakes" && c.perServing.protein_g >= 10 && dietAllows(c, [target]) && ![...target.avoided].some((a) => c.ingredients.has(a)));
   const rank = (max: number): SnackView[] =>
     pool
       .filter((c) => c.activeMin <= max)

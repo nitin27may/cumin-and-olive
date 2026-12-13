@@ -56,6 +56,7 @@ export function clip(text: string, max: number): string {
 interface CellText {
   name: string;
   detail: string;
+  sides: string;
 }
 
 function cellTexts(e: ScheduleEntry, level: FitLevel, width: number): CellText {
@@ -65,6 +66,7 @@ function cellTexts(e: ScheduleEntry, level: FitLevel, width: number): CellText {
   return {
     name: clip(full, perLine * level.maxNameLines),
     detail: clip(e.detail, small * (level.maxNameLines > 1 ? 2 : 1)),
+    sides: e.sides.length ? clip(`With ${e.sides.join(", ")}`, small * (level.maxNameLines > 1 ? 2 : 1)) : "",
   };
 }
 
@@ -75,7 +77,7 @@ function cellHeight(entries: ScheduleEntry[] | undefined, level: FitLevel, width
   for (const e of entries) {
     const t = cellTexts(e, level, width);
     h += linesFor(t.name, charsPerLine(width, fs)) * fs * LINE;
-    if (t.detail) h += linesFor(t.detail, charsPerLine(width, smallFont(fs))) * smallFont(fs) * LINE;
+    for (const text of [t.sides, t.detail]) if (text) h += linesFor(text, charsPerLine(width, smallFont(fs))) * smallFont(fs) * LINE;
   }
   return h;
 }
@@ -130,6 +132,7 @@ const AVAILABLE = PAGE_H - MARGIN.top - MARGIN.bottom;
 function entryContent(e: ScheduleEntry, level: FitLevel, width: number, last: boolean): Content {
   const t = cellTexts(e, level, width);
   const stack: Content[] = [{ text: t.name, fontSize: level.fontSize, bold: !e.leftover, italics: e.leftover, color: INK }];
+  if (t.sides) stack.push({ text: t.sides, fontSize: smallFont(level.fontSize), color: INK });
   if (t.detail) stack.push({ text: t.detail, fontSize: smallFont(level.fontSize), color: INK });
   return { stack, margin: [0, 0, 0, last ? 0 : 2] };
 }

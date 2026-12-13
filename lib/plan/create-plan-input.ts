@@ -9,6 +9,9 @@ export const CreatePlanInput = z.object({
   mealTypes: z.array(z.enum(MEAL_SLOTS)).min(1, "Choose at least one meal type"),
   cuisineBalance: z.number().min(0).max(1),
   maxActiveMin: z.number().int().positive().nullable(),
+  /** Separate hands-on limits for Monday to Friday and the weekend. Omitted or null uses `maxActiveMin`. */
+  weekdayMaxActiveMin: z.number().int().positive().nullable().optional(),
+  weekendMaxActiveMin: z.number().int().positive().nullable().optional(),
   pinned: z.array(z.string()),
   healthFocus: z.object({ nutrientDense: z.boolean(), lowSugar: z.boolean(), light: z.boolean() }).default({ nutrientDense: true, lowSugar: true, light: true }),
   prepStyle: z.enum(["variety", "leftovers", "batch"]).default("leftovers"),

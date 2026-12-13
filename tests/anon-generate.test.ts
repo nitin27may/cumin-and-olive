@@ -6,6 +6,7 @@ import { loadData } from "../lib/data/load";
 import { buildGroceryList } from "../lib/grocery/aggregate";
 import { AnonProfileSchema, AnonDraftSchema, anonProfileToTarget, draftToPlannedSlots, planMatchesDraft } from "../lib/plan/anon-draft";
 import { anonFeasibility, anonGroceries, generateAnonPlan, planInputFor } from "../lib/plan/anon-generate";
+import { dishesOf } from "../lib/plan/dishes";
 import { AnonLibraryPayloadSchema, buildAnonLibraryPayload, hydrateAnonLibrary } from "../lib/plan/anon-library";
 import { buildCandidates } from "../lib/planner/candidates";
 import { CreatePlanInput } from "../lib/plan/create-plan-input";
@@ -119,7 +120,7 @@ describe("on-device generation", () => {
     const library = wire();
     const result = generateAnonPlan({ setup, profile, library, seed: 77, now });
     if (!result.ok) throw new Error("expected a plan");
-    const meals = result.plan.slots.map((s) => ({ recipeSlug: s.recipeSlug, servings: s.servings["1"]! }));
+    const meals = dishesOf(result.plan.slots).map(({ recipeSlug, servings }) => ({ recipeSlug, servings }));
     const full = buildGroceryList(meals, data.recipes, data.ingredients);
     const trimmed = anonGroceries(result.draft, library);
     expect(trimmed).toEqual(full);
