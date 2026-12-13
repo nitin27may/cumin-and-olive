@@ -400,5 +400,57 @@
     "contains_onion_garlic": true,
     "is_dairy": false,
     "display_name": "Hummus (store-bought)"
+  },
+  {
+    "slug": "olives-green",
+    "name": "Olive, pickled, canned or bottled, green",
+    "aliases": [
+      "pickled olives"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 146,
+      "protein_g": 1.0,
+      "carbs_g": 3.8,
+      "fat_g": 15.3,
+      "fibre_g": 3.3
+    },
+    "source": "CNF",
+    "source_id": "5391",
+    "aisle": "pantry",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Green olives"
+  },
+  {
+    "slug": "capers-canned",
+    "name": "Capers, canned",
+    "aliases": [
+      "capers"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 23,
+      "protein_g": 2.4,
+      "carbs_g": 4.9,
+      "fat_g": 0.9,
+      "fibre_g": 3.2
+    },
+    "source": "CNF",
+    "source_id": "4890",
+    "aisle": "pantry",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Capers"
   }
 ]

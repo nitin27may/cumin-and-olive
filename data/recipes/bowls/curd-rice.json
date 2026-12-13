@@ -1,0 +1,101 @@
+{
+  "slug": "curd-rice",
+  "name": "Curd rice with cucumber and pomegranate",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 150
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 450
+    },
+    {
+      "ingredient": "milk-2pct",
+      "grams": 120
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 120
+    },
+    {
+      "ingredient": "pomegranate",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 6
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 8
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cook the rice very soft and mash it lightly.",
+      "technique": "cook-rice",
+      "timer_sec": 1200,
+      "cue": "The grains give way under the spoon."
+    },
+    {
+      "text": "Cool to warm, then mix in milk, dahi and salt.",
+      "cue": "Loose and creamy.",
+      "tip": "Hot rice turns the dahi sour and thin."
+    },
+    {
+      "text": "Temper mustard, urad dal, peanuts, ginger, chilli and curry leaves in oil and add.",
+      "technique": "tadka-tempering",
+      "timer_sec": 180,
+      "cue": "The dal is golden."
+    },
+    {
+      "text": "Fold in cucumber and pomegranate and chill.",
+      "cue": "Cool, soft and speckled with red."
+    }
+  ],
+  "storage": "Cool and refrigerate within an hour, and eat by the next day."
+}

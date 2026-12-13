@@ -1,0 +1,81 @@
+{
+  "slug": "coconut-rice",
+  "name": "Coconut rice",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 100
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 15
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "cashews",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cook the rice and let the steam escape.",
+      "technique": "cook-rice",
+      "timer_sec": 1080,
+      "cue": "Grains are separate and warm, not wet."
+    },
+    {
+      "text": "Temper mustard, urad dal, cashews, chilli and curry leaves in coconut oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 180,
+      "cue": "Cashews and dal are golden."
+    },
+    {
+      "text": "Add grated coconut and toast lightly, then fold in the rice and salt.",
+      "timer_sec": 180,
+      "cue": "The coconut smells sweet and is barely coloured."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and eat by the next day. Reheat until steaming hot all through, once only."
+}

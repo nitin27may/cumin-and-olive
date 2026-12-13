@@ -46,6 +46,7 @@ const TEXT: [string, string][] = [
   ["ok", "ok-soft"], ["ok", "surface"], ["ok", "bg"],
   ["warn", "warn-soft"], ["warn", "surface"], ["warn", "bg"],
   ["bad", "bad-soft"], ["bad", "surface"], ["bad", "bg"],
+  ["accent", "accent-soft"], ["accent", "surface"], ["accent", "bg"],
 ];
 
 describe.each(Object.keys(themes) as (keyof typeof themes)[])("%s theme contrast", (name) => {

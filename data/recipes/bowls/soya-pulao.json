@@ -1,0 +1,109 @@
+{
+  "slug": "soya-pulao",
+  "name": "Soya chunk and pea pulao",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "soya-chunks-proxy-defatted-soy-flour",
+      "grams": 80
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 150
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 18
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "bay-leaf",
+      "grams": 1
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soak the soya chunks in hot water, then squeeze dry.",
+      "timer_sec": 600,
+      "cue": "Spongy, with little liquid left in them."
+    },
+    {
+      "text": "Fry whole spices and onion, then ginger, garlic and ground spices.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "The onion is golden."
+    },
+    {
+      "text": "Add soya, vegetables, rice and measured water; cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 900,
+      "cue": "The water is absorbed and the rice tender."
+    },
+    {
+      "text": "Rest, fluff and add coriander.",
+      "timer_sec": 300,
+      "cue": "Separate grains dotted with soya."
+    }
+  ]
+}

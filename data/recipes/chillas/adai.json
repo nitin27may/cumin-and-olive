@@ -1,0 +1,114 @@
+{
+  "slug": "adai",
+  "name": "Adai (mixed lentil and rice pancakes)",
+  "kind": "recipe",
+  "family": "chillas",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "blender",
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 120
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 80
+    },
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 80
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 40
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 8
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 24
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 350
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "chana-dal",
+      "grams": 80,
+      "lead_hours": 3,
+      "instruction": "Soak the rice and dals for 3 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Grind the soaked rice and dals with ginger, chilli, cumin, asafoetida, salt and water.",
+      "cue": "Coarse like fine sand, thicker than dosa batter.",
+      "tip": "No fermenting is needed."
+    },
+    {
+      "text": "Stir in torn curry leaves and spread thickly on a hot pan with a hole in the middle.",
+      "cue": "It holds a round shape."
+    },
+    {
+      "text": "Spoon oil round the edge and centre, cook, flip and cook again.",
+      "timer_sec": 360,
+      "cue": "Deep golden and crisp on both sides."
+    },
+    {
+      "text": "Serve with yogurt.",
+      "cue": "Crunchy outside and cooked through."
+    }
+  ],
+  "serving_unit": {
+    "singular": "adai",
+    "plural": "adais",
+    "per_serving": 2
+  }
+}

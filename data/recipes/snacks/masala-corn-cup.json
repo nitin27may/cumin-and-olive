@@ -1,0 +1,68 @@
+{
+  "slug": "masala-corn-cup",
+  "name": "Masala corn and edamame cup",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "corn-sweet",
+      "grams": 250
+    },
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 150
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Steam the corn and edamame.",
+      "technique": "steaming-basics",
+      "timer_sec": 480,
+      "cue": "Tender and hot."
+    },
+    {
+      "text": "Toss with lime, toasted cumin, chilli, pepper, salt and coriander.",
+      "cue": "Glossy, sour and spiced."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "herbed-cornmeal-flatbread",
+  "name": "Herbed cornmeal flatbread",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cornmeal-yellow",
+      "grams": 160
+    },
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 80
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 200
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pour hot water over cornmeal and salt and leave to swell.",
+      "timer_sec": 600,
+      "cue": "Damp and thick."
+    },
+    {
+      "text": "Knead in wheat flour, parsley and a little oil.",
+      "cue": "A dough that pats out without cracking."
+    },
+    {
+      "text": "Pat into four rounds and cook in an oiled pan on both sides.",
+      "technique": "bake-without-eggs",
+      "timer_sec": 720,
+      "cue": "Golden and cooked through."
+    }
+  ],
+  "serving_unit": {
+    "singular": "flatbread",
+    "plural": "flatbreads",
+    "per_serving": 1
+  }
+}

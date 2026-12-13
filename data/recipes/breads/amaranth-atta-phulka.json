@@ -1,0 +1,60 @@
+{
+  "slug": "amaranth-atta-phulka",
+  "name": "Amaranth and wheat phulka",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 160
+    },
+    {
+      "ingredient": "amaranth-grain",
+      "grams": 60
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grind the amaranth fine, mix with atta and salt and knead with warm water.",
+      "technique": "cook-millets",
+      "cue": "Smooth and elastic."
+    },
+    {
+      "text": "Rest, divide into eight and roll thin.",
+      "timer_sec": 900,
+      "cue": "Even rounds with no cracks."
+    },
+    {
+      "text": "Cook on a hot tawa, then puff directly over the flame.",
+      "cue": "Puffed with brown freckles."
+    }
+  ],
+  "serving_unit": {
+    "singular": "roti",
+    "plural": "rotis",
+    "per_serving": 2
+  }
+}

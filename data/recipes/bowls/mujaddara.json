@@ -1,0 +1,92 @@
+{
+  "slug": "mujaddara",
+  "name": "Mujaddara (lentils, rice and browned onions)",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 55,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lentils-green-brown-dry",
+      "grams": 200
+    },
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 120
+    },
+    {
+      "ingredient": "onion",
+      "grams": 500
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 35
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 2
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer the lentils in plenty of water until just short of tender, then drain, keeping the liquid.",
+      "technique": "cook-legumes",
+      "timer_sec": 1080,
+      "cue": "A lentil has a firm centre when bitten."
+    },
+    {
+      "text": "Fry sliced onion in the oil over medium heat, stirring, until dark brown.",
+      "timer_sec": 1080,
+      "cue": "The onions are deep brown, sweet and crisp at the tips.",
+      "tip": "Lift some out as they crisp to scatter on top."
+    },
+    {
+      "text": "Add cumin, cinnamon, pepper, rice, lentils, salt and measured liquid; cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 1080,
+      "cue": "The liquid is absorbed and the rice is tender."
+    },
+    {
+      "text": "Rest covered, then serve with the yogurt, parsley and the reserved onions.",
+      "timer_sec": 300,
+      "cue": "Fluffy grains that separate when forked."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and use within 3 days. Keep the yogurt separate and reheat the rice and lentils until steaming hot, once only."
+}

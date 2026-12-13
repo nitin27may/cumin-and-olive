@@ -1,0 +1,74 @@
+{
+  "slug": "coriander-mint-chutney",
+  "name": "Coriander mint chutney",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "snack"
+  ],
+  "course": "accompaniment",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 5,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 80
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 30
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 10
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 25
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 40
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and roughly chop the herbs, tender stalks included.",
+      "cue": "No grit and no thick woody stems."
+    },
+    {
+      "text": "Blend everything, scraping down once or twice.",
+      "cue": "A smooth, bright green paste."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "pepper-rasam",
+  "name": "Pepper cumin rasam",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tamarind",
+      "grams": 20
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 8
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 800
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Dissolve tamarind pulp in water with tomato, turmeric and salt and simmer.",
+      "timer_sec": 480,
+      "cue": "The raw tamarind smell has faded."
+    },
+    {
+      "text": "Crush pepper, cumin and garlic and add; heat until frothy.",
+      "timer_sec": 300,
+      "cue": "Foam gathers at the edges."
+    },
+    {
+      "text": "Finish with mustard, asafoetida and curry leaves tempered in oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The seeds pop and the leaves crisp."
+    }
+  ]
+}

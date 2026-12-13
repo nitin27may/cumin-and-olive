@@ -1,0 +1,85 @@
+{
+  "slug": "bulgur-lentil-herb-salad",
+  "name": "Bulgur and lentil herb salad",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bulgur-dry",
+      "grams": 160
+    },
+    {
+      "ingredient": "lentils-green-brown-cooked",
+      "grams": 480
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 60
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    },
+    {
+      "ingredient": "spring-onion",
+      "grams": 40
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 45
+    },
+    {
+      "ingredient": "sunflower-seeds",
+      "grams": 40
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cover the bulgur with boiling salted water and leave.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The grains are tender and have drunk the water."
+    },
+    {
+      "text": "Chop the herbs and vegetables finely.",
+      "technique": "salad-formula",
+      "cue": "Small, even pieces."
+    },
+    {
+      "text": "Toss everything with oil, lemon and seeds.",
+      "cue": "Bright, more green than brown."
+    }
+  ]
+}

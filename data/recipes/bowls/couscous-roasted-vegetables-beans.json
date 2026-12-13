@@ -1,0 +1,92 @@
+{
+  "slug": "couscous-roasted-vegetables-beans",
+  "name": "Couscous with roasted vegetables and beans",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "couscous-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "zucchini",
+      "grams": 250
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 200
+    },
+    {
+      "ingredient": "eggplant",
+      "grams": 250
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 400
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 3
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toss the chopped vegetables with oil, cumin, paprika and salt and roast hot.",
+      "technique": "oven-basics",
+      "timer_sec": 1500,
+      "cue": "The edges are browned and the eggplant is soft."
+    },
+    {
+      "text": "Pour boiling salted water over the couscous, cover and leave.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 360,
+      "cue": "The water is gone and the grains are swollen."
+    },
+    {
+      "text": "Fork the couscous apart and fold in vegetables, beans, lemon juice and parsley.",
+      "cue": "Light, separate grains."
+    }
+  ]
+}

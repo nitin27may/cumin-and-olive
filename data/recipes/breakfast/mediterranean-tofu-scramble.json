@@ -1,0 +1,88 @@
+{
+  "slug": "mediterranean-tofu-scramble",
+  "name": "Tofu scramble with tomatoes and olives",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 12,
+  "total_min": 18,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 350
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 120
+    },
+    {
+      "ingredient": "olives-black",
+      "grams": 30
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 15
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 120
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Crumble the tofu by hand and press out some water.",
+      "technique": "press-tofu",
+      "cue": "Ragged crumbs, not a paste."
+    },
+    {
+      "text": "Fry garlic in oil, add tofu, turmeric, oregano and salt.",
+      "timer_sec": 360,
+      "cue": "Yellow all through with some golden bits."
+    },
+    {
+      "text": "Add tomatoes, olives and spinach and cook until the juice reduces.",
+      "timer_sec": 240,
+      "cue": "Moist but not watery."
+    },
+    {
+      "text": "Serve with warm pita.",
+      "cue": "Steaming hot."
+    }
+  ]
+}

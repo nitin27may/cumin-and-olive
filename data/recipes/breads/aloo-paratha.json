@@ -1,0 +1,95 @@
+{
+  "slug": "aloo-paratha",
+  "name": "Aloo paratha",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 220
+    },
+    {
+      "ingredient": "potato",
+      "grams": 300
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 8
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the potatoes, peel and mash with chilli, ginger, coriander, spices, lemon juice and salt.",
+      "timer_sec": 1080,
+      "cue": "A dry, smooth filling with no lumps.",
+      "tip": "Cool the mash before stuffing or the steam tears the dough."
+    },
+    {
+      "text": "Knead a soft wheat dough and rest it while the potatoes cool.",
+      "timer_sec": 900,
+      "cue": "Soft and stretchy."
+    },
+    {
+      "text": "Wrap a ball of filling in each round of dough and roll gently.",
+      "cue": "The filling spreads to the edge without bursting out."
+    },
+    {
+      "text": "Cook on a hot tawa, turning two or three times and pressing with a cloth. Brush with ghee.",
+      "cue": "Both sides have brown spots and no raw, pale patches.",
+      "tip": "A medium-high flame cooks it through without drying it out."
+    }
+  ],
+  "serving_unit": {
+    "singular": "paratha",
+    "plural": "parathas",
+    "per_serving": 2
+  }
+}

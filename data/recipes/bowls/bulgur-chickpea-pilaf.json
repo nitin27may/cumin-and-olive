@@ -1,0 +1,96 @@
+{
+  "slug": "bulgur-chickpea-pilaf",
+  "name": "Bulgur and chickpea pilaf",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bulgur-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 400
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 120
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 3
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 240
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soften the onion and capsicum in oil.",
+      "timer_sec": 420,
+      "cue": "The onion is translucent and lightly gold."
+    },
+    {
+      "text": "Add cumin, paprika, tomato and bulgur and stir to coat.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 180,
+      "cue": "The grains look glossy and red."
+    },
+    {
+      "text": "Add chickpeas, salt and hot water, cover and cook gently.",
+      "timer_sec": 720,
+      "cue": "The water is absorbed and the bulgur is tender with a chew."
+    },
+    {
+      "text": "Fork through parsley and lemon juice and serve with yogurt.",
+      "cue": "Loose grains, not a porridge."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "pasta-e-ceci",
+  "name": "Pasta and chickpea stew",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "spaghetti-whole-wheat-dry",
+      "grams": 180
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 480
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 250
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 80
+    },
+    {
+      "ingredient": "celery",
+      "grams": 60
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sweat onion, carrot, celery and garlic in oil.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Soft and fragrant, not browned."
+    },
+    {
+      "text": "Add tomatoes, half the chickpeas, thyme, salt and water; simmer, then mash.",
+      "timer_sec": 600,
+      "cue": "The broth has turned thick and cloudy."
+    },
+    {
+      "text": "Add the rest of the chickpeas and the pasta broken short; simmer, stirring.",
+      "timer_sec": 600,
+      "cue": "The pasta is just tender and the pot is spoonably thick.",
+      "tip": "Pasta soaks up liquid as it sits, so add water when reheating."
+    },
+    {
+      "text": "Finish with parsley.",
+      "cue": "Green flecks and a silky broth."
+    }
+  ]
+}

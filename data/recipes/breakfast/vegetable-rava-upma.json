@@ -1,0 +1,108 @@
+{
+  "slug": "vegetable-rava-upma",
+  "name": "Vegetable rava upma with peanuts",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "semolina-suji",
+      "grams": 180
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 80
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 100
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 45
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 450
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Dry roast the semolina, stirring, then set aside.",
+      "timer_sec": 240,
+      "cue": "It smells nutty and feels sandy, not browned."
+    },
+    {
+      "text": "Temper mustard, urad dal, curry leaves and peanuts in oil; add onion, ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The dal is golden and the onion soft."
+    },
+    {
+      "text": "Add vegetables, salt and water and boil until the carrot is tender.",
+      "timer_sec": 360,
+      "cue": "A rolling boil and soft peas."
+    },
+    {
+      "text": "Lower the heat and pour in the semolina in a stream while stirring, then cover.",
+      "timer_sec": 180,
+      "cue": "The water is absorbed and the upma leaves the sides of the pan.",
+      "tip": "Whisking while you pour stops lumps."
+    },
+    {
+      "text": "Finish with lemon juice.",
+      "cue": "Fluffy, moist grains."
+    }
+  ]
+}

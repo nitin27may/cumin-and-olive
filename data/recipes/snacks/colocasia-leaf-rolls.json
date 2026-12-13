@@ -1,0 +1,101 @@
+{
+  "slug": "colocasia-leaf-rolls",
+  "name": "Patra (colocasia leaf rolls)",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 30,
+  "active_min": 20,
+  "total_min": 55,
+  "equipment": [
+    "steamer"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "colocasia-leaves",
+      "grams": 150
+    },
+    {
+      "ingredient": "besan",
+      "grams": 150
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 20
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 10
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 100
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Mix besan with tamarind pulp, ginger, chilli, spices, salt and water into a thick paste.",
+      "cue": "It spreads without running."
+    },
+    {
+      "text": "Cut out the thick veins, spread paste on each leaf, stack and roll tightly.",
+      "cue": "A firm roll with tucked sides."
+    },
+    {
+      "text": "Steam the rolls until set.",
+      "technique": "steaming-basics",
+      "timer_sec": 1500,
+      "cue": "A knife comes out clean.",
+      "tip": "Cook colocasia leaves all the way through with the tamarind, or they can make the throat itch."
+    },
+    {
+      "text": "Cool, slice and crisp in oil with mustard and sesame.",
+      "technique": "tadka-tempering",
+      "timer_sec": 360,
+      "cue": "Golden spirals with popped seeds."
+    }
+  ]
+}
