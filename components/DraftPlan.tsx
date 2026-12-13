@@ -23,6 +23,7 @@ import { draftScreen } from "@/lib/plan/draft-state";
 import { useDeviceDraft } from "@/lib/plan/use-device-draft";
 import { datesBetween, formatDay } from "@/lib/planner/dates";
 import type { ServingUnit } from "@/lib/schemas";
+import { useLocale } from "@/components/household-context";
 
 type Serving = Record<string, { servingG: number; unit: ServingUnit | null }>;
 
@@ -70,6 +71,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
   draft: AnonDraft; warning: string | null; profile: AnonProfile; library: AnonLibrary; serving: Serving; today: string;
   commit: (draft: AnonDraft) => boolean; discard: () => void;
 }) {
+  const locale = useLocale();
   const router = useRouter();
   const gate = useRequireAccount();
   const [note, setNote] = useState<ActionMessage | null>(null);
@@ -165,7 +167,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
         draft={bindings}
         planId={0}
         startIndex={Math.max(0, dates.indexOf(today))}
-        dates={dates.map((iso) => ({ iso, ...formatDay(iso), dayNum: iso.slice(8) }))}
+        dates={dates.map((iso) => ({ iso, ...formatDay(iso, locale), dayNum: iso.slice(8) }))}
         mealTypes={draft.setup.mealTypes}
         people={[{ id: 1, name: profile.name, target: anonProteinTargetG(profile) }]}
         days={days.map((d) => ({ date: d.date, personId: 1, proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}

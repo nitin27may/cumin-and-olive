@@ -5,12 +5,14 @@ import { useSetupPending } from "@/components/AccountKind";
 import { Card, LinkButton } from "@/components/ui";
 import { formatDay } from "@/lib/planner/dates";
 import { browserStores, loadAnonDraft, type AnonDraft } from "@/lib/plan/anon-draft";
+import { useLocale } from "@/components/household-context";
 
 /**
  * The one thing to do next on the signed-out home: finish setting up, go back to the plan on this device, or make one.
  * The server renders "make a plan"; device storage is only readable after hydration.
  */
 export function HomeStart() {
+  const locale = useLocale();
   const setupPending = useSetupPending();
   const [draft, setDraft] = useState<AnonDraft | null>(null);
   useEffect(() => {
@@ -34,7 +36,7 @@ export function HomeStart() {
     return (
       <Card>
         <h2 className="text-lg font-semibold">Your plan is on this device</h2>
-        <p className="mt-1 text-muted">{formatDay(draft.setup.startDate).long} to {formatDay(draft.setup.endDate).long}. It is not saved to an account yet.</p>
+        <p className="mt-1 text-muted">{formatDay(draft.setup.startDate, locale).long} to {formatDay(draft.setup.endDate, locale).long}. It is not saved to an account yet.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <LinkButton href="/plan/draft" size="lg">Open plan</LinkButton>
           <LinkButton href="/plan/new" variant="secondary" size="lg">Make a new plan</LinkButton>

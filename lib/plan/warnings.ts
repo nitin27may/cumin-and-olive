@@ -1,5 +1,6 @@
 import { formatDay } from "../planner/dates";
 import type { PlanWarning } from "../planner/types";
+import type { Locale } from "../locale";
 
 /** A problem with the plan as it stands. A note without one is only worth knowing. */
 export type PlanProblem = "diet" | "empty" | "protein" | "energy";
@@ -32,6 +33,7 @@ export function warningSentences(
   people: readonly { id: number; name: string }[],
   recipeName: (slug: string) => string,
   ingredientName: (slug: string) => string,
+  locale?: Locale,
 ): PlanNote[] {
   const nameOf = (id: string) => people.find((p) => String(p.id) === id)?.name ?? "Someone";
   const out: PlanNote[] = [];
@@ -39,7 +41,7 @@ export function warningSentences(
     const gaps = warnings.flatMap((w) => (w.type === "protein_gap" && w.personId === String(person.id) ? [w] : []));
     if (!gaps.length) continue;
     const worst = Math.max(...gaps.map((g) => g.gapG));
-    const when = gaps.length === 1 ? `on ${formatDay(gaps[0]!.date).long}` : `on ${gaps.length} days`;
+    const when = gaps.length === 1 ? `on ${formatDay(gaps[0]!.date, locale).long}` : `on ${gaps.length} days`;
     out.push({ problem: "protein", text: `${person.name} is short of the protein target ${when}, by up to ${worst} g.` });
   }
   const thin = warnings.flatMap((w) => (w.type === "few_options" ? [w] : []));
@@ -53,12 +55,12 @@ export function warningSentences(
     const gaps = warnings.flatMap((w) => (w.type === "energy_gap" && w.personId === String(person.id) ? [w] : []));
     if (!gaps.length) continue;
     const worst = Math.max(...gaps.map((g) => g.gapKcal));
-    const when = gaps.length === 1 ? `on ${formatDay(gaps[0]!.date).long}` : `on ${gaps.length} days`;
+    const when = gaps.length === 1 ? `on ${formatDay(gaps[0]!.date, locale).long}` : `on ${gaps.length} days`;
     out.push({ problem: "energy", text: `${person.name}'s meals are low in energy ${when}, by up to ${worst} kcal. Add a snack or raise a portion.` });
   }
   // Turning a switch on after planning can rule out much of a week, so these are gathered into one sentence.
   const off = warnings.flatMap((w) => (w.type === "off_diet" ? [w] : []));
-  if (off.length === 1) out.push({ problem: "diet", text: `${recipeName(off[0]!.recipeSlug)} on ${formatDay(off[0]!.date).long} does not fit the diet switches. Swap it, or turn the switch off.` });
+  if (off.length === 1) out.push({ problem: "diet", text: `${recipeName(off[0]!.recipeSlug)} on ${formatDay(off[0]!.date, locale).long} does not fit the diet switches. Swap it, or turn the switch off.` });
   if (off.length > 1) {
     const names = [...new Set(off.map((w) => recipeName(w.recipeSlug)))];
     const more = names.length > 3 ? ` and ${names.length - 3} more` : "";

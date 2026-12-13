@@ -17,7 +17,8 @@ import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
 import type { IsoWeekday, TimeOfDay } from "@/lib/routines/types";
 import { planRoutineRowsFor, savePersonRoutine } from "@/lib/server/routine-state";
 import { loadNight } from "@/lib/server/prep";
-import { todayISO } from "@/lib/server/time";
+import { getPlanExport } from "@/lib/server/export";
+import type { PlanExport } from "@/lib/export/model";
 import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
 import { composeChanged } from "@/lib/planner/compose";
 import { applyDietChange, dietAllows, dietFlagsOf, planDiet } from "@/lib/planner/diet";
@@ -43,7 +44,9 @@ import { writePartMode } from "@/lib/server/part-state";
 import { writePlanStep } from "@/lib/server/plan-progress";
 import { rateLimitMessage } from "@/lib/server/rate-limit";
 import { changeHouseholdDefaultView, VIEW_LISTS } from "@/lib/server/saved-views";
-import { getCandidates, getPlanView, getPrefs, ingredientIds, recipeIds, toPersonTarget } from "@/lib/server/queries";
+import { getCandidates, getPlanView, getPrefs, householdToday, ingredientIds, recipeIds, toPersonTarget } from "@/lib/server/queries";
+import { adoptBrowserDefaults, saveHouseholdSettings } from "@/lib/server/household-settings";
+import { HouseholdSettingsInput } from "@/lib/household/settings";
 import { actionDenial, requireMember } from "@/lib/auth/access";
 import { manualItemExists, slotBelongsToPlan } from "@/lib/server/plan-access";
 import { requireHouseholdProfile, memberHouseholdAccess, type HouseholdAccess } from "@/lib/auth/household-access";
@@ -725,7 +728,7 @@ export async function setPrepDone(date: string, taskKey: string, done: boolean):
   const planId = Number(match[1]);
   const view = await getPlanView(planId);
   if (!view) return fail("Plan not found.");
-  const night = await loadNight(view, todayISO());
+  const night = await loadNight(view, await householdToday());
   const task = night.tasks.find((t) => t.key === taskKey);
   const session = night.guide.sessions.find((se) => se.events.some((event) => `prep:${planId}:${event.id}` === taskKey));
   if (!task && !session) return fail("Prep task not found in this plan.");
@@ -780,6 +783,54 @@ export async function resetScope(scope: string, typed: string): Promise<Result<{
     console.error("Household reset did not complete.", { code: error instanceof ResetPhotoCleanupError ? "photo-cleanup-failed" : "reset-unavailable" });
     return fail(error instanceof ResetPhotoCleanupError ? error.message : "Reset could not complete. Ask the operator to check the recovery and storage status before retrying.");
   }
+}
+
+// ---------- Household settings ----------
+
+/** Time zone, date style and paper size. They change every dated screen and file, so everything is read again. */
+export async function updateHouseholdSettings(input: unknown): Promise<Result> {
+  const denied = await actionDenial("owner");
+  if (denied) return denied;
+  const parsed = HouseholdSettingsInput.safeParse(input);
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Those settings cannot be saved.");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  try {
+    await saveHouseholdSettings(context.db, context.access, parsed.data);
+  } catch (error) {
+    if (error instanceof HouseholdAccessError) return fail(error.message);
+    throw error;
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Starts an unset household off with what its owner's browser says. Never changes a value that is already there. */
+export async function adoptBrowserHouseholdDefaults(language: string, timeZone: string): Promise<Result> {
+  const denied = await actionDenial("owner");
+  if (denied) return denied;
+  const parsed = z.object({ language: z.string().max(100), timeZone: z.string().max(100) }).safeParse({ language, timeZone });
+  if (!parsed.success) return fail("The browser's settings could not be read.");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  try {
+    await adoptBrowserDefaults(context.db, context.access, parsed.data.language, parsed.data.timeZone);
+  } catch (error) {
+    if (error instanceof HouseholdAccessError) return fail(error.message);
+    throw error;
+  }
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+// ---------- Spreadsheet and sharing ----------
+
+/** The plan's export model, asked for when the spreadsheet or the share sheet opens. Another household's plan is not found. */
+export async function getPlanSheet(planId: number): Promise<Result<{ sheet: PlanExport }>> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const sheet = await getPlanExport(planId);
+  return sheet ? { ok: true, sheet } : fail("Plan not found");
 }
 
 // ---------- Saved list views ----------

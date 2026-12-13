@@ -1,3 +1,4 @@
+import { formatNumber } from "../locale";
 /**
  * Display rules for nutrient amounts. Pure, shared by the ingredient page and the recipe page.
  *
@@ -10,8 +11,8 @@
 /** Format an amount at `digits` decimals. A positive value that would round to zero reads "<0.1", "<0.01" and so on. */
 export function formatAmount(value: number, digits: number): string {
   const scale = 10 ** digits;
-  if (value > 0 && Math.round(value * scale) === 0) return `<${(1 / scale).toLocaleString("en-CA", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-  return (Math.round(value * scale) / scale).toLocaleString("en-CA", { maximumFractionDigits: digits });
+  if (value > 0 && Math.round(value * scale) === 0) return `<${formatNumber(1 / scale, digits, digits)}`;
+  return formatNumber(Math.round(value * scale) / scale, digits);
 }
 
 /** Percent of a daily need as text, or null when there is no target. Below half a percent reads "<1". */

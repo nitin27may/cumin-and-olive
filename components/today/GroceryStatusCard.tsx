@@ -1,9 +1,10 @@
 import { Card, LinkButton } from "@/components/ui";
 import { formatDay } from "@/lib/planner/dates";
 import type { GroceryProgress } from "@/lib/plan/phase";
+import type { Locale } from "@/lib/locale";
 
 /** Shopping status for the plan. Shrinks to one line when everything is ticked, and is absent when there is nothing to buy. */
-export function GroceryStatusCard({ progress, shopBy, today }: { progress: GroceryProgress; shopBy: string | null; today: string }) {
+export function GroceryStatusCard({ progress, shopBy, today, locale }: { locale?: Locale; progress: GroceryProgress; shopBy: string | null; today: string }) {
   if (progress.total === 0) return null;
   if (progress.left === 0) {
     return (
@@ -14,7 +15,7 @@ export function GroceryStatusCard({ progress, shopBy, today }: { progress: Groce
     );
   }
   const ticked = progress.total - progress.left;
-  const by = shopBy ? (shopBy === today ? "today" : formatDay(shopBy).long) : null;
+  const by = shopBy ? (shopBy === today ? "today" : formatDay(shopBy, locale).long) : null;
   return (
     <Card className="space-y-3">
       <div className="flex items-baseline justify-between gap-3">

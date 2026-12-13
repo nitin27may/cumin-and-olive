@@ -69,6 +69,12 @@ describe("GET /api/plan/[id]/schedule", () => {
     await get("1", "?paper=letter");
     expect(vi.mocked(buildSchedulePdf).mock.calls.map((c) => c[1])).toEqual(["A4", "LETTER"]);
   });
+  it("uses the household's paper unless the link names one", async () => {
+    vi.mocked(getScheduleData).mockResolvedValue({ plan: { ...plan, paper: "letter" }, prep: [] });
+    await get("1");
+    await get("1", "?paper=a4");
+    expect(vi.mocked(buildSchedulePdf).mock.calls.map((c) => c[1])).toEqual(["LETTER", "A4"]);
+  });
   it("sends an attachment with ?download=1", async () => {
     const res = await get("1", "?download=1");
     expect(res.headers.get("content-disposition")).toBe('attachment; filename="fridge-schedule-2026-11-02-to-2026-11-15.pdf"');

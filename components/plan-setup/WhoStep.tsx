@@ -10,11 +10,13 @@ import { ALL_DAYS } from "@/lib/routines/types";
 import type { IsoWeekday } from "@/lib/routines/types";
 import { fmtRange, WEEKDAY_NAME } from "./constants";
 import type { StepProps } from "./types";
+import { useLocale } from "@/components/household-context";
 
 const dayOption = (value: string): IsoWeekday | null => (value === "" ? null : (Number(value) as IsoWeekday));
 
 /** Step 1: who is eating, which days the plan covers, and (optionally) when you shop and when you prep. */
 export function WhoStep({ draft, setDraft, people, problems, whoSection }: StepProps & { /** Replaces the people picker, for a visitor with one device-only profile. */ whoSection?: ReactNode }) {
+  const locale = useLocale();
   const end = draftEnd(draft);
   const dayCount = draftDayCount(draft);
   const dates = dateProblem(draft);
@@ -44,7 +46,7 @@ export function WhoStep({ draft, setDraft, people, problems, whoSection }: StepP
           <Field label="End" htmlFor="end"><Input id="end" type="date" aria-describedby="dates-note" aria-invalid={dates ? true : undefined} value={end} disabled={draft.length !== "custom"} onChange={(e) => setDraft({ customEnd: e.target.value })} className="w-44" /></Field>
         </div>
         <p id="dates-note" className={`mt-3 text-sm ${dates ? "text-bad" : "text-muted"}`} role={dates ? "alert" : undefined}>
-          {dates ?? <>{fmtRange(draft.start, end)}, <strong className="text-fg">{dayCount} {dayCount === 1 ? "day" : "days"}</strong>.{dayCount > 14 ? " Long plans make a long grocery list; you can shop week by week from it." : ""}</>}
+          {dates ?? <>{fmtRange(draft.start, end, locale)}, <strong className="text-fg">{dayCount} {dayCount === 1 ? "day" : "days"}</strong>.{dayCount > 14 ? " Long plans make a long grocery list; you can shop week by week from it." : ""}</>}
         </p>
       </SectionCard>
 

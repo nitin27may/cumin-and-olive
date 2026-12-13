@@ -27,6 +27,7 @@ vi.mock("../lib/auth/session-cookie", () => ({ hasSessionCookie: vi.fn(async () 
 vi.mock("../lib/server/context", () => ({ getData: () => data, getDb: vi.fn() }));
 vi.mock("../lib/server/queries", () => ({
   currentPlanId: vi.fn(async () => 1),
+  getHouseholdSettings: vi.fn(async () => ({ timeZone: "UTC", locale: "en-CA", paper: "a4", complete: true })),
   listPlans: vi.fn(async () => []),
   getPlanView: vi.fn(async () => view),
   getPartModes: vi.fn(async () => ({})),

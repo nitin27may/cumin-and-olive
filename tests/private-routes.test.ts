@@ -174,6 +174,10 @@ describe("direct private route boundaries", () => {
       uncached(result, 200);
       expect(result.headers.get("content-disposition")).toContain(`.${format}"`);
     }
+    // A link that names no paper is printed on the household's.
+    vi.mocked(getPlanExport).mockResolvedValue({ ...plan, paper: "letter" });
+    for (const query of ["format=xlsx", "format=xlsx&paper=a4"]) await exportPlan(request(undefined, `/api/plan/1/export?${query}`), { params: Promise.resolve({ id: "1" }) });
+    expect(vi.mocked(buildWorkbook).mock.calls.slice(-2).map((call) => call[1])).toEqual(["LETTER", "A4"]);
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(buildPdf).mockRejectedValue(new Error("synthetic export failure"));
     uncached(await exportPlan(request(undefined, "/api/plan/1/export?format=pdf"), { params: Promise.resolve({ id: "1" }) }), 500);

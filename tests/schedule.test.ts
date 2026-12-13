@@ -236,12 +236,12 @@ describe("scheduleUrl", () => {
 });
 
 describe("download links", () => {
-  it("leaves out defaults and names week, paper, sections and ticked items", async () => {
+  it("leaves out defaults, always sends a chosen paper, and names week, sections and ticked items", async () => {
     const { PACK_SECTIONS, scheduleUrl, weekPackUrl, workbookUrl } = await import("../lib/export/schedule-url");
     expect(scheduleUrl(4, null, false, { week: 2, paper: "letter" })).toBe("/api/plan/4/schedule?week=2&paper=letter");
-    expect(scheduleUrl(4, null, false, { week: null, paper: "a4" })).toBe("/api/plan/4/schedule");
+    expect(scheduleUrl(4, null, false, { week: null, paper: "a4" })).toBe("/api/plan/4/schedule?paper=a4");
     expect(weekPackUrl(4)).toBe("/api/plan/4/export?format=pdf");
-    expect(weekPackUrl(4, { sections: PACK_SECTIONS.map((s) => s.id), paper: "a4", week: null })).toBe("/api/plan/4/export?format=pdf");
+    expect(weekPackUrl(4, { sections: PACK_SECTIONS.map((s) => s.id), paper: "a4", week: null })).toBe("/api/plan/4/export?format=pdf&paper=a4");
     expect(weekPackUrl(4, { week: 1, paper: "letter", sections: ["recipes", "week"], toBuyOnly: true }))
       .toBe("/api/plan/4/export?format=pdf&week=1&paper=letter&sections=week%2Crecipes&tobuy=1");
     expect(workbookUrl(4)).toBe("/api/plan/4/export?format=xlsx");

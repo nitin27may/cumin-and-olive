@@ -14,6 +14,10 @@ import { isCurator } from "@/lib/auth/curator";
 import { photoReviewEnabled } from "@/lib/photos/review-flag";
 import { shellAccount } from "@/lib/auth/public-access";
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import { AdoptHouseholdDefaults } from "@/components/AdoptHouseholdDefaults";
+import { HouseholdProvider } from "@/components/household-context";
+import { getHouseholdSettings } from "@/lib/server/queries";
+import { DEFAULT_LOCALE } from "@/lib/locale";
 import "./globals.css";
 import "./print.css";
 
@@ -39,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // A session cookie without a finished profile (mid-onboarding) is "setup", not a visitor: the shell must not offer signup again.
   const account = await shellAccount();
   const anonymous = account.kind === "visitor";
+  const household = account.kind === "member" ? await getHouseholdSettings() : null;
   // Set by proxy.ts for the Content-Security-Policy.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
@@ -52,6 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-control focus:bg-surface focus:p-3">
           Skip to content
         </a>
+        <HouseholdProvider locale={household?.locale ?? DEFAULT_LOCALE} paper={household?.paper ?? "a4"}>
         <RequireAccountProvider anonymous={anonymous}>
         <SetupPendingProvider pending={account.kind === "setup"}>
         <div className="lg:flex">
@@ -94,7 +100,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <BottomNav />
         {account.kind === "member" ? <PendingIntentReplay /> : null}
         </SetupPendingProvider>
+        {account.kind === "member" && account.member.role === "owner" && !household?.complete ? <AdoptHouseholdDefaults /> : null}
         </RequireAccountProvider>
+        </HouseholdProvider>
         <RegisterSW />
         <PrintPreparer />
       </body>
