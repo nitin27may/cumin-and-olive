@@ -187,7 +187,7 @@ Set in `.env.local` (git-ignored). Never commit it.
 | `VAPID_SUBJECT` | A `mailto:` contact you own. The example value is a placeholder, change it |
 | `REMINDER_SCHEDULER_ENABLED` | Explicit `true` enables the reminder HTTP scheduler; default off, always off in preview |
 | `REMINDER_SCHEDULER_SECRET` | Distinct random 32-128-character URL-safe bearer credential; server/scheduler only |
-| `APP_TZ` | Shared plan time zone and fallback reminder clock; each profile may choose its own IANA reminder timezone. Default `America/Toronto` |
+| `APP_TZ` | Time zone for visitors and for households that have not set one in Settings; each profile may choose its own IANA reminder timezone. Default `America/Toronto` |
 | `PRIVACY_CONTACT_EMAIL` | Contact address shown on `/privacy`. Plain variable, required in production (the deployment check fails without it); the owner supplies the value. Unset elsewhere shows "Contact address not set yet." |
 | `PHOTO_CURATOR_EMAILS` | Comma-separated exact email addresses (no domains, at most 5) of verified accounts that may approve library photos. Unset or blank means no curators, in every environment. Approval also needs `PHOTO_REVIEW_ENABLED=true`, which stays `false` in production unless a curator is configured; the deployment check accepts exactly `true` only while this list is present (a plain value must be valid, a sensitive one only needs to exist) and logs `CONFIG_REVIEW_WINDOW_OPEN`. Turn the flag off after review. The check never prints the value. |
 | `DATABASE_URL` | Pooled application Postgres connection; mandatory, with no SQLite fallback |

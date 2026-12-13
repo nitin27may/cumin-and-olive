@@ -4,13 +4,14 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SettingsClient } from "@/components/SettingsClient";
 import { PageTitle } from "@/components/ui";
-import { getResetCounts } from "@/lib/server/queries";
+import { getHouseholdSettings, getResetCounts } from "@/lib/server/queries";
 import { isCurator } from "@/lib/auth/curator";
 import { photoReviewEnabled } from "@/lib/photos/review-flag";
 import { StateSyncControls } from "@/components/StateSyncControls";
 import { stateSyncSettings } from "@/lib/sync/server";
 import { LegacyImportPanel } from "@/components/LegacyImportPanel";
 import { legacyImportEnabled } from "@/lib/human/legacy-household-import";
+import { HouseholdSettingsForm } from "@/components/HouseholdSettingsForm";
 
 export const metadata: Metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
@@ -18,6 +19,7 @@ export const dynamic = "force-dynamic";
 export default async function SettingsPage() {
   const member = await requirePageMember();
   const counts = await getResetCounts();
+  const { complete: _complete, ...household } = await getHouseholdSettings();
   const reviewLink = photoReviewEnabled() && await isCurator(member);
   const sync = member.role === "owner" ? await stateSyncSettings() : null;
   return (
@@ -52,6 +54,11 @@ export default async function SettingsPage() {
             <p className="mt-1 text-sm text-muted">{counts.photos} {counts.photos === 1 ? "photo" : "photos"} kept. Add your own on a recipe page.</p>
           </section>
         )}
+        <section className="rounded-card border border-line bg-surface p-4">
+          <h2 className="text-lg font-semibold">Household</h2>
+          <p className="mt-1 text-sm text-muted">What counts as today, how dates read and what you print on. {member.role === "owner" ? "" : "Your household owner changes these."}</p>
+          <HouseholdSettingsForm settings={household} timeZones={Intl.supportedValuesOf("timeZone")} canEdit={member.role === "owner"} />
+        </section>
         <section className="space-y-2 rounded-card border border-line bg-surface p-4">
           <h2 className="text-lg font-semibold">Colour theme</h2>
           <p className="text-sm text-muted">Auto follows your device.</p>

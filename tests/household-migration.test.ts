@@ -64,7 +64,8 @@ async function insertLegacy(db: Db, snapshot: SqliteSnapshot) {
 describe("household ownership expansion migration", () => {
   it("rolls back all cross-parent DDL on inconsistent owned rows and permits an explicit repair then retry", async () => {
     await beforeHouseholdMigration(async (db, upgrade) => {
-      await db.insert(schema.households).values([{ id: "a", name: "First fixture" }, { id: "b", name: "Second fixture" }]);
+      // By column name: the current schema object has columns this older database does not.
+      await db.execute(sql`insert into households (id, name) values ('a', 'First fixture'), ('b', 'Second fixture')`);
       const [person] = await db.insert(schema.people).values({
         householdId: "a", name: "Synthetic profile", sex: "other", birthDate: "2000-01-01",
         heightCm: 170, weightKg: 70, activityLevel: "light", dietFlags: [],

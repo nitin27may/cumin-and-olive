@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createPlan, getSwapOptions, importAnonymousDraft, previewFeasibility, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock } from "../app/actions";
+import { createPlan, getSwapOptions, importAnonymousDraft, previewFeasibility, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock, getPlanSheet } from "../app/actions";
 import { requireMember, actionDenial } from "../lib/auth/access";
 import { loadData } from "../lib/data/load";
 import { seedDatabase } from "../lib/db/seed";
@@ -52,6 +52,28 @@ async function makePlan(): Promise<number> {
   if (!result.ok) throw new Error(result.error);
   return result.planId;
 }
+
+describe("the plan's export model on demand", () => {
+  it("is what the downloads are built from, and only for a household member", async () => {
+    const planId = await makePlan();
+    expect(await getPlanSheet(planId)).toEqual({ ok: true, sheet: await getPlanExport(planId) });
+    expect(await getPlanSheet(planId + 100)).toEqual({ ok: false, error: "Plan not found" });
+    vi.mocked(actionDenial).mockResolvedValue({ ok: false, error: "Sign in before continuing." });
+    expect(await getPlanSheet(planId)).toEqual({ ok: false, error: "Sign in before continuing." });
+  });
+});
+
+describe("repeating a plan", () => {
+  it("copies every meal with its own portions and sides", async () => {
+    const planId = await makePlan();
+    const copied = await repeatPlan(planId, "2026-12-07");
+    if (!copied.ok) throw new Error(copied.error);
+    const meals = async (id: number) => (await getPlanView(id))!.slots.map((slot) => ({
+      slot: slot.slot, recipeSlug: slot.recipeSlug, servings: slot.servings, sides: slot.sides,
+    }));
+    expect(await meals(copied.planId)).toEqual(await meals(planId));
+  });
+});
 
 describe("stored sides", () => {
   it("saves sides and limits and reads them back for every consumer", async () => {

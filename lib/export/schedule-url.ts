@@ -1,4 +1,7 @@
-/** Links to the plan downloads. Parameters left at their default are left out. */
+/**
+ * Links to the plan downloads. Parameters left at their default are left out. A paper size is always sent when known:
+ * the server's default is the household's, which may not be what this device picked.
+ */
 export type Paper = "a4" | "letter";
 
 /** The week pack's sections, in the order the PDF prints them. */
@@ -28,7 +31,7 @@ export function scheduleUrl(planId: number, personId: number | null, download = 
   return withQuery(`/api/plan/${planId}/schedule`, [
     ["person", personId === null ? null : String(personId)],
     ["week", week ? String(week) : null],
-    ["paper", paper === "letter" && paper],
+    ["paper", paper],
     ["download", download && "1"],
   ]);
 }
@@ -38,7 +41,7 @@ export function weekPackUrl(planId: number, { week, paper, sections, toBuyOnly =
   return withQuery(`/api/plan/${planId}/export`, [
     ["format", "pdf"],
     ["week", week ? String(week) : null],
-    ["paper", paper === "letter" && paper],
+    ["paper", paper],
     ["sections", !all && PACK_SECTIONS.filter((s) => sections.includes(s.id)).map((s) => s.id).join(",")],
     ["tobuy", toBuyOnly && "1"],
   ]);
@@ -46,5 +49,5 @@ export function weekPackUrl(planId: number, { week, paper, sections, toBuyOnly =
 
 /** The workbook always holds the whole plan. */
 export function workbookUrl(planId: number, paper?: Paper): string {
-  return withQuery(`/api/plan/${planId}/export`, [["format", "xlsx"], ["paper", paper === "letter" && paper]]);
+  return withQuery(`/api/plan/${planId}/export`, [["format", "xlsx"], ["paper", paper]]);
 }

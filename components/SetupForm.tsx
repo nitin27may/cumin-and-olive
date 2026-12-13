@@ -42,6 +42,7 @@ import {
 import { overlapping } from "@/lib/plan/current";
 import { formatDay } from "@/lib/planner/dates";
 import type { MealType, WizardDraft, WizardStep } from "@/lib/plan/wizard";
+import { useLocale } from "@/components/household-context";
 
 export type { SetupPerson, SetupProps } from "@/components/plan-setup/types";
 
@@ -74,6 +75,7 @@ const STEPS = WIZARD_STEPS.map((id) => ({ id, label: STEP_LABEL[id] }));
  * Nothing is saved to the database until Generate, except routines, which save to the profile as they are changed.
  */
 export function SetupForm({ people: memberPeople, ingredients, anchors, recipes, hasLastPlan, routines, initial, existing = [], anonymous = false }: SetupProps & { /** A visitor without an account: one device-only profile, planning on the device, nothing sent to the server. */ anonymous?: boolean }) {
+  const locale = useLocale();
   const router = useRouter();
   const params = useSearchParams();
   const step = openingStep(params.get("step"), hasLastPlan);
@@ -151,7 +153,7 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
     return (slug: string) => map.get(slug) ?? slug;
   }, [ingredients, anchors]);
   const recipeName = useCallback((slug: string) => recipes.find((r) => r.slug === slug)?.name ?? slug, [recipes]);
-  const summary = useMemo(() => summarise(draft, people, nameOf, recipeName), [draft, people, nameOf, recipeName]);
+  const summary = useMemo(() => summarise(draft, people, nameOf, recipeName, locale), [draft, people, nameOf, recipeName, locale]);
 
   const problems = showProblems ? validateStep(step, draft) : [];
   const complete = validateStep("review", draft).length === 0;
@@ -284,7 +286,7 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
               onGenerate={generate}
               pending={pending}
               error={error}
-              clashes={overlapping(existing, draft.start, draftEnd(draft)).map((x) => `${x.name || "A plan"} from ${formatDay(x.startDate).long} to ${formatDay(x.endDate).long}`)}
+              clashes={overlapping(existing, draft.start, draftEnd(draft)).map((x) => `${x.name || "A plan"} from ${formatDay(x.startDate, locale).long} to ${formatDay(x.endDate, locale).long}`)}
             />
             {actionBar}
           </>

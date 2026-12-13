@@ -34,7 +34,7 @@ import { summaryLine } from "@/lib/routines/view";
 import { getData } from "@/lib/server/context";
 import { getPhotoIndex } from "@/lib/server/queries";
 import { loadNight } from "@/lib/server/prep";
-import { getCandidates, getHabitsFor, getPersonRoutines, getPlanView, getTodayRoutines, groceryProgress, lastSetup, getPlanMilestones, listPeople, listPlans, proteinTargetOf, toPersonTarget } from "@/lib/server/queries";
+import { getCandidates, getHabitsFor, getHouseholdSettings, getPersonRoutines, getPlanView, getTodayRoutines, groceryProgress, lastSetup, getPlanMilestones, listPeople, listPlans, proteinTargetOf, toPersonTarget } from "@/lib/server/queries";
 import { localMinutes, todayISO } from "@/lib/server/time";
 
 export const dynamic = "force-dynamic";
@@ -67,9 +67,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     : people.find((x) => x.id === member.personId)!;
   const data = getData();
   const photos = await getPhotoIndex();
+  const household = await getHouseholdSettings();
   const now = new Date();
-  const today = todayISO(now);
-  const part = dayPart(localMinutes(now));
+  const today = todayISO(now, household.timeZone);
+  const part = dayPart(localMinutes(now, household.timeZone));
   const tomorrow = addDays(today, 1);
   const candidates = await getCandidates();
   // The plan is chosen by date, so planning next week leaves this week in place.
@@ -190,22 +191,22 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   const planHasMeals = phase.kind === "mid-plan" || phase.kind === "last-two-days";
   const panels: Record<PanelId, ReactNode> = {
     hero: (
-      <PhaseCard phase={phase} setup={setup}>
-        {planHasMeals ? <ProteinBars people={bars} caption={isToday ? "Protein planned for today" : `Protein planned for ${formatDay(focusDate).long}`} /> : null}
+      <PhaseCard locale={household.locale} phase={phase} setup={setup}>
+        {planHasMeals ? <ProteinBars people={bars} caption={isToday ? "Protein planned for today" : `Protein planned for ${formatDay(focusDate, household.locale).long}`} /> : null}
       </PhaseCard>
     ),
     morning: <MorningRoutines key={`${person.id}-${today}-${part === "morning"}`} date={today} personId={person.id} items={routineItems} chosenCount={chosenCount} defaultOpen={part === "morning"} />,
-    grocery: grocery ? <GroceryStatusCard progress={grocery} shopBy={shopBy} today={today} /> : null,
-    meals: planHasMeals ? <MealsToday title={isToday ? "Today's meals" : `Meals on ${formatDay(focusDate).long}`} meals={meals} planId={view?.id} eater={person.name} /> : null,
+    grocery: grocery ? <GroceryStatusCard locale={household.locale} progress={grocery} shopBy={shopBy} today={today} /> : null,
+    meals: planHasMeals ? <MealsToday title={isToday ? "Today's meals" : `Meals on ${formatDay(focusDate, household.locale).long}`} meals={meals} planId={view?.id} eater={person.name} /> : null,
     tonight: view ? <TonightCard tonight={grouped.tonight.map(toView)} overdue={grouped.overdue.map(toView)} preview={preview} today={today} /> : null,
     basics: <DailyBasics key={`${person.id}-${part === "morning"}`} date={today} personId={person.id} habits={habits} defaultOpen={part === "morning"} />,
     snack: <SnackNow snacks={snacks} />,
     links: view ? (
       <Card>
         <h2 className="text-lg font-semibold">{view.name || "Current plan"}</h2>
-        <p className="text-sm text-muted">{formatDay(view.startDate).long} to {formatDay(view.endDate).long}, {view.dates.length} days</p>
+        <p className="text-sm text-muted">{formatDay(view.startDate, household.locale).long} to {formatDay(view.endDate, household.locale).long}, {view.dates.length} days</p>
         <LinkButton href={`/plan/${view.id}`} variant="secondary" className="mt-3 w-full">Open plan</LinkButton>
-        {next ? <p className="mt-3 text-sm text-muted">Next: <Link href={`/plan/${next.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary">{next.name || `from ${formatDay(next.startDate).long}`}</Link></p> : null}
+        {next ? <p className="mt-3 text-sm text-muted">Next: <Link href={`/plan/${next.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary">{next.name || `from ${formatDay(next.startDate, household.locale).long}`}</Link></p> : null}
         <LinkButton href="/plans" variant="ghost" className="mt-1 w-full">All plans</LinkButton>
       </Card>
     ) : null,
@@ -215,7 +216,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
 
   return (
     <>
-      <PageTitle title="Today" sub={`${formatDay(today).long}. ${person.name}: ${proteinTargetOf(person)} g protein a day`} action={phase.kind === "no-plan" ? undefined : <LinkButton href="/plan/new" variant={phase.kind === "last-two-days" ? "secondary" : "primary"}>New plan</LinkButton>} />
+      <PageTitle title="Today" sub={`${formatDay(today, household.locale).long}. ${person.name}: ${proteinTargetOf(person)} g protein a day`} action={phase.kind === "no-plan" ? undefined : <LinkButton href="/plan/new" variant={phase.kind === "last-two-days" ? "secondary" : "primary"}>New plan</LinkButton>} />
       <PersonSwitch people={people.filter((x) => member.role === "owner" || x.id === member.personId).map((x) => ({ id: x.id, name: x.name }))} activeId={person.id} />
       {!view && plans.length ? <p className="px-4 pb-2"><Link href="/plans" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">See your earlier plans</Link></p> : null}
       <div className="space-y-4 px-4 pb-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_24rem]">

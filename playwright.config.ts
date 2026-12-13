@@ -14,7 +14,7 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"]],
   use: {
-    baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure", screenshot: "only-on-failure",
+    baseURL: `http://127.0.0.1:${port}`, locale: "en-CA", timezoneId: "UTC", trace: "retain-on-failure", screenshot: "only-on-failure",
   },
   // The phone is the primary target and runs every spec. The accessibility and desktop specs run afterwards, in
   // projects of their own: they sign in the shared member, and auth specs expect the household without it.

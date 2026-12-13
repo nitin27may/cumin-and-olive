@@ -59,3 +59,26 @@ test("a press on Show more during hydration still moves focus to the first new c
   await expect(page.locator(CARDS)).toHaveCount(72);
   await expect(page.locator(CARDS).nth(36)).toBeFocused();
 });
+
+test("filters stay in the URL after the router refreshes the page", async ({ page }) => {
+  await page.goto("/recipes");
+  await page.getByRole("button", { name: /Filters/ }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("group", { name: "Course" }).getByRole("button", { name: /^Bread/ }).click();
+  // Saving runs a server action that revalidates the page, so Next rewrites the address from what it believes it is.
+  await dialog.getByRole("button", { name: "Save as my default" }).click();
+  await expect(dialog.getByText("Saved. This view opens first next time.")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Remove default" })).toBeVisible();
+  await expect(page).toHaveURL(/course=bread/);
+  await dialog.getByRole("button", { name: "Remove default" }).click();
+  await expect(dialog.getByText("Default view removed.")).toBeVisible();
+  await expect(page).toHaveURL(/course=bread/);
+});
+
+test("typing a search quickly keeps every character and the address follows", async ({ page }) => {
+  await page.goto("/recipes");
+  const search = page.getByRole("searchbox", { name: "Search recipes" });
+  await search.pressSequentially("paneer tikka", { delay: 5 });
+  await expect(search).toHaveValue("paneer tikka");
+  await expect(page).toHaveURL(/q=paneer(\+|%20)tikka/);
+});

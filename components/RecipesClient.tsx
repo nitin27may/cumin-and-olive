@@ -10,6 +10,7 @@ import { Button, Pill } from "@/components/ui";
 import { anonymousRecipeFilters, COURSE_LABELS, CUISINE_LABELS, recipeFilters } from "@/lib/filters/recipes";
 import type { RecipeCardData } from "@/lib/filters/recipes";
 import { pageCount, visiblePage } from "@/lib/filters/paging";
+import { replaceUrl } from "@/lib/filters/replace-url";
 
 export type { RecipeCardData } from "@/lib/filters/recipes";
 
@@ -56,7 +57,7 @@ function RecipeList({ recipes, query, anonymous }: { recipes: RecipeCardData[]; 
     next.set("page", String(pages + 1));
     focusFrom.current = shown.length;
     setPaged({ query, wanted: next.get("page") });
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}?${next}`);
+    replaceUrl(`${window.location.pathname}?${next}`);
   };
 
   return (

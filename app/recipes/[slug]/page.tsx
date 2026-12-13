@@ -12,7 +12,7 @@ import { recipeDetailFromLibrary } from "@/lib/library/recipe-detail";
 import { collectLinks, flattenParts } from "@/lib/recipes/linkview";
 import { getData } from "@/lib/server/context";
 import { getPhotoIndex, getRecipePhotos } from "@/lib/server/queries";
-import { feedbackMap, getCandidates, getPartModes, getPlanView, getRecipeLinks, listPeople, listPlans, recipeIds } from "@/lib/server/queries";
+import { feedbackMap, getHouseholdSettings, getCandidates, getPartModes, getPlanView, getRecipeLinks, listPeople, listPlans, recipeIds } from "@/lib/server/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +45,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
 
   // Where the plan in the URL puts this recipe, and how much of it each person eats there.
   const view = planId ? await getPlanView(planId) : undefined;
+  const { locale } = await getHouseholdSettings();
   const servingG = servingWeightG(slug, data.recipes, data.ingredients);
   const inPlan: PlanOccurrence[] = (view?.slots ?? []).flatMap((meal) => {
     const dishes = [{ recipeSlug: meal.recipeSlug, servings: meal.servings }, ...(meal.sides ?? [])];
@@ -52,7 +53,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
     if (!mine || !view) return [];
     return [{
       key: `${meal.date}-${meal.slot}`,
-      when: `${formatDay(meal.date).long}, ${(SLOT_LABEL[meal.slot] ?? meal.slot).toLowerCase()}`,
+      when: `${formatDay(meal.date, locale).long}, ${(SLOT_LABEL[meal.slot] ?? meal.slot).toLowerCase()}`,
       with: dishes.filter((dish) => dish.recipeSlug !== slug).map((dish) => ({ slug: dish.recipeSlug, name: data.recipes.get(dish.recipeSlug)?.name ?? dish.recipeSlug })),
       portions: view.people.map((person) => {
         const amount = portionText(mine.servings[String(person.id)] ?? 0, servingG, r.serving_unit ?? null).amount;

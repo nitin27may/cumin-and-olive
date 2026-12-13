@@ -5,12 +5,14 @@ import { setPrepDone } from "@/app/actions";
 import { Banner, Card } from "@/components/ui";
 import { formatDay } from "@/lib/planner/dates";
 import type { PrepView } from "./types";
+import { useLocale } from "@/components/household-context";
 
 /**
  * Night-before prep. Overdue tasks (due earlier, still not ticked, food not cooked yet) come first so a plan made late
  * does not hide its first soak. With nothing to do, this is one muted line, not an empty card.
  */
 export function TonightCard({ tonight, overdue, preview, today }: { tonight: PrepView[]; overdue: PrepView[]; preview?: { label: string; name: string } | null; today: string }) {
+  const locale = useLocale();
   const [state, setState] = useState<Record<string, boolean>>(() => Object.fromEntries([...overdue, ...tonight].map((t) => [t.key, t.done])));
   const [error, setError] = useState<string | null>(null);
   const [, start] = useTransition();
@@ -39,7 +41,7 @@ export function TonightCard({ tonight, overdue, preview, today }: { tonight: Pre
             <input type="checkbox" checked={state[t.key] ?? t.done} onChange={(e) => tick(t, e.target.checked)} className="size-6 shrink-0 accent-[var(--primary)]" />
             <span className={(state[t.key] ?? t.done) ? "text-muted line-through" : ""}>
               {t.text}, for {t.forName}
-              {withDay ? <span className="block text-sm text-bad">Was due {t.dueDate === today ? "today" : formatDay(t.dueDate).long}</span> : null}
+              {withDay ? <span className="block text-sm text-bad">Was due {t.dueDate === today ? "today" : formatDay(t.dueDate, locale).long}</span> : null}
             </span>
           </label>
         </li>
