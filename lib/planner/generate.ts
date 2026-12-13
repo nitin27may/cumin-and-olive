@@ -1,6 +1,6 @@
+import { SLOT_ORDER } from "./slot-order";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PersonTarget, PlanInput, PlannedSlot, PlanWarning, Slot } from "./types";
 
-const SLOT_ORDER: readonly Slot[] = ["breakfast", "lunch", "dinner", "snack", "shake"];
 const SLOT_WEIGHT: Record<Slot, number> = { breakfast: 0.25, lunch: 0.3, dinner: 0.3, snack: 0.15, shake: 0.15 };
 const NO_REPEAT_DAYS = 3;
 const MAX_USES_PER_PLAN = 2;

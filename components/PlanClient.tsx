@@ -19,6 +19,7 @@ import { Banner, Button, Card, LinkButton, MacroLine, Pill, ProteinBar, SearchFi
 import { filterPickRecipes, PICK_DEFAULT, PICK_SORTS, PICK_TIMES, pickIsFiltered } from "@/lib/filters/lists";
 import type { PickSort, PickTime } from "@/lib/filters/lists";
 import { SLOT_LABEL } from "@/lib/format";
+import { inSlotOrder, SLOT_ORDER } from "@/lib/planner/slot-order";
 import { portionText } from "@/lib/nutrition/portion";
 import type { PlanExport } from "@/lib/export/model";
 import type { ServingUnit } from "@/lib/schemas";
@@ -109,8 +110,9 @@ export function PlanClient(p: PlanProps) {
 
   const current = p.dates[day] ?? p.dates[0]!;
   const todays = p.slots.filter((s) => s.date === current.iso);
-  const order = ["breakfast", "lunch", "dinner", "snack", "shake"];
+  const order: readonly string[] = SLOT_ORDER;
   const sorted = [...todays].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot));
+  const columns = inSlotOrder(p.mealTypes);
   const shakeOn = p.mealTypes.includes("shake");
 
   useEffect(() => {
@@ -228,14 +230,14 @@ export function PlanClient(p: PlanProps) {
               <thead>
                 <tr className="bg-surface2">
                   <th className="p-3 text-left font-semibold">Day</th>
-                  {p.mealTypes.map((m) => <th key={m} className="p-3 text-left font-semibold">{SLOT_LABEL[m]}</th>)}
+                  {columns.map((m) => <th key={m} className="p-3 text-left font-semibold">{SLOT_LABEL[m]}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {p.dates.map((d, i) => (
                   <tr key={d.iso} className="border-t border-line align-top">
                     <th scope="row" className="p-3 text-left font-semibold"><button type="button" className="min-h-11 text-left text-primary underline-offset-2 hover:underline" onClick={() => { setDay(i); setView("day"); }}>{d.short} {d.dayNum}</button></th>
-                    {p.mealTypes.map((m) => {
+                    {columns.map((m) => {
                       const sl = p.slots.find((x) => x.date === d.iso && x.slot === m);
                       return <td key={m} className="p-3">{sl ? <>{sl.locked ? <span className="font-semibold text-primary">Locked: </span> : null}{sl.recipeName}</> : <span className="text-muted">None</span>}</td>;
                     })}
