@@ -1,0 +1,66 @@
+{
+  "slug": "cottage-cheese-herb-pita",
+  "name": "Herbed cottage cheese and cucumber pitas",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cottage-cheese-1pct",
+      "grams": 350
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 120
+    },
+    {
+      "ingredient": "dill-weed-fresh",
+      "grams": 6
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 10
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 1
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Chop the herbs and vegetables small.",
+      "technique": "salad-formula",
+      "cue": "Fine, dry pieces."
+    },
+    {
+      "text": "Fold into the cottage cheese with pepper and pile into the pitas; add seeds.",
+      "cue": "Crunchy and cool, not leaking."
+    }
+  ]
+}

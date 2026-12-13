@@ -1,0 +1,68 @@
+{
+  "slug": "banana-oat-cottage-porridge",
+  "name": "Banana oat porridge with cottage cheese",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "global",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 8,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rolled-oats",
+      "grams": 100
+    },
+    {
+      "ingredient": "milk-2pct",
+      "grams": 300
+    },
+    {
+      "ingredient": "banana",
+      "grams": 150
+    },
+    {
+      "ingredient": "cottage-cheese-1pct",
+      "grams": 200
+    },
+    {
+      "ingredient": "almonds",
+      "grams": 25
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 100
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cook the oats in the milk and water with half the banana mashed in.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 360,
+      "cue": "Thick, with the banana melted through."
+    },
+    {
+      "text": "Off the heat stir in the cottage cheese.",
+      "cue": "Creamy; small curds remain.",
+      "tip": "Adding it off the heat keeps it from turning grainy."
+    },
+    {
+      "text": "Top with the rest of the banana, almonds and cinnamon.",
+      "cue": "Warm porridge with cool fruit."
+    }
+  ]
+}
