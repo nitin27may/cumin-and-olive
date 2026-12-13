@@ -1,0 +1,102 @@
+{
+  "slug": "bajra-moong-khichdi",
+  "name": "Bajra and moong khichdi",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 55,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bajra",
+      "grams": 120
+    },
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 120
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 800
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 120,
+      "lead_hours": 8,
+      "instruction": "Soak the moong and bajra overnight"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pulse the soaked bajra to crack it.",
+      "technique": "cook-millets",
+      "cue": "Broken grains, not flour."
+    },
+    {
+      "text": "Temper cumin and asafoetida in ghee, add ginger, chilli and vegetables.",
+      "technique": "tadka-tempering",
+      "timer_sec": 240,
+      "cue": "Fragrant and glossy."
+    },
+    {
+      "text": "Add bajra, moong, turmeric, salt and water and pressure cook.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 2100,
+      "cue": "Soft and creamy with a little chew."
+    }
+  ]
+}

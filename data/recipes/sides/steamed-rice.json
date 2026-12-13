@@ -1,0 +1,52 @@
+{
+  "slug": "steamed-rice",
+  "name": "Steamed basmati rice",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 260
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the rice until the water runs nearly clear, then soak briefly.",
+      "technique": "cook-rice",
+      "timer_sec": 1200,
+      "cue": "The grains look opaque white."
+    },
+    {
+      "text": "Cook covered with measured water on the lowest heat.",
+      "technique": "cook-rice",
+      "timer_sec": 720,
+      "cue": "The water is absorbed and small steam holes dot the surface."
+    },
+    {
+      "text": "Rest off the heat, then fluff with a fork.",
+      "timer_sec": 300,
+      "cue": "Separate grains, none hard in the centre."
+    }
+  ],
+  "storage": "Cool quickly, refrigerate within an hour and use within 3 days. Reheat until steaming hot all through, once only."
+}

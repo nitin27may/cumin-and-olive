@@ -1,0 +1,115 @@
+{
+  "slug": "khaman-dhokla",
+  "name": "Khaman dhokla",
+  "kind": "recipe",
+  "family": "bakes",
+  "meal_slots": [
+    "breakfast",
+    "snack"
+  ],
+  "course": "snack",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [
+    "steamer"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "besan",
+      "grams": 150
+    },
+    {
+      "ingredient": "semolina-suji",
+      "grams": 20
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 120
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "baking-soda",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 150
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk besan, semolina, dahi, ginger, chilli, turmeric, salt and water into a smooth batter and rest.",
+      "timer_sec": 600,
+      "cue": "Thick enough to fall in a ribbon."
+    },
+    {
+      "text": "Stir in baking soda and lemon juice and pour at once into an oiled tin.",
+      "cue": "The batter foams and turns pale.",
+      "tip": "Have the steamer boiling before the soda goes in."
+    },
+    {
+      "text": "Steam covered.",
+      "technique": "steaming-basics",
+      "timer_sec": 900,
+      "cue": "A knife comes out clean and the top springs back."
+    },
+    {
+      "text": "Temper mustard, sesame and curry leaves in oil, add a splash of water and spoon over; cut and add coriander and coconut.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The squares are moist and spongy."
+    }
+  ]
+}

@@ -651,5 +651,113 @@
     "is_pantry_staple": false,
     "contains_onion_garlic": false,
     "is_dairy": false
+  },
+  {
+    "slug": "bread-whole-wheat",
+    "name": "Bread, whole wheat, commercial",
+    "aliases": [
+      "brown bread",
+      "toast"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 257,
+      "protein_g": 10.7,
+      "carbs_g": 45.6,
+      "fat_g": 3.0,
+      "fibre_g": 6.3
+    },
+    "source": "CNF",
+    "source_id": "4067",
+    "aisle": "grains",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Whole wheat bread"
+  },
+  {
+    "slug": "bread-rye",
+    "name": "Bread, rye",
+    "aliases": [
+      "rye"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 251,
+      "protein_g": 9.0,
+      "carbs_g": 48.8,
+      "fat_g": 2.0,
+      "fibre_g": 4.1
+    },
+    "source": "CNF",
+    "source_id": "4065",
+    "aisle": "grains",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Rye bread"
+  },
+  {
+    "slug": "bread-sourdough",
+    "name": "Bread, French or Vienna (also sourdough)",
+    "aliases": [
+      "crusty bread",
+      "french bread"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 272,
+      "protein_g": 10.8,
+      "carbs_g": 51.9,
+      "fat_g": 2.4,
+      "fibre_g": 2.2
+    },
+    "source": "CNF",
+    "source_id": "4063",
+    "aisle": "grains",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Sourdough or French bread"
+  },
+  {
+    "slug": "spelt-dry",
+    "name": "Grains, spelt, uncooked",
+    "aliases": [
+      "dinkel"
+    ],
+    "state": "dry",
+    "cooked_yield": 2.7,
+    "per100g": {
+      "kcal": 338,
+      "protein_g": 14.6,
+      "carbs_g": 70.2,
+      "fat_g": 2.4,
+      "fibre_g": 10.7
+    },
+    "source": "CNF",
+    "source_id": "6191",
+    "aisle": "grains",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Bulk food store",
+      "Health food aisle"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Spelt"
   }
 ]

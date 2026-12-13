@@ -6,6 +6,7 @@
   "meal_slots": [
     "snack"
   ],
+  "course": "drink",
   "cuisine": "indian",
   "is_indian": true,
   "servings": 1,

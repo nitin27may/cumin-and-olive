@@ -1,0 +1,63 @@
+{
+  "slug": "olive-oil-wheat-flatbread",
+  "name": "Olive oil whole wheat flatbread",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 45,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 240
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 150
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Mix flour, salt, oil and warm water and knead until supple.",
+      "technique": "bake-without-eggs",
+      "timer_sec": 360,
+      "cue": "Smooth and slightly tacky."
+    },
+    {
+      "text": "Rest, divide in four and roll to thin ovals.",
+      "timer_sec": 1200,
+      "cue": "The dough rolls without springing back."
+    },
+    {
+      "text": "Cook in a hot dry pan, turning once.",
+      "timer_sec": 600,
+      "cue": "Blistered with brown spots."
+    }
+  ],
+  "serving_unit": {
+    "singular": "flatbread",
+    "plural": "flatbreads",
+    "per_serving": 1
+  }
+}

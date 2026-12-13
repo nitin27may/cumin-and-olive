@@ -24,7 +24,7 @@ const recipeBase: Recipe = {
   kind: "recipe",
   family: "f",
   meal_slots: ["dinner"],
-  cuisine: "x",
+  cuisine: "global",
   is_indian: false,
   servings: 2,
   prep_min: 0,

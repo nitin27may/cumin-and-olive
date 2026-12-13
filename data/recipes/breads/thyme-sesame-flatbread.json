@@ -1,0 +1,73 @@
+{
+  "slug": "thyme-sesame-flatbread",
+  "name": "Thyme and sesame flatbread",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 45,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 220
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 25
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 4
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 35
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 140
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Knead flour, salt, water and a little oil into a soft dough and rest.",
+      "timer_sec": 1200,
+      "cue": "Smooth and relaxed."
+    },
+    {
+      "text": "Roll out four rounds and spread with thyme and sesame mixed into the remaining oil.",
+      "cue": "An even, thin coat."
+    },
+    {
+      "text": "Bake on a very hot tray at 230C.",
+      "technique": "oven-basics",
+      "timer_sec": 540,
+      "cue": "Crisp edges and toasted seeds."
+    }
+  ],
+  "serving_unit": {
+    "singular": "flatbread",
+    "plural": "flatbreads",
+    "per_serving": 1
+  }
+}

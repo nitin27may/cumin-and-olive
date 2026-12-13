@@ -1,0 +1,88 @@
+{
+  "slug": "chickpea-butternut-tahini-tray",
+  "name": "Butternut and chickpea tray with tahini",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 45,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "butternut-squash",
+      "grams": 700
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 600
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 5
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "tahini",
+      "grams": 50
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 40
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 30
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 50
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toss cubed squash and drained chickpeas with oil, spices and salt on a tray.",
+      "technique": "oven-basics",
+      "timer_sec": 300,
+      "cue": "Spread in one layer."
+    },
+    {
+      "text": "Roast at 210C, turning once.",
+      "technique": "roast-chickpeas",
+      "timer_sec": 1800,
+      "cue": "The squash is browned at the edges and the chickpeas are crisp."
+    },
+    {
+      "text": "Whisk tahini with lemon and water and spoon over with parsley and seeds.",
+      "cue": "A pourable sauce."
+    }
+  ]
+}

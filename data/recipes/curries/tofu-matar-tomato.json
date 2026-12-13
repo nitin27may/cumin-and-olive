@@ -1,0 +1,100 @@
+{
+  "slug": "tofu-matar-tomato",
+  "name": "Tofu matar in tomato gravy",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 400
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 400
+    },
+    {
+      "ingredient": "cashews",
+      "grams": 25
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 12
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Blend tomato, cashews, ginger and chilli.",
+      "cue": "A smooth orange puree."
+    },
+    {
+      "text": "Sizzle cumin in oil, add ground spices and the puree and cook down.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 600,
+      "cue": "Thicker and darker, with a sheen."
+    },
+    {
+      "text": "Add peas and a little water and simmer.",
+      "timer_sec": 480,
+      "cue": "The peas are tender."
+    },
+    {
+      "text": "Fold in pressed tofu cubes and heat through; add coriander.",
+      "technique": "press-tofu",
+      "timer_sec": 300,
+      "cue": "The cubes are coated and whole."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "akki-roti",
+  "name": "Akki roti (rice flour flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rice-flour",
+      "grams": 200
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 40
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 60
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Mix flour, coconut, grated carrot, herbs, chilli, cumin and salt with hot water.",
+      "cue": "A soft, moist dough that holds its shape."
+    },
+    {
+      "text": "Pat a portion thin on an oiled cold pan and poke a few holes.",
+      "cue": "An even disc."
+    },
+    {
+      "text": "Cover and cook, oil the top, flip and finish.",
+      "timer_sec": 360,
+      "cue": "Crisp at the edges with golden spots."
+    }
+  ],
+  "serving_unit": {
+    "singular": "roti",
+    "plural": "rotis",
+    "per_serving": 1
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "lauki-sabzi",
+  "name": "Lauki sabzi (bottle gourd)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bottle-gourd",
+      "grams": 600
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 12
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat ghee, add cumin and asafoetida, then ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The spices smell toasted."
+    },
+    {
+      "text": "Add diced lauki, turmeric and salt, cover and cook in its own water.",
+      "timer_sec": 900,
+      "cue": "The cubes turn translucent and soft."
+    },
+    {
+      "text": "Add tomato and cook uncovered until the liquid reduces.",
+      "timer_sec": 300,
+      "cue": "A light coating of juice is left, not a soup."
+    },
+    {
+      "text": "Top with coriander.",
+      "cue": "Pale, soft and fresh smelling."
+    }
+  ]
+}

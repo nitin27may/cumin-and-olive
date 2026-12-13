@@ -1,0 +1,71 @@
+{
+  "slug": "paprika-lima-crisps",
+  "name": "Crisp paprika butter beans",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 45,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lima-beans-dry",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 5
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 900
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lima-beans-dry",
+      "grams": 160,
+      "lead_hours": 10,
+      "instruction": "Soak the lima beans overnight and drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Simmer the soaked beans until just tender, then drain and dry well.",
+      "technique": "cook-legumes",
+      "timer_sec": 2100,
+      "cue": "Tender but whole, with dry skins."
+    },
+    {
+      "text": "Toss with oil and spices and roast at 210C.",
+      "technique": "oven-basics",
+      "timer_sec": 1500,
+      "cue": "Golden, crisp skins and soft centres."
+    }
+  ]
+}

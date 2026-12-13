@@ -1,0 +1,63 @@
+{
+  "slug": "sesame-dosa-drumstick-sambar",
+  "name": "Crisp sesame dosa with drumstick sambar",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "component": "idli-dosa-batter",
+      "grams": 700
+    },
+    {
+      "component": "drumstick-tiffin-sambar",
+      "grams": 700
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat the pan until water sizzles off, then wipe with an oiled cloth.",
+      "cue": "The surface has a faint sheen."
+    },
+    {
+      "text": "Spread a ladle of batter thin and scatter sesame over the wet top.",
+      "cue": "The seeds stick as the edge sets."
+    },
+    {
+      "text": "Oil the rim and cook until crisp; fold and serve with the sambar.",
+      "timer_sec": 180,
+      "cue": "Golden underneath and releasing cleanly."
+    }
+  ],
+  "serving_unit": {
+    "singular": "dosa",
+    "plural": "dosas",
+    "per_serving": 2
+  }
+}

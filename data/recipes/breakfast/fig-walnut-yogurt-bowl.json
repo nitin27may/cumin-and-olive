@@ -1,0 +1,57 @@
+{
+  "slug": "fig-walnut-yogurt-bowl",
+  "name": "Greek yogurt with figs, walnuts and oats",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 5,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 400
+    },
+    {
+      "ingredient": "figs-dried",
+      "grams": 60
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 30
+    },
+    {
+      "ingredient": "rolled-oats",
+      "grams": 50
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the oats and walnuts in a dry pan.",
+      "technique": "high-protein-snacks",
+      "timer_sec": 300,
+      "cue": "They smell nutty and the oats are light gold."
+    },
+    {
+      "text": "Chop the figs and layer everything over the yogurt with cinnamon.",
+      "cue": "The oats stay crunchy on top."
+    }
+  ]
+}

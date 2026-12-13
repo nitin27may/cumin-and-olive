@@ -1,0 +1,113 @@
+{
+  "slug": "drumstick-tiffin-sambar",
+  "name": "Tomato and drumstick tiffin sambar",
+  "kind": "component",
+  "family": "dals",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 110
+    },
+    {
+      "ingredient": "drumstick",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 220
+    },
+    {
+      "ingredient": "pumpkin",
+      "grams": 120
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 12
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 10
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "fenugreek-seed",
+      "grams": 1
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 700
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the dal with turmeric and whisk smooth.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1080,
+      "cue": "No whole grains are left."
+    },
+    {
+      "text": "Toast coriander, cumin and fenugreek and grind with the chilli powder.",
+      "timer_sec": 180,
+      "cue": "The seeds smell toasted and are one shade darker."
+    },
+    {
+      "text": "Simmer drumstick, pumpkin and tomato in tamarind water with the spice powder and salt.",
+      "timer_sec": 900,
+      "cue": "The drumstick pulp is soft and the raw tamarind smell has gone."
+    },
+    {
+      "text": "Add the dal, boil, then pour over mustard, asafoetida and curry leaves sizzled in oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "It froths gently and pours like a thin soup."
+    }
+  ]
+}

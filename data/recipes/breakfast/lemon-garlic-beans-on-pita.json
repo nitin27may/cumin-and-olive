@@ -1,0 +1,89 @@
+{
+  "slug": "lemon-garlic-beans-on-pita",
+  "name": "Lemony garlic white beans on toasted pita",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 12,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 360
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 160
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "sunflower-seeds",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 60
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Warm sliced garlic in oil until pale gold.",
+      "technique": "salad-formula",
+      "timer_sec": 120,
+      "cue": "It smells sweet and has barely coloured."
+    },
+    {
+      "text": "Add beans, thyme, salt and water and mash roughly.",
+      "timer_sec": 360,
+      "cue": "Creamy with whole beans left."
+    },
+    {
+      "text": "Brighten with lemon and parsley.",
+      "cue": "Sharp and green."
+    },
+    {
+      "text": "Toast the pitas and top with beans, sliced tomato and seeds.",
+      "timer_sec": 240,
+      "cue": "Crisp base and warm topping."
+    }
+  ]
+}

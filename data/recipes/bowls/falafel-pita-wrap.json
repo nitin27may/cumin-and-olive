@@ -7,6 +7,7 @@
     "lunch",
     "dinner"
   ],
+  "course": "main",
   "cuisine": "middle-eastern",
   "is_indian": false,
   "servings": 2,

@@ -1,0 +1,58 @@
+{
+  "slug": "roasted-butternut-thyme",
+  "name": "Thyme roasted butternut squash",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 45,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "butternut-squash",
+      "grams": 800
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 25
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cube the squash and toss with oil, thyme, pepper and salt.",
+      "cue": "Lightly coated."
+    },
+    {
+      "text": "Roast at 210C, turning once.",
+      "technique": "oven-basics",
+      "timer_sec": 2100,
+      "cue": "Browned edges and soft centres."
+    }
+  ]
+}

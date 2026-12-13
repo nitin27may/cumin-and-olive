@@ -1,0 +1,112 @@
+{
+  "slug": "rajma-ginger-tomato",
+  "name": "Ginger tomato rajma",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 60,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kidney-beans-dry",
+      "grams": 260
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 500
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 25
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "kidney-beans-dry",
+      "grams": 260,
+      "lead_hours": 10,
+      "instruction": "Soak the rajma overnight, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked beans with salt until very soft.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 2100,
+      "cue": "A bean mashes with no resistance."
+    },
+    {
+      "text": "Bloom cumin and asafoetida in oil, add grated ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The ginger smells sweet."
+    },
+    {
+      "text": "Add pureed tomato and spices and reduce well.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 600,
+      "cue": "Oil shines on a thick red paste."
+    },
+    {
+      "text": "Add the beans and liquid, simmer and crush a few.",
+      "timer_sec": 840,
+      "cue": "The gravy is thick and clings."
+    },
+    {
+      "text": "Finish with coriander.",
+      "cue": "Deep red with fresh green."
+    }
+  ]
+}

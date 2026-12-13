@@ -37,7 +37,7 @@ const recipe = (slug: string, kind: Recipe["kind"], items: Recipe["items"], serv
   kind,
   family: "test",
   meal_slots: ["dinner"],
-  cuisine: "test",
+  cuisine: "global",
   is_indian: true,
   servings,
   prep_min: 0,

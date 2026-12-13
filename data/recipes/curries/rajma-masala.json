@@ -7,6 +7,8 @@
     "lunch",
     "dinner"
   ],
+  "course": "main",
+  "region": "north-indian",
   "cuisine": "indian",
   "is_indian": true,
   "servings": 4,

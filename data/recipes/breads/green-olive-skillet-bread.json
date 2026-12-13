@@ -1,0 +1,76 @@
+{
+  "slug": "green-olive-skillet-bread",
+  "name": "Green olive skillet bread",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 6,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 40,
+  "equipment": [
+    "oven",
+    "skillet"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 150
+    },
+    {
+      "ingredient": "maida-white-flour",
+      "grams": 100
+    },
+    {
+      "ingredient": "baking-powder",
+      "grams": 8
+    },
+    {
+      "ingredient": "olives-green",
+      "grams": 60
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 35
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 180
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Stir flours, baking powder, salt and oregano, then add water, most of the oil and chopped olives.",
+      "technique": "bake-without-eggs",
+      "cue": "A sticky, soft dough."
+    },
+    {
+      "text": "Press into an oiled ovenproof pan and dimple the top.",
+      "cue": "It reaches the edges evenly."
+    },
+    {
+      "text": "Bake at 220C.",
+      "technique": "oven-basics",
+      "timer_sec": 1500,
+      "cue": "Risen, browned and hollow-sounding when tapped."
+    }
+  ]
+}

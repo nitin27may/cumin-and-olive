@@ -1,0 +1,88 @@
+{
+  "slug": "tofu-ajwain-tikka",
+  "name": "Ajwain lemon tofu tikka",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 400
+    },
+    {
+      "ingredient": "besan",
+      "grams": 25
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 12
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 150
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Press the tofu and cube it.",
+      "technique": "press-tofu",
+      "timer_sec": 600,
+      "cue": "Firm and dry on the surface."
+    },
+    {
+      "text": "Coat in a thick paste of besan, lemon, ginger, spices and oil.",
+      "cue": "The paste clings evenly."
+    },
+    {
+      "text": "Roast with capsicum on a tray, turning once.",
+      "technique": "oven-basics",
+      "timer_sec": 1200,
+      "cue": "Charred edges and a dry crust."
+    }
+  ]
+}

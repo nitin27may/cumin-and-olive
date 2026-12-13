@@ -694,5 +694,61 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Lentils (boiled)"
+  },
+  {
+    "slug": "fava-beans-dry",
+    "name": "Broadbeans (fava beans), dry, raw",
+    "aliases": [
+      "broad beans",
+      "ful"
+    ],
+    "state": "dry",
+    "cooked_yield": 3.1,
+    "per100g": {
+      "kcal": 341,
+      "protein_g": 26.1,
+      "carbs_g": 58.3,
+      "fat_g": 1.5,
+      "fibre_g": 14.9
+    },
+    "source": "CNF",
+    "source_id": "3387",
+    "aisle": "legumes",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Middle Eastern grocer",
+      "Indian grocer"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Dried fava beans"
+  },
+  {
+    "slug": "lima-beans-dry",
+    "name": "Beans, lima, dry, baby, raw",
+    "aliases": [
+      "butter beans"
+    ],
+    "state": "dry",
+    "cooked_yield": 2.7,
+    "per100g": {
+      "kcal": 335,
+      "protein_g": 20.6,
+      "carbs_g": 62.8,
+      "fat_g": 0.9,
+      "fibre_g": 20.6
+    },
+    "source": "CNF",
+    "source_id": "3291",
+    "aisle": "legumes",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Dried baby lima beans"
   }
 ]

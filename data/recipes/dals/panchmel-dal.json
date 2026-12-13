@@ -1,0 +1,122 @@
+{
+  "slug": "panchmel-dal",
+  "name": "Panchmel dal (five-lentil dal)",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 40,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 60
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 60
+    },
+    {
+      "ingredient": "masoor-dal-dry",
+      "grams": 60
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 40
+    },
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 40
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "cloves-ground",
+      "grams": 0.5
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 40,
+      "lead_hours": 2,
+      "instruction": "Soak the whole moong for 2 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Rinse the five pulses together and pressure cook with turmeric and salt.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1200,
+      "cue": "Everything is soft; the chana dal presses flat."
+    },
+    {
+      "text": "Heat the ghee with cumin, cloves and asafoetida, then add ginger, chilli and tomato.",
+      "technique": "tadka-tempering",
+      "timer_sec": 240,
+      "cue": "The tomato has softened and the ghee smells spiced."
+    },
+    {
+      "text": "Stir in the chilli powder, pour the tempering into the dal and simmer.",
+      "timer_sec": 600,
+      "cue": "The flavours have merged and the dal is medium thick."
+    },
+    {
+      "text": "Finish with coriander.",
+      "cue": "Green flecks are visible through the dal."
+    }
+  ]
+}

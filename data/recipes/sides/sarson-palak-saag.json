@@ -1,0 +1,84 @@
+{
+  "slug": "sarson-palak-saag",
+  "name": "Mustard and spinach saag",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 45,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "mustard-greens",
+      "grams": 400
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 200
+    },
+    {
+      "ingredient": "cornmeal-yellow",
+      "grams": 20
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 15
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 12
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer the chopped greens with ginger, chilli and a little water.",
+      "timer_sec": 1500,
+      "cue": "The mustard stems are soft when pinched."
+    },
+    {
+      "text": "Blend or mash with the cornmeal to a coarse puree.",
+      "cue": "Thick, with visible flecks of leaf."
+    },
+    {
+      "text": "Fry onion and garlic in ghee until brown.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "Deep golden and sweet smelling."
+    },
+    {
+      "text": "Add the greens and simmer on low.",
+      "timer_sec": 600,
+      "cue": "The saag thickens and the cornmeal no longer tastes raw.",
+      "tip": "It spits as it bubbles, so keep the lid half on."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "fasolada",
+  "name": "Fasolada (Greek-style white bean soup)",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 90,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "navy-beans-dry",
+      "grams": 250
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "celery",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato-paste",
+      "grams": 40
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 35
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "bay-leaf",
+      "grams": 1
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 200
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "navy-beans-dry",
+      "grams": 250,
+      "lead_hours": 10,
+      "instruction": "Soak the beans overnight, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Boil the soaked beans in fresh water for 10 minutes, then drain.",
+      "technique": "cook-legumes",
+      "timer_sec": 600,
+      "cue": "Foam has risen and been discarded."
+    },
+    {
+      "text": "Soften onion, carrot and celery in some of the oil with tomato paste.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "The vegetables are glossy and the paste is darker."
+    },
+    {
+      "text": "Add the beans, herbs and water to cover well; simmer until the beans are creamy.",
+      "timer_sec": 4200,
+      "cue": "A bean crushes to a smooth paste on the roof of your mouth.",
+      "tip": "Add the salt only once the beans are soft."
+    },
+    {
+      "text": "Stir in the remaining oil, lemon and parsley and serve with pita.",
+      "cue": "A thick, golden-red broth."
+    }
+  ]
+}

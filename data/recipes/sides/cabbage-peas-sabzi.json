@@ -1,0 +1,76 @@
+{
+  "slug": "cabbage-peas-sabzi",
+  "name": "Cabbage and pea sabzi",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cabbage-savoy",
+      "grams": 500
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 120
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sizzle cumin in oil, add ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The cumin is fragrant and a shade darker."
+    },
+    {
+      "text": "Add shredded cabbage, peas, turmeric and salt and toss well.",
+      "timer_sec": 180,
+      "cue": "Every shred is lightly yellow."
+    },
+    {
+      "text": "Cover and cook on low, stirring twice.",
+      "timer_sec": 600,
+      "cue": "The cabbage is tender but still has bite, with no pool of water.",
+      "tip": "The salt draws out enough water; adding more makes it soggy."
+    }
+  ]
+}
