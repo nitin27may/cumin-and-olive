@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { BottomNav } from "@/components/BottomNav";
 import { HeaderSettingsLink, Sidebar } from "@/components/Sidebar";
@@ -35,11 +36,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // A session cookie without a finished profile (mid-onboarding) is "setup", not a visitor: the shell must not offer signup again.
   const account = await shellAccount();
   const anonymous = account.kind === "visitor";
+  // Set by proxy.ts for the Content-Security-Policy.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en" suppressHydrationWarning className={`${body.variable} ${display.variable}`}>
       <head>
         {/* Apply a saved theme before first paint so there is no flash of the wrong colours. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("pk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}` }} />
+        {/* Browsers hide the nonce attribute after parsing, so hydration would otherwise report a mismatch. */}
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("pk-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}` }} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-control focus:bg-surface focus:p-3">
