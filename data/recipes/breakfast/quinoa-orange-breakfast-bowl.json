@@ -1,0 +1,77 @@
+{
+  "slug": "quinoa-orange-breakfast-bowl",
+  "name": "Quinoa, orange and pistachio breakfast bowl",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "lunch"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 100
+    },
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 120
+    },
+    {
+      "ingredient": "orange",
+      "grams": 200
+    },
+    {
+      "ingredient": "pomegranate",
+      "grams": 80
+    },
+    {
+      "ingredient": "pistachios",
+      "grams": 30
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 25
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 8
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 200
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa and simmer covered in the water.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The germ rings show and the water is gone."
+    },
+    {
+      "text": "Cool a little, then toss with lime and mint.",
+      "timer_sec": 300,
+      "cue": "Separate and fragrant."
+    },
+    {
+      "text": "Top with orange, edamame, pomegranate and nuts and seeds.",
+      "cue": "Bright fruit over fluffy grains."
+    }
+  ]
+}

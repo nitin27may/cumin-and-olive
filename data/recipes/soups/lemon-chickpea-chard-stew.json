@@ -1,0 +1,86 @@
+{
+  "slug": "lemon-chickpea-chard-stew",
+  "name": "Lemon chickpea and chard stew",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 720
+    },
+    {
+      "ingredient": "swiss-chard",
+      "grams": 400
+    },
+    {
+      "ingredient": "potato",
+      "grams": 350
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 45
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 700
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Warm the oil with cumin and chilli, then add chopped chard stems and potato.",
+      "timer_sec": 300,
+      "cue": "The cumin smells toasted and the potato edges turn glossy."
+    },
+    {
+      "text": "Add chickpeas and water and simmer until the potato is soft.",
+      "technique": "soup-basics",
+      "timer_sec": 1080,
+      "cue": "A cube crushes against the side of the pot."
+    },
+    {
+      "text": "Mash a ladleful, add the chard leaves and cook until tender.",
+      "timer_sec": 300,
+      "cue": "The broth is thicker and the leaves are dark and soft."
+    },
+    {
+      "text": "Finish with lemon, parsley and salt.",
+      "cue": "Sharp and fresh."
+    }
+  ]
+}

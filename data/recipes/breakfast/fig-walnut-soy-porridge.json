@@ -1,0 +1,63 @@
+{
+  "slug": "fig-walnut-soy-porridge",
+  "name": "Fig and walnut porridge with soy milk",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 3,
+  "active_min": 10,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rolled-oats",
+      "grams": 100
+    },
+    {
+      "ingredient": "soy-milk-unsweetened",
+      "grams": 450
+    },
+    {
+      "ingredient": "figs-dried",
+      "grams": 40
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 24
+    },
+    {
+      "ingredient": "flaxseed",
+      "grams": 12
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 0.5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer oats with soy milk, chopped figs, cinnamon and salt, stirring.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 480,
+      "cue": "Thick and creamy."
+    },
+    {
+      "text": "Top with walnuts and ground flaxseed.",
+      "cue": "A soft porridge with crunch."
+    }
+  ]
+}

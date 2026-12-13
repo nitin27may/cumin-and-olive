@@ -1,0 +1,104 @@
+{
+  "slug": "soya-capsicum-masala",
+  "name": "Soya chunk and capsicum masala",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soya-chunks-proxy-defatted-soy-flour",
+      "grams": 100
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 250
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 350
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 12
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 18
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soak the soya in hot water and squeeze out well.",
+      "timer_sec": 600,
+      "cue": "Spongy and nearly dry."
+    },
+    {
+      "text": "Bloom cumin and asafoetida, add ginger, chilli, tomato and ground spices.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 600,
+      "cue": "A thick masala with oil at the edges."
+    },
+    {
+      "text": "Add soya with a cup of water and simmer covered.",
+      "timer_sec": 480,
+      "cue": "The chunks have soaked up the sauce."
+    },
+    {
+      "text": "Add capsicum for the last minutes, then lemon and coriander.",
+      "timer_sec": 240,
+      "cue": "The capsicum stays bright."
+    }
+  ]
+}

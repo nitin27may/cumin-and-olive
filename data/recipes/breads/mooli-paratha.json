@@ -1,0 +1,91 @@
+{
+  "slug": "mooli-paratha",
+  "name": "Mooli paratha (radish flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "atta-whole-wheat",
+      "grams": 220
+    },
+    {
+      "ingredient": "radish-daikon",
+      "grams": 300
+    },
+    {
+      "ingredient": "radish-leaves",
+      "grams": 60
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grate the radish, salt it and squeeze hard; chop the leaves fine.",
+      "timer_sec": 600,
+      "cue": "Very little liquid drips when pressed.",
+      "tip": "Use the squeezed radish juice to knead the dough."
+    },
+    {
+      "text": "Knead the atta with salt and the radish juice, adding water if needed, into a soft dough and rest it.",
+      "timer_sec": 900,
+      "cue": "The dough is soft and springs back slowly when pressed."
+    },
+    {
+      "text": "Mix radish, leaves, ajwain, chilli and ginger.",
+      "cue": "A dry, speckled filling."
+    },
+    {
+      "text": "Stuff and roll each paratha gently.",
+      "cue": "An even round that has not split."
+    },
+    {
+      "text": "Cook on a hot tawa, turning two or three times and pressing with a cloth. Brush with ghee.",
+      "cue": "Both sides have brown spots and no raw, pale patches.",
+      "tip": "A medium-high flame cooks it through without drying it out."
+    }
+  ],
+  "serving_unit": {
+    "singular": "paratha",
+    "plural": "parathas",
+    "per_serving": 2
+  }
+}

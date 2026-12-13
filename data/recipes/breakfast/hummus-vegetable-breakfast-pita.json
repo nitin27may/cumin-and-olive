@@ -1,0 +1,77 @@
+{
+  "slug": "hummus-vegetable-breakfast-pita",
+  "name": "Hummus, roasted pepper and chickpea pitas",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 8,
+  "active_min": 12,
+  "total_min": 25,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 160
+    },
+    {
+      "component": "hummus",
+      "grams": 140
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 250
+    },
+    {
+      "ingredient": "zucchini",
+      "grams": 150
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 1
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 40
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Roast sliced pepper, zucchini and chickpeas with oil, cumin and salt.",
+      "technique": "oven-basics",
+      "timer_sec": 1080,
+      "cue": "Soft vegetables with browned edges."
+    },
+    {
+      "text": "Warm and split the pitas, spread with hummus.",
+      "cue": "An even layer to the edge."
+    },
+    {
+      "text": "Fill with the roasted mix and arugula.",
+      "cue": "Warm filling, peppery leaves."
+    }
+  ]
+}

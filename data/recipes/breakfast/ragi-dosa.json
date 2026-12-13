@@ -1,0 +1,94 @@
+{
+  "slug": "ragi-dosa",
+  "name": "Instant ragi dosa",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "ragi-finger-millet",
+      "grams": 100
+    },
+    {
+      "ingredient": "rice-flour",
+      "grams": 30
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 60
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 14
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 220
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk flours, dahi, salt and water into a thin batter and rest.",
+      "technique": "cook-millets",
+      "timer_sec": 600,
+      "cue": "It runs like buttermilk."
+    },
+    {
+      "text": "Stir in onion, chilli, coriander and cumin.",
+      "cue": "The pieces are suspended through the batter."
+    },
+    {
+      "text": "Pour from the rim inward onto a hot oiled pan, leaving lacy gaps.",
+      "cue": "It sizzles and forms small holes.",
+      "tip": "Stir before each dosa; the flour sinks."
+    },
+    {
+      "text": "Cook until crisp and lift.",
+      "timer_sec": 240,
+      "cue": "Dark, firm and releasing cleanly."
+    }
+  ],
+  "serving_unit": {
+    "singular": "dosa",
+    "plural": "dosas",
+    "per_serving": 3
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "spelt-lentil-herb-salad",
+  "name": "Spelt and lentil salad with green olives",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 55,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "spelt-dry",
+      "grams": 200
+    },
+    {
+      "ingredient": "lentils-green-brown-cooked",
+      "grams": 450
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "olives-green",
+      "grams": 60
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 45
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 700
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer the rinsed spelt in the water until chewy-tender, then drain.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 2700,
+      "cue": "Plump grains that still have bite."
+    },
+    {
+      "text": "Chop the vegetables, olives and herbs.",
+      "cue": "Small, even pieces."
+    },
+    {
+      "text": "Toss with lentils, spelt, oil, lemon and salt.",
+      "technique": "salad-formula",
+      "cue": "Glossy and well mixed."
+    }
+  ]
+}

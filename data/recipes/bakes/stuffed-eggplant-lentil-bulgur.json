@@ -1,0 +1,103 @@
+{
+  "slug": "stuffed-eggplant-lentil-bulgur",
+  "name": "Stuffed eggplant with lentils and bulgur",
+  "kind": "recipe",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 20,
+  "total_min": 65,
+  "equipment": [
+    "stove",
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "eggplant",
+      "grams": 900
+    },
+    {
+      "ingredient": "bulgur-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "lentils-green-brown-cooked",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "tahini",
+      "grams": 30
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 25
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Halve the eggplants, score the flesh, brush with oil and roast.",
+      "technique": "oven-basics",
+      "timer_sec": 2100,
+      "cue": "The flesh is soft and golden."
+    },
+    {
+      "text": "Fry onion, garlic and spices, then add tomato, bulgur and a little water.",
+      "timer_sec": 720,
+      "cue": "The bulgur is tender and the pan is dry."
+    },
+    {
+      "text": "Stir in lentils, press down the eggplant flesh and pile the filling in.",
+      "timer_sec": 180,
+      "cue": "The filling sits level in each half."
+    },
+    {
+      "text": "Bake again, then drizzle with tahini thinned with lemon and water; add parsley.",
+      "technique": "oven-basics",
+      "timer_sec": 720,
+      "cue": "Hot through, with a pourable pale sauce on top."
+    }
+  ]
+}

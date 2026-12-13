@@ -1,0 +1,80 @@
+{
+  "slug": "ragi-roti",
+  "name": "Ragi roti with onion and curry leaves",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "ragi-finger-millet",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Mix ragi flour, chopped onion, herbs, chilli, cumin and salt with hot water into a soft dough.",
+      "technique": "cook-millets",
+      "cue": "It comes together in a ball without crumbling."
+    },
+    {
+      "text": "Press each portion thin on an oiled pan with damp fingers and poke a few holes.",
+      "cue": "A thin, even disc."
+    },
+    {
+      "text": "Cover and cook, drizzle oil, flip and cook the other side.",
+      "timer_sec": 360,
+      "cue": "The edges lift and the underside is crisp and darker."
+    }
+  ],
+  "serving_unit": {
+    "singular": "roti",
+    "plural": "rotis",
+    "per_serving": 1
+  }
+}

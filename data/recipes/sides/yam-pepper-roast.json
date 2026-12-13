@@ -1,0 +1,88 @@
+{
+  "slug": "yam-pepper-roast",
+  "name": "Yam pepper roast",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "yam-suran",
+      "grams": 500
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 20
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 4
+    },
+    {
+      "ingredient": "fennel-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil peeled yam cubes with turmeric and salt until just tender; drain.",
+      "timer_sec": 900,
+      "cue": "A fork goes in with slight resistance.",
+      "tip": "Wear gloves or oil your hands; raw yam can make skin itch."
+    },
+    {
+      "text": "Crush the pepper and fennel, and pop mustard in oil with curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The spices smell sharp and sweet."
+    },
+    {
+      "text": "Add the yam and spices and roast on medium-low.",
+      "timer_sec": 840,
+      "cue": "A brown crust on most sides."
+    },
+    {
+      "text": "Sprinkle with lemon juice.",
+      "cue": "Peppery and crisp."
+    }
+  ]
+}

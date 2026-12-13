@@ -1,0 +1,104 @@
+{
+  "slug": "harira-style-chickpea-lentil-soup",
+  "name": "Spiced chickpea and lentil soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 50,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 360
+    },
+    {
+      "ingredient": "lentils-green-brown-dry",
+      "grams": 130
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "celery",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 30
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 25
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soften onion, celery and ginger in oil with the spices.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "The spices smell toasted and the onion is soft."
+    },
+    {
+      "text": "Add lentils, tomatoes, the chopped herb stalks, salt and water; simmer.",
+      "timer_sec": 2100,
+      "cue": "The lentils are tender."
+    },
+    {
+      "text": "Add chickpeas and simmer, mashing a few.",
+      "timer_sec": 480,
+      "cue": "The soup has thickened."
+    },
+    {
+      "text": "Finish with lemon juice and chopped leaves.",
+      "cue": "Warm spice with a sharp finish."
+    }
+  ]
+}

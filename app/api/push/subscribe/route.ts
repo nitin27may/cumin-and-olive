@@ -2,10 +2,11 @@ import { privateJson } from "@/lib/auth/response";
 import { z } from "zod";
 import { hasPushSubscription, personExists, savePushSubscription } from "@/lib/server/subscriptions";
 import { routeAccess } from "@/lib/auth/access";
+import { acceptsPushEndpoint } from "@/lib/reminders/transport";
 
 const Body = z.object({
   personId: z.number().int().positive(),
-  endpoint: z.string().url().startsWith("https://"),
+  endpoint: z.string().max(2048).url().startsWith("https://"),
   keys: z.object({ p256dh: z.string().min(10), auth: z.string().min(10) }),
 });
 
@@ -16,6 +17,9 @@ export async function POST(req: Request) {
   if (!parsed.success) return privateJson({ ok: false, error: "Invalid subscription" }, 400);
   const { personId, endpoint, keys } = parsed.data;
   if (personId !== access.member.personId) return privateJson({ ok: false, error: "Use your linked profile for reminders." }, 403);
+  if (!acceptsPushEndpoint(endpoint)) {
+    return privateJson({ ok: false, error: "This browser's push service is not supported for reminders." }, 400);
+  }
   if (!(await personExists(personId))) {
     return privateJson({ ok: false, error: "Unknown profile" }, 404);
   }

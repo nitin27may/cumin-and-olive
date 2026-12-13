@@ -1,0 +1,89 @@
+{
+  "slug": "stuffed-zucchini-chickpea",
+  "name": "Stuffed zucchini with chickpeas and ricotta",
+  "kind": "recipe",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "stove",
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "zucchini",
+      "grams": 800
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 360
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "ricotta-part-skim",
+      "grams": 200
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Halve the zucchini, scoop out the middles and salt the shells.",
+      "cue": "Boats with walls about 1 cm thick."
+    },
+    {
+      "text": "Fry onion, garlic and the chopped middles in the oil, then add tomato and mashed chickpeas.",
+      "technique": "soup-basics",
+      "timer_sec": 720,
+      "cue": "A thick, dry filling."
+    },
+    {
+      "text": "Off the heat mix in ricotta, oregano, parsley and salt.",
+      "cue": "Creamy and able to hold a mound."
+    },
+    {
+      "text": "Fill the shells and bake.",
+      "technique": "oven-basics",
+      "timer_sec": 1680,
+      "cue": "The zucchini is tender to a knife and the tops are browned."
+    }
+  ]
+}

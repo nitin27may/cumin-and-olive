@@ -1,0 +1,72 @@
+{
+  "slug": "seeded-apricot-porridge",
+  "name": "Apricot and seed porridge",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 12,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rolled-oats",
+      "grams": 100
+    },
+    {
+      "ingredient": "apricots-dried",
+      "grams": 50
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 30
+    },
+    {
+      "ingredient": "hemp-seeds-hulled",
+      "grams": 25
+    },
+    {
+      "ingredient": "flaxseed",
+      "grams": 15
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 450
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer oats with chopped apricots, water and salt, stirring.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 420,
+      "cue": "Thick and creamy, the apricots softened."
+    },
+    {
+      "text": "Grind the flax and stir in with cinnamon.",
+      "timer_sec": 60,
+      "cue": "It thickens a little more."
+    },
+    {
+      "text": "Top with pumpkin and hemp seeds.",
+      "cue": "Crunchy seeds on soft oats."
+    }
+  ]
+}

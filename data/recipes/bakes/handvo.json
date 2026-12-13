@@ -1,0 +1,136 @@
+{
+  "slug": "handvo",
+  "name": "Vegetable handvo (lentil and rice cake)",
+  "kind": "recipe",
+  "family": "bakes",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "snack"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 5,
+  "prep_min": 20,
+  "active_min": 20,
+  "total_min": 65,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 150
+    },
+    {
+      "ingredient": "chana-dal",
+      "grams": 70
+    },
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 60
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 30
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 200
+    },
+    {
+      "ingredient": "bottle-gourd",
+      "grams": 250
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "baking-soda",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 25
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 10
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 7
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 150
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "chana-dal",
+      "grams": 70,
+      "lead_hours": 5,
+      "instruction": "Soak the rice and dals for 5 hours"
+    },
+    {
+      "kind": "overnight",
+      "lead_hours": 8,
+      "instruction": "Ferment the ground batter overnight"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Grind the soaked rice and dals coarsely with dahi and water, then leave to ferment.",
+      "technique": "ferment-batter",
+      "cue": "Slightly risen and faintly sour."
+    },
+    {
+      "text": "Stir in grated gourd and carrot, ginger, chilli, spices, salt and soda.",
+      "cue": "A thick, speckled batter."
+    },
+    {
+      "text": "Temper mustard, sesame and curry leaves in oil in an ovenproof pan and pour in the batter, spooning some oil over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 180,
+      "cue": "It sizzles at the edges as it goes in."
+    },
+    {
+      "text": "Bake until firm and crusted.",
+      "technique": "oven-basics",
+      "timer_sec": 2400,
+      "cue": "Deep golden top and a skewer comes out clean."
+    }
+  ]
+}

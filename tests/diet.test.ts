@@ -58,6 +58,7 @@ describe("diet profile", () => {
     expect(say("Pour in the milk.")).toHaveLength(1);
     expect(say("Drizzle honey over.")).toHaveLength(1);
     expect(say("Stir in coconut milk and peanut butter until creamy.")).toEqual([]);
+    expect(say("Fold the soy yogurt into the butter beans.")).toEqual([]);
   });
 
   it("flags the data correctly", () => {

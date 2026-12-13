@@ -1,0 +1,107 @@
+{
+  "slug": "tofu-souvlaki-pita",
+  "name": "Lemon-oregano tofu souvlaki pitas",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 450
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 240
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "lettuce-romaine",
+      "grams": 100
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 20
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 3
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 2
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 200
+    },
+    {
+      "ingredient": "dill-weed-fresh",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "marinate",
+      "ingredient": "tofu-extra-firm",
+      "lead_hours": 0.5,
+      "instruction": "Marinate the pressed tofu"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Press the tofu, cube it and coat in lemon, oil, oregano, paprika, garlic and salt.",
+      "technique": "press-tofu",
+      "timer_sec": 600,
+      "cue": "The cubes are dry outside before marinating, then evenly coated."
+    },
+    {
+      "text": "Sear in a hot pan, turning.",
+      "timer_sec": 600,
+      "cue": "Charred corners and a firm crust."
+    },
+    {
+      "text": "Stir dill and grated cucumber into the yogurt.",
+      "cue": "A thick, speckled sauce."
+    },
+    {
+      "text": "Warm the pitas and fill with salad, tofu and sauce.",
+      "timer_sec": 180,
+      "cue": "Pitas are soft and fold without splitting."
+    }
+  ]
+}
