@@ -18,6 +18,7 @@ import { changeDraftSide, draftCuisineNotes, draftDays, draftPlanInput, draftSid
 import { deviceGroceryLines } from "@/lib/plan/anon-groceries";
 import { sideViews } from "@/lib/plan/meal-amounts";
 import { dietAllows } from "@/lib/planner/diet";
+import { REFERENCE_KCAL } from "@/lib/planner/energy";
 import type { AnonLibrary } from "@/lib/plan/anon-library";
 import { draftScreen } from "@/lib/plan/draft-state";
 import { useDeviceDraft } from "@/lib/plan/use-device-draft";
@@ -134,6 +135,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
       <div className="space-y-3" data-testid="device-banner">
         <Banner tone="warn" title="This plan is on this device only">
           <p>It is not saved to an account yet. Save it to keep it, share the grocery list and open the prep guide.</p>
+          {profile.kcalTarget === null ? <p className="mt-1">Portions here assume about {REFERENCE_KCAL.toLocaleString("en-US")} kcal a day. Saving fits them to your age and height, so protein per meal can change.</p> : null}
           <Button className="mt-2" size="lg" onClick={savePlan} loading={saving}>Save plan</Button>
         </Banner>
         {warning ? <Banner tone="info">{warning}</Banner> : null}

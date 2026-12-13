@@ -60,14 +60,14 @@ async function deviceKeys(page: Page) {
 
 async function overview(page: Page) {
   await page.getByRole("radio", { name: "Week", exact: true }).click();
-  // The meals only: the saved profile may word the protein target differently from the device one, and it refits the
-  // sides to the person's own energy need, which the device cannot work out. The note says when that happens.
+  // The meals only. Saving refits portions and sides to the person's own age, height and protein target, which the
+  // device does not have, so grams of protein can change; the draft and the note after saving both say so.
   const meals = page.getByTestId("week").locator("ul > li button.w-full");
   await expect(meals.first()).toBeVisible();
   return (await meals.evaluateAll((all) => all.map((button) => {
     const meal = button.cloneNode(true) as Element;
     meal.querySelector('[data-testid="sides"]')?.remove();
-    return meal.textContent;
+    return meal.textContent?.replace(/\d+(?: to \d+)? g protein(?: each)?(?: · )?/, "");
   }))).join(" | ");
 }
 
@@ -100,6 +100,7 @@ test("anonymous plan: generate, swap, save, sign up by code, and the same meals 
 
   const draft = JSON.parse(await page.evaluate(() => sessionStorage.getItem("pk-anon-draft")!)) as { slots: { date: string; slot: string; recipeSlug: string; locked: boolean }[] };
   const planned = await overview(page);
+  await expect(page.getByTestId("device-banner")).toContainText("Saving fits them to your age and height");
 
   await page.getByRole("button", { name: "Save plan", exact: true }).first().click();
   await signUpInSheet(page, email);
@@ -107,6 +108,7 @@ test("anonymous plan: generate, swap, save, sign up by code, and the same meals 
 
   await expect(page).toHaveURL(/\/plan\/\d+$/, { timeout: 60_000 });
   await expect(page.getByTestId("replay-notice")).toContainText("Plan saved to your kitchen");
+  await expect(page.getByTestId("replay-notice")).toContainText("protein per meal may differ from the draft");
   expect(await overview(page)).toBe(planned);
 
   const planId = Number(new URL(page.url()).pathname.split("/").pop());

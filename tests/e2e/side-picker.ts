@@ -20,11 +20,21 @@ export async function openSideWithAlternative(page: Page): Promise<Locator> {
       await swaps.nth(i).click();
       const pick = options.getByRole("button", { name: /^Pick / }).first();
       await expect(pick.or(options.getByText(/^Nothing else fits/))).toBeVisible();
-      if (await pick.isVisible()) return meals.nth(m);
+      if (await pick.isVisible()) return sameMeal(page, meals.nth(m));
       await options.getByRole("button", { name: "Close Swap side" }).click();
     }
   }
   throw new Error("No side in this plan has an alternative.");
+}
+
+/**
+ * The same meal by its dish and date. A position among the meals that have sides moves to another meal once this one's
+ * side is removed.
+ */
+async function sameMeal(page: Page, meal: Locator): Promise<Locator> {
+  const dish = (await meal.locator("span.font-semibold").first().textContent())!;
+  const date = (await meal.locator(".sr-only").textContent())!;
+  return page.getByTestId("week").getByRole("button").filter({ hasText: dish }).filter({ hasText: date }).locator("visible=true");
 }
 
 /** A plan of three meals a day. With dinner alone, the one meal often carries the day and is served without sides. */
