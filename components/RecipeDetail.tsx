@@ -159,7 +159,7 @@ export function RecipeDetail(p: DetailProps) {
         {/* Left: what it is and how much. Stays in view while the method scrolls. */}
         <aside className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:pb-2">
           {p.image || p.thumbs.length ? <RecipeThumb image={p.image} thumbs={p.thumbs} label="" className="hidden aspect-[4/3] w-full rounded-card lg:flex" /> : null}
-          {p.image ? <PhotoCredit cover={p.photos.find((x) => x.isCover)} /> : null}
+          {p.image ? <div data-print="hide"><PhotoCredit cover={p.photos.find((x) => x.isCover)} /></div> : null}
 
           <div>
             <h1 className="text-3xl font-bold leading-tight">{p.name}</h1>
@@ -191,7 +191,7 @@ export function RecipeDetail(p: DetailProps) {
             {p.anchors.length ? <p className="mt-3 text-sm text-muted">Most of the protein comes from {p.anchors.join(" and ")}.</p> : null}
           </section>
 
-          <section aria-labelledby="serv" className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface p-4">
+          <section aria-labelledby="serv" data-print="hide" className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface p-4">
             <div>
               <h2 id="serv" className="text-base font-semibold">Servings</h2>
               <p className="text-sm text-muted">Ingredient weights scale with this.</p>
@@ -240,7 +240,7 @@ export function RecipeDetail(p: DetailProps) {
                     <span className="shrink-0 font-semibold tabular-nums">{fmtGrams(it.grams * factor)}</span>
                   </div>
                   {it.parts ? (
-                    <details className="ml-12 text-sm text-muted">
+                    <details data-print="open" className="ml-12 text-sm text-muted">
                       <summary className="flex min-h-11 cursor-pointer items-center py-1">Made from</summary>
                       <ul className="pb-1">
                         {it.parts.map((pt) => <li key={pt.name} className="flex justify-between gap-3"><span>{pt.name}</span><span className="tabular-nums">{fmtGrams(pt.grams * factor)}</span></li>)}
@@ -297,7 +297,7 @@ export function RecipeDetail(p: DetailProps) {
             </ol>
           </section>
 
-          <div className="grid items-start gap-5 xl:grid-cols-2">
+          <div data-print="hide" className="grid items-start gap-5 xl:grid-cols-2">
             <div className="space-y-5">
               {anonymous ? null : <PhotosCard recipeSlug={p.slug} photos={p.photos} />}
               <LinksCard />
@@ -356,7 +356,7 @@ export function RecipeDetail(p: DetailProps) {
                   </div>
                 ))}
               </dl>
-              <details className="mt-3 text-sm text-muted">
+              <details data-print="hide" className="mt-3 text-sm text-muted">
                 <summary className="min-h-11 cursor-pointer py-2 font-semibold text-primary">How to read this</summary>
                 <div className="space-y-2 pb-2">
                   <p>Low sugar here means free sugars are 5% of the meal's energy or less. WHO advises under 10%, and ideally under 5%.</p>

@@ -212,9 +212,9 @@ export function GroceryClient(p: GroceryProps) {
             <div className="h-full rounded-full bg-ok" style={{ width: `${pct}%` }} />
           </div>
           <p className="mt-1 text-sm text-muted">{done} of {total} ticked</p>
-          {toCheck > 0 ? <p className="mt-1 text-sm text-muted">Plus <strong className="font-semibold text-fg tabular-nums">{toCheck}</strong> to check you have, under Check pantry. Share and Copy include {toCheck === 1 ? "it" : "them"}.</p> : null}
+          {toCheck > 0 ? <p className="mt-1 text-sm text-muted">Plus <strong className="font-semibold text-fg tabular-nums">{toCheck}</strong> to check you have, under Check pantry.<span data-print="hide"> Share and Copy include {toCheck === 1 ? "it" : "them"}.</span></p> : null}
 
-          <div className="mt-4 space-y-3">
+          <div data-print="hide" className="mt-4 space-y-3">
             <SearchField id="grocery-q" label="Search the list" value={q} onChange={setQ} placeholder="Search the list" />
             <div className="flex flex-wrap items-center gap-2">
               <Chip on={hideTicked} onClick={() => setHideTicked((v) => !v)}>Hide ticked</Chip>
@@ -235,7 +235,7 @@ export function GroceryClient(p: GroceryProps) {
           ) : null}
 
           {p.weeks.length > 1 ? (
-            <div className="mt-4">
+            <div data-print="hide" className="mt-4">
               <p className="mb-1.5 text-sm font-semibold">Shop by week</p>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Shop by week">
                 {p.weeks.map((w) => (
@@ -273,7 +273,7 @@ export function GroceryClient(p: GroceryProps) {
             ))}
           </nav>
         ) : null}
-        <div className="space-y-5 lg:columns-2 lg:gap-6 lg:space-y-0 2xl:columns-3 [&>*]:lg:mb-5 [&>*]:lg:break-inside-avoid">
+        <div data-print="columns" className="space-y-5 lg:columns-2 lg:gap-6 lg:space-y-0 2xl:columns-3 [&>*]:lg:mb-5 [&>*]:lg:break-inside-avoid">
           {visibleGroups.map(([aisle, ls]) => (
             <section key={aisle} aria-labelledby={`a-${aisle}`} className="scroll-mt-4">
               <h2 id={`a-${aisle}`} className="mb-1.5 flex scroll-mt-4 items-baseline justify-between text-base font-semibold">
@@ -297,7 +297,7 @@ export function GroceryClient(p: GroceryProps) {
             </section>
           ))}
 
-          <section aria-labelledby="mine">
+          <section aria-labelledby="mine" data-print={manual.length ? undefined : "hide"}>
             <h2 id="mine" className="mb-1.5 text-base font-semibold">Your items</h2>
             <div className="overflow-hidden rounded-card border border-line bg-surface">
               {manual.length ? (
@@ -311,7 +311,7 @@ export function GroceryClient(p: GroceryProps) {
                   ))}
                 </ul>
               ) : <p className="px-3 py-3 text-sm text-muted">Anything not in the plan, such as dish soap or fruit. Add it below.</p>}
-              <form onSubmit={add} className="flex gap-2 border-t border-line p-2">
+              <form data-print="hide" onSubmit={add} className="flex gap-2 border-t border-line p-2">
                 <label htmlFor="manual" className="sr-only">Add an item</label>
                 <Input id="manual" disabled={!hydrated} value={text} onChange={(e) => setText(e.target.value)} placeholder="Add an item" maxLength={120} className="flex-1" />
                 <Button type="submit" disabled={!hydrated || !text.trim()}><PlusIcon className="size-4" />Add</Button>
@@ -320,7 +320,7 @@ export function GroceryClient(p: GroceryProps) {
           </section>
 
           {pantry.length ? (
-            <details className="rounded-card border border-line bg-surface">
+            <details data-print="open" className="rounded-card border border-line bg-surface">
               <summary className="flex min-h-12 cursor-pointer items-center px-3 text-base font-semibold">Check pantry ({pantry.length})</summary>
               <ul className="divide-y divide-line border-t border-line">
                 {pantry.map((l) => (
@@ -333,7 +333,7 @@ export function GroceryClient(p: GroceryProps) {
                   </li>
                 ))}
               </ul>
-              <p className="px-3 py-2 text-xs text-muted">Tick what you already have. Spices, oil and salt are hidden by default.</p>
+              <p data-print="hide" className="px-3 py-2 text-xs text-muted">Tick what you already have. Spices, oil and salt are hidden by default.</p>
             </details>
           ) : null}
         </div>

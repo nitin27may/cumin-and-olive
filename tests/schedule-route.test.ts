@@ -59,7 +59,7 @@ describe("GET /api/plan/[id]/schedule", () => {
     const res = await get("1");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/pdf");
-    expect(res.headers.get("content-disposition")).toBe('inline; filename="protein-kitchen-week-2026-11-02.pdf"');
+    expect(res.headers.get("content-disposition")).toBe('inline; filename="fridge-schedule-2026-11-02-to-2026-11-15.pdf"');
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(Buffer.from(await res.arrayBuffer()).toString()).toBe(pdf.toString());
     expect(vi.mocked(buildSchedulePdf).mock.calls[0]![0].weeks).toHaveLength(2);
@@ -71,12 +71,12 @@ describe("GET /api/plan/[id]/schedule", () => {
   });
   it("sends an attachment with ?download=1", async () => {
     const res = await get("1", "?download=1");
-    expect(res.headers.get("content-disposition")).toBe('attachment; filename="protein-kitchen-week-2026-11-02.pdf"');
+    expect(res.headers.get("content-disposition")).toBe('attachment; filename="fridge-schedule-2026-11-02-to-2026-11-15.pdf"');
   });
   it("passes person and week through, and names the file for that week", async () => {
     const res = await get("1", "?person=7&week=2");
     expect(res.status).toBe(200);
-    expect(res.headers.get("content-disposition")).toContain("protein-kitchen-week-2026-11-09.pdf");
+    expect(res.headers.get("content-disposition")).toContain("fridge-schedule-2026-11-09-to-");
     const model = vi.mocked(buildSchedulePdf).mock.calls[0]![0];
     expect(model.weeks.map((w) => w.n)).toEqual([2]);
     expect(model.audience).toBe("For Asha");

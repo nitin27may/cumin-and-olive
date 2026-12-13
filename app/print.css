@@ -1,0 +1,161 @@
+/*
+ * Printing a page from the browser. The PDFs under /api/plan are laid out separately and are not affected.
+ *
+ * These rules are outside Tailwind's layers on purpose, so they win over utility classes. Paper size is left to the
+ * print dialog. Components opt in with data-print: "hide" (not on paper), "keep" (a button whose text is content),
+ * "open" (a closed section that prints open, see PrintPreparer), "days" and "columns" (two columns).
+ */
+@page {
+  margin: 14mm 12mm;
+}
+
+@media print {
+  /* Black on white in every theme. Three `:root` outrank both dark-theme selectors. */
+  :root:root:root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --fg: #000000;
+    --muted: #3d4a50;
+    --line: #b8c2c7;
+    --line-strong: #5c6a72;
+    --primary: #0a4d58;
+    --primary-fg: #ffffff;
+    --primary-soft: #ffffff;
+    --ok: #14563a;
+    --ok-soft: #ffffff;
+    --warn: #6e4100;
+    --warn-soft: #ffffff;
+    --bad: #8c1d17;
+    --bad-soft: #ffffff;
+    --accent: #6e4100;
+    --accent-soft: #ffffff;
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  /* The app around the page: phone header, side rail, bottom bar, toasts, sheets and their backdrops. */
+  header:has(+ #main),
+  aside:has(> nav[aria-label="Main"]),
+  nav,
+  dialog,
+  [class~="fixed"][class*="bottom-"],
+  [data-testid="replay-notice"],
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* Controls that do nothing on paper. Tick boxes stay: a list is ticked with a pen. */
+  button:not([data-print="keep"]),
+  a[class*="justify-center"][class*="rounded-control"],
+  input:not([type="checkbox"]),
+  select,
+  textarea,
+  [role="radiogroup"],
+  [role="tablist"],
+  [aria-label="Sheet actions"] {
+    display: none !important;
+  }
+
+  /* Recipe and meal pictures cost ink and push the text onto another page. */
+  [class*="aspect-["] {
+    display: none !important;
+  }
+
+  main,
+  #main {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Space under the last thing on a page only pushes a blank sheet out of the printer. */
+  #main > *,
+  #main > * > * {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* One column, so nothing is pinned, scrolls inside itself or is cut off. */
+  aside,
+  [class*="sticky"] {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  div:has(> aside) {
+    display: block !important;
+  }
+
+  aside {
+    margin-bottom: 0.75rem;
+  }
+
+  * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Tap targets are for fingers. */
+  a,
+  button,
+  label,
+  summary,
+  li,
+  [class*="min-h-"] {
+    min-height: 0 !important;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  [data-print="days"],
+  [data-print="columns"] {
+    display: block !important;
+    columns: 2;
+    column-gap: 6mm;
+  }
+
+  /* The wide layout has its own table of the week. */
+  @media (min-width: 1024px) {
+    [data-print="days"] {
+      display: none !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* Short things stay whole. A card with a list of its own may break, or it would leave most of a page empty. */
+  li:not(:has(ol, ul)),
+  [data-print="days"] > li,
+  tr,
+  label,
+  [class*="rounded-card"]:not(:has(ol, ul)) {
+    break-inside: avoid;
+  }
+
+  /* A button that is left still reads without its background, which browsers do not print. */
+  [class*="bg-primary"][class*="text-primaryfg"] {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: #000000;
+  }
+}

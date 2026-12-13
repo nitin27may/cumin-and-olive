@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { weekPackUrl, workbookUrl } from "@/lib/export/schedule-url";
+import { usePaper } from "@/lib/hooks/use-paper";
 
 const icon = "size-5 shrink-0";
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -62,6 +64,7 @@ function Menu({ children, align = "right" }: { children: ReactNode; align?: "rig
 export function SheetToolbar({ planId, full, onToggleFull }: { planId: number; full: boolean; onToggleFull: () => void }) {
   const dl = usePopover();
   const info = usePopover();
+  const [paper] = usePaper();
   const item = "flex w-full items-center gap-3 rounded-control px-3 py-2 text-left text-sm hover:bg-surface2";
 
   return (
@@ -95,13 +98,13 @@ export function SheetToolbar({ planId, full, onToggleFull }: { planId: number; f
         </button>
         {dl.open ? (
           <Menu>
-            <a role="menuitem" className={item} href={`/api/plan/${planId}/export?format=xlsx`} download onClick={() => dl.setOpen(false)}>
+            <a role="menuitem" className={item} href={workbookUrl(planId, paper)} download onClick={() => dl.setOpen(false)}>
               <SheetFileIcon />
               <span><span className="block font-semibold">Excel workbook</span><span className="block text-xs text-muted">.xlsx, one sheet per week, totals, groceries</span></span>
             </a>
-            <a role="menuitem" className={item} href={`/api/plan/${planId}/export?format=pdf`} download onClick={() => dl.setOpen(false)}>
+            <a role="menuitem" className={item} href={weekPackUrl(planId, { paper })} download onClick={() => dl.setOpen(false)}>
               <PdfFileIcon />
-              <span><span className="block font-semibold">PDF document</span><span className="block text-xs text-muted">.pdf, printable days and grocery list</span></span>
+              <span><span className="block font-semibold">Week pack</span><span className="block text-xs text-muted">.pdf, week grid, shopping, prep and recipes</span></span>
             </a>
           </Menu>
         ) : null}

@@ -67,7 +67,7 @@ export function NextSteps({ planId, milestones, className = "" }: { planId: numb
   const nextIndex = ITEMS.findIndex((i) => !done[i.step]);
 
   return (
-    <section aria-labelledby="next-steps-h" className={`rounded-card border border-primary/30 bg-primarysoft p-3 md:p-4 ${className}`}>
+    <section data-print="hide" aria-labelledby="next-steps-h" className={`rounded-card border border-primary/30 bg-primarysoft p-3 md:p-4 ${className}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 id="next-steps-h" className="text-base font-semibold md:text-lg">Your plan is ready. Three things left.</h2>

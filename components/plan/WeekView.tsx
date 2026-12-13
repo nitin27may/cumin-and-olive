@@ -42,7 +42,7 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
     const tags = [s.skip ? SKIP_LABEL[s.skip] : null, s.locked ? "Locked" : null, s.leftover ? "Leftover" : null].filter(Boolean);
     return (
       // The button is named by its own text, so voice control finds it by what it says; the rest is for screen readers.
-      <button key={s.id} type="button" onClick={() => onOpen(s)}
+      <button key={s.id} type="button" data-print="keep" onClick={() => onOpen(s)}
         className={`flex min-h-11 w-full items-start gap-3 rounded-control border px-2.5 py-2 text-left hover:bg-surface2 ${s.locked ? "border-primary/60" : "border-line"}`}>
         {withSlot ? <span className="w-20 shrink-0 text-sm font-semibold text-primary">{SLOT_LABEL[s.slot]}</span> : <span className="sr-only">{SLOT_LABEL[s.slot]} </span>}
         <span className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
                 {week.map((d) => (
                   <tr key={d.iso} className="border-t border-line align-top">
                     <th scope="row" className="p-2 text-left">
-                      <button type="button" className="min-h-11 text-left font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onDay(dates.indexOf(d))}>{d.short} {d.dayNum}</button>
+                      <button type="button" data-print="keep" className="min-h-11 text-left font-semibold text-primary underline-offset-2 hover:underline" onClick={() => onDay(dates.indexOf(d))}>{d.short} {d.dayNum}</button>
                       {protein(d.iso)}
                     </th>
                     {columns.map((m) => (
@@ -89,11 +89,11 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
             </table>
           </div>
 
-          <ul className="space-y-3 lg:hidden">
+          <ul data-print="days" className="space-y-3 lg:hidden">
             {week.map((d) => (
               <li key={d.iso} className="rounded-card border border-line bg-surface p-3">
                 <div className="flex flex-wrap items-center justify-between gap-x-3">
-                  <h3 className="text-base font-semibold"><button type="button" className="min-h-11 text-primary underline-offset-2 hover:underline" onClick={() => onDay(dates.indexOf(d))}>{d.long}</button></h3>
+                  <h3 className="text-base font-semibold"><button type="button" data-print="keep" className="min-h-11 text-primary underline-offset-2 hover:underline" onClick={() => onDay(dates.indexOf(d))}>{d.long}</button></h3>
                   {protein(d.iso)}
                 </div>
                 <div className="mt-1 space-y-1.5">

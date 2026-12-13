@@ -75,6 +75,16 @@ The device plan is carried into the new household after the profile is saved; `t
 it. A signed-in person without a profile is offered "Finish setup", never sign-up again. A visitor with a device plan is
 offered that plan first.
 
+## Printing and sharing
+
+Pages printed from the browser use `app/print.css`: no header, side rail, bottom bar, sheets or controls, black on white in
+both themes, and no forced paper size. Mark new screens up rather than adding selectors: `data-print="hide"` for what
+does nothing on paper, `"keep"` for a button whose text is content, `"open"` for a closed `details` that must print, and
+`"days"` or `"columns"` for two columns. Every other button is hidden.
+
+The plan's Print or share sheet makes the PDFs, sends them or the week as text to the device share sheet, and always
+offers download or copy beside it. There are no public links. The paper size (A4 until changed) is kept on the device.
+
 ## Known gaps
 
 - Buttons shrink below 44 px from `lg` upwards whatever the pointer. The rule should follow `pointer: coarse`.
@@ -82,4 +92,3 @@ offered that plan first.
 - `Field` does not link its hint and error to the input with `aria-describedby`.
 - Most recipes have no photo, and the empty tile is not designed.
 - The member's Today page shows both "New plan" and "Make a plan" before the first plan.
-- There is no print stylesheet.

@@ -58,7 +58,7 @@ export function PartCard({ part, modes, factor, onMode, busy, depth = 0 }: { par
             </p>
           ) : null}
 
-          <details className="group rounded-control border border-line">
+          <details data-print="open" className="group rounded-control border border-line">
             <summary className="flex min-h-11 cursor-pointer items-center justify-between px-3 text-sm font-semibold">
               Ingredients <span className="font-normal text-muted">{part.ingredients.length}</span>
             </summary>
@@ -72,7 +72,7 @@ export function PartCard({ part, modes, factor, onMode, busy, depth = 0 }: { par
             </ul>
           </details>
 
-          <details className="group rounded-control border border-line" open={depth === 0 && part.steps.length <= 4}>
+          <details data-print="open" className="group rounded-control border border-line" open={depth === 0 && part.steps.length <= 4}>
             <summary className="flex min-h-11 cursor-pointer items-center justify-between px-3 text-sm font-semibold">
               Steps <span className="font-normal text-muted">{part.steps.length}</span>
             </summary>
