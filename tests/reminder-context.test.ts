@@ -11,7 +11,7 @@ import { getData, getDb } from "../lib/server/context";
 import { openDb, type DbHandle } from "./helpers/db";
 
 const provider = vi.hoisted(() => ({ send: vi.fn() }));
-vi.mock("web-push", () => ({ default: { setVapidDetails: vi.fn(), sendNotification: provider.send } }));
+vi.mock("web-push", () => ({ setVapidDetails: vi.fn(), sendNotification: provider.send }));
 vi.mock("../lib/server/context", () => ({ getDb: vi.fn(), getData: vi.fn() }));
 
 const date = "2026-11-02";

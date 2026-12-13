@@ -12,7 +12,7 @@
   "region": "south-indian",
   "cuisine": "indian",
   "is_indian": true,
-  "servings": 6,
+  "servings": 5,
   "prep_min": 5,
   "active_min": 10,
   "total_min": 15,
