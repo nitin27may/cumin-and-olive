@@ -30,9 +30,10 @@ const config: NextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
     ];
     return [
-      // Everything is private by default. Shared library photos are public: their route sets its own cache headers.
-      { source: "/((?!library-photos/).*)", headers: [{ key: "Cache-Control", value: "private, no-store" }, ...common] },
+      // Everything is private and unstored by default. The two photo routes set their own cache headers.
+      { source: "/((?!library-photos/|photos/[^/]+/(?:master|thumb)).*)", headers: [{ key: "Cache-Control", value: "private, no-store" }, ...common] },
       { source: "/library-photos/:path*", headers: common },
+      { source: "/photos/:uid/:variant(master|thumb)", headers: common },
     ];
   },
   // Photos are resized on the phone to a few hundred KB; the default 1 MB limit is too tight for a large one.

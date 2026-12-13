@@ -11,7 +11,9 @@ export const dynamic = "force-dynamic";
 
 /**
  * Serves a photo by uid. The URL is the contract pages use; the bytes come from the BlobStore. A photo whose row is gone
- * is a 404 even if a stray file is left. Authorization is checked on every fetch, including after account changes.
+ * is a 404 even if a stray file is left. Authorization is checked on every fetch, including after account changes:
+ * `no-cache` lets the browser keep a private copy but not show it without asking again. The bytes behind a uid never
+ * change, so an allowed request that already has them gets an empty 304.
  */
 export async function GET(_req: Request, { params }: { params: Promise<{ uid: string; variant: string }> }): Promise<Response> {
   const access = await routeAccess(_req);
@@ -29,12 +31,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ uid: st
   }
   const [row] = await db.select({ id: s.photos.id }).from(s.photos).where(and(eq(s.photos.uid, uid), eq(s.photos.householdId, householdId))).limit(1);
   if (!row) return missing();
+  const caching = { "Cache-Control": "private, no-cache", ETag: `"${uid}-${variant}"`, Vary: "Cookie" };
+  if (_req.headers.get("if-none-match") === caching.ETag) return new Response(null, { status: 304, headers: caching });
   const blob = await getBlobStore().get(photoKeys(uid)[variant]);
   if (!blob) return missing();
   return new Response(Buffer.from(blob.bytes), {
     headers: {
       "Content-Type": "image/webp",
-      "Cache-Control": "private, no-store",
+      ...caching,
       "X-Content-Type-Options": "nosniff",
     },
   });
