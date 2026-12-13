@@ -205,7 +205,7 @@ describe("week pack PDF", () => {
     expect(pages[0]!.text).toContain("Week of Mon 2 Nov to Sun 8 Nov");
     for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) expect(pages[0]!.text).toContain(day);
     const at = (title: string) => pages.findIndex((p) => p.text.startsWith(title));
-    const [shopping, prep, nutrition] = ["Shopping list", "Prep plan", "Appendix: nutrition"].map(at) as [number, number, number];
+    const [shopping, prep, nutrition] = ["Groceries", "Prep plan", "Appendix: nutrition"].map(at) as [number, number, number];
     // The cards may start under the end of the prep plan.
     const cards = pages.findIndex((p) => p.text.includes("Recipe cards"));
     expect(shopping).toBe(1);
@@ -270,7 +270,7 @@ describe("week pack PDF", () => {
     const pages = await readPdf(await buildPdf(buildWeekPack(packData(14, [LONG_NAME, "Ben"]), data)!, { sections: ["week", "shopping"] }));
     expect(pages[0]!.text).toContain("Week of Mon 2 Nov to Sun 8 Nov");
     expect(pages[1]!.text).toContain("Week of Mon 9 Nov to Sun 15 Nov");
-    expect(pages.filter((p) => p.text.startsWith("Shopping list")).length).toBe(2);
+    expect(pages.filter((p) => p.text.startsWith("Groceries")).length).toBe(2);
   }, 30_000);
 
   it("keeps a 60-character name whole", async () => {
@@ -284,7 +284,7 @@ describe("week pack PDF", () => {
 
   it("prints only the sections asked for, starting portrait when there is no week grid", async () => {
     const pages = await readPdf(await buildPdf(buildWeekPack(packData(3), data)!, { sections: ["shopping"] }));
-    expect(pages[0]!.text).toContain("Shopping list");
+    expect(pages[0]!.text).toContain("Groceries");
     expect([pages[0]!.width, pages[0]!.height]).toEqual([595, 842]);
     expect(pages.map((p) => p.text).join(" ")).not.toContain("Recipe cards");
   });

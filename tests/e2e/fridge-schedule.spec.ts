@@ -43,7 +43,7 @@ test("a member generates a plan and gets a one-page A4 landscape fridge schedule
   const res = await request.get(`/api/plan/${id}/schedule`);
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toBe("application/pdf");
-  expect(res.headers()["content-disposition"]).toMatch(/^inline; filename="protein-kitchen-week-\d{4}-\d{2}-\d{2}\.pdf"$/);
+  expect(res.headers()["content-disposition"]).toMatch(/^inline; filename="fridge-schedule-\d{4}-\d{2}-\d{2}-to-\d{4}-\d{2}-\d{2}\.pdf"$/);
   expect(res.headers()["cache-control"]).toBe("private, no-store");
   const pdf = await res.body();
   expect(pdf.subarray(0, 4).toString()).toBe("%PDF");

@@ -5,24 +5,37 @@ import { useState } from "react";
 import { renamePlan, repeatPlan } from "@/app/actions";
 import { FridgeSchedule } from "@/components/FridgeSchedule";
 import { Sheet } from "@/components/Sheet";
+import { SharePdf, ShareWeekText } from "@/components/plan/ShareControls";
 import { Banner, Button, Field, Input, Select } from "@/components/ui";
-import { PACK_SECTIONS, weekPackUrl, workbookUrl, type PackSection, type Paper } from "@/lib/export/schedule-url";
+import type { PlanExport } from "@/lib/export/model";
+import { PACK_SECTIONS, weekPackUrl, workbookUrl, type PackSection } from "@/lib/export/schedule-url";
+import { usePaper } from "@/lib/hooks/use-paper";
+import { weekShareText } from "@/lib/plan/share-text";
 
 const row = "flex min-h-12 items-center justify-between gap-3 rounded-control border border-line px-3 text-base font-semibold hover:bg-surface2";
 
 const check = "flex min-h-11 items-center gap-2 text-base";
 
 /** Every way to take a plan off the screen, in one place. */
-export function ShareSheet({ open, onClose, planId, people, weeks }: { open: boolean; onClose: () => void; planId: number; people: { id: number; name: string }[]; weeks: number }) {
+interface ShareProps {
+  planId: number;
+  /** The household's name for the plan, if it has one. */
+  name: string | null;
+  plan: PlanExport;
+}
+
+export function ShareSheet({ open, onClose, ...props }: ShareProps & { open: boolean; onClose: () => void }) {
   return (
     <Sheet open={open} onClose={onClose} title="Print or share">
-      <ShareOptions planId={planId} people={people} weeks={weeks} />
+      <ShareOptions {...props} />
     </Sheet>
   );
 }
 
-function ShareOptions({ planId, people, weeks }: { planId: number; people: { id: number; name: string }[]; weeks: number }) {
-  const [paper, setPaper] = useState<Paper>("a4");
+function ShareOptions({ planId, name, plan }: ShareProps) {
+  const people = plan.people;
+  const weeks = plan.weeks.length;
+  const [paper, setPaper] = usePaper();
   const [week, setWeek] = useState<number | null>(null);
   const [sections, setSections] = useState<PackSection[]>(PACK_SECTIONS.map((s) => s.id));
   const [toBuyOnly, setToBuyOnly] = useState(false);
@@ -44,6 +57,7 @@ function ShareOptions({ planId, people, weeks }: { planId: number; people: { id:
           </Field>
         ) : null}
       </div>
+      <p className="mt-1! text-sm text-muted">Paper size is remembered on this device.</p>
       <fieldset className="space-y-2 border-t border-line pt-3">
         <legend className="float-left w-full text-sm font-semibold">Week pack</legend>
         <div className="clear-both grid grid-cols-2 gap-x-3">
@@ -65,14 +79,18 @@ function ShareOptions({ planId, people, weeks }: { planId: number; people: { id:
         ) : (
           <Button className="w-full" disabled>Choose a section to download</Button>
         )}
+        {sections.length ? <SharePdf url={weekPackUrl(planId, { week, paper, sections, toBuyOnly })} /> : null}
       </fieldset>
+      <div className="border-t border-line pt-3">
+        <ShareWeekText text={weekShareText(plan, { name, week })} />
+      </div>
       <div className="border-t border-line pt-3">
         <FridgeSchedule planId={planId} people={people} week={week} paper={paper} />
       </div>
       <div className="space-y-2 border-t border-line pt-3">
         <a className={row} href={workbookUrl(planId, paper)}>Excel workbook<span className="text-sm font-normal text-muted">Whole plan</span></a>
         <Link className={row} href={`/plan/${planId}/prep`}>Prep guide<span className="text-sm font-normal text-muted">What to cook when</span></Link>
-        <Link className={row} href={`/groceries?plan=${planId}`}>Grocery list<span className="text-sm font-normal text-muted">Copy or share it there</span></Link>
+        <Link className={row} href={`/groceries?plan=${planId}`}>Groceries<span className="text-sm font-normal text-muted">Copy or share it there</span></Link>
       </div>
     </div>
   );

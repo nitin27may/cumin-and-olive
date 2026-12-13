@@ -147,7 +147,7 @@ export async function buildWorkbook(plan: PlanExport, paper: Paper = DEFAULT_PAP
 
   // Groceries
   const gs = wb.addWorksheet("Groceries", { properties: { tabColor: { argb: "FF1F7A4D" } } });
-  titleBlock(gs, "Grocery list", `${plan.title}. Raw weights; To buy rounds up to whole packs where the pack size is known.`);
+  titleBlock(gs, "Groceries", `${plan.title}. Raw weights; To buy rounds up to whole packs where the pack size is known.`);
   const weekHeads = plan.weeks.length > 1 ? plan.weeks.map((w) => `${w.label} (g)`) : [];
   const gHeaders = ["Aisle", "Item", "State", ...weekHeads, "Total needed (g)", "To buy (g)", "Packs", "Pack size (g)", "Pantry staple", "Where to buy", "Used in", "Got it"];
   addTable(gs, "Groceries", 4, gHeaders, plan.grocery.map((g) => [g.aisle, g.item, g.state, ...(plan.weeks.length > 1 ? g.weekG : []), g.needG, g.buyG, g.packs, g.packSizeG, g.pantry ? "Yes" : "", g.where, g.usedIn, ""]));

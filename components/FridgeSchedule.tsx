@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { scheduleUrl, type Paper } from "@/lib/export/schedule-url";
 import { Select } from "@/components/ui";
 
-const link = "inline-flex min-h-11 items-center justify-center rounded-control px-4 text-base font-semibold lg:min-h-10 lg:text-[0.95rem]";
+const link = "inline-flex min-h-11 items-center justify-center rounded-control px-4 text-base font-semibold lg:pointer-fine:min-h-10 lg:text-[0.95rem]";
 
 /** Opens the fridge sheet in a new tab so a phone shows it in its PDF viewer. */
 export function FridgeSchedule({ planId, people, week, paper }: { planId: number; people: { id: number; name: string }[]; week: number | null; paper: Paper }) {

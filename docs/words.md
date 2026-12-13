@@ -39,6 +39,7 @@ pack are named here ahead of the pull requests that add them.
 | Sign in | Log in |
 | Create account | Sign up, Register |
 | Email me a code | Send OTP |
+| Share as text, Copy as text, Send the PDF | "Export" |
 | Swap, Lock, Portions | |
 
 ## Copy rules

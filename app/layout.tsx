@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BottomNav } from "@/components/BottomNav";
 import { HeaderSettingsLink, Sidebar } from "@/components/Sidebar";
 import { RegisterSW } from "@/components/RegisterSW";
+import { PrintPreparer } from "@/components/PrintPreparer";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PendingIntentReplay } from "@/components/auth/PendingIntentReplay";
 import { RequireAccountProvider } from "@/components/auth/RequireAccount";
@@ -14,6 +15,7 @@ import { photoReviewEnabled } from "@/lib/photos/review-flag";
 import { shellAccount } from "@/lib/auth/public-access";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import "./globals.css";
+import "./print.css";
 
 const body = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--nf-body", display: "swap" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--nf-display", display: "swap" });
@@ -96,6 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </SetupPendingProvider>
         </RequireAccountProvider>
         <RegisterSW />
+        <PrintPreparer />
       </body>
     </html>
   );

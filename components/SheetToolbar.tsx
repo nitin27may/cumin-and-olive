@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { weekPackUrl, workbookUrl } from "@/lib/export/schedule-url";
+import { usePaper } from "@/lib/hooks/use-paper";
 
 const icon = "size-5 shrink-0";
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -27,7 +29,7 @@ const PdfFileIcon = () => (
   <svg viewBox="0 0 24 24" className={icon} aria-hidden="true" {...stroke}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 14h5M10 17.5h5" /></svg>
 );
 
-const btn = "inline-flex size-11 items-center lg:size-10 justify-center gap-0.5 rounded-control text-fg hover:bg-surface2 focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-primarysoft aria-expanded:text-primary aria-pressed:bg-primarysoft aria-pressed:text-primary";
+const btn = "inline-flex size-11 items-center lg:pointer-fine:size-10 justify-center gap-0.5 rounded-control text-fg hover:bg-surface2 focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-primarysoft aria-expanded:text-primary aria-pressed:bg-primarysoft aria-pressed:text-primary";
 
 /** Closes a popover on outside click or Escape. */
 function usePopover() {
@@ -62,6 +64,7 @@ function Menu({ children, align = "right" }: { children: ReactNode; align?: "rig
 export function SheetToolbar({ planId, full, onToggleFull }: { planId: number; full: boolean; onToggleFull: () => void }) {
   const dl = usePopover();
   const info = usePopover();
+  const [paper] = usePaper();
   const item = "flex w-full items-center gap-3 rounded-control px-3 py-2 text-left text-sm hover:bg-surface2";
 
   return (
@@ -95,13 +98,13 @@ export function SheetToolbar({ planId, full, onToggleFull }: { planId: number; f
         </button>
         {dl.open ? (
           <Menu>
-            <a role="menuitem" className={item} href={`/api/plan/${planId}/export?format=xlsx`} download onClick={() => dl.setOpen(false)}>
+            <a role="menuitem" className={item} href={workbookUrl(planId, paper)} download onClick={() => dl.setOpen(false)}>
               <SheetFileIcon />
               <span><span className="block font-semibold">Excel workbook</span><span className="block text-xs text-muted">.xlsx, one sheet per week, totals, groceries</span></span>
             </a>
-            <a role="menuitem" className={item} href={`/api/plan/${planId}/export?format=pdf`} download onClick={() => dl.setOpen(false)}>
+            <a role="menuitem" className={item} href={weekPackUrl(planId, { paper })} download onClick={() => dl.setOpen(false)}>
               <PdfFileIcon />
-              <span><span className="block font-semibold">PDF document</span><span className="block text-xs text-muted">.pdf, printable days and grocery list</span></span>
+              <span><span className="block font-semibold">Week pack</span><span className="block text-xs text-muted">.pdf, week grid, groceries, prep and recipes</span></span>
             </a>
           </Menu>
         ) : null}

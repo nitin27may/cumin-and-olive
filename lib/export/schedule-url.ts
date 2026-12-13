@@ -4,7 +4,7 @@ export type Paper = "a4" | "letter";
 /** The week pack's sections, in the order the PDF prints them. */
 export const PACK_SECTIONS = [
   { id: "week", label: "Week grid" },
-  { id: "shopping", label: "Shopping list" },
+  { id: "shopping", label: "Groceries" },
   { id: "prep", label: "Prep plan" },
   { id: "recipes", label: "Recipe cards" },
   { id: "nutrition", label: "Nutrition" },

@@ -315,7 +315,7 @@ export function PlanClient(p: PlanProps) {
               </Banner>
             ) : null}
 
-            <div className="hidden space-y-4 lg:block">{actions}{routinesCard}</div>
+            <div className="hidden space-y-4 lg:block"><div data-print="hide">{actions}</div>{routinesCard}</div>
           </aside>
 
           <ul className="grid content-start gap-3 md:grid-cols-2 lg:col-start-1 lg:row-start-1">
@@ -357,7 +357,7 @@ export function PlanClient(p: PlanProps) {
         </div>
       )}
 
-      <div className={`mt-6 space-y-4 px-4 ${view === "day" ? "lg:hidden" : "lg:max-w-md"}`}>{actions}{routinesCard}</div>
+      <div className={`mt-6 space-y-4 px-4 ${view === "day" ? "lg:hidden" : "lg:max-w-md"}`}><div data-print="hide">{actions}</div>{routinesCard}</div>
 
       {/* Everything that can be done to one meal */}
       <Sheet open={!!meal} onClose={() => setMealId(null)} title="Meal">
@@ -396,7 +396,7 @@ export function PlanClient(p: PlanProps) {
 
       {p.draft ? null : (
         <>
-          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} weeks={Math.ceil(p.dates.length / 7)} />
+          <ShareSheet open={panel === "share"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} plan={p.sheet!} />
           <RenameSheet open={panel === "rename"} onClose={() => setPanel(null)} planId={p.planId} name={p.name ?? null} onSaved={() => router.refresh()} />
           <RepeatSheet open={panel === "repeat"} onClose={() => setPanel(null)} planId={p.planId} suggestedStart={p.repeatStart ?? ""} onCopied={(id) => { setPanel(null); router.push(`/plan/${id}`); }} />
         </>

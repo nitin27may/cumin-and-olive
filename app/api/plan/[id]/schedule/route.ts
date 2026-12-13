@@ -36,7 +36,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     return new NextResponse(new Uint8Array(file), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `${disposition}; filename="protein-kitchen-week-${model.weeks[0]!.from}.pdf"`,
+        "Content-Disposition": `${disposition}; filename="fridge-schedule-${model.weeks[0]!.from}-to-${model.weeks[model.weeks.length - 1]!.to}.pdf"`,
         "Cache-Control": "private, no-store",
       },
     });
