@@ -20,7 +20,7 @@ import { loadNight } from "@/lib/server/prep";
 import { todayISO } from "@/lib/server/time";
 import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
 import { composeChanged } from "@/lib/planner/compose";
-import { dietAllows } from "@/lib/planner/diet";
+import { applyDietChange, dietAllows, dietFlagsOf, planDiet } from "@/lib/planner/diet";
 import { leftoverChanges } from "@/lib/planner/leftovers";
 import { insertSides } from "@/lib/server/plan-persistence";
 import { swapReason } from "@/lib/planner/swap-reason";
@@ -50,6 +50,7 @@ import { HouseholdAccessError } from "@/lib/auth/household";
 import {
   deleteHouseholdPerson, householdPeople, persistHouseholdPlan, saveHouseholdPerson, saveHouseholdPreferences,
   deleteHouseholdPlan, mutateHouseholdPlan, mutateHouseholdPerson, mutateHouseholdState, regenerateHouseholdPlan,
+ saveHouseholdDiet,
 } from "@/lib/server/household-plans";
 import type { Db } from "@/lib/db/client";
 import type { PhotoWriteScope } from "@/lib/human/photos";
@@ -217,13 +218,29 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   if (access.role !== "owner" && people.some((person) => person.id !== access.personId && v.prefs[String(person.id)] !== undefined)) {
     return fail("You can only change your own ingredient preferences.");
   }
+  // Turning off a switch that someone else's profile holds needs that person or an owner.
+  let chosen = people;
+  if (v.diet) {
+    const before = planDiet(people.map((person) => ({ diet: dietFlagsOf(person.dietFlags) })));
+    const after = new Set(v.diet);
+    const changes = people.map((person) => ({ person, flags: applyDietChange(person.dietFlags, before, after) }));
+    const locked = access.role === "owner" ? undefined
+      : changes.find(({ person, flags }) => person.id !== access.personId && [...before].some((flag) => !after.has(flag) && !flags.includes(flag) && person.dietFlags.includes(flag)));
+    if (locked) return fail(`Only ${locked.person.name} or an owner can turn off ${locked.person.name}'s diet switches.`);
+    for (const { person, flags } of changes) {
+      if (access.role !== "owner" && person.id !== access.personId) continue;
+      if (flags.join() !== [...dietFlagsOf(person.dietFlags)].join()) await saveHouseholdDiet(db, access, person.id, flags);
+    }
+    // The plan follows what was chosen, including for people whose profiles this member cannot edit.
+    chosen = people.map((person) => ({ ...person, dietFlags: [...after] }));
+  }
   for (const p of people) {
     const pref = v.prefs[String(p.id)];
     if (pref) await savePrefs(db, access, p.id, pref.liked, pref.avoided);
   }
 
   const dates = datesBetween(v.startDate, v.endDate);
-  const targets = await Promise.all(people.map((person) => toPersonTarget(person, v.startDate)));
+  const targets = await Promise.all(chosen.map((person) => toPersonTarget(person, v.startDate)));
   const seed = Math.floor(Math.random() * 2 ** 31);
   const candidates = await getCandidates(v.personIds);
   const plan = generatePlan(
@@ -257,8 +274,10 @@ async function importDraftCore(parsed: AnonDraft): Promise<Result<ImportDraftDat
     if (error instanceof HouseholdAccessError) return fail(error.message);
     throw error;
   }
-  const person = (await householdPeople(db, access)).find((p) => p.id === personId);
-  if (!person) return fail("Your profile is not available in this household.");
+  const saved = (await householdPeople(db, access)).find((p) => p.id === personId);
+  if (!saved) return fail("Your profile is not available in this household.");
+  const flags = [...dietFlagsOf([...saved.dietFlags, ...(parsed.setup.diet ?? [])])];
+  const person = { ...saved, dietFlags: flags };
   // Likes and avoids made on the device join the saved ones for this plan; they are stored only after the plan is.
   const draftPrefs = parsed.setup.prefs[ANON_PERSON_ID] ?? { liked: [], avoided: [] };
   const stored = await getPrefs(personId);
@@ -271,6 +290,7 @@ async function importDraftCore(parsed: AnonDraft): Promise<Result<ImportDraftDat
   });
   if (!result.ok) return fail(result.error);
   if (draftPrefs.liked.length || draftPrefs.avoided.length) await savePrefs(db, access, personId, liked, avoided);
+  if (flags.length !== saved.dietFlags.length) await saveHouseholdDiet(db, access, personId, flags);
   refresh(result.planId);
   return { ok: true, planId: result.planId, changed: result.changed, libraryChanged: result.libraryChanged, gaps: result.gaps };
 }
@@ -340,7 +360,8 @@ export async function previewFeasibility(input: FeasibilityInput): Promise<Resul
   // The choices on screen win over what is saved, so the preview follows them before anything is stored.
   const targets = (await Promise.all(people.map((person) => toPersonTarget(person, v.startDate)))).map((t) => {
     const pref = v.prefs[t.id];
-    return pref ? { ...t, liked: new Set(pref.liked.filter((l) => !pref.avoided.includes(l))), avoided: new Set(pref.avoided) } : t;
+    const withDiet = v.diet ? { ...t, diet: new Set(v.diet) } : t;
+    return pref ? { ...withDiet, liked: new Set(pref.liked.filter((l) => !pref.avoided.includes(l))), avoided: new Set(pref.avoided) } : withDiet;
   });
   const result = computeFeasibility({ ...v, mealTypes: v.mealTypes as FeasibilityInput["mealTypes"] }, await getCandidates(v.personIds), targets);
   return { ok: true, result };

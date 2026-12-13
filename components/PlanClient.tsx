@@ -9,6 +9,8 @@ import { deletePlan, setSkip, enableShake, getSwapOptions, regeneratePlan, setPo
 import type { SwapOption } from "@/app/actions";
 import { RecipeThumb } from "@/components/RecipeThumb";
 import { announcePlanStep, NextSteps } from "@/components/plan/NextSteps";
+import { Plate } from "@/components/plan/Plate";
+import { energyShortKcal, type SideView } from "@/lib/plan/meal-amounts";
 import { RegenerateButton } from "@/components/plan/RegenerateButton";
 import { RenameSheet, RepeatSheet, ShareSheet } from "@/components/plan/PlanSheets";
 import { SKIP_LABEL, WeekView } from "@/components/plan/WeekView";
@@ -17,7 +19,7 @@ import type { PlanMilestones } from "@/lib/planner/feasibility-types";
 import type { PlanRoutineRow } from "@/lib/routines/view";
 import { Sheet } from "@/components/Sheet";
 import { CheckIcon, SlidersIcon } from "@/components/icons";
-import { Banner, Button, Card, LinkButton, MacroLine, Pill, ProteinBar, SearchField, Segmented, SortMenu } from "@/components/ui";
+import { Banner, Button, Card, LinkButton, Pill, ProteinBar, SearchField, Segmented, SortMenu } from "@/components/ui";
 import { filterPickRecipes, PICK_DEFAULT, PICK_SORTS, PICK_TIMES, pickIsFiltered } from "@/lib/filters/lists";
 import type { PickSort, PickTime } from "@/lib/filters/lists";
 import { SLOT_LABEL } from "@/lib/format";
@@ -51,6 +53,10 @@ export interface PlanSlotView {
   skip?: "skipped" | "out" | null;
   /** Why the planner chose it. */
   reasons?: readonly string[];
+  /** Breads, grains and accompaniments on the same plate. */
+  sides?: SideView[];
+  /** Something on the plate does not fit a diet switch: a locked meal chosen before the switch was turned on. */
+  offDiet?: boolean;
 }
 
 /** Above this many make-ahead minutes in a week the plan says so. */
@@ -84,7 +90,7 @@ export interface PlanProps {
   startIndex: number;
   mealTypes: string[];
   people: { id: number; name: string; target: number }[];
-  days: { date: string; personId: number; proteinG: number; kcal: number }[];
+  days: { date: string; personId: number; proteinG: number; kcal: number; energyTargetKcal?: number; energyFloorKcal?: number }[];
   slots: PlanSlotView[];
   allRecipes: { slug: string; name: string; proteinG: number; activeMin: number; slots: string[] }[];
   /** The household's name for the plan, if it has one. */
@@ -168,6 +174,12 @@ export function PlanClient(p: PlanProps) {
     // A day with a meal left out on purpose is not short of anything.
     .filter((x): x is { person: PlanProps["people"][number]; gap: number } => !!x && x.gap >= 5 && !todays.some((s) => s.skip));
 
+  const lowEnergy = todays.some((s) => s.skip) ? [] : p.people.flatMap((person) => {
+    const gap = energyShortKcal(p.days.find((x) => x.date === current.iso && x.personId === person.id));
+    return gap ? [{ person, gap }] : [];
+  });
+  const recipeHref = (slug: string) => (p.draft ? `/recipes/${slug}` : `/recipes/${slug}?plan=${p.planId}`);
+
   const lowestSwappable = [...sorted].filter((s) => !s.locked && !s.skip).sort((a, b) => a.proteinG - b.proteinG)[0];
   const forSlot = useMemo(() => p.allRecipes.filter((r) => swapFor && r.slots.includes(swapFor.slot)), [p.allRecipes, swapFor]);
   const swapState = { ...PICK_DEFAULT, q, time: swapTime, sort: swapSort };
@@ -185,7 +197,6 @@ export function PlanClient(p: PlanProps) {
   }
   const toggleLockOf = (slot: PlanSlotView) => run(() => (p.draft ? local(() => p.draft!.lock(slot, !slot.locked)) : toggleLock(p.planId, slot.id, !slot.locked)), undefined, true);
 
-  const kcalFor = (personId: number) => Math.round(p.days.find((x) => x.date === current.iso && x.personId === personId)?.kcal ?? 0);
 
   /** Plan-level actions: Groceries is the main one, the rest are secondary, and Delete is set apart and confirmed. */
   const actions = p.draft ? p.draft.actions : (
@@ -237,7 +248,7 @@ export function PlanClient(p: PlanProps) {
         </div>
       </div>
 
-      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} />}
+      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} className="mx-4 mt-4" />}
 
       {p.notes?.length && view !== "sheet" ? (
         <div className="px-4 pt-3"><Banner tone="info" title="Worth knowing"><ul className="list-disc space-y-0.5 pl-5">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul></Banner></div>
@@ -246,12 +257,12 @@ export function PlanClient(p: PlanProps) {
       {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
 
       {/* Date strip */}
-      {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" className="sticky top-14 z-10 flex gap-1.5 overflow-x-auto border-b border-line bg-bg/95 px-3 py-2 backdrop-blur lg:top-0 lg:px-4">
+      {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" className={`sticky top-14 z-10 border-b border-line bg-bg/95 py-2 backdrop-blur lg:top-0 lg:px-4 ${p.dates.length <= 14 ? "grid grid-cols-7 gap-1 px-2" : "flex gap-1.5 overflow-x-auto px-3"}`}>
         {p.dates.map((d, i) => {
           const on = i === day;
           return (
             <button key={d.iso} role="tab" type="button" aria-selected={i === day} onClick={() => setDay(i)}
-              className={`flex min-h-14 min-w-14 shrink-0 flex-col items-center justify-center rounded-control border px-2 text-sm transition-colors lg:min-w-16 ${on ? "border-primary bg-primarysoft font-semibold text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
+              className={`flex min-h-14 flex-col items-center justify-center rounded-control border text-sm transition-colors ${p.dates.length <= 14 ? "min-w-0 px-0.5" : "min-w-14 shrink-0 px-2 lg:min-w-16"} ${on ? "border-primary bg-primarysoft font-semibold text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
               <span>{d.short}</span>
               <span className="font-display text-lg font-semibold tabular-nums leading-tight">{d.dayNum}</span>
             </button>
@@ -265,20 +276,21 @@ export function PlanClient(p: PlanProps) {
         <WeekView dates={p.dates} slots={p.slots} days={p.days} people={p.people} columns={columns} onOpen={(slot) => setMealId(slot.id)} onDay={(i) => { setDay(i); setView("day"); window.scrollTo({ top: 0 }); }} />
       ) : (
         <div className="space-y-4 px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_23rem]">
-          <aside aria-label="Protein today" className="space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
+          <aside aria-label="Protein and energy today" className="space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1">
             <Card className="space-y-4">
-              <h2 className="text-base font-semibold">Protein today</h2>
+              <h2 className="text-base font-semibold">Protein and energy today</h2>
               {p.people.map((person) => {
                 const d = p.days.find((x) => x.date === current.iso && x.personId === person.id);
                 const prot = d?.proteinG ?? 0;
                 return (
                   <div key={person.id} className="space-y-2">
-                    <div className="flex items-end justify-between gap-3">
-                      <div>
-                        {p.people.length > 1 ? <p className="text-sm text-muted">{person.name}</p> : null}
-                        <p className="font-display text-4xl font-bold tabular-nums leading-none">{Math.round(prot)}<span className="ml-1 text-base font-medium text-muted">of {Math.round(person.target)} g</span></p>
-                      </div>
-                      <p className="text-sm text-muted tabular-nums">{kcalFor(person.id)} kcal</p>
+                    <div>
+                      {p.people.length > 1 ? <p className="text-sm text-muted">{person.name}</p> : null}
+                      <p className="font-display text-4xl font-bold tabular-nums leading-none">{Math.round(prot)}<span className="ml-1 text-base font-medium text-muted">of {Math.round(person.target)} g protein</span></p>
+                      <p className="mt-1 text-sm text-muted tabular-nums">
+                        {Math.round(d?.kcal ?? 0)} kcal{d?.energyTargetKcal ? ` of about ${d.energyTargetKcal}` : ""}
+                        {energyShortKcal(d) && !todays.some((s) => s.skip) ? <span className="font-semibold text-warn"> · low</span> : null}
+                      </p>
                     </div>
                     <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} caption="Protein" />
                   </div>
@@ -296,6 +308,12 @@ export function PlanClient(p: PlanProps) {
               </Banner>
             ) : null}
 
+            {lowEnergy.length ? (
+              <Banner tone="warn" title={lowEnergy.map((g) => `${g.person.name} is ${g.gap} kcal short on energy`).join(". ") + "."}>
+                <p>Add a snack, raise a portion, or swap in a fuller meal.</p>
+              </Banner>
+            ) : null}
+
             <div className="hidden space-y-4 lg:block">{actions}{routinesCard}</div>
           </aside>
 
@@ -307,28 +325,18 @@ export function PlanClient(p: PlanProps) {
                   <div className="min-w-0 flex-1 md:px-4 md:pb-3">
                     <p className="text-sm font-semibold text-primary">{SLOT_LABEL[s.slot]}</p>
                     <Link href={p.draft ? `/recipes/${s.recipeSlug}` : `/recipes/${s.recipeSlug}?plan=${p.planId}`} className="flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline">{s.recipeName}</Link>
-                    <MacroLine protein={s.proteinG} kcal={s.kcal} minutes={s.activeMin} />
+                    {s.leftover || s.skip ? null : <p className="text-sm text-muted">{s.activeMin} min hands-on</p>}
                     <div className="mt-1.5 flex flex-wrap gap-1">
+                      {s.offDiet ? <Pill tone="bad">Not in your diet</Pill> : null}
                       {s.skip ? <Pill tone="warn">{SKIP_LABEL[s.skip]}</Pill> : null}
                       {s.leftover ? <Pill tone="warn">Leftover, no cooking</Pill> : null}
                       {s.dense ? <Pill tone="ok">Nutrient-dense</Pill> : null}
                       {s.light ? <Pill tone="info">Light</Pill> : null}
                       {s.lowSugar ? <Pill tone="info">Low sugar</Pill> : null}
                     </div>
-                    <ul className="mt-2 space-y-0.5 text-sm">
-                      {p.people.map((person) => {
-                        const t = portionText(s.servings[String(person.id)] ?? 0, s.servingG, s.unit);
-                        return (
-                          <li key={person.id}>
-                            {p.people.length > 1 ? <span className="text-muted">{person.name}: </span> : null}
-                            <span className="font-semibold">{t.amount}</span>
-                            <span className="text-muted"> ({t.detail})</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
                   </div>
                 </div>
+                <div className="border-t border-line p-3 md:px-4"><Plate meal={s} people={p.people} recipeHref={recipeHref} /></div>
                 <div className="flex gap-2 border-t border-line p-2">
                   {s.skip ? <Button variant="secondary" size="sm" className="flex-1" disabled={pending} onClick={() => setSkipped(s, null)}>Cook it after all</Button> : (
                     <>
@@ -357,16 +365,12 @@ export function PlanClient(p: PlanProps) {
             <div>
               <p className="text-sm font-semibold text-primary">{SLOT_LABEL[meal.slot]}, {p.dates.find((d) => d.iso === meal.date)?.long}</p>
               <Link href={p.draft ? `/recipes/${meal.recipeSlug}` : `/recipes/${meal.recipeSlug}?plan=${p.planId}`} className="flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline">{meal.recipeName}</Link>
-              <MacroLine protein={meal.proteinG} kcal={meal.kcal} minutes={meal.activeMin} />
+              {meal.skip || meal.leftover ? null : <p className="text-sm text-muted">{meal.activeMin} min hands-on</p>}
+              {meal.offDiet ? <p className="mt-1 text-sm font-semibold text-bad">Not in your diet. Swap it, or turn the switch off.</p> : null}
               {meal.skip ? <p className="mt-1 text-sm font-semibold">{SKIP_LABEL[meal.skip]}. It is not on the grocery list or in the prep guide.</p> : null}
               {meal.leftover ? <p className="mt-1 text-sm text-muted">Leftover, no cooking</p> : null}
               {!meal.skip && meal.reasons?.length ? <p className="mt-1 text-sm text-muted">Why it is here: {meal.reasons.join(", ")}.</p> : null}
-              <ul className="mt-2 space-y-0.5 text-sm">
-                {p.people.map((person) => {
-                  const t = portionText(meal.servings[String(person.id)] ?? 0, meal.servingG, meal.unit);
-                  return <li key={person.id}>{p.people.length > 1 ? <span className="text-muted">{person.name}: </span> : null}<span className="font-semibold">{t.amount}</span><span className="text-muted"> ({t.detail})</span></li>;
-                })}
-              </ul>
+              <div className="mt-2"><Plate meal={meal} people={p.people} recipeHref={recipeHref} /></div>
             </div>
             {meal.skip ? (
               <Button className="w-full" disabled={pending} onClick={() => setSkipped(meal, null)}>Cook it after all</Button>
@@ -401,7 +405,7 @@ export function PlanClient(p: PlanProps) {
       <Sheet open={!!swapFor} onClose={() => setSwapFor(null)} title="Swap meal">
         {swapFor ? (
           <div className="p-4">
-            <p className="text-sm text-muted">{SLOT_LABEL[swapFor.slot]}, now: <strong className="text-fg">{swapFor.recipeName}</strong> ({Math.round(swapFor.proteinG)} g protein)</p>
+            <p className="text-sm text-muted">{SLOT_LABEL[swapFor.slot]}, now: <strong className="text-fg">{swapFor.recipeName}</strong> ({Math.round(swapFor.proteinG)} g protein per serving)</p>
             {swapFor.reasons?.length ? <p className="text-sm text-muted">Why it is here: {swapFor.reasons.join(", ")}.</p> : null}
             {!showAll ? (
               <>
@@ -411,7 +415,7 @@ export function PlanClient(p: PlanProps) {
                   {options?.map((o) => (
                     <li key={o.slug} className="rounded-card border border-strong p-3">
                       <p className="text-base font-semibold">{o.name}</p>
-                      <p className="text-sm text-muted tabular-nums">{o.proteinG} g protein · {o.kcal} kcal · {o.reason}</p>
+                      <p className="text-sm text-muted tabular-nums">Per serving: {o.proteinG} g protein · {o.kcal} kcal · {o.reason}</p>
                       <Button className="mt-2 w-full" disabled={pending} onClick={() => run(async () => { const r = p.draft ? p.draft.swap(swapFor, o.slug) : await swapSlot(p.planId, swapFor.id, o.slug); if (r.ok) setSwapFor(null); return r; }, `Swapped to ${o.name}.`, true)}>Pick this</Button>
                     </li>
                   ))}
@@ -427,7 +431,7 @@ export function PlanClient(p: PlanProps) {
                     <SortMenu value={swapSort} onChange={(v) => setSwapSort(v as PickSort)} options={PICK_SORTS} />
                   </div>
                   <p className="flex items-center gap-3 text-sm text-muted" aria-live="polite">
-                    <span>{allForSlot.length} of {forSlot.length} {SLOT_LABEL[swapFor.slot]?.toLowerCase() ?? "meal"} recipes</span>
+                    <span>{allForSlot.length} of {forSlot.length} {SLOT_LABEL[swapFor.slot]?.toLowerCase() ?? "meal"} recipes. Protein is per serving.</span>
                     {pickIsFiltered(swapState, true) ? <button type="button" onClick={() => { setQ(""); setSwapTime("any"); }} className="min-h-11 font-semibold text-primary underline-offset-2 hover:underline lg:min-h-9">Clear filters</button> : null}
                   </p>
                 </div>
@@ -453,7 +457,7 @@ export function PlanClient(p: PlanProps) {
       <Sheet open={!!portionFor} onClose={() => setPortionFor(null)} title="Portions">
         {portionFor ? (
           <div className="space-y-4 p-4">
-            <p className="text-sm text-muted">{portionFor.recipeName}. One recipe is cooked once; each person eats their own portion.</p>
+            <p className="text-sm text-muted">{portionFor.recipeName}. One recipe is cooked once; each person eats their own portion.{portionFor.sides?.length ? " Sides keep their own portions." : ""}</p>
             {p.people.map((person) => {
               const cur = p.slots.find((x) => x.id === portionFor.id)?.servings[String(person.id)] ?? 0;
               return (

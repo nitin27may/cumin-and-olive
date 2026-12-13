@@ -1,8 +1,9 @@
 "use client";
 
-import { Chip, ChoiceCard, SectionCard, Segmented, SwitchRow } from "@/components/ui";
-import type { MealType, TimeLimit } from "@/lib/plan/wizard";
-import { MEALS, STYLE_OPTIONS, TIME_HINT } from "./constants";
+import { Chip, ChoiceCard, Field, SectionCard, Select, SwitchRow } from "@/components/ui";
+import { TIME_CHOICES } from "@/lib/plan/wizard";
+import type { MealType, TimeChoice } from "@/lib/plan/wizard";
+import { MEALS, STYLE_OPTIONS, timeChoiceLabel } from "./constants";
 import type { StepProps } from "./types";
 
 /** Step 2: which meals to plan, how much to cook once and eat again, and how long cooking may take. */
@@ -33,9 +34,17 @@ export function MealsStep({ draft, setDraft, problems }: StepProps) {
           </div>
         </SectionCard>
 
-        <SectionCard id="time" title="Active cooking time" description="How long you are willing to stand at the stove for one meal.">
-          <Segmented<TimeLimit> value={draft.timeLimit} onChange={(timeLimit) => setDraft({ timeLimit })} label="Active cooking time" options={[{ value: "weeknights", label: "Weeknights" }, { value: "always20", label: "Every day" }, { value: "none", label: "No limit" }]} className="w-full" />
-          <p className="mt-2 text-sm text-muted">{TIME_HINT[draft.timeLimit]}</p>
+        <SectionCard id="time" title="Active cooking time" description="How long you are willing to stand at the stove for one meal, sides included.">
+          <div className="grid grid-cols-2 gap-3">
+            {([["weekdayLimit", "Weekdays"], ["weekendLimit", "Weekends"]] as const).map(([field, label]) => (
+              <Field key={field} label={label} htmlFor={field}>
+                <Select id={field} value={draft[field]} onChange={(e) => setDraft({ [field]: Number(e.target.value) as TimeChoice })}>
+                  {TIME_CHOICES.map((c) => <option key={c} value={c}>{timeChoiceLabel(c)}</option>)}
+                </Select>
+              </Field>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-muted">Weekdays are Monday to Friday.</p>
         </SectionCard>
       </div>
     </div>

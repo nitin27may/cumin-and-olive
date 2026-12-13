@@ -6,6 +6,9 @@ export interface PersonBar {
   name: string;
   proteinG: number;
   targetG: number;
+  /** Energy planned for the day, and whether that is meaningfully under what this person needs. */
+  kcal?: number;
+  lowEnergy?: boolean;
   /** What the person's routines add that day, shown as its own muted line. Never part of the bar. */
   routines?: { proteinG: number; kcal: number } | null;
 }
@@ -20,6 +23,7 @@ export function ProteinBars({ people, caption }: { people: PersonBar[]; caption:
         {people.map((p) => (
           <div key={p.id}>
             <ProteinBar value={p.proteinG} target={p.targetG} label={p.name} />
+            {p.kcal ? <p className="mt-1 text-sm text-muted tabular-nums">About {Math.round(p.kcal)} kcal{p.lowEnergy ? <span className="font-semibold text-warn">, low for this day. Add a snack.</span> : null}</p> : null}
             {showRoutineLine(p.routines) && p.routines ? (
               <p className="mt-1 text-sm text-muted">Routines add about {Math.round(p.routines.proteinG)} g protein and {Math.round(p.routines.kcal)} kcal.</p>
             ) : null}

@@ -1,7 +1,8 @@
-import { draftDayCount, draftEnd } from "@/lib/plan/wizard";
+import { draftDayCount, draftEnd, effectiveDiet } from "@/lib/plan/wizard";
+import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
 import type { WizardDraft } from "@/lib/plan/wizard";
 import { DAY_LABEL } from "@/lib/routines/types";
-import { fmtRange, listNames, MEALS, STYLE_LABEL, TIME_LIMIT_LABEL, WEEKDAY_NAME } from "./constants";
+import { fmtRange, listNames, MEALS, STYLE_LABEL, timeLimitSummary, WEEKDAY_NAME } from "./constants";
 import type { SetupPerson } from "./types";
 
 /** The same plain-language lines for the live summary on wide screens and the cards on the review step. */
@@ -13,6 +14,7 @@ export interface DraftSummary {
   meals: string;
   style: string;
   timeLimit: string;
+  diet: string;
   likes: string;
   avoids: string;
   focus: string;
@@ -26,6 +28,7 @@ export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (sl
   const anchor = selected.length ? selected : people.slice(0, 1);
   const names = (key: "liked" | "avoided") => [...new Set(anchor.flatMap((p) => draft.prefs[p.id]?.[key] ?? []))].map(nameOf);
   const dayCount = draftDayCount(draft);
+  const diet = effectiveDiet(draft.diet, anchor);
   const end = draftEnd(draft);
   const focus = [draft.health.nutrientDense && "nutrient-dense", draft.health.lowSugar && "low sugar", draft.health.light && "lighter"].filter(Boolean).join(", ");
   const dayBits = [draft.shoppingDay ? `Shop on ${WEEKDAY_NAME[draft.shoppingDay]}` : null, draft.prepDay ? `prep on ${WEEKDAY_NAME[draft.prepDay]}` : null].filter(Boolean) as string[];
@@ -36,7 +39,8 @@ export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (sl
     eating: selected.length ? selected.map((p) => `${p.name} (${p.proteinTarget} g)`).join(", ") : "No one selected",
     meals: draft.meals.length ? MEALS.filter((m) => draft.meals.includes(m.id)).map((m) => m.label).join(", ") + (draft.sameBreakfast && draft.meals.includes("breakfast") ? ". Same breakfast every day" : "") : "None selected",
     style: STYLE_LABEL[draft.prepStyle],
-    timeLimit: TIME_LIMIT_LABEL[draft.timeLimit],
+    timeLimit: timeLimitSummary(draft.weekdayLimit, draft.weekendLimit),
+    diet: diet.size ? DIET_FLAGS.filter((f) => diet.has(f)).map((f) => DIET_LABEL[f].title).join(", ") : "No restrictions",
     likes: listNames(names("liked")),
     avoids: listNames(names("avoided")),
     focus: focus || "None",

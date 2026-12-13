@@ -160,6 +160,14 @@ export async function saveHouseholdPreferences(
   });
 }
 
+/** Sets one person's diet switches: their own, or anyone's for an owner. */
+export async function saveHouseholdDiet(db: Db, access: HouseholdAccess, personId: number, flags: readonly string[]) {
+  await mutateHouseholdPerson(db, access, personId, async (tx) => {
+    await tx.update(s.people).set({ dietFlags: [...flags] })
+      .where(and(eq(s.people.id, personId), eq(s.people.householdId, access.householdId)));
+  });
+}
+
 export async function saveHouseholdPerson(db: Db, access: HouseholdAccess, input: PersonInputData) {
   const value = PersonInput.parse(input);
   return withTx(db, async (tx) => {

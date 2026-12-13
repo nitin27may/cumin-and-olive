@@ -25,6 +25,10 @@ describe("warningSentences", () => {
     const out = warningSentences([energy("2026-11-02", 90), energy("2026-11-03", 240), { type: "off_diet", date: "2026-11-02", slot: "dinner", recipeSlug: "dal" }], people, name, name);
     expect(out[0]).toContain("on 2 days, by up to 240 kcal");
     expect(out[1]).toContain("does not fit the diet switches");
+
+    const off = (recipeSlug: string) => ({ type: "off_diet" as const, date: "2026-11-02", slot: "dinner" as const, recipeSlug });
+    expect(warningSentences([off("dal"), off("dal")], people, name, name)).toEqual([expect.stringContaining("2 meals do not fit the diet switches: dal.")]);
+    expect(warningSentences(["a", "b", "c", "d"].map(off), people, name, name)[0]).toContain("a, b, c and 1 more");
   });
 
   it("names unused likes and unplaced pins", () => {

@@ -13,8 +13,10 @@ import { aisleLabel, grams } from "@/lib/format";
 import {
   anonProteinTargetG, browserStores, clearAllAnonState, type AnonDraft, type AnonProfile,
 } from "@/lib/plan/anon-draft";
-import { draftDays, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
+import { draftDays, draftPlanInput, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
 import { deviceGroceryLines } from "@/lib/plan/anon-groceries";
+import { sideViews } from "@/lib/plan/meal-amounts";
+import { dietAllows } from "@/lib/planner/diet";
 import type { AnonLibrary } from "@/lib/plan/anon-library";
 import { draftScreen } from "@/lib/plan/draft-state";
 import { useDeviceDraft } from "@/lib/plan/use-device-draft";
@@ -79,6 +81,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
   }, [draft, profile, library]);
   const byslug = useMemo(() => new Map(library.candidates.map((c) => [c.slug, c])), [library]);
 
+  const eating = useMemo(() => draftPlanInput(draft, profile).people, [draft, profile]);
   const slots: PlanSlotView[] = planned.map((s, i) => {
     const c = byslug.get(s.recipeSlug);
     const info = serving[s.recipeSlug];
@@ -87,6 +90,11 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
       proteinG: c?.perServing.protein_g ?? 0, kcal: c?.perServing.kcal ?? 0, activeMin: c?.activeMin ?? 0, locked: s.locked,
       servings: s.servings, image: null, thumbs: [], dense: c?.nutrientDense ?? false, lowSugar: c?.lowSugar ?? false,
       light: c?.light ?? false, leftover: s.isLeftover ?? false, servingG: info?.servingG ?? 0, unit: info?.unit ?? null,
+      sides: sideViews(s.sides, (slug) => byslug.get(slug), (slug) => serving[slug] ?? { servingG: 0, unit: null }),
+      offDiet: [s, ...(s.sides ?? [])].some((dish) => {
+        const found = byslug.get(dish.recipeSlug);
+        return !!found && !dietAllows(found, eating);
+      }),
     };
   });
   const dates = datesBetween(draft.setup.startDate, draft.setup.endDate);
@@ -163,10 +171,10 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
         dates={dates.map((iso) => ({ iso, ...formatDay(iso), dayNum: iso.slice(8) }))}
         mealTypes={draft.setup.mealTypes}
         people={[{ id: 1, name: profile.name, target: anonProteinTargetG(profile) }]}
-        days={days.map((d) => ({ date: d.date, personId: 1, proteinG: d.proteinG, kcal: d.kcal }))}
+        days={days.map((d) => ({ date: d.date, personId: 1, proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}
         slots={slots}
         makeAheadWeekMin={0}
-        allRecipes={library.candidates.map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
+        allRecipes={library.candidates.filter((c) => dietAllows(c, eating)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
       />
       <BuyList draft={draft} library={library} />
     </>

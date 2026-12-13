@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createPlan, getSwapOptions, importAnonymousDraft, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock } from "../app/actions";
+import { createPlan, getSwapOptions, importAnonymousDraft, previewFeasibility, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock } from "../app/actions";
 import { requireMember, actionDenial } from "../lib/auth/access";
 import { loadData } from "../lib/data/load";
 import { seedDatabase } from "../lib/db/seed";
@@ -160,6 +160,46 @@ describe("diet switches on the server", () => {
   });
 });
 
+describe("diet switches chosen in plan setup", () => {
+  const flagsOf = async () => Object.fromEntries((await h.db.select().from(s.people).orderBy(s.people.id)).map((p) => [p.id, p.dietFlags]));
+  const addSecond = (dietFlags: string[]) => h.db.insert(s.people).values({
+    id: 2, householdId: "a", name: "B", sex: "other", birthDate: "1990-01-01", heightCm: 170, weightKg: 70, activityLevel: "light", proteinTargetG: 80, dietFlags,
+  });
+
+  it("saves only what changed to each person, and plans within the whole set", async () => {
+    await addSecond(["vegan"]);
+    const made = await createPlan({ ...setup, personIds: [1, 2], diet: ["vegan", "no_onion_garlic"] });
+    expect(made.ok).toBe(true);
+    expect(await flagsOf()).toEqual({ 1: ["no_onion_garlic"], 2: ["no_onion_garlic", "vegan"] });
+    const off = await createPlan({ ...setup, personIds: [1, 2], diet: ["no_onion_garlic"] });
+    expect(off.ok).toBe(true);
+    expect(await flagsOf()).toEqual({ 1: ["no_onion_garlic"], 2: ["no_onion_garlic"] });
+  });
+
+  it("does not let a member change another person's switches", async () => {
+    await addSecond(["vegan"]);
+    vi.mocked(requireMember).mockResolvedValue({ userId: "a", role: "member", personId: 1 });
+    await h.db.update(s.householdMembers).set({ role: "member" });
+    const planSetup = { ...setup, personIds: [1, 2] };
+    expect(await createPlan({ ...planSetup, diet: [] })).toEqual({ ok: false, error: "Only B or an owner can turn off B's diet switches." });
+    const made = await createPlan({ ...planSetup, diet: ["vegan", "dairy_free"] });
+    if (!made.ok) throw new Error(made.error);
+    expect(await flagsOf()).toEqual({ 1: ["dairy_free"], 2: ["vegan"] });
+    const view = (await getPlanView(made.planId))!;
+    expect(mealsOf(view).every((m) => dietProfile(m.recipeSlug, data.recipes, data.ingredients).vegan)).toBe(true);
+  });
+
+  it("previews the plan with the switches on screen without saving them", async () => {
+    const slots = async (diet?: ("vegan")[]) => {
+      const result = await previewFeasibility({ ...setup, healthFocus: { nutrientDense: false, lowSugar: false, light: false }, prepStyle: "variety", ...(diet ? { diet } : {}) });
+      if (!result.ok) throw new Error(result.error);
+      return result.result.slots.reduce((sum, slot) => sum + slot.eligible, 0);
+    };
+    expect(await slots(["vegan"])).toBeLessThan(await slots());
+    expect((await flagsOf())[1]).toEqual([]);
+  });
+});
+
 describe("a plan drafted on the device", () => {
   const library = () => hydrateAnonLibrary(JSON.parse(anonLibrary(data).body));
   const anon = AnonProfileSchema.parse({ protein: { mode: "fixed", grams: 90 }, diet: ["vegan"] });
@@ -188,6 +228,13 @@ describe("a plan drafted on the device", () => {
     if (!result.ok) throw new Error(result.error);
     const view = (await getPlanView(result.planId))!;
     expect(view.slots.flatMap((slot) => slot.sides ?? []).length).toBeGreaterThan(5);
+  });
+
+  it("adds the switches chosen on the device to the saved profile", async () => {
+    const made = draft();
+    const result = await importAnonymousDraft({ ...made, setup: { ...made.setup, diet: ["vegan"] } });
+    if (!result.ok) throw new Error(result.error);
+    expect((await h.db.select().from(s.people))[0]!.dietFlags).toEqual(["vegan"]);
   });
 });
 
