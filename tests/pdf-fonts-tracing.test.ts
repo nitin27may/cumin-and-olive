@@ -3,11 +3,18 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import config, { PDF_FONT_GLOBS, PDF_ROUTES } from "../next.config";
+import { FALLBACK_FONTS } from "../lib/export/fonts";
 
 // Minimal stand-in for Next's picomatch use: only "*" (one path segment) and literals are needed here.
 const picomatch = (glob: string) => {
   const re = new RegExp(`^${glob.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*")}$`);
   return (value: string) => re.test(value);
+};
+
+/** Expands one "{a,b}" group. */
+const braces = (glob: string) => {
+  const m = /\{([^}]*)\}/.exec(glob);
+  return m ? m[1]!.split(",").map((alt) => glob.replace(m[0], alt)) : [glob];
 };
 
 const FONTS = ["Roboto-Regular.ttf", "Roboto-Medium.ttf", "Roboto-Italic.ttf", "Roboto-MediumItalic.ttf"];
@@ -26,6 +33,16 @@ describe("pdfmake font tracing", () => {
 
   it("keeps the catch-all data include", () => {
     expect(config.outputFileTracingIncludes?.["/**"]).toContain("./data/**/*");
+  });
+
+  it("traces the Devanagari and Gurmukhi fallback fonts, and they exist where the glob looks", () => {
+    for (const f of FALLBACK_FONTS) {
+      for (const weight of [400, 700]) {
+        const file = `node_modules/${f.pkg}/files/${f.file}-${weight}-normal.woff`;
+        expect(fs.statSync(path.join(process.cwd(), file)).size, file).toBeGreaterThan(10_000);
+        expect(PDF_FONT_GLOBS.some((glob) => braces(glob.replace(/^\.\//, "")).some((g) => picomatch(g)(file))), file).toBe(true);
+      }
+    }
   });
 
   it("finds the font files pdf.ts loads, with plausible sizes", () => {
@@ -56,6 +73,9 @@ describe("export route PDF failure", () => {
     vi.doMock("@/lib/auth/access", () => ({ routeAccess: async () => ({ response: null }) }));
     vi.doMock("@/lib/server/export", () => ({ getPlanExport: async () => ({ startDate: "2026-11-02" }) }));
     vi.doMock("@/lib/export/xlsx", () => ({ buildWorkbook: async () => Buffer.alloc(0) }));
+    vi.doMock("@/lib/server/context", () => ({ getData: () => ({}) }));
+    vi.doMock("@/lib/server/week-pack", () => ({ getWeekPackData: async () => ({}) }));
+    vi.doMock("@/lib/export/week-pack-model", () => ({ parseSections: () => [], buildWeekPack: () => ({}) }));
     vi.doMock("@/lib/export/pdf", () => ({
       buildPdf: async () => {
         throw Object.assign(new Error("ENOENT: no such file or directory, open '/var/task/secret/Roboto-Medium.ttf'"), { code: "ENOENT" });

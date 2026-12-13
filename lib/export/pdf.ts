@@ -1,29 +1,182 @@
-import { createRequire } from "node:module";
-import path from "node:path";
-import pdfmake from "pdfmake";
-import type { Content, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
-import { NUTRIENT_COLS, type DayRow, type MealRow, type NutrientKey, type PlanExport } from "./model";
+import type { Content, ContentColumns, ContentText, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
+import { renderPdf } from "./fonts";
+import { DEFAULT_PAPER, PAPERS, type Paper } from "./paper";
+import type { NutrientKey, Nutrients } from "./model";
+import { fitSchedule, gridContent, MARGIN } from "./schedule-pdf";
+import { duration, SECTIONS, type PrepDayPlan, type RecipeCard, type Section, type ShoppingWeek, type WeekPack } from "./week-pack-model";
+
+/**
+ * The week pack: the week on one landscape page, then portrait pages to shop and cook from (shopping list, prep plan,
+ * recipe cards), and the nutrition tables as a landscape appendix. Black and grey only where it matters, so it prints
+ * on any printer.
+ */
 
 const TEAL = "#0f6b7a";
 const SOFT = "#dcf0f3";
-const MUTED = "#55666f";
+const MUTED = "#4a5a63";
+const RULE = "#9aa7ad";
 
-let fontsReady = false;
-export function ensureFonts(): void {
-  if (fontsReady) return;
-  const dir = path.join(path.dirname(createRequire(path.join(process.cwd(), "package.json")).resolve("pdfmake/package.json")), "build", "fonts", "Roboto");
-  pdfmake.setUrlAccessPolicy(() => false);
-  pdfmake.setLocalAccessPolicy((file: string) => file.startsWith(dir));
-  pdfmake.addFonts({
-    Roboto: {
-      normal: path.join(dir, "Roboto-Regular.ttf"),
-      bold: path.join(dir, "Roboto-Medium.ttf"),
-      italics: path.join(dir, "Roboto-Italic.ttf"),
-      bolditalics: path.join(dir, "Roboto-MediumItalic.ttf"),
-    },
-  });
-  fontsReady = true;
+export interface PdfOptions {
+  paper?: Paper;
+  sections?: readonly Section[];
 }
+
+type Orientation = "portrait" | "landscape";
+
+const contentWidth = (paper: Paper, orientation: Orientation) => (orientation === "portrait" ? PAPERS[paper].width : PAPERS[paper].height) - MARGIN.left - MARGIN.right;
+
+const heading = (text: string, sub = ""): Content => ({
+  stack: [
+    { text, fontSize: 17, bold: true, color: TEAL },
+    ...(sub ? [{ text: sub, fontSize: 10, color: MUTED }] : []),
+  ],
+  margin: [0, 0, 0, 10],
+});
+
+const rule = (width: number): Content => ({ canvas: [{ type: "line", x1: 0, y1: 0, x2: width, y2: 0, lineWidth: 0.6, lineColor: RULE }], margin: [0, 6, 0, 8] });
+
+/** A real box to tick with a pen, already ticked when the app says so. */
+const box = (done = false): Content =>
+  ({
+  canvas: [
+    { type: "rect", x: 0, y: 1.5, w: 8, h: 8, lineWidth: 0.8, lineColor: "#000000" },
+    ...(done ? [{ type: "polyline" as const, points: [{ x: 1.5, y: 5.5 }, { x: 3.5, y: 8 }, { x: 7, y: 3 }], lineWidth: 1.2, lineColor: "#000000" }] : []),
+  ],
+  width: 12,
+} as Content);
+
+const ticked = (body: ContentText, done = false, margin: [number, number, number, number] = [0, 0, 0, 2]): Content => ({
+  columns: [box(done), { ...body, width: "*" }],
+  columnGap: 2,
+  margin,
+});
+
+// ---------- Shopping ----------
+
+interface Block {
+  lines: number;
+  content: Content;
+}
+
+function shoppingBlocks(week: ShoppingWeek): Block[] {
+  const block = (title: string, items: Content[], lines: number): Block => {
+    const stack: Content[] = [{ text: title, bold: true, fontSize: 11, color: TEAL, margin: [0, 0, 0, 3] }, ...items];
+    return { lines: lines + 2, content: { stack, unbreakable: items.length <= 22, margin: [0, 0, 0, 8] } };
+  };
+  const blocks = week.aisles.map((a) =>
+    block(
+      a.aisle,
+      a.items.map((i) => ticked({ text: [{ text: i.amount, bold: true }, { text: `  ${i.name}` }, ...(i.detail ? [{ text: ` (${i.detail})`, color: MUTED, fontSize: 8.5 }] : [])], fontSize: 10 }, i.done)),
+      a.items.reduce((n, i) => n + (i.amount.length + i.name.length + i.detail.length > 46 ? 2 : 1), 0),
+    ),
+  );
+  if (week.extra.length) blocks.push(block("Also on your list", week.extra.map((e) => ticked({ text: e.text, fontSize: 10 }, e.done)), week.extra.length));
+  if (week.pantry.length) {
+    blocks.push(
+      block(
+        "Check you have",
+        week.pantry.map((p) => ticked({ text: [{ text: p.name }, ...(p.need ? [{ text: ` (${p.need})`, color: MUTED }] : [])], fontSize: 9.5 }, p.done)),
+        week.pantry.length,
+      ),
+    );
+  }
+  return blocks;
+}
+
+/** Two columns of about the same length, each aisle kept in one piece and in order. */
+function twoColumns(blocks: Block[]): Content {
+  const total = blocks.reduce((n, b) => n + b.lines, 0);
+  let split = 0;
+  let used = 0;
+  while (split < blocks.length && Math.abs(total - 2 * (used + blocks[split]!.lines)) <= Math.abs(total - 2 * used)) used += blocks[split++]!.lines;
+  return { columns: [{ width: "*", stack: blocks.slice(0, split).map((b) => b.content) }, { width: "*", stack: blocks.slice(split).map((b) => b.content) }], columnGap: 18 };
+}
+
+function shoppingContent(week: ShoppingWeek): Content[] {
+  const count = week.aisles.reduce((n, a) => n + a.items.length, 0) + week.extra.length;
+  const blocks = shoppingBlocks(week);
+  return [
+    heading("Shopping list", `${week.title}. ${count} ${count === 1 ? "thing" : "things"} to buy. Weights are as the recipes weigh them.`),
+    blocks.length ? twoColumns(blocks) : { text: "Nothing left to buy.", fontSize: 11 },
+  ];
+}
+
+// ---------- Prep ----------
+
+function prepDayContent(d: PrepDayPlan, start: string, cards: boolean, width: number): Content {
+  const stack: Content[] = [{ text: d.date < start ? `Before you start: ${d.label}` : d.label, fontSize: 12, bold: true, color: TEAL, margin: [0, 0, 0, 3] }];
+  for (const c of d.cook) {
+    const meta = [c.amount, `For ${c.eatenAt}`, `${duration(c.activeMin)} hands-on, ${duration(c.totalMin)} in all`, c.keeps].filter(Boolean).join(". ");
+    const line = ticked({ text: [{ text: `Make ${c.name}`, bold: true }, { text: `  ${meta}.`, color: MUTED, fontSize: 9 }], fontSize: 10 });
+    // The reference has its own column: pdfmake resolves a page reference only on the first line of a paragraph.
+    if (cards) (line as ContentColumns).columns.push({ width: 62, noWrap: true, text: ["Card p. ", { pageReference: c.cardId }], fontSize: 9, color: MUTED });
+    stack.push(line);
+  }
+  for (const f of d.fromFridge) stack.push({ text: `From the fridge. ${f}`, fontSize: 9.5, margin: [14, 0, 0, 2] });
+  if (d.tonight.length) {
+    stack.push({ text: "That evening, for later", bold: true, fontSize: 9.5, margin: [0, 2, 0, 2] });
+    for (const t of d.tonight) stack.push(ticked({ text: [{ text: `${t.forName}: `, bold: true }, { text: t.text }], fontSize: 9.5 }));
+  }
+  stack.push(rule(width));
+  return { stack, unbreakable: stack.length <= 14 };
+}
+
+// ---------- Recipe cards ----------
+
+/** Rough height in points, on the generous side: a block taller than a page must be allowed to break. */
+function cardHeight(card: RecipeCard): number {
+  const wide = card.columns.length > 2;
+  const chars = wide ? 100 : 52;
+  const steps = card.steps.reduce((h, s) => h + 12 * Math.ceil(s.text.length / chars) + (s.cue ? 11 * Math.ceil((s.cue.length + 11) / chars) : 0) + (s.tip ? 11 * Math.ceil((s.tip.length + 5) / chars) : 0) + 4, 0);
+  const ingredients = card.ingredients.reduce((h, i) => h + 13 * Math.max(1, Math.ceil(i.name.length / (wide ? 40 : 20))), 30);
+  const body = wide ? steps + ingredients : Math.max(steps, ingredients);
+  return 70 + body + 12 * (card.ahead.length + Math.ceil(card.storage.length / 110));
+}
+
+function cardContent(card: RecipeCard, width: number): Content {
+  const single = card.columns.length === 1;
+  const header: TableCell[] = [
+    { text: single ? card.columns[0]!.title : "Ingredient", bold: true, fontSize: 9 },
+    ...card.columns.map((c): TableCell => ({ stack: [{ text: single ? "Amount" : c.title, bold: true }, ...(c.sub ? [{ text: c.sub, color: MUTED, fontSize: 8 }] : [])], fontSize: 9, alignment: "right" })),
+  ];
+  const wide = card.columns.length > 2;
+  const table: Content = {
+    table: {
+      headerRows: 1,
+      widths: ["*", ...card.columns.map(() => (single ? 112 : 72))],
+      body: [header, ...card.ingredients.map((i): TableCell[] => [{ text: i.name, fontSize: 9 }, ...i.amounts.map((a): TableCell => ({ text: a, fontSize: 9, alignment: "right" }))])],
+    },
+    layout: "lightHorizontalLines",
+  };
+  const method: Content[] = card.steps.map((s, n) => ({
+    columns: [
+      { text: `${n + 1}.`, width: 14, bold: true },
+      {
+        width: "*",
+        stack: [
+          { text: [{ text: s.text }, ...(s.minutes ? [{ text: ` (${s.minutes} min)`, color: MUTED }] : [])] },
+          ...(s.cue ? [{ text: [{ text: "Done when: ", bold: true }, { text: s.cue }], fontSize: 8.5, color: MUTED }] : []),
+          ...(s.tip ? [{ text: [{ text: "Tip: ", bold: true }, { text: s.tip }], fontSize: 8.5, color: MUTED }] : []),
+        ],
+      },
+    ],
+    fontSize: 9.5,
+    margin: [0, 0, 0, 4],
+  }));
+  const stack: Content[] = [
+    { text: card.name, fontSize: 13, bold: true, color: TEAL, id: card.id },
+    { text: [card.usedFor, card.time].filter(Boolean).join(". "), fontSize: 9, color: MUTED, margin: [0, 1, 0, 1] },
+    ...(card.serve ? [{ text: [{ text: "Each plate. ", bold: true }, { text: card.serve }], fontSize: 9 }] : []),
+    ...card.ahead.map((a): Content => ({ text: [{ text: "Ahead: ", bold: true }, { text: a }], fontSize: 9 })),
+    ...(card.stepsNote ? [{ text: card.stepsNote, fontSize: 8.5, italics: true, margin: [0, 2, 0, 0] as [number, number, number, number] }] : []),
+    wide ? { stack: [table, { stack: method, margin: [0, 6, 0, 0] }], margin: [0, 5, 0, 0] } : { columns: [{ width: single ? 250 : 290, stack: [table] }, { width: "*", stack: method }], columnGap: 14, margin: [0, 5, 0, 0] },
+    ...(card.storage ? [{ text: [{ text: "Keeping: ", bold: true }, { text: card.storage }], fontSize: 8.5, color: MUTED, margin: [0, 4, 0, 0] as [number, number, number, number] }] : []),
+    rule(width),
+  ];
+  return { stack, unbreakable: cardHeight(card) <= 560 };
+}
+
+// ---------- Nutrition appendix ----------
 
 // Columns shown in the PDF. The Excel file carries the full set.
 const PDF_NUTRIENTS: { key: NutrientKey; label: string; digits: number }[] = [
@@ -40,118 +193,107 @@ const PDF_NUTRIENTS: { key: NutrientKey; label: string; digits: number }[] = [
 ];
 
 const num = (n: number, d: number) => n.toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
-const th = (text: string, align: "left" | "right" = "right"): TableCell => ({ text, bold: true, color: "#ffffff", fillColor: TEAL, fontSize: 8, alignment: align, margin: [0, 2, 0, 2] });
+const th = (text: string, align: "left" | "right" = "right"): TableCell => ({ text, bold: true, color: "#ffffff", fillColor: TEAL, fontSize: 7.5, alignment: align });
+const cells = (v: Nutrients, extra: Partial<ContentText> = {}): TableCell[] => PDF_NUTRIENTS.map((n) => ({ text: num(v[n.key], n.digits), fontSize: 7.5, alignment: "right" as const, ...extra }));
+const tight = { hLineWidth: (i: number) => (i === 0 ? 0 : 0.5), vLineWidth: () => 0, hLineColor: () => RULE, paddingLeft: () => 2, paddingRight: () => 2, paddingTop: () => 1, paddingBottom: () => 1 };
 
-function dayTable(date: string, label: string, meals: MealRow[], totals: DayRow[]): Content {
-  const header: TableCell[] = [th("Meal", "left"), th("Recipe", "left"), th("Person", "left"), th("Portion", "left"), ...PDF_NUTRIENTS.map((n) => th(n.label))];
-  const body: TableCell[][] = meals.map((m) => [
-    { text: m.slot, fontSize: 8 },
-    { text: m.leftover ? `${m.recipe} (leftover)` : m.recipe, fontSize: 8 },
-    { text: m.person, fontSize: 8 },
-    { text: m.portion, fontSize: 8 },
-    ...PDF_NUTRIENTS.map((n) => ({ text: num(m[n.key], n.digits), fontSize: 8, alignment: "right" as const })),
-  ]);
-  for (const t of totals) {
-    body.push([
-      { text: "Day total", bold: true, fontSize: 8, fillColor: SOFT },
-      { text: `${t.proteinPct}% of ${t.proteinTargetG} g protein target`, fontSize: 8, color: MUTED, fillColor: SOFT, colSpan: 2 },
-      {},
-      { text: t.person, bold: true, fontSize: 8, fillColor: SOFT },
-      ...PDF_NUTRIENTS.map((n) => ({ text: num(t[n.key], n.digits), bold: true, fontSize: 8, alignment: "right" as const, fillColor: SOFT })),
-    ]);
-  }
-  return {
-    unbreakable: true,
-    margin: [0, 0, 0, 8],
-    stack: [
-      { text: label, bold: true, fontSize: 10, color: TEAL, margin: [0, 0, 0, 3], id: date },
-      { table: { headerRows: 1, widths: [46, "*", 40, 62, ...PDF_NUTRIENTS.map(() => 33)], body: [header, ...body] }, layout: "lightHorizontalLines" },
-    ],
-  };
-}
-
-export async function buildPdf(plan: PlanExport): Promise<Buffer> {
-  ensureFonts();
-  const content: Content[] = [
-    { text: plan.title, fontSize: 18, bold: true, color: TEAL },
-    { text: `Generated ${plan.generatedOn}`, fontSize: 9, color: MUTED, margin: [0, 2, 0, 10] },
+function nutritionContent(n: WeekPack["nutrition"]): Content[] {
+  const widths = [42, "*", 70, 54, ...PDF_NUTRIENTS.map(() => 33)];
+  const out: Content[] = [
+    heading("Appendix: nutrition", "Per plate. People with the same portion share a row."),
     {
       table: {
         headerRows: 1,
-        widths: ["*", 90, 90, 90, 90, 90],
+        widths: ["*", 90, 90, 80, 90, 80],
         body: [
-          [th("Person", "left"), th("Protein target"), th("Avg protein/day"), th("% of target"), th("Avg energy/day"), th("Avg fibre/day")],
-          ...plan.people.map((p) => {
-            const a = plan.averages.find((x) => x.person === p.name);
-            return [
-              { text: p.name, fontSize: 9 },
-              { text: `${p.proteinTargetG} g`, fontSize: 9, alignment: "right" as const },
-              { text: a ? `${num(a.protein_g, 0)} g` : "-", fontSize: 9, alignment: "right" as const },
-              { text: a ? `${a.proteinPct}%` : "-", fontSize: 9, alignment: "right" as const },
-              { text: a ? `${num(a.kcal, 0)} kcal` : "-", fontSize: 9, alignment: "right" as const },
-              { text: a ? `${num(a.fibre_g, 0)} g` : "-", fontSize: 9, alignment: "right" as const },
-            ];
+          [th("Person", "left"), th("Protein target"), th("Average protein a day"), th("Of target"), th("Average energy a day"), th("Average fibre a day")],
+          ...n.people.map((p): TableCell[] => {
+            const a = n.averages.find((x) => x.personId === p.id);
+            const right = (text: string): TableCell => ({ text, fontSize: 9, alignment: "right" });
+            return [{ text: p.name, fontSize: 9 }, right(`${p.proteinTargetG} g`), right(a ? `${num(a.protein_g, 0)} g` : "-"), right(a ? `${a.proteinPct}%` : "-"), right(a ? `${num(a.kcal, 0)} kcal` : "-"), right(a ? `${num(a.fibre_g, 0)} g` : "-")];
           }),
         ],
       },
       layout: "lightHorizontalLines",
     },
-    { text: plan.notes.join(" "), fontSize: 8, color: MUTED, margin: [0, 8, 0, 0] },
+    ...(n.averages.length > 0 ? [{ text: "Averages cover the whole plan.", fontSize: 8, color: MUTED, margin: [0, 2, 0, 0] as [number, number, number, number] }] : []),
+    { text: n.notes.join(" "), fontSize: 8, color: MUTED, margin: [0, 4, 0, 10] },
   ];
-
-  for (const w of plan.weeks) {
-    content.push({ text: `${w.label}: ${w.from} to ${w.to}`, fontSize: 14, bold: true, color: TEAL, pageBreak: "before", margin: [0, 0, 0, 6] });
-    const dates = [...new Set(plan.meals.filter((m) => m.week === w.n).map((m) => m.date))];
-    for (const date of dates) {
-      const meals = plan.meals.filter((m) => m.date === date);
-      const totals = plan.days.filter((d) => d.date === date);
-      content.push(dayTable(date, meals[0]!.day, meals, totals));
-    }
-  }
-
-  // Groceries
-  content.push({ text: "Grocery list", fontSize: 14, bold: true, color: TEAL, pageBreak: "before", margin: [0, 0, 0, 2] });
-  content.push({ text: "Raw weights. To buy rounds up to whole packs where the pack size is known.", fontSize: 8, color: MUTED, margin: [0, 0, 0, 6] });
-  const multi = plan.weeks.length > 1;
-  const aisles = [...new Set(plan.grocery.map((g) => g.aisle))];
-  for (const aisle of aisles) {
-    const rows = plan.grocery.filter((g) => g.aisle === aisle);
-    content.push({
-      unbreakable: rows.length < 12,
+  for (const d of n.days) {
+    out.push({
+      unbreakable: d.meals.length + d.totals.length <= 25,
       margin: [0, 0, 0, 8],
       stack: [
-        { text: aisle, bold: true, fontSize: 10, margin: [0, 0, 0, 3] },
+        { text: d.label, bold: true, fontSize: 10, color: TEAL, margin: [0, 0, 0, 2] },
         {
           table: {
             headerRows: 1,
-            widths: [10, "*", ...(multi ? plan.weeks.map(() => 46) : []), 52, 52, 40, 120],
+            widths,
             body: [
-              [th("", "left"), th("Item", "left"), ...(multi ? plan.weeks.map((w) => th(`${w.label} g`)) : []), th("Need g"), th("Buy g"), th("Packs"), th("Where to buy", "left")],
-              ...rows.map((g): TableCell[] => [
-                { text: "[  ]", fontSize: 8, color: MUTED },
-                { text: g.pantry ? `${g.item} (pantry)` : g.item, fontSize: 8.5 },
-                ...(multi ? g.weekG.map((x): TableCell => ({ text: x ? num(x, 0) : "", fontSize: 8.5, alignment: "right" })) : []),
-                { text: num(g.needG, 0), fontSize: 8.5, alignment: "right" },
-                { text: num(g.buyG, 0), fontSize: 8.5, alignment: "right", bold: true },
-                { text: g.packs ? String(g.packs) : "", fontSize: 8.5, alignment: "right" },
-                { text: g.where, fontSize: 8, color: MUTED },
+              [th("Meal", "left"), th("Recipe", "left"), th("Who", "left"), th("Portion", "left"), ...PDF_NUTRIENTS.map((c) => th(c.label))],
+              ...d.meals.map((m): TableCell[] => [{ text: m.slot, fontSize: 7.5 }, { text: m.recipe, fontSize: 7.5 }, { text: m.who, fontSize: 7.5 }, { text: m.portion, fontSize: 7.5 }, ...cells(m.values)]),
+              ...d.totals.map((t): TableCell[] => [
+                { text: "Day total", bold: true, fontSize: 7.5, fillColor: SOFT },
+                { text: `${t.proteinPct}% of the ${t.proteinTargetG} g protein target`, fontSize: 7.5, fillColor: SOFT },
+                { text: t.who, bold: true, fontSize: 7.5, fillColor: SOFT, colSpan: 2 },
+                {},
+                ...cells(t.values, { bold: true, fillColor: SOFT } as Partial<ContentText>),
               ]),
             ],
           },
-          layout: "lightHorizontalLines",
+          layout: tight,
         },
       ],
     });
   }
+  return out;
+}
 
-  const doc: TDocumentDefinitions = {
-    pageSize: "A4",
-    pageOrientation: "landscape",
-    pageMargins: [28, 28, 28, 34],
-    defaultStyle: { font: "Roboto", fontSize: 9 },
-    info: { title: plan.title, creator: "Protein Kitchen" },
-    footer: (page, pages) => ({ text: `Protein Kitchen. Page ${page} of ${pages}`, alignment: "right", fontSize: 8, color: MUTED, margin: [0, 8, 28, 0] }),
+// ---------- The document ----------
+
+interface Part {
+  orientation: Orientation;
+  content: Content[];
+}
+
+/** The document for a pack, with the week grid at a level that already fits one page a week. */
+export function packDefinition(pack: WeekPack, level: Parameters<typeof gridContent>[1], options: PdfOptions = {}): TDocumentDefinitions {
+  const paper = options.paper ?? DEFAULT_PAPER;
+  const sections = options.sections ?? SECTIONS;
+  const has = (s: Section) => sections.includes(s);
+  const portrait = contentWidth(paper, "portrait");
+  const start = pack.schedule.weeks[0]!.from;
+
+  const parts: Part[] = [];
+  if (has("week")) parts.push({ orientation: "landscape", content: gridContent(pack.schedule, level, { paper, moreAt: has("prep") ? "in the prep plan" : "in the app" }) });
+  if (has("shopping")) for (const w of pack.shopping) parts.push({ orientation: "portrait", content: shoppingContent(w) });
+  if (has("prep") && pack.prep.length) {
+    parts.push({ orientation: "portrait", content: [heading("Prep plan", "What to cook each day, and what to start the evening before."), ...pack.prep.map((d) => prepDayContent(d, start, has("recipes"), portrait))] });
+  }
+  if (has("recipes") && pack.cards.length) {
+    parts.push({ orientation: "portrait", content: [heading("Recipe cards", "Amounts are for what this plan cooks."), ...pack.cards.map((c) => cardContent(c, portrait))] });
+  }
+  if (has("nutrition")) parts.push({ orientation: "landscape", content: nutritionContent(pack.nutrition) });
+
+  const content = parts.flatMap((part, i): Content[] => {
+    if (i === 0) return part.content;
+    const [first, ...rest] = part.content;
+    return [{ stack: [first!], pageBreak: "before", pageOrientation: part.orientation }, ...rest];
+  });
+
+  return {
+    pageSize: paper,
+    pageOrientation: parts[0]?.orientation ?? "portrait",
+    pageMargins: [MARGIN.left, MARGIN.top, MARGIN.right, MARGIN.bottom],
+    defaultStyle: { font: "Roboto", fontSize: 9.5 },
+    info: { title: pack.title, creator: "Protein Kitchen" },
+    footer: (page, pages) => ({ text: `Generated ${pack.generatedOn}. Protein Kitchen. Page ${page} of ${pages}`, alignment: "right", fontSize: 8, color: MUTED, margin: [0, 8, MARGIN.right, 0] }),
     content,
   };
-  return Buffer.from(await pdfmake.createPdf(doc).getBuffer());
+}
+
+export async function buildPdf(pack: WeekPack, options: PdfOptions = {}): Promise<Buffer> {
+  const paper = options.paper ?? DEFAULT_PAPER;
+  const { level } = await fitSchedule(pack.schedule, paper);
+  return renderPdf(packDefinition(pack, level, { ...options, paper }));
 }

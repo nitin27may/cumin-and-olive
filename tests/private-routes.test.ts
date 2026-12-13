@@ -3,6 +3,7 @@ import { routeAccess } from "../lib/auth/access";
 import { getDb } from "../lib/server/context";
 import { getBlobStore } from "../lib/blob";
 import { getPlanExport } from "../lib/server/export";
+import { getWeekPackData } from "../lib/server/week-pack";
 import { GET as exportPlan } from "../app/api/plan/[id]/export/route";
 import { GET as schedulePlan } from "../app/api/plan/[id]/schedule/route";
 import { getScheduleData } from "../lib/server/schedule";
@@ -22,9 +23,10 @@ import { eq } from "drizzle-orm";
 import { photoKeys } from "../lib/photos/keys";
 import { buildPlanExport } from "../lib/export/model";
 vi.mock("../lib/auth/access", () => ({ routeAccess: vi.fn() }));
-vi.mock("../lib/server/context", () => ({ getDb: vi.fn() }));
+vi.mock("../lib/server/context", () => ({ getDb: vi.fn(), getData: () => ({ recipes: new Map(), ingredients: new Map() }) }));
 vi.mock("../lib/blob", () => ({ getBlobStore: vi.fn() }));
 vi.mock("../lib/server/export", () => ({ getPlanExport: vi.fn() }));
+vi.mock("../lib/server/week-pack", () => ({ getWeekPackData: vi.fn() }));
 vi.mock("../lib/server/schedule", () => ({ getScheduleData: vi.fn() }));
 vi.mock("../lib/server/subscriptions", () => ({ deletePushSubscription: vi.fn(), hasPushSubscription: vi.fn(), personExists: vi.fn(), savePushSubscription: vi.fn() }));
 vi.mock("../lib/server/queries", () => ({ getPerson: vi.fn() }));
@@ -59,7 +61,7 @@ describe("direct private route boundaries", () => {
       status(request()), subscribe(req), unsubscribe(req), testPush(req),
     ]);
     for (const response of responses) uncached(response, code);
-    for (const call of [getDb, getBlobStore, getPlanExport, getScheduleData, getPerson, sendToPerson, savePushSubscription, hasPushSubscription, deletePushSubscription]) expect(call).not.toHaveBeenCalled();
+    for (const call of [getDb, getBlobStore, getPlanExport, getWeekPackData, getScheduleData, getPerson, sendToPerson, savePushSubscription, hasPushSubscription, deletePushSubscription]) expect(call).not.toHaveBeenCalled();
   });
   it("binds every push operation to the session-linked profile", async () => {
     uncached(await subscribe(request({ ...subscription, personId: 6 })), 403);
@@ -157,6 +159,7 @@ describe("direct private route boundaries", () => {
       recipes: new Map(), ingredients: new Map(), micros: {},
     });
     vi.mocked(getPlanExport).mockResolvedValue(plan);
+    vi.mocked(getWeekPackData).mockResolvedValue({ planId: 1, plan, meals: [], prepDay: null, partModes: {}, routines: [], manual: [], ticked: new Set() });
     vi.mocked(buildWorkbook).mockResolvedValue(Buffer.from("PK-synthetic"));
     vi.mocked(buildPdf).mockResolvedValue(Buffer.from("%PDF-synthetic"));
     for (const format of ["xlsx", "pdf"]) {
