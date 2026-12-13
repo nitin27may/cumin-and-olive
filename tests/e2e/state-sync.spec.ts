@@ -33,6 +33,7 @@ test.beforeEach(async () => {
 
 test("owner syncs a pending snapshot through actual GitHub HTTP and can retry a lost browser request", async ({ page }) => {
   await page.goto("/settings");
+  await page.getByText("Advanced", { exact: true }).click();
   const card = page.getByRole("region", { name: "Private shared-state sync" });
   await expect(card).toContainText("saved-views: pending");
   await expect(card).toContainText("Last successful sync: Never");
@@ -60,6 +61,7 @@ test("owner syncs a pending snapshot through actual GitHub HTTP and can retry a 
 test("owner sees real upstream failure, retries successfully and refuses a managed conflict without losing last success", async ({ page }) => {
   await control("failure");
   await page.goto("/settings");
+  await page.getByText("Advanced", { exact: true }).click();
   const card = page.getByRole("region", { name: "Private shared-state sync" });
   await card.getByRole("button", { name: "Sync now", exact: true }).click();
   await expect(card).toContainText("Status: error");
@@ -71,6 +73,7 @@ test("owner sees real upstream failure, retries successfully and refuses a manag
   await dirty();
   await control("conflict");
   await page.reload();
+  await page.getByText("Advanced", { exact: true }).click();
   await card.getByRole("button", { name: "Sync now", exact: true }).click();
   await expect(card).toContainText("Status: conflict");
   await expect(card).toContainText("Nothing was overwritten");
@@ -81,6 +84,7 @@ test("owner sees real upstream failure, retries successfully and refuses a manag
 
 test("a member cannot invoke the captured owner action and an anonymous context cannot see sync settings", async ({ page, browser }) => {
   await page.goto("/settings");
+  await page.getByText("Advanced", { exact: true }).click();
   const actionRequest = page.waitForRequest((request) => request.method() === "POST" && new URL(request.url()).pathname === "/settings" && !!request.headers()["next-action"]);
   await page.getByRole("button", { name: "Sync now", exact: true }).click();
   const captured = await actionRequest;
@@ -110,6 +114,7 @@ test("a member cannot invoke the captured owner action and an anonymous context 
       await handle.db.update(s.householdMembers).set({ householdId: foreignHouseholdId, personId: profile!.id, role: "owner" })
         .where(eq(s.householdMembers.userId, owner!.id));
       await page.reload();
+      await page.getByText("Advanced", { exact: true }).click();
       const card = page.getByRole("region", { name: "Private shared-state sync" });
       await expect(card).toContainText("not configured for this household");
       await expect(card.getByRole("button", { name: "Sync now", exact: true })).toHaveCount(0);

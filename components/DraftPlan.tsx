@@ -7,6 +7,7 @@ import { importAnonymousDraft } from "@/app/actions";
 import { useRequireAccount } from "@/components/auth/RequireAccount";
 import { PlanClient } from "@/components/PlanClient";
 import type { DraftBindings, PlanSlotView } from "@/components/PlanClient";
+import { RegenerateButton } from "@/components/plan/RegenerateButton";
 import { Banner, Button, Card, EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { aisleLabel, grams } from "@/lib/format";
 import {
@@ -134,7 +135,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
           <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2" onClick={needAccount}>Meal prep guide</Button>
           <Button variant="secondary" onClick={needAccount}>Export PDF</Button>
           <Button variant="secondary" onClick={needAccount}>Export spreadsheet</Button>
-          <Button variant="secondary" onClick={() => { const r = apply(regenerateDraft(draft, profile, library, seed(), new Date())); setNote(r.ok ? { tone: "ok", text: "New plan made. Locked meals were kept." } : { tone: "bad", text: r.error ?? "Something went wrong" }); }}>Regenerate</Button>
+          <RegenerateButton onConfirm={() => { const r = apply(regenerateDraft(draft, profile, library, seed(), new Date())); setNote(r.ok ? { tone: "ok", text: "New plan made. Locked meals were kept." } : { tone: "bad", text: r.error ?? "Something went wrong" }); }} />
           <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
         </div>
         <p className="text-sm text-muted">Prep guide and exports need an account. Saving carries this plan with you.</p>

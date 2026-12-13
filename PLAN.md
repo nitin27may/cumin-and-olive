@@ -4,6 +4,12 @@ Personal meal planner for a vegetarian household: weekly high-protein menus, com
 
 Status: planning · Owner: Nitin · Last updated: 2026-10-22
 
+> This is the original plan, kept as history. Where it differs from the code or from a later document, the later one wins:
+>
+> - Data and hosting: Postgres on Neon and Vercel, not SQLite and a homelab (README.md).
+> - Access: public library, device-only drafts and open email signup, not Tailscale or invitations (docs/plan-v3-publish-and-protect.md).
+> - "No food logging, ever" (section 1) no longer holds: a household food list and food log are being built (docs/launch/f-food-log.md).
+
 ---
 
 ## 0. Assumptions to confirm before seeding data

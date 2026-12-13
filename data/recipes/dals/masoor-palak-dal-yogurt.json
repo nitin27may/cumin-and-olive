@@ -65,7 +65,7 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Pressure cook the rinsed dal with turmeric and 700 ml water, 3 whistles.",
+      "text": "Pressure cook the rinsed dal with turmeric and water (about 175 ml for each serving), 3 whistles.",
       "timer_sec": 600,
       "cue": "The dal has collapsed into a creamy mash.",
       "technique": "pressure-cooker-basics"
@@ -77,7 +77,7 @@
       "technique": "masala-base-bhuna"
     },
     {
-      "text": "Combine with the dal and simmer 5 minutes. Serve each bowl with 75 g Greek yogurt.",
+      "text": "Combine with the dal and simmer 5 minutes. Serve with the Greek yogurt, about 75 g for each serving.",
       "timer_sec": 300,
       "cue": "The dal is creamy and pours like thick soup."
     }

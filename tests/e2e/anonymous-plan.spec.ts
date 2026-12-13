@@ -59,8 +59,11 @@ async function deviceKeys(page: Page) {
 }
 
 async function overview(page: Page) {
-  await page.getByRole("radio", { name: "Overview", exact: true }).click();
-  return (await page.getByRole("table").innerText()).replace(/\s+/g, " ");
+  await page.getByRole("radio", { name: "Week", exact: true }).click();
+  // The meals only: the saved profile may word the protein target differently from the device one.
+  const meals = page.getByTestId("week").locator("ul > li button.w-full");
+  await expect(meals.first()).toBeVisible();
+  return (await meals.evaluateAll((all) => all.map((button) => button.textContent))).join(" | ");
 }
 
 async function withDb<T>(task: (db: ReturnType<typeof openPostgres>["db"]) => Promise<T>) {
@@ -77,6 +80,7 @@ test("anonymous plan: generate, swap, save, sign up by code, and the same meals 
   // Swap the first meal on the device. Nothing was sent to the server for any of this.
   const writes: string[] = [];
   page.on("request", (r) => { if (r.method() === "POST" && !r.url().includes("/api/auth")) writes.push(r.url()); });
+  await page.getByRole("radio", { name: "Day", exact: true }).click();
   const firstMeal = page.locator("main ul > li").filter({ has: page.getByRole("button", { name: "Swap", exact: true }) }).first().getByRole("link").first();
   const before = await firstMeal.innerText();
   await page.getByRole("button", { name: "Swap", exact: true }).first().click();
@@ -225,6 +229,11 @@ test("the anonymous plan survives reopening the page and is cleared once it is i
   await page.reload();
   await expect(page.getByText("This plan is on this device only")).toBeVisible();
   expect(await overview(page)).toBe(planned);
+
+  // The home page offers the device plan first, rather than asking for another one.
+  await page.goto("/");
+  await expect(page.getByRole("main").getByRole("link", { name: "Open plan", exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Make a plan", exact: true })).toHaveCount(0);
 
   await page.goto("/plan");
   await expect(page.getByText("Your plan is on this device")).toBeVisible();

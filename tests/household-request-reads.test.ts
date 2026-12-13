@@ -14,7 +14,7 @@ import { exportHumanData } from "../lib/human/export";
 import { photosClass } from "../lib/human/photos";
 import {
   getBatchPrepTicks, getPartModes, getPlanMilestones, getPlanRoutines, getPlanView, groceryChecks,
-  lastSetup, latestPlanId, latestPlanMilestones, listPeople, listPlans,
+  lastSetup, currentPlanId, listPeople, listPlans,
   getPerson, getPrefs, getPersonRoutines, getTodayRoutines, getHabitsFor,
   getSavedViews, getDefaultViewQuery,
   feedbackMap, getCandidates,
@@ -345,16 +345,15 @@ it("scopes profile preferences, routines and daily habits without foreign empty-
 it("selects only request-owned latest/list/detail plans, including when a foreign plan is newer", async () => {
   const [foreign] = await h.db.select().from(s.plans).where(eq(s.plans.householdId, "b"));
   expect(foreign!.id).toBeGreaterThan(planId);
-  expect(await latestPlanId()).toBe(planId);
+  expect(await currentPlanId("2000-01-01")).toBe(planId);
   expect((await listPlans()).map((row) => row.id)).toEqual([planId]);
   expect((await getPlanView(planId, []))?.people.map((person) => person.id)).toEqual([1]);
   expect(await getPlanView(foreign!.id, [])).toBeUndefined();
   expect(await getPlanView(999, [])).toBeUndefined();
-  expect(await latestPlanMilestones()).toMatchObject({ planId, milestones: { reviewed: false, shopping: false, prep: false } });
+  expect(await getPlanMilestones(planId)).toEqual({ reviewed: false, shopping: false, prep: false });
   await h.db.delete(s.plans).where(eq(s.plans.id, planId));
-  expect(await latestPlanId()).toBeUndefined();
-  expect(await latestPlanMilestones()).toBeNull();
-});
+  expect(await currentPlanId("2000-01-01")).toBeUndefined();
+  });
 
 it("checks the owned parent before reading grocery, part, routine, milestone and prep children", async () => {
   const [foreign] = await h.db.select().from(s.plans).where(eq(s.plans.householdId, "b"));

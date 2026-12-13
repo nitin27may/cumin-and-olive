@@ -169,6 +169,20 @@
       "when": 1793029447203,
       "tag": "0023_food_master_list",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797126942762,
+      "tag": "0024_plan_setup_pins",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797127559275,
+      "tag": "0025_week_flow",
+      "breakpoints": true
     }
   ]
 }

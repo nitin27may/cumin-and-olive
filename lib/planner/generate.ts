@@ -1,6 +1,7 @@
+import { eligibleForLeftover } from "./leftovers";
+import { SLOT_ORDER } from "./slot-order";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PersonTarget, PlanInput, PlannedSlot, PlanWarning, Slot } from "./types";
 
-const SLOT_ORDER: readonly Slot[] = ["breakfast", "lunch", "dinner", "snack", "shake"];
 const SLOT_WEIGHT: Record<Slot, number> = { breakfast: 0.25, lunch: 0.3, dinner: 0.3, snack: 0.15, shake: 0.15 };
 const NO_REPEAT_DAYS = 3;
 const MAX_USES_PER_PLAN = 2;
@@ -142,13 +143,6 @@ function score(c: Candidate, slot: Slot, dayIdx: number, sameDayAnchors: Set<str
   return { value: v, reasons };
 }
 
-/** A leftover is eaten again, not cooked, so the time limit does not apply, but dislikes still do. */
-function eligibleForLeftover(c: Candidate, input: PlanInput): boolean {
-  if (c.banned) return false;
-  for (const p of input.people) for (const a of p.avoided) if (c.ingredients.has(a)) return false;
-  return true;
-}
-
 function recentlyUsed(slug: string, dayIdx: number, ctx: Ctx): boolean {
   const last = ctx.lastUsedDay.get(slug);
   return last !== undefined && dayIdx - last <= NO_REPEAT_DAYS;
@@ -175,6 +169,31 @@ export function summariseDays(slots: readonly PlannedSlot[], people: readonly Pe
   return out;
 }
 
+/**
+ * What a set of meals fails to do: protein short, a liked ingredient never used, a pin not placed. Worked out from the
+ * meals as they stand, so it stays right after swaps and skips.
+ */
+export function outcomeWarnings(slots: readonly PlannedSlot[], days: readonly DayPersonSummary[], input: PlanInput, byslug: ReadonlyMap<string, Candidate>): PlanWarning[] {
+  const warnings: PlanWarning[] = [];
+  const shakeOn = input.mealTypes.includes("shake");
+  // A day with a meal left out on purpose is not short of anything.
+  const partDays = new Set((input.skipped ?? []).map((x) => x.date));
+  for (const d of days) {
+    // Ignore shortfalls under 5 g: they are rounding, not a gap worth a banner.
+    if (d.status === "met" || partDays.has(d.date) || d.proteinTargetG - d.proteinG < MIN_GAP_TO_REPORT_G) continue;
+    warnings.push({ type: "protein_gap", date: d.date, personId: d.personId, gapG: Math.round(d.proteinTargetG - d.proteinG), suggestion: shakeOn ? "choose_proteins" : "add_shake" });
+  }
+  for (const p of input.people) {
+    for (const liked of p.liked) {
+      if (!slots.some((s) => byslug.get(s.recipeSlug)?.ingredients.has(liked))) warnings.push({ type: "liked_unused", personId: p.id, ingredient: liked });
+    }
+  }
+  for (const pin of input.pinnedRecipes) {
+    if (!slots.some((s) => s.recipeSlug === pin)) warnings.push({ type: "pinned_unplaced", recipeSlug: pin });
+  }
+  return warnings;
+}
+
 export function generatePlan(input: PlanInput, candidates: readonly Candidate[]): GeneratedPlan {
   const byslug = new Map(candidates.map((c) => [c.slug, c]));
   const ctx: Ctx = { input, byslug, rng: mulberry32(input.seed), used: new Map(), lastUsedDay: new Map(), indianPlanned: 0, totalPlanned: 0 };
@@ -182,12 +201,16 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
   const slots: PlannedSlot[] = [];
   const warnings: PlanWarning[] = [];
   const mealOrder = SLOT_ORDER.filter((s) => input.mealTypes.includes(s));
-  const pins = [...input.pinnedRecipes];
+  // A pin that a locked meal already serves has been placed.
+  const pins = input.pinnedRecipes.filter((p) => !input.locked.some((l) => l.recipeSlug === p));
   const style = input.prepStyle ?? "variety";
-  /** Batch style: the recipe and run length last used in each slot. */
-  const lastBySlot = new Map<Slot, { slug: string; run: number }>();
+  /** Batch style: the recipe last used in each slot, on which day, and for how many days running. */
+  const lastBySlot = new Map<Slot, { slug: string; dayIdx: number; run: number }>();
   /** Leftovers style: tomorrow's lunch is tonight's dinner. */
   let leftoverForNextLunch: string | null = null;
+  const sameBreakfast = input.sameBreakfast ?? false;
+  /** The one breakfast repeated through the plan: a locked one if there is one, else the first chosen. */
+  let breakfast = sameBreakfast ? byslug.get(input.locked.find((l) => l.slot === "breakfast")?.recipeSlug ?? "") : undefined;
 
   const place = (date: string, slot: Slot, dayIdx: number, c: Candidate, locked: boolean, reasons: string[], isLeftover = false) => {
     slots.push({ date, slot, recipeSlug: c.slug, servings: portionsFor(c, input.people, shares[slot] ?? 0.25), locked, reasons, isLeftover });
@@ -205,25 +228,42 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
     leftoverForNextLunch = null;
 
     for (const slot of mealOrder) {
+      if (input.skipped?.some((x) => x.date === date && x.slot === slot)) continue;
       const lock = input.locked.find((l) => l.date === date && l.slot === slot);
       const lockedCandidate = lock ? byslug.get(lock.recipeSlug) : undefined;
       let chosen: Candidate | undefined;
       let reasons: string[] = [];
+      const last = lastBySlot.get(slot);
+      // Batch style: a recipe that keeps may run for a few days in the same slot.
+      const batch = style === "batch" && (slot === "lunch" || slot === "dinner");
+      const prev = batch && last && last.dayIdx === dayIdx - 1 && last.run < MAX_BATCH_RUN ? last : undefined;
 
       const carriedCandidate = slot === "lunch" && carried && !lockedCandidate ? byslug.get(carried) : undefined;
-      if (carriedCandidate && eligibleForLeftover(carriedCandidate, input)) {
+      if (carriedCandidate && eligibleForLeftover(carriedCandidate, input.people)) {
         chosen = carriedCandidate;
         reasons = ["leftover from last night, no cooking"];
         place(date, slot, dayIdx, chosen, false, reasons, true);
       } else if (lockedCandidate) {
         chosen = lockedCandidate;
         reasons = ["locked by you"];
-        place(date, slot, dayIdx, chosen, true, reasons);
+        // A locked meal that repeats last night's dinner or yesterday's cook is still a reheat, not a new cook.
+        const reheat = (slot === "lunch" && carried === chosen.slug) || (prev?.slug === chosen.slug && chosen.batchFriendly);
+        place(date, slot, dayIdx, chosen, true, reasons, reheat);
+      } else if (slot === "breakfast" && breakfast && eligible(breakfast, slot, date, input)) {
+        chosen = breakfast;
+        reasons = ["same breakfast every day"];
+        place(date, slot, dayIdx, chosen, false, reasons);
       } else {
-        const pool = candidates.filter((c) => c.activeMin >= 0 && eligible(c, slot, date, input));
-        const prev = lastBySlot.get(slot);
-        // Batch style: a recipe that keeps may run for a few days in the same slot.
-        const continuing = style === "batch" && (slot === "lunch" || slot === "dinner") && prev && prev.run < MAX_BATCH_RUN ? pool.find((c) => c.slug === prev.slug && c.batchFriendly) : undefined;
+        let pool = candidates.filter((c) => c.activeMin >= 0 && eligible(c, slot, date, input));
+        if (sameBreakfast && slot === "breakfast" && !breakfast) {
+          // Choose one that suits every day of the plan, weekdays included, when there is one.
+          const everyDay = pool.filter((c) => input.dates.every((d) => eligible(c, slot, d, input)));
+          if (everyDay.length) pool = everyDay;
+        }
+        // Later days of a batch run are reheats, not cooking, so this looks past the time limit: a weekend dish can
+        // still be eaten on Monday.
+        const previous = prev ? byslug.get(prev.slug) : undefined;
+        const continuing = previous?.batchFriendly && eligibleForLeftover(previous, input.people) ? previous : undefined;
         let open = pool.filter((c) => !recentlyUsed(c.slug, dayIdx, ctx) && (ctx.used.get(c.slug) ?? 0) < MAX_USES_PER_PLAN);
         if (continuing && !open.includes(continuing)) open = [...open, continuing];
         if (open.length === 0) open = pool.filter((c) => !recentlyUsed(c.slug, dayIdx, ctx));
@@ -245,7 +285,6 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
             const sc = score(c, slot, dayIdx, sameDayAnchors, lunchAnchors, shares[slot] ?? 0.25, ctx);
             if (continuing && c === continuing) {
               sc.value += 12;
-              sc.reasons.push("repeated from yesterday to cook once");
             }
             if (sc.value > best) {
               best = sc.value;
@@ -255,11 +294,13 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
           }
         }
         if (!chosen) continue;
-        place(date, slot, dayIdx, chosen, false, reasons);
+        const reheat = chosen === continuing;
+        if (reheat) reasons = [...reasons.filter((r) => r === "pinned by you"), "reheated from the last cook, no cooking"];
+        place(date, slot, dayIdx, chosen, false, reasons, reheat);
+        if (sameBreakfast && slot === "breakfast") breakfast ??= chosen;
       }
       if (chosen) {
-        const prevRun = lastBySlot.get(slot);
-        lastBySlot.set(slot, { slug: chosen.slug, run: prevRun?.slug === chosen.slug ? prevRun.run + 1 : 1 });
+        lastBySlot.set(slot, { slug: chosen.slug, dayIdx, run: last?.slug === chosen.slug ? last.run + 1 : 1 });
         if (slot === "dinner" && style === "leftovers" && chosen.fridgeDays >= 2 && input.mealTypes.includes("lunch")) leftoverForNextLunch = chosen.slug;
         for (const a of chosen.anchors) sameDayAnchors.add(a);
         if (slot === "lunch") lunchAnchors = chosen.anchors;
@@ -271,35 +312,28 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
   let days = summariseDays(slots, input.people, byslug, input.dates);
   for (const day of days) {
     if (day.status === "met") continue;
-    const snack = slots.find((s) => s.date === day.date && s.slot === "snack" && !s.locked);
+    const snack = slots.find((s) => s.date === day.date && s.slot === "snack" && !s.locked && !s.reasons.includes("pinned by you"));
     if (!snack) continue;
     const dayIdx = input.dates.indexOf(day.date);
     const current = byslug.get(snack.recipeSlug);
+    // The variety rules of the main pass apply here too, counted over the whole plan because later days already exist.
+    const fitsVariety = (slug: string) => {
+      const uses = slots.filter((s) => s !== snack && s.recipeSlug === slug);
+      return uses.length < MAX_USES_PER_PLAN && !uses.some((s) => Math.abs(input.dates.indexOf(s.date) - dayIdx) <= NO_REPEAT_DAYS);
+    };
     const better = candidates
-      .filter((c) => eligible(c, "snack", day.date, input) && c.slug !== snack.recipeSlug && !recentlyUsed(c.slug, dayIdx, ctx))
+      .filter((c) => eligible(c, "snack", day.date, input) && c.slug !== snack.recipeSlug && fitsVariety(c.slug))
       .filter((c) => !current || c.perServing.protein_g > current.perServing.protein_g)
       .sort((a, b) => b.perServing.protein_g - a.perServing.protein_g)[0];
     if (better) {
       snack.recipeSlug = better.slug;
       snack.servings = portionsFor(better, input.people, shares.snack ?? 0.15);
       snack.reasons = ["higher-protein snack to close the gap"];
-      ctx.lastUsedDay.set(better.slug, dayIdx);
     }
   }
   days = summariseDays(slots, input.people, byslug, input.dates);
 
-  const shakeOn = input.mealTypes.includes("shake");
-  for (const d of days) {
-    // Ignore shortfalls under 5 g: they are rounding, not a gap worth a banner.
-    if (d.status === "met" || d.proteinTargetG - d.proteinG < MIN_GAP_TO_REPORT_G) continue;
-    warnings.push({ type: "protein_gap", date: d.date, personId: d.personId, gapG: Math.round(d.proteinTargetG - d.proteinG), suggestion: shakeOn ? "choose_proteins" : "add_shake" });
-  }
-  for (const p of input.people) {
-    for (const liked of p.liked) {
-      if (!slots.some((s) => byslug.get(s.recipeSlug)?.ingredients.has(liked))) warnings.push({ type: "liked_unused", personId: p.id, ingredient: liked });
-    }
-  }
-  for (const p of pins) warnings.push({ type: "pinned_unplaced", recipeSlug: p });
+  warnings.push(...outcomeWarnings(slots, days, input, byslug));
 
   return { slots, days, warnings };
 }

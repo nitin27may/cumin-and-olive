@@ -94,9 +94,49 @@ export function kcalFloor(recipe: Recipe): number {
   }
 }
 
+/** `is_indian` drives the plan's cuisine balance, so it must say the same thing as `cuisine`. Fusion dishes are not Indian. */
+export function indianFlagMismatch(recipe: Recipe): boolean {
+  return recipe.is_indian !== (recipe.cuisine === "indian");
+}
+
 /** Technique slugs referenced anywhere in a recipe's steps. */
 export function techniqueRefs(recipe: Recipe): string[] {
   return recipe.steps.flatMap((s) => (s.technique ? [s.technique] : []));
+}
+
+const COUNT_WORD = "(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve)";
+const FIGURE = "(?:\\d+(?:[.,/]\\d+)?|[¼½¾⅓⅔])";
+const RANGE = `(?:\\s?(?:to|-)\\s?${FIGURE})?`;
+const MEASURE = "(?:g|kg|ml|l|litres?|liters?|tsp|tbsp|teaspoons?|tablespoons?|cups?|glass(?:es)?)";
+const PIECE = "(?:balls?|rounds?|patties|pancakes?|chillas?|cheelas?|pudlas?|logs?|rotis?|parathas?|flatbreads?|muffin cups|pieces|bowls)";
+
+/** A weight or volume: "150 ml", "1.2 litres", "three glasses of water". "Pour into a cup" is a vessel, not an amount. */
+const QUANTITY = [
+  `(?<![\\w.])${FIGURE}${RANGE}[\\s-]?${MEASURE}\\b`,
+  `\\b(?:a|an|half a|${COUNT_WORD})\\s${MEASURE}\\s(?=of\\b)`,
+  // A yield: "divide into eight", "cook 4 thin chillas".
+  `\\b(?:divide|shape|roll|pat|cut)\\b[^.;,]*?\\binto\\s(?:${FIGURE}|${COUNT_WORD})\\b`,
+  `\\b(?:cook|make|shape|roll|pat|fill)\\b(?:\\s(?:out|into))?\\s(?:${FIGURE}|${COUNT_WORD})\\s(?:\\w+\\s)?${PIECE}\\b`,
+].join("|");
+
+/** What keeps an amount true at any batch size. "A tablespoon at a time" is a way of adding, not a total. */
+const SCALE_FREE = /\b(per serving|for each serving|at a time)\b/i;
+
+/**
+ * Amounts written into a method that are wrong once the recipe is scaled, since only the ingredient table is scaled.
+ * Name the ingredient ("add the water"), or say the amount for each serving. Routines are left out: they are one serving
+ * by design and say "a glass of water".
+ */
+export function unscaledAmounts(recipe: Recipe): string[] {
+  if (recipe.kind === "routine") return [];
+  const texts = [
+    ...recipe.steps.flatMap((s) => [s.text, s.cue, s.tip]),
+    ...recipe.advance_prep.map((a) => a.instruction),
+    recipe.storage,
+  ];
+  const quantity = new RegExp(QUANTITY, "i");
+  // One sentence at a time, so "per serving" only excuses the amount it sits with.
+  return texts.flatMap((t) => (t ?? "").split(/(?<=[.;])\s+/)).filter((s) => quantity.test(s) && !SCALE_FREE.test(s));
 }
 
 /** Supplement doses are banned in the data (CLAUDE.md rule 7). Catches mg, mcg, ug, IU and similar. */

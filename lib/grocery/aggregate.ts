@@ -1,4 +1,5 @@
 import { displayName } from "../schemas";
+import type { CookEvent } from "../prep/session";
 import type { Ingredient, Recipe } from "../schemas";
 import { UnknownReferenceError } from "../nutrition/macros";
 import type { PartModes } from "../parts/mode";
@@ -98,16 +99,55 @@ export function buildGroceryList(
   /** The plan's routines (methi water, soaked almonds) as meal references: servings across all scheduled days and people. */
   routines: readonly PlanMealRef[] = [],
 ): GroceryList {
+  return listFrom(mealDemand([...meals, ...routines], recipes, resolverFor(partModes)), ingredients);
+}
+
+/**
+ * The list for a set of cookings, such as one week's: food is bought for the week it is cooked, whenever it is eaten.
+ * Take `events` from the prep guide, filtered by `cookDate`. A part that is made has its own event, so each event counts
+ * only what goes into that pot; its ingredients are listed under the meals it is for.
+ */
+export function buildCookedGroceryList(
+  events: readonly CookEvent[],
+  recipes: ReadonlyMap<string, Recipe>,
+  ingredients: ReadonlyMap<string, GroceryIngredient>,
+  partModes?: PartModes,
+  /** Routines taken in the same dates, as meal references. */
+  routines: readonly PlanMealRef[] = [],
+): GroceryList {
   const resolve = resolverFor(partModes);
+  const cooked = events.map((event): Demand => {
+    const recipe = recipes.get(event.slug);
+    if (!recipe) throw new UnknownReferenceError(`unknown recipe ${event.slug}`);
+    const factor = event.kind === "component" ? (event.neededG ?? 0) / Math.max(1, event.yieldG ?? 0) : event.servings / recipe.servings;
+    const grams = new Map<string, number>();
+    for (const item of recipe.items) {
+      const ingredient = "ingredient" in item ? item.ingredient : resolve?.(item.component) === "buy" ? item.alt_ingredient : undefined;
+      if (ingredient) grams.set(ingredient, (grams.get(ingredient) ?? 0) + item.grams * factor);
+    }
+    return { grams, usedBy: event.covers.map((c) => c.recipeSlug) };
+  });
+  return listFrom([...cooked, ...mealDemand(routines, recipes, resolve)], ingredients);
+}
+
+/** Ingredient grams and the meals that ask for them. */
+interface Demand {
+  grams: ReadonlyMap<string, number>;
+  usedBy: readonly string[];
+}
+
+const mealDemand = (meals: readonly PlanMealRef[], recipes: ReadonlyMap<string, GroceryRecipe>, resolve?: PartResolver): Demand[] =>
+  meals.filter((m) => m.servings > 0).map((m) => ({ grams: expandRecipe(m.recipeSlug, m.servings, recipes, [], resolve), usedBy: [m.recipeSlug] }));
+
+function listFrom(demand: readonly Demand[], ingredients: ReadonlyMap<string, GroceryIngredient>): GroceryList {
   const totals = new Map<string, number>();
   const usedBy = new Map<string, Set<string>>();
-  for (const meal of [...meals, ...routines]) {
-    if (meal.servings <= 0) continue;
-    for (const [slug, g] of expandRecipe(meal.recipeSlug, meal.servings, recipes, [], resolve)) {
+  for (const d of demand) {
+    for (const [slug, g] of d.grams) {
       if (FREE_INGREDIENTS.has(slug)) continue;
       totals.set(slug, (totals.get(slug) ?? 0) + g);
       const set = usedBy.get(slug) ?? new Set<string>();
-      set.add(meal.recipeSlug);
+      for (const recipe of d.usedBy) set.add(recipe);
       usedBy.set(slug, set);
     }
   }

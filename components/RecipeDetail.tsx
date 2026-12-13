@@ -193,54 +193,11 @@ export function RecipeDetail(p: DetailProps) {
             </div>
           </section>
 
-          {anonymous ? null : <PhotosCard recipeSlug={p.slug} photos={p.photos} />}
-
-          <LinksCard />
-
           {p.advancePrep.length ? (
             <Banner tone="warn" title="Plan ahead">
               <ul className="list-disc pl-5">{p.advancePrep.map((a) => <li key={a.text}>{a.text}</li>)}</ul>
             </Banner>
           ) : null}
-
-          <section aria-labelledby="notes" className="space-y-3 rounded-card border border-line bg-surface p-4">
-            <h2 id="notes" className="text-base font-semibold">Your recipe feedback</h2>
-            <p className="text-sm text-muted">{anonymous ? "Ratings, favourites, photos and links are saved to your account. Tap one and we will ask for your email first, then save it." : "Favourites and ratings are yours. Cooked status and hidden recipes are shared with your household."}</p>
-            {p.earlierFeedback ? <p className="text-sm text-muted">Earlier household feedback (no author recorded): {p.earlierFeedback.favourite ? "favourite" : ""}{p.earlierFeedback.favourite && p.earlierFeedback.rating !== null ? ", " : ""}{p.earlierFeedback.rating !== null ? `${p.earlierFeedback.rating}/5` : ""}. This is not your personal rating.</p> : null}
-            <div className="flex flex-wrap gap-2">
-              <Chip disabled={pending} on={fb.favourite} onClick={() => update({ favourite: !fb.favourite }, { favourite: !fb.favourite })}>Favourite</Chip>
-              <Chip disabled={pending} on={fb.tested} onClick={() => update({ tested: !fb.tested }, { tested: !fb.tested })}>Cooked and tested</Chip>
-            </div>
-            {anonymous ? <PhotoUpload recipeSlug={p.slug} label="Add a photo of what you made" /> : null}
-            {fb.tested && !p.photos.some((x) => x.origin === "upload") ? (
-              <div>
-                <p className="mb-1 text-sm text-muted">Made it? A photo becomes the picture for this recipe.</p>
-                <PhotoUpload recipeSlug={p.slug} label="Add a photo of what you made" />
-              </div>
-            ) : null}
-            <fieldset disabled={pending}>
-              <p className="mb-1 text-sm font-semibold">Your rating</p>
-              <Segmented value={fb.rating ? String(fb.rating) : ""} onChange={(v) => update({ rating: Number(v) }, { rating: Number(v), tested: true })} label="Rating out of 5" className="w-full"
-                options={[1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: String(n) }))} />
-              <p className="mt-1 text-sm text-muted">1 or 2 stops the recipe being suggested for plans that include you.</p>
-              {fb.rating !== null ? <Button variant="secondary" size="sm" disabled={pending} onClick={() => update({ rating: null }, { rating: null })}>Clear your rating</Button> : null}
-            </fieldset>
-            {confirmBan || fb.banned ? (
-              fb.banned ? (
-                <Button variant="secondary" size="sm" disabled={pending} onClick={() => update({ banned: false }, { banned: false })}>Allow this recipe again</Button>
-              ) : (
-                <div className="space-y-2">
-                  <p className="text-sm">Never suggest this recipe again?</p>
-                  <div className="flex gap-2">
-                    <Button variant="danger" size="sm" disabled={pending} onClick={() => { update({ banned: true }, { banned: true }); setConfirmBan(false); }}>Yes, hide it</Button>
-                    <Button variant="secondary" size="sm" onClick={() => setConfirmBan(false)}>Keep</Button>
-                  </div>
-                </div>
-              )
-            ) : (
-              <Button variant="ghost" size="sm" onClick={() => setConfirmBan(true)}>Never suggest this</Button>
-            )}
-          </section>
         </aside>
 
         {/* Right: the cooking content, using the full width. */}
@@ -311,6 +268,51 @@ export function RecipeDetail(p: DetailProps) {
               ))}
             </ol>
           </section>
+
+          <div className="grid items-start gap-5 xl:grid-cols-2">
+            <div className="space-y-5">
+              {anonymous ? null : <PhotosCard recipeSlug={p.slug} photos={p.photos} />}
+              <LinksCard />
+            </div>
+            <section aria-labelledby="notes" className="space-y-3 rounded-card border border-line bg-surface p-4">
+              <h2 id="notes" className="text-base font-semibold">Your recipe feedback</h2>
+              <p className="text-sm text-muted">{anonymous ? "Ratings, favourites, photos and links are saved to your account. Tap one and we will ask for your email first, then save it." : "Favourites and ratings are yours. Cooked status and hidden recipes are shared with your household."}</p>
+              {p.earlierFeedback ? <p className="text-sm text-muted">Earlier household feedback (no author recorded): {p.earlierFeedback.favourite ? "favourite" : ""}{p.earlierFeedback.favourite && p.earlierFeedback.rating !== null ? ", " : ""}{p.earlierFeedback.rating !== null ? `${p.earlierFeedback.rating}/5` : ""}. This is not your personal rating.</p> : null}
+              <div className="flex flex-wrap gap-2">
+                <Chip disabled={pending} on={fb.favourite} onClick={() => update({ favourite: !fb.favourite }, { favourite: !fb.favourite })}>Favourite</Chip>
+                <Chip disabled={pending} on={fb.tested} onClick={() => update({ tested: !fb.tested }, { tested: !fb.tested })}>Cooked and tested</Chip>
+              </div>
+              {anonymous ? <PhotoUpload recipeSlug={p.slug} label="Add a photo of what you made" /> : null}
+              {fb.tested && !p.photos.some((x) => x.origin === "upload") ? (
+                <div>
+                  <p className="mb-1 text-sm text-muted">Made it? A photo becomes the picture for this recipe.</p>
+                  <PhotoUpload recipeSlug={p.slug} label="Add a photo of what you made" />
+                </div>
+              ) : null}
+              <fieldset disabled={pending}>
+                <p className="mb-1 text-sm font-semibold">Your rating</p>
+                <Segmented value={fb.rating ? String(fb.rating) : ""} onChange={(v) => update({ rating: Number(v) }, { rating: Number(v), tested: true })} label="Rating out of 5" className="w-full"
+                  options={[1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: String(n) }))} />
+                <p className="mt-1 text-sm text-muted">1 or 2 stops the recipe being suggested for plans that include you.</p>
+                {fb.rating !== null ? <Button variant="secondary" size="sm" disabled={pending} onClick={() => update({ rating: null }, { rating: null })}>Clear your rating</Button> : null}
+              </fieldset>
+              {confirmBan || fb.banned ? (
+                fb.banned ? (
+                  <Button variant="secondary" size="sm" disabled={pending} onClick={() => update({ banned: false }, { banned: false })}>Allow this recipe again</Button>
+                ) : (
+                  <div className="space-y-2">
+                    <p className="text-sm">Never suggest this recipe again?</p>
+                    <div className="flex gap-2">
+                      <Button variant="danger" size="sm" disabled={pending} onClick={() => { update({ banned: true }, { banned: true }); setConfirmBan(false); }}>Yes, hide it</Button>
+                      <Button variant="secondary" size="sm" onClick={() => setConfirmBan(false)}>Keep</Button>
+                    </div>
+                  </div>
+                )
+              ) : (
+                <Button variant="ghost" size="sm" onClick={() => setConfirmBan(true)}>Never suggest this</Button>
+              )}
+            </section>
+          </div>
 
           <div className="grid gap-5 xl:grid-cols-2">
             <SectionCard id="store" title="Storing and reheating">

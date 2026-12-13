@@ -91,7 +91,7 @@ export function NextSteps({ planId, milestones }: { planId: number; milestones: 
               {!isDone ? (
                 <div className="mt-3">
                   {item.step === "reviewed" ? <Button size="sm" onClick={() => mark("reviewed")}>Looks good</Button> : null}
-                  {item.step === "shopping" ? <Link href="/groceries" onClick={() => mark("shopping")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:min-h-9">Open grocery list</Link> : null}
+                  {item.step === "shopping" ? <Link href={`/groceries?plan=${planId}`} onClick={() => mark("shopping")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:min-h-9">Open grocery list</Link> : null}
                   {item.step === "prep" ? <Link href={`/plan/${planId}/prep`} onClick={() => mark("prep")} className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-3 text-sm font-semibold text-primaryfg hover:opacity-90 lg:min-h-9">Open prep guide</Link> : null}
                 </div>
               ) : null}

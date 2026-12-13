@@ -9,7 +9,7 @@
   ],
   "course": "main",
   "cuisine": "indian-fusion",
-  "is_indian": true,
+  "is_indian": false,
   "servings": 1,
   "prep_min": 5,
   "active_min": 5,
@@ -57,7 +57,8 @@
   ],
   "steps": [
     {
-      "text": "Mix everything except almonds in a jar."
+      "text": "Mix everything except almonds in a jar.",
+      "technique": "high-protein-snacks"
     },
     {
       "text": "Refrigerate overnight, top with chopped almonds."

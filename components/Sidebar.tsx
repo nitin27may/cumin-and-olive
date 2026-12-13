@@ -17,6 +17,7 @@ function icon(d: string): ReactNode {
 /** Shared by the desktop rail and the phone bottom bar so both show the same destinations. */
 export const NAV_ICONS = {
   plan: icon("M3 6.5A1.5 1.5 0 014.5 5h11A1.5 1.5 0 0117 6.5v9a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 15.5v-9zM3 9h14M7 3v3M13 3v3"),
+  plans: icon("M7 5h10M7 10h10M7 15h10M3 5h.5M3 10h.5M3 15h.5"),
   recipes: icon("M4 5.5C4 4.7 4.7 4 5.5 4H16v11H5.5A1.5 1.5 0 004 16.5v-11zM4 16.5A1.5 1.5 0 005.5 18H16v-3"),
   ingredients: icon("M16 4C8 4 4 8 4 13c0 1 .3 2 .8 3 1 .5 2 .8 3 .8 5 0 8.200-4 8.200-12.800zM4.800 16C7 12 10 9.500 13 8"),
   foods: icon("M6 7h8l1 2.500V16a1 1 0 01-1 1H6a1 1 0 01-1-1V9.500L6 7zM5 9.500h10M7.500 7V4.500h5V7"),
@@ -26,7 +27,8 @@ export const NAV_ICONS = {
 };
 
 const links = [
-  { href: "/", label: "Plan", hint: "Today and your meal plans", icon: NAV_ICONS.plan, match: (p: string) => p === "/" || p.startsWith("/plan") },
+  { href: "/", label: "Today", hint: "Today and your meal plans", icon: NAV_ICONS.plan, match: (p: string) => p === "/" },
+  { href: "/plans", label: "Plans", hint: "Current, upcoming and past", icon: NAV_ICONS.plans, match: (p: string) => p.startsWith("/plan") },
   { href: "/recipes", label: "Recipes", hint: "Browse and cook", icon: NAV_ICONS.recipes, match: (p: string) => p.startsWith("/recipes") },
   { href: "/ingredients", label: "Ingredients", hint: "Nutrition and how to eat", icon: NAV_ICONS.ingredients, match: (p: string) => p.startsWith("/ingredients") },
   { href: "/foods", label: "Your foods", hint: "Packaged foods from their labels", icon: NAV_ICONS.foods, match: (p: string) => p.startsWith("/foods") },

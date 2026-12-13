@@ -182,8 +182,9 @@ export function buildPrepGuide(meals: readonly MealRef[], recipes: ReadonlyMap<s
       const g = group.items;
       // One meal means nothing to batch: cook it on the day it is eaten.
       const fresh = !keeps || g.length === 1;
-      // Cook once, eat twice: when every later meal in the group is a reheat, the cooking happens on the first meal's day.
-      const reheatsOnly = g.length > 1 && !g[0]!.leftover && g.slice(1).every((d) => d.leftover);
+      // Cook once, eat twice: when every later meal in the group is last night's dinner reheated at another meal, the
+      // cooking happens on the first meal's day. A run of days in the same slot is batch cooking and keeps the prep day.
+      const reheatsOnly = g.length > 1 && !g[0]!.leftover && g.slice(1).every((d) => d.leftover && d.slot !== g[0]!.slot);
       const cookDate = fresh ? g[0]!.date : reheatsOnly ? g[0]!.date : group.cook!;
       if (!fresh) sessionDates.add(cookDate);
       const total = g.reduce((s, d) => s + d.amount, 0);

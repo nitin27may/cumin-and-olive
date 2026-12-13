@@ -70,6 +70,14 @@ describe("batching", () => {
     }
   });
 
+  it("cooks a dinner and its next-day lunch leftover on the dinner's day, but still preps a same-slot run ahead", () => {
+    const dal = index([recipe("dal")]);
+    const lunch = buildPrepGuide([meal("2026-10-26", "dal"), { ...meal("2026-10-27", "dal", 2, "lunch"), leftover: true }], dal, { earliest: SUN });
+    expect(lunch.events[0]!.cookDate).toBe("2026-10-26");
+    const run = buildPrepGuide([meal("2026-10-26", "dal"), { ...meal("2026-10-27", "dal"), leftover: true }], dal, { earliest: SUN });
+    expect(run.events[0]!.cookDate).toBe(SUN);
+  });
+
   it("does not schedule cooking before the earliest allowed day", () => {
     const g = buildPrepGuide([meal("2026-10-26", "dal"), meal("2026-10-27", "dal")], index([recipe("dal")]), { earliest: "2026-10-26" });
     expect(g.events[0]!.cookDate).toBe("2026-10-26");

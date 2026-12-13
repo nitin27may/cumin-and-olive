@@ -323,6 +323,10 @@ export const planSetups = pgTable("plan_setups", {
   prepStyle: text("prep_style", { enum: ["variety", "leftovers", "batch"] }),
   shoppingDay: integer("shopping_day"),
   prepDay: integer("prep_day"),
+  /** Recipe slugs the person asked for, so regenerating can place them again. Null on plans made before this was stored. */
+  pinnedRecipes: json<string[]>("pinned_recipes"),
+  /** One breakfast for the whole plan. Null and false both mean breakfasts vary. */
+  sameBreakfast: bool("same_breakfast"),
   createdAt: isoTimestamp("created_at").notNull(),
 }, (t) => [
   index("plan_setups_household_idx").on(t.householdId),
@@ -335,6 +339,10 @@ export const plans = pgTable("plans", {
   setupId: integer("setup_id").notNull().references(() => planSetups.id, { onDelete: "no action" }),
   seed: integer("seed").notNull(),
   createdAt: isoTimestamp("created_at").notNull(),
+  /** A label the household chose; unnamed plans are shown by their dates. */
+  name: text("name"),
+  /** Slots that had few or no recipes to choose from when the meals were last made. Other warnings are derived live. */
+  warnings: json<{ date: string; slot: string; options: number }[]>("warnings"),
 }, (t) => [
   index("plans_household_idx").on(t.householdId),
   foreignKey({ name: "plans_setup_household_fk", columns: [t.householdId, t.setupId], foreignColumns: [planSetups.householdId, planSetups.id] }),
@@ -348,6 +356,10 @@ export const planSlots = pgTable("plan_slots", {
   recipeId: integer("recipe_id").notNull().references(() => recipes.id, { onDelete: "no action" }),
   locked: bool("locked").notNull().default(false),
   isLeftover: bool("is_leftover").notNull().default(false),
+  /** Why the planner chose this meal, shown beside it. */
+  reasons: json<string[]>("reasons"),
+  /** Set when nobody is cooking this meal. It stays on the plan but counts for nothing. */
+  skip: text("skip", { enum: ["skipped", "out"] }),
 }, (t) => [index("plan_slots_plan_idx").on(t.planId, t.date)]);
 
 export const planSlotPortions = pgTable("plan_slot_portions", {

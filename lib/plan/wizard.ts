@@ -44,6 +44,8 @@ export interface WizardDraft {
   health: HealthFocus;
   pinned: string[];
   prefs: Record<number, PrefLists>;
+  /** One breakfast, repeated through the plan. */
+  sameBreakfast?: boolean;
 }
 
 export interface StepProblem {
@@ -172,10 +174,10 @@ export function toFeasibilityInput(d: WizardDraft): FeasibilityInput {
   };
 }
 
-export type CreatePlanDraftInput = FeasibilityInput & { shoppingDay: OptionalDay; prepDay: OptionalDay };
+export type CreatePlanDraftInput = FeasibilityInput & { shoppingDay: OptionalDay; prepDay: OptionalDay; sameBreakfast?: boolean };
 
 export function toCreatePlanInput(d: WizardDraft): CreatePlanDraftInput {
-  return { ...toFeasibilityInput(d), shoppingDay: d.shoppingDay, prepDay: d.prepDay };
+  return { ...toFeasibilityInput(d), shoppingDay: d.shoppingDay, prepDay: d.prepDay, ...(d.sameBreakfast ? { sameBreakfast: true } : {}) };
 }
 
 /** Stable text for a draft's feasibility inputs, to tell whether a new check is needed. */
@@ -243,5 +245,6 @@ export function parseDraft(raw: string | null | undefined, fallback: WizardDraft
         : fallback.health,
     pinned: isStringArray(d.pinned) ? d.pinned : fallback.pinned,
     prefs: sanitizePrefs(d.prefs, valid) ?? fallback.prefs,
+    sameBreakfast: typeof d.sameBreakfast === "boolean" ? d.sameBreakfast : fallback.sameBreakfast,
   };
 }

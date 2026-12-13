@@ -24,6 +24,14 @@ describe("browser auth transport", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body, { status })));
     await expect(authRequest("/sign-out", {})).rejects.toThrow(message);
   });
+  it.each([
+    ["INVALID_OTP", "That code is not right"],
+    ["OTP_EXPIRED", "That code has expired"],
+    ["TOO_MANY_ATTEMPTS", "Too many wrong codes"],
+  ])("words the %s code for people", async (code, message) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ code, message: "Invalid OTP" }, { status: 400 })));
+    await expect(authRequest("/sign-out", {})).rejects.toThrow(message);
+  });
   it("handles non-JSON errors and unavailable networks explicitly", async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response("not JSON", { status: 503 }))
       .mockRejectedValueOnce(new Error("synthetic network failure"));
