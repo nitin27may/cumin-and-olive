@@ -1,0 +1,74 @@
+{
+  "slug": "plantain-fry",
+  "name": "Raw plantain fry",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "plantain-raw",
+      "grams": 500
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 20
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Peel and cube the plantain and keep in turmeric water.",
+      "cue": "The cubes stay pale, not brown."
+    },
+    {
+      "text": "Pop mustard in oil with curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The leaves are crisp."
+    },
+    {
+      "text": "Add the drained cubes, spices and salt, cover briefly, then roast uncovered.",
+      "timer_sec": 900,
+      "cue": "Golden and crisp outside, floury inside."
+    }
+  ]
+}

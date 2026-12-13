@@ -1,0 +1,69 @@
+{
+  "slug": "date-tamarind-chutney",
+  "name": "Date and tamarind chutney (sweet, a treat)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "snack"
+  ],
+  "course": "accompaniment",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 12,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 14,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tamarind",
+      "grams": 40
+    },
+    {
+      "ingredient": "dates-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "ginger-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 300
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Simmer the tamarind and pitted dates in the water until soft.",
+      "timer_sec": 900,
+      "cue": "The dates squash easily."
+    },
+    {
+      "text": "Blend and push through a sieve.",
+      "cue": "A smooth brown sauce with no fibres."
+    },
+    {
+      "text": "Simmer with toasted cumin, chilli, ginger and salt.",
+      "timer_sec": 480,
+      "cue": "It coats the back of a spoon and thickens more as it cools."
+    }
+  ],
+  "storage": "Keep in a clean jar in the fridge for up to 2 weeks, or freeze in cubes for 3 months. This one is sweet from dates, so treat it as a condiment."
+}
