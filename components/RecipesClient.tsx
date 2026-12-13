@@ -42,10 +42,13 @@ function RecipeList({ recipes, query, anonymous }: { recipes: RecipeCardData[]; 
   const focusFrom = useRef<number | null>(null);
 
   // The button moves below the new cards, so keyboard and screen reader users are taken to the first of them.
+  // A press while the page is still hydrating can run this effect's first pass after the press and before the new cards
+  // are drawn, so the request is kept until the card it asks for exists.
   useEffect(() => {
-    if (focusFrom.current === null) return;
-    list.current?.querySelectorAll("a")[focusFrom.current]?.focus({ preventScroll: true });
+    const from = focusFrom.current;
+    if (from === null || shown.length <= from) return;
     focusFrom.current = null;
+    list.current?.querySelectorAll("a")[from]?.focus({ preventScroll: true });
   }, [shown.length]);
 
   const showMore = () => {
