@@ -5,6 +5,7 @@ import type { NutrientKey, Nutrients } from "./model";
 import { fitSchedule, gridContent, MARGIN } from "./schedule-pdf";
 import { duration, SECTIONS, type PrepDayPlan, type RecipeCard, type Section, type ShoppingWeek, type WeekPack } from "./week-pack-model";
 import { formatNumber } from "../locale";
+import { BRAND } from "../brand";
 
 /**
  * The week pack: the week on one landscape page, then portrait pages to shop and cook from (grocery list, prep plan,
@@ -348,8 +349,8 @@ export function packDefinition(pack: WeekPack, level: Parameters<typeof gridCont
     pageOrientation: parts[0]?.orientation ?? "portrait",
     pageMargins: [MARGIN.left, MARGIN.top, MARGIN.right, MARGIN.bottom],
     defaultStyle: { font: "Roboto", fontSize: 9.5 },
-    info: { title: pack.title, creator: "Protein Kitchen" },
-    footer: (page, pages) => ({ text: `Generated ${pack.generatedOn}. Protein Kitchen. Page ${page} of ${pages}`, alignment: "right", fontSize: 8, color: MUTED, margin: [0, 8, MARGIN.right, 0] }),
+    info: { title: pack.title, creator: BRAND.name },
+    footer: (page, pages) => ({ text: `Generated ${pack.generatedOn}. ${BRAND.name}. Page ${page} of ${pages}`, alignment: "right", fontSize: 8, color: MUTED, margin: [0, 8, MARGIN.right, 0] }),
     content,
   };
 }

@@ -1,4 +1,4 @@
-# Handover: Protein Kitchen
+# Handover: Cumin & Olive
 
 **Latest consolidated handover:** [2026-10-25 delivery and integration](handover-2026-10-25.md).
 It covers all implemented work, the deployed SHA, preserved main changes,

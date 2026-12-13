@@ -13,7 +13,7 @@ for (const width of [1440, 1024]) {
       await expect(page.locator("h1").first(), path).toBeVisible();
       const rail = page.locator("aside").filter({ has: page.getByRole("link", { name: "Recipes", exact: true }) });
       await expect(rail, path).toBeVisible();
-      await expect(page.locator("header").filter({ has: page.getByRole("link", { name: "Protein Kitchen" }) }), path).toBeHidden();
+      await expect(page.locator("header").filter({ has: page.getByRole("link", { name: "Cumin & Olive" }) }), path).toBeHidden();
       await expect(page.locator('nav[class*="bottom-0"]'), path).toBeHidden();
       await noHorizontalScroll(page);
       const railRight = (await rail.boundingBox())!;

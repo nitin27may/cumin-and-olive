@@ -1,6 +1,7 @@
 import ExcelJS from "exceljs";
 import { DEFAULT_PAPER, PAPERS, type Paper } from "./paper";
 import { NUTRIENT_COLS, type DayRow, type MealRow, type PlanExport } from "./model";
+import { BRAND } from "../brand";
 
 const TEAL = "FF0F6B7A";
 const TEAL_SOFT = "FFDCF0F3";
@@ -54,7 +55,7 @@ const dayCells = (r: DayRow): (string | number | boolean | null)[] => [
 
 export async function buildWorkbook(plan: PlanExport, paper: Paper = DEFAULT_PAPER): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Protein Kitchen";
+  wb.creator = BRAND.name;
   wb.created = new Date(`${plan.generatedOn}T12:00:00Z`);
 
   // Summary

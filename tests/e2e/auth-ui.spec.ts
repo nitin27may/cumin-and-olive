@@ -84,7 +84,7 @@ async function downloadAccount(page: Page) {
   const incoming = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download my account", exact: true }).click();
   const download = await incoming;
-  expect(download.suggestedFilename()).toBe("protein-kitchen-account.json");
+  expect(download.suggestedFilename()).toBe("cumin-and-olive-account.json");
   const path = await download.path();
   expect(path).toBeTruthy();
   const text = await readFile(path!, "utf8");

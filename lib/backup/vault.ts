@@ -4,6 +4,7 @@ import path from "node:path";
 import { parseBackupIndex, readBackupIndex, readBackupFile } from "./read";
 import type { GitTreeEntry, PrivateStateRepository } from "../sync/github";
 import { StateGitHubError } from "../sync/github";
+import { BRAND } from "../brand";
 
 const MiB = 1024 * 1024;
 const root = "protein-kitchen/vault/";
@@ -129,7 +130,7 @@ export async function publishEncryptedVault(
     !entry.path.startsWith(prefix) && !["protein-kitchen", "protein-kitchen/vault", prefix.slice(0, -1)].includes(entry.path)));
   if (!matches(artifactEntries(proposed, prefix), desired) ||
       JSON.stringify(outside(proposed)) !== JSON.stringify(outside(initial.entries))) throw new VaultError("verification-failed");
-  const commit = await repository.createCommit(initial.head, tree, "Append encrypted Protein Kitchen recovery artifact");
+  const commit = await repository.createCommit(initial.head, tree, `Append encrypted ${BRAND.name} recovery artifact`);
   try { await repository.advance(commit); }
   catch (error) {
     if (error instanceof StateGitHubError && (error.retryable || error.status === 409 || error.status === 422)) {

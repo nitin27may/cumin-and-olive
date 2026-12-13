@@ -7,6 +7,7 @@ import { Banner, Button, Field, Input, Select } from "@/components/ui";
 import { SignOutButton } from "./SignOutButton";
 import { EmailAssociationPrompt } from "./EmailAssociationPrompt";
 import { DeleteAccountControls } from "./DeleteAccountControls";
+import { BRAND } from "@/lib/brand";
 
 export function AccountControls({ owner, invitations, incomingAssociations, members, currentUserId, accountEmail, hasPassword, onlyMember }: {
   owner: boolean;
@@ -49,7 +50,7 @@ export function AccountControls({ owner, invitations, incomingAssociations, memb
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement("a");
         try {
-          link.href = url; link.download = "protein-kitchen-account.json";
+          link.href = url; link.download = `${BRAND.slug}-account.json`;
           document.body.append(link); link.click();
         } finally {
           link.remove(); setTimeout(() => URL.revokeObjectURL(url), 0);
