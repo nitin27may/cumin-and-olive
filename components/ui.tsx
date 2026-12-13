@@ -93,9 +93,9 @@ export function ProteinBar({ value, target, label }: { value: number; target: nu
   const word = status === "met" ? "on target" : status === "near" ? "close" : "below";
   return (
     <div>
-      <div className="mb-1 flex items-baseline justify-between text-sm">
-        <span className="font-medium">{label ?? "Protein"}</span>
-        <span className="tabular-nums">
+      <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
+        <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{label ?? "Protein"}</span>
+        <span className="shrink-0 tabular-nums">
           <strong>{Math.round(value)}</strong> of {Math.round(target)} g <span className="text-muted">({word})</span>
         </span>
       </div>
@@ -132,7 +132,7 @@ export function Chip({ on, onClick, children, count, className = "", removable =
   return (
     <button type="button" onClick={onClick} disabled={disabled}
       {...(removable ? { "aria-label": name ? `Remove ${name}` : "Remove filter" } : { "aria-pressed": on })}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 lg:min-h-9 ${on ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface text-fg hover:bg-surface2"} ${className}`}>
+      className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-left text-sm font-semibold [overflow-wrap:anywhere] transition-colors disabled:cursor-not-allowed disabled:opacity-45 lg:min-h-9 ${on ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface text-fg hover:bg-surface2"} ${className}`}>
       {on && !removable ? <CheckIcon className="size-4" /> : null}
       {children}
       {count !== undefined ? <span className={`tabular-nums text-xs font-medium ${on ? "text-primary" : "text-muted"}`}>{count}</span> : null}
@@ -144,12 +144,12 @@ export function Chip({ on, onClick, children, count, className = "", removable =
 /** Pick exactly one of a few short options. */
 export function Segmented<T extends string>({ value, onChange, options, label, className = "" }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string; className?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className={`inline-flex rounded-control border border-strong bg-surface2 p-0.5 ${className}`}>
+    <div role="radiogroup" aria-label={label} className={`inline-flex max-w-full flex-wrap rounded-control border border-strong bg-surface2 p-0.5 ${className}`}>
       {options.map((o) => {
         const on = o.value === value;
         return (
           <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
-            className={`min-h-11 flex-1 whitespace-nowrap rounded-[0.5rem] px-4 text-sm font-semibold transition-colors lg:min-h-8 ${on ? "bg-surface text-primary shadow-sm ring-1 ring-primary/40" : "text-muted hover:text-fg"}`}>
+            className={`min-h-11 min-w-0 max-w-full flex-auto rounded-[0.5rem] px-4 text-sm [overflow-wrap:anywhere] font-semibold transition-colors lg:min-h-8 ${on ? "bg-surface text-primary shadow-sm ring-1 ring-primary/40" : "text-muted hover:text-fg"}`}>
             {o.label}
           </button>
         );
