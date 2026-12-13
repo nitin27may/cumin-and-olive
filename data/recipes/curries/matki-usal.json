@@ -1,0 +1,128 @@
+{
+  "slug": "matki-usal",
+  "name": "Matki usal (sprouted moth beans)",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moth-bean",
+      "grams": 220
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "potato",
+      "grams": 200
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moth-bean",
+      "grams": 220,
+      "lead_hours": 8,
+      "instruction": "Soak the moth beans overnight, then drain"
+    },
+    {
+      "kind": "sprout",
+      "ingredient": "moth-bean",
+      "lead_hours": 24,
+      "instruction": "Tie the drained beans in a damp cloth and leave in a warm place until short tails show"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pop the mustard and cumin in oil, add curry leaves, then onion, ginger and garlic.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The onion is translucent with browned edges."
+    },
+    {
+      "text": "Add tomato, chilli powder and turmeric and cook until soft.",
+      "timer_sec": 240,
+      "cue": "The tomato has collapsed into the onion."
+    },
+    {
+      "text": "Add the sprouted beans, diced potato, salt and water to just cover.",
+      "timer_sec": 120,
+      "cue": "The liquid comes level with the beans."
+    },
+    {
+      "text": "Cover and simmer until the potato and beans are tender.",
+      "timer_sec": 1080,
+      "cue": "A potato cube breaks easily and the beans still hold their shape.",
+      "tip": "Do not pressure cook sprouts for long; they turn soft very quickly."
+    },
+    {
+      "text": "Finish with lemon juice and coriander.",
+      "cue": "The usal is moist with a little thin gravy."
+    }
+  ]
+}

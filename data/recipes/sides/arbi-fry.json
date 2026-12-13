@@ -1,0 +1,78 @@
+{
+  "slug": "arbi-fry",
+  "name": "Crisp arbi (taro) fry",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "taro-arbi",
+      "grams": 500
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "ajwain-proxy-caraway",
+      "grams": 2
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the whole arbi until just tender, cool, peel and slice.",
+      "timer_sec": 1080,
+      "cue": "A knife slides in but the slices stay whole.",
+      "tip": "Overcooked arbi turns gluey and will not crisp."
+    },
+    {
+      "text": "Toss with the ground spices and salt.",
+      "cue": "Evenly dusted."
+    },
+    {
+      "text": "Sizzle ajwain in oil and roast the slices in a single layer.",
+      "timer_sec": 600,
+      "cue": "Both sides are crisp and golden."
+    },
+    {
+      "text": "Finish with lemon juice.",
+      "cue": "Crisp outside, soft inside."
+    }
+  ]
+}

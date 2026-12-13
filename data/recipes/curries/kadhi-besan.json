@@ -1,0 +1,104 @@
+{
+  "slug": "kadhi-besan",
+  "name": "Punjabi-style kadhi",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "dahi-plain",
+      "grams": 600
+    },
+    {
+      "ingredient": "besan",
+      "grams": 70
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "fenugreek-seed",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 4
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk the dahi, besan, turmeric, salt and about three glasses of water until smooth.",
+      "cue": "There are no lumps of besan on the whisk."
+    },
+    {
+      "text": "Sizzle mustard, cumin and fenugreek in oil, then add curry leaves, onion, ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The onion is soft and the fenugreek is a shade darker, not black."
+    },
+    {
+      "text": "Pour in the yogurt mix and stir continuously until it boils.",
+      "timer_sec": 480,
+      "cue": "It rises and bubbles without splitting.",
+      "tip": "Stop stirring before it boils and the dahi can curdle."
+    },
+    {
+      "text": "Lower the heat and simmer until the raw besan taste is gone.",
+      "timer_sec": 1200,
+      "cue": "The kadhi coats a spoon and tastes mellow, not floury."
+    },
+    {
+      "text": "Dust the chilli powder over the top just before serving.",
+      "cue": "Red flecks sit on the pale surface."
+    }
+  ]
+}

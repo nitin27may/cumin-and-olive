@@ -1,0 +1,83 @@
+{
+  "slug": "gavar-sabzi",
+  "name": "Gavar sabzi (cluster beans)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cluster-beans",
+      "grams": 450
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 15
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coconut-desiccated",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Temper mustard, cumin, asafoetida and garlic in oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The garlic is golden."
+    },
+    {
+      "text": "Add trimmed, chopped beans, turmeric, salt and a cup of water; cover.",
+      "timer_sec": 1200,
+      "cue": "The beans are fully tender with no stringiness."
+    },
+    {
+      "text": "Stir in chilli powder and coconut and dry off the pan.",
+      "timer_sec": 240,
+      "cue": "The beans are coated and nearly dry."
+    }
+  ]
+}

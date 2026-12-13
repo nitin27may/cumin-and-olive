@@ -50,6 +50,7 @@
   },
   {
     "slug": "honey",
+    "is_animal_product": true,
     "name": "Honey",
     "aliases": [
       "shahad"

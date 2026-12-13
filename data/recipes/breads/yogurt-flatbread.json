@@ -2,11 +2,12 @@
   "slug": "yogurt-flatbread",
   "name": "High-protein yoghurt flatbread",
   "kind": "recipe",
-  "family": "bakes",
+  "family": "breads",
   "meal_slots": [
     "lunch",
     "dinner"
   ],
+  "course": "bread",
   "cuisine": "mediterranean",
   "is_indian": false,
   "servings": 4,

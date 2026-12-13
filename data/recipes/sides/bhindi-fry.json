@@ -1,0 +1,83 @@
+{
+  "slug": "bhindi-fry",
+  "name": "Bhindi fry (dry okra)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "okra",
+      "grams": 500
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 25
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and fully dry the okra, then slice.",
+      "cue": "No water on the pods or the knife.",
+      "tip": "Damp okra turns slimy."
+    },
+    {
+      "text": "Fry the okra uncovered in most of the oil until it loses its stickiness.",
+      "timer_sec": 720,
+      "cue": "The strings are gone and the edges are browning."
+    },
+    {
+      "text": "Push aside, fry cumin and onion in the rest of the oil, then add the spices and salt.",
+      "timer_sec": 360,
+      "cue": "The onion is soft and lightly golden."
+    },
+    {
+      "text": "Toss together and add lemon juice.",
+      "timer_sec": 120,
+      "cue": "Separate, dry pieces with some crisp edges."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "horse-gram-curry",
+  "name": "Horse gram (kulthi) curry",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 55,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "horse-gram",
+      "grams": 220
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "horse-gram",
+      "grams": 220,
+      "lead_hours": 8,
+      "instruction": "Soak the horse gram overnight, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked horse gram with turmeric and salt.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1800,
+      "cue": "The grains are tender right through, with a slight bite."
+    },
+    {
+      "text": "Pop the mustard and cumin in hot oil with the curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The mustard stops popping and the leaves turn crisp."
+    },
+    {
+      "text": "Add onion, ginger and garlic and fry, then tomato and chilli powder.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 600,
+      "cue": "The tomato is soft and the mixture looks jammy."
+    },
+    {
+      "text": "Blend or mash a ladle of the gram, return it all to the pan and simmer.",
+      "timer_sec": 600,
+      "cue": "The curry has body and coats a spoon."
+    },
+    {
+      "text": "Finish with lemon juice.",
+      "cue": "The sourness lifts the earthy taste without taking over."
+    }
+  ]
+}

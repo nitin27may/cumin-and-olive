@@ -129,7 +129,7 @@ describe("routine validator rules", () => {
     try {
       fs.mkdirSync(path.join(tmp, "data", "routines"), { recursive: true });
       fs.mkdirSync(path.join(tmp, "data", "recipes", "bowls"), { recursive: true });
-      const wrongKind = { ...base({ slug: "meal-in-routines", kind: "recipe", meal_slots: ["lunch"] }) };
+      const wrongKind = { ...base({ slug: "meal-in-routines", kind: "recipe", course: "main", meal_slots: ["lunch"] }) };
       fs.writeFileSync(path.join(tmp, "data", "routines", "meal-in-routines.json"), JSON.stringify(wrongKind));
       const wrongPlace = { ...base({ slug: "routine-in-recipes", family: "bowls" }) };
       fs.writeFileSync(path.join(tmp, "data", "recipes", "bowls", "routine-in-recipes.json"), JSON.stringify(wrongPlace));

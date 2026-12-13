@@ -6,6 +6,8 @@
   "meal_slots": [
     "breakfast"
   ],
+  "course": "main",
+  "region": "north-indian",
   "cuisine": "indian",
   "is_indian": true,
   "servings": 2,

@@ -1,0 +1,83 @@
+{
+  "slug": "cabbage-poriyal",
+  "name": "Cabbage poriyal",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 18,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cabbage-savoy",
+      "grams": 500
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 60
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pop mustard in coconut oil, then add urad dal, asafoetida, chilli and curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The dal turns golden and smells nutty."
+    },
+    {
+      "text": "Stir in finely chopped cabbage, turmeric and salt, sprinkle with water and cover.",
+      "timer_sec": 540,
+      "cue": "The cabbage is bright and just tender."
+    },
+    {
+      "text": "Uncover, add grated coconut and toss for a minute.",
+      "timer_sec": 120,
+      "cue": "The pan is dry and coconut is spread evenly."
+    }
+  ]
+}

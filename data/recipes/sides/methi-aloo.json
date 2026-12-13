@@ -1,0 +1,75 @@
+{
+  "slug": "methi-aloo",
+  "name": "Methi aloo",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "potato",
+      "grams": 400
+    },
+    {
+      "ingredient": "methi-leaves",
+      "grams": 250
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Fry cumin and garlic in mustard oil.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "The garlic is golden."
+    },
+    {
+      "text": "Add small potato cubes and turmeric, cover and cook until nearly done.",
+      "timer_sec": 720,
+      "cue": "The potato is tender at the edges, firm in the middle."
+    },
+    {
+      "text": "Add chopped methi, salt and chilli powder and cook uncovered.",
+      "timer_sec": 480,
+      "cue": "The leaves have wilted and the moisture is gone."
+    }
+  ]
+}
