@@ -31,7 +31,7 @@ export function Sheet({ open, onClose, title, children, full = false, side }: { 
       <div className={`flex flex-col ${full || side === "right" ? "h-full" : ""}`} style={{ maxHeight: "inherit" }}>
         <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-2 lg:px-5">
           <h2 className="text-lg font-semibold">{title}</h2>
-          <button type="button" onClick={onClose} className="flex size-11 items-center justify-center rounded-control text-muted hover:bg-surface2 hover:text-fg lg:size-10" aria-label={`Close ${title}`}>
+          <button type="button" onClick={onClose} className="flex size-11 items-center justify-center rounded-control text-muted hover:bg-surface2 hover:text-fg lg:pointer-fine:size-10" aria-label={`Close ${title}`}>
             <XIcon className="size-5" />
           </button>
         </div>

@@ -39,7 +39,7 @@ test("a code-created account sets, uses and changes a password and renames its h
     await page.goto("/sign-up");
     await page.getByLabel("Email", { exact: true }).fill(email);
     await page.getByRole("button", { name: "Email me a code", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("Check your email to continue");
+    await expect(page.getByRole("status").filter({ hasText: "Check your email to continue" })).toBeVisible();
     const mail = z.object({ otp: z.string().regex(/^\d{6}$/) }).parse(JSON.parse(await readFile(testMailPath(email, "sign-in"), "utf8")));
     await page.getByLabel("Six-digit email code").fill(mail.otp);
     await page.getByRole("button", { name: "Continue", exact: true }).click();

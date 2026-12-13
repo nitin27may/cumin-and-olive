@@ -69,6 +69,9 @@ export function FoodForm({ uid, initial, existingPhotoSrc = null, existing, usag
   const ready = blockedReasons.length === 0 && canSaveDraft(evaluation, checked);
   const shown = (key: string): string | null => serverFields[key] ?? (touched[key] || (hardErrors[key] && isFilled(v, key)) ? hardErrors[key] ?? null : null);
 
+  // A field nobody has filled in yet is not a mistake: the message under it (after leaving it) and the "To save" line cover
+  // that. The banners are for numbers that were typed and do not make sense.
+  const problems = evaluation.validation.errors.filter((i) => i.code !== "serving_size_missing");
   const diet = evaluation.diet;
   const dietSuggestion = screenIngredients(v.ingredientsText).suggestions;
   const liquid = needsDensity(draft);
@@ -166,7 +169,7 @@ export function FoodForm({ uid, initial, existingPhotoSrc = null, existing, usag
 
         {liquid ? (
           <SectionCard id="food-density" title="Weight of the liquid" description="Millilitres need a weight to become grams.">
-            <div className="space-y-2">
+            <div role="group" aria-label="How to weigh the liquid" aria-describedby={shown("density") ? "food-density-error" : undefined} className="space-y-2">
               <ChoiceCard type="radio" name="density" checked={v.densityKind === "pack"} onChange={() => set("densityKind", "pack")} title="Use the pack weight and volume" hint="Net weight and volume printed on the pack." />
               {v.densityKind === "pack" ? (
                 <div className="grid grid-cols-2 gap-2 pl-2">
@@ -182,16 +185,16 @@ export function FoodForm({ uid, initial, existingPhotoSrc = null, existing, usag
                 </div>
               ) : null}
               <ChoiceCard type="radio" name="density" checked={v.densityKind === "assumed"} onChange={() => set("densityKind", "assumed")} title="Treat 1 ml as 1 g (estimate)" hint="Fine for water-like drinks. The food is marked as an estimated weight." />
-              {shown("density") ? <p className="text-sm text-bad" role="alert">{shown("density")}</p> : null}
+              {shown("density") ? <p id="food-density-error" className="text-sm text-bad" role="alert">{shown("density")}</p> : null}
             </div>
           </SectionCard>
         ) : null}
 
         <SectionCard id="food-nutrition" title="Nutrition" description={`Values ${v.basis === "per_serving" ? "per serving" : v.basis === "per_100g" ? "per 100 g" : "per 100 ml"}.`}>
           <div className="space-y-3">
-            <div className="grid grid-cols-[1fr_auto] items-end gap-2">
+            <div className="grid grid-cols-[1fr_auto] items-start gap-2">
               {num("food-energy", "Energy", "energy", { required: true, hint: "Calories are kcal. kJ is converted." })}
-              <Segmented label="Energy unit" value={v.energyUnit} onChange={(u) => set("energyUnit", u)} options={[{ value: "kcal", label: "kcal" }, { value: "kJ", label: "kJ" }]} className="mb-6" />
+              <Segmented label="Energy unit" value={v.energyUnit} onChange={(u) => set("energyUnit", u)} options={[{ value: "kcal", label: "kcal" }, { value: "kJ", label: "kJ" }]} className="mt-6" />
             </div>
             <div className="grid grid-cols-2 gap-2">
               {num("food-protein", "Protein (g)", "protein", { required: true, hint: "Enter 0 if the label shows 0." })}
@@ -244,9 +247,9 @@ export function FoodForm({ uid, initial, existingPhotoSrc = null, existing, usag
           )}
         </SectionCard>
 
-        {evaluation.validation.errors.length || evaluation.validation.warnings.length ? (
+        {problems.length || evaluation.validation.warnings.length ? (
           <div className="space-y-2" aria-live="polite">
-            {evaluation.validation.errors.map((i) => <Banner key={`${i.field}-${i.code}`} tone="bad"><strong>{fieldName(i.field)}.</strong> {i.message}</Banner>)}
+            {problems.map((i) => <Banner key={`${i.field}-${i.code}`} tone="bad"><strong>{fieldName(i.field)}.</strong> {i.message}</Banner>)}
             {evaluation.validation.warnings.map((i) => <Banner key={`${i.field}-${i.code}`} tone="warn"><strong>{fieldName(i.field)}.</strong> {i.message}</Banner>)}
             {evaluation.validation.warnings.length && !evaluation.validation.errors.length ? (
               <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-strong bg-surface p-3">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { onRovingKeyDown } from "@/lib/ui/roving";
 
 type Mode = "system" | "light" | "dark";
 const ORDER: Mode[] = ["system", "light", "dark"];
@@ -49,10 +50,10 @@ export function ThemeToggle({ variant = "button" }: { variant?: "button" | "segm
 
   if (variant === "segmented") {
     return (
-      <div role="radiogroup" aria-label="Colour theme" className="grid grid-cols-3 gap-1 rounded-control border border-line bg-surface2 p-1">
+      <div role="radiogroup" aria-label="Colour theme" onKeyDown={(e) => onRovingKeyDown(e, "radio")} className="grid grid-cols-3 gap-1 rounded-control border border-line bg-surface2 p-1">
         {ORDER.map((m) => (
-          <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => choose(m)}
-            className={`min-h-11 rounded-[0.5rem] lg:min-h-9 text-sm font-semibold ${mode === m ? "bg-surface text-primary shadow-sm" : "text-muted hover:text-fg"}`}>
+          <button key={m} type="button" role="radio" aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} onClick={() => choose(m)}
+            className={`min-h-11 rounded-[0.5rem] lg:pointer-fine:min-h-9 text-sm font-semibold ${mode === m ? "bg-surface text-primary shadow-sm" : "text-muted hover:text-fg"}`}>
             {LABEL[m]}
           </button>
         ))}

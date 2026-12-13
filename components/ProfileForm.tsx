@@ -129,7 +129,7 @@ export function ProfileForm({ initial, nextHref = "/profiles", vapidPublicKey = 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Field label="Name" htmlFor="name" error={fields.name}>
-                <Input id="name" value={v.name} onChange={(e) => set("name", e.target.value)} autoComplete="given-name" required aria-invalid={!!fields.name} aria-describedby={fields.name ? "name-err" : undefined} />
+                <Input id="name" value={v.name} onChange={(e) => set("name", e.target.value)} autoComplete="given-name" required aria-invalid={!!fields.name} />
               </Field>
             </div>
             <div>
@@ -253,7 +253,7 @@ export function ProfileForm({ initial, nextHref = "/profiles", vapidPublicKey = 
       </aside>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 pt-3 backdrop-blur lg:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-        <p className="mb-2 text-sm text-muted">{dailyProtein !== null ? <><strong className="text-fg">{dailyProtein} g</strong> protein a day</> : "Enter a protein target"}</p>
+        <p className="mb-2 text-sm text-muted">{dailyProtein !== null ? <><strong className="text-fg">{dailyProtein} g</strong> protein a day</> : "Your daily protein appears here"}</p>
         <Button type="submit" size="lg" className="w-full" loading={pending}>{pending ? "Saving" : saveLabel}</Button>
       </div>
       </fieldset>

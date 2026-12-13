@@ -2,7 +2,7 @@
 
 import type { OwnedLink } from "@/lib/recipes/linkview";
 
-const chip = "inline-flex min-h-11 max-w-full items-center gap-1 rounded-full border border-primary/40 bg-primarysoft px-3 text-sm font-semibold text-primary hover:bg-surface2 lg:min-h-8";
+const chip = "inline-flex min-h-11 max-w-full items-center gap-1 rounded-full border border-primary/40 bg-primarysoft px-3 text-sm font-semibold text-primary hover:bg-surface2 lg:pointer-fine:min-h-8";
 
 /** Small chips for the links tied to one step. A video that can play opens `onPlay`; anything else opens its website. */
 export function LinkChips({ links, onPlay }: { links: OwnedLink[]; onPlay: (link: OwnedLink) => void }) {

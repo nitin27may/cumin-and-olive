@@ -52,12 +52,21 @@ Each has a `soft` background. Both themes are defined as tokens; never write a r
 | `ghost` | Alternatives and dismissals, such as other ways to sign in |
 | `danger` | Deleting |
 
-A button that goes somewhere is a `LinkButton`. Tap targets are at least 44 px.
+A button that goes somewhere is a `LinkButton`. Tap targets are at least 44 px. A control may be tighter only with
+`lg:pointer-fine:` (a wide screen with a mouse or trackpad), never by width alone: a tablet in landscape is wide and
+touched.
 
 ## Controls
 
 Pick one of a few short options: `Segmented`. Pick several: `Chip`. On or off: `SwitchRow`. A choice that needs a line of
 explanation: `ChoiceCard`. Text: `Field` with `Input`, `Select` or `SearchField`.
+
+A radio group or tab list is one tab stop and moves with the arrow keys, Home and End (`lib/ui/roving.ts`). Do not
+disable its options while a choice is saving, because the focused option would lose focus.
+
+`Field` links the hint or error to its control and marks it invalid, provided the control is its direct child with
+`id` equal to `htmlFor`. Show an error only after the person has typed in the field or tried to submit, and turn the
+browser's own bubbles off (`noValidate`).
 
 ## Without a photo
 
@@ -82,8 +91,5 @@ offered that plan first.
 
 ## Known gaps
 
-- Buttons shrink below 44 px from `lg` upwards whatever the pointer. The rule should follow `pointer: coarse`.
-- Segmented controls and tabs do not move with the arrow keys.
-- `Field` does not link its hint and error to the input with `aria-describedby`.
-- The member's Today page shows both "New plan" and "Make a plan" before the first plan.
+- The "Print or share" sheet and the fridge schedule links still shrink by width.
 - There is no print stylesheet.

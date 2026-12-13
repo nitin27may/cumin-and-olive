@@ -32,7 +32,7 @@ const links = [
   { href: "/recipes", label: "Recipes", hint: "Browse and cook", icon: NAV_ICONS.recipes, match: (p: string) => p.startsWith("/recipes") },
   { href: "/ingredients", label: "Ingredients", hint: "Nutrition and how to eat", icon: NAV_ICONS.ingredients, match: (p: string) => p.startsWith("/ingredients") },
   { href: "/foods", label: "Your foods", hint: "Packaged foods from their labels", icon: NAV_ICONS.foods, match: (p: string) => p.startsWith("/foods") },
-  { href: "/groceries", label: "Groceries", hint: "What to buy", icon: NAV_ICONS.groceries, match: (p: string) => p.startsWith("/groceries") },
+  { href: "/groceries", label: "Groceries", hint: "The grocery list", icon: NAV_ICONS.groceries, match: (p: string) => p.startsWith("/groceries") },
   { href: "/profiles", label: "Profiles", hint: "People and targets", icon: NAV_ICONS.profiles, match: (p: string) => p.startsWith("/profiles") },
 ];
 
@@ -47,6 +47,8 @@ function NavLink({ l, active }: { l: { href: string; label: string; icon: ReactN
     </Link>
   );
 }
+
+const footerLink = "flex min-h-11 items-center underline-offset-2 hover:underline lg:pointer-fine:min-h-8";
 
 /** Phone header shortcut; the label lives in aria-label so the icon button stays 44 px wide. */
 export function HeaderSettingsLink() {
@@ -63,7 +65,7 @@ export function Sidebar({ account, photoReview }: { account: "visitor" | "setup"
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex">
       <Link href="/" className="px-5 pb-5 pt-6 font-display text-xl font-bold leading-none text-primary">Protein Kitchen</Link>
-      <nav aria-label="Main" className="flex-1 space-y-1 px-3">
+      <nav aria-label="Main" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3">
         {links.map((l) => <NavLink key={l.href} l={l} active={l.match(path)} />)}
       </nav>
       <div className="space-y-2 border-t border-line p-3">
@@ -79,15 +81,15 @@ export function Sidebar({ account, photoReview }: { account: "visitor" | "setup"
           </div>
         ) : (
           <div aria-label="Account" role="group" className="space-y-2">
-            <Link href="/sign-up" className="flex min-h-11 items-center justify-center rounded-control bg-primary px-3 font-semibold text-primaryfg hover:opacity-90">Create account</Link>
+            <Link href="/sign-up" className="flex min-h-11 items-center justify-center rounded-control border border-line px-3 font-semibold text-primary hover:bg-surface2">Create account</Link>
             <Link href="/sign-in" className="flex min-h-11 items-center justify-center rounded-control border border-line px-3 font-semibold text-primary hover:bg-surface2">Sign in</Link>
           </div>
         )}
         <ThemeToggle variant="segmented" />
-        <div className="flex gap-3 px-1 pt-1 text-xs text-muted">
-          {account === "member" && photoReview ? <Link href="/photos/review" className="underline-offset-2 hover:underline">Review photos</Link> : null}
-          {account === "member" ? <Link href="/credits" className="underline-offset-2 hover:underline">Photo credits</Link> : null}
-          <Link href="/privacy" className="underline-offset-2 hover:underline">Privacy</Link>
+        <div className="flex flex-col px-3 text-xs text-muted">
+          {account === "member" && photoReview ? <Link href="/photos/review" className={footerLink}>Review photos</Link> : null}
+          {account === "member" ? <Link href="/credits" className={footerLink}>Photo credits</Link> : null}
+          <Link href="/privacy" className={footerLink}>Privacy</Link>
         </div>
       </div>
     </aside>

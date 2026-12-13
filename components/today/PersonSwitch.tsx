@@ -7,7 +7,7 @@ export function PersonSwitch({ people, activeId }: { people: { id: number; name:
     <nav className="flex flex-wrap gap-2 px-4 pb-2" aria-label="Person">
       {people.map((p) => (
         <Link key={p.id} href={`/?p=${p.id}`} aria-current={p.id === activeId ? "page" : undefined}
-          className={`inline-flex min-h-11 max-w-full shrink-0 items-center rounded-full border px-4 text-sm font-semibold [overflow-wrap:anywhere] transition-colors lg:min-h-9 ${p.id === activeId ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
+          className={`inline-flex min-h-11 max-w-full shrink-0 items-center rounded-full border px-4 text-sm font-semibold [overflow-wrap:anywhere] transition-colors lg:pointer-fine:min-h-9 ${p.id === activeId ? "border-primary bg-primarysoft text-primary" : "border-strong bg-surface hover:bg-surface2"}`}>
           {p.name}
         </Link>
       ))}

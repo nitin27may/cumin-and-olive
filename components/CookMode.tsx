@@ -229,7 +229,7 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
             <li key={g.name} className="flex min-h-12 items-center justify-between gap-3 py-2 text-lg"><span>{g.name}</span><span className="font-semibold tabular-nums">{g.grams < 10 ? round1(g.grams) : Math.round(g.grams)} g</span></li>
           ))}
         </ul>
-        <p className="px-4 py-3 text-sm text-muted">For {servings} {servings === 1 ? "serving" : "servings"}.</p>
+        <p className="px-4 py-3 text-sm text-muted">For {servings} {servings <= 1 ? "serving" : "servings"}.</p>
       </Sheet>
       <Sheet open={showTech} onClose={() => setShowTech(false)} title={technique?.title ?? "Technique"}>
         <div className="p-4">{technique ? <Markdown>{technique.body}</Markdown> : null}</div>
