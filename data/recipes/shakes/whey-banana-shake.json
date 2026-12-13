@@ -8,7 +8,7 @@
   ],
   "course": "drink",
   "cuisine": "global",
-  "is_indian": true,
+  "is_indian": false,
   "servings": 1,
   "prep_min": 3,
   "active_min": 3,
@@ -40,7 +40,8 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Blend until smooth."
+      "text": "Blend until smooth.",
+      "technique": "high-protein-snacks"
     }
   ]
 }

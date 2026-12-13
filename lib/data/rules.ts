@@ -94,6 +94,11 @@ export function kcalFloor(recipe: Recipe): number {
   }
 }
 
+/** `is_indian` drives the plan's cuisine balance, so it must say the same thing as `cuisine`. Fusion dishes are not Indian. */
+export function indianFlagMismatch(recipe: Recipe): boolean {
+  return recipe.is_indian !== (recipe.cuisine === "indian");
+}
+
 /** Technique slugs referenced anywhere in a recipe's steps. */
 export function techniqueRefs(recipe: Recipe): string[] {
   return recipe.steps.flatMap((s) => (s.technique ? [s.technique] : []));
