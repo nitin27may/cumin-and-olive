@@ -44,7 +44,7 @@ test("owner adds/revokes by email; verified recipients can accept or decline wit
     await page.getByLabel("Display name (optional)", { exact: true }).fill("Pat");
     await page.getByLabel("Relationship (optional)", { exact: true }).selectOption("partner");
     await page.getByRole("button", { name: "Add email association", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("notification email sent");
+    await expect(page.getByRole("status").filter({ hasText: "notification email sent" })).toBeVisible();
     const [first] = await handle.db.select().from(s.householdInvitations).where(eq(s.householdInvitations.email, acceptedEmail));
     expect(first).toMatchObject({
       householdId: targetHouseholdId, tokenHash: null, displayName: "Pat", relationship: "partner",
@@ -62,7 +62,7 @@ test("owner adds/revokes by email; verified recipients can accept or decline wit
     await page.getByLabel("Display name (optional)", { exact: true }).fill("");
     await page.getByLabel("Relationship (optional)", { exact: true }).selectOption("");
     await page.getByRole("button", { name: "Add email association", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("notification email sent");
+    await expect(page.getByRole("status").filter({ hasText: "notification email sent" })).toBeVisible();
 
     const acceptedContext = await browser.newContext({ extraHTTPHeaders: { "x-forwarded-for": "127.0.0.91" } });
     const declinedContext = await browser.newContext({ extraHTTPHeaders: { "x-forwarded-for": "127.0.0.92" } });
@@ -89,7 +89,7 @@ test("owner adds/revokes by email; verified recipients can accept or decline wit
 
       await page.getByLabel("Member's email", { exact: true }).fill(declinedEmail);
       await page.getByRole("button", { name: "Add email association", exact: true }).click();
-      await expect(page.getByRole("status")).toContainText("notification email sent");
+      await expect(page.getByRole("status").filter({ hasText: "notification email sent" })).toBeVisible();
       const declined = await declinedContext.newPage();
       await declined.goto("http://127.0.0.1:3112/sign-in");
       await declined.getByRole("button", { name: "I have a password", exact: true }).click();
