@@ -102,7 +102,7 @@ export async function importDraftPlan(args: {
     dates: datesBetween(v.startDate, v.endDate), mealTypes: v.mealTypes as Slot[], people: [target],
     cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin,
     weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
-    pinnedRecipes: v.pinned, locked: [], seed: draft.seed,
+    pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed: draft.seed,
   };
   const plan = generatePlan(input, args.candidates);
   if (plan.slots.length === 0) return { ok: false, error: "No recipes match these choices. Remove an avoided ingredient or relax the time limit." };
@@ -116,9 +116,9 @@ export async function importDraftPlan(args: {
       personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance,
       maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
       weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null,
-      shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: args.now.toISOString(),
+      shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: args.now.toISOString(),
     },
-    seed: draft.seed, slots, routines, recipeIds: args.recipeIds,
+    seed: draft.seed, slots, routines, recipeIds: args.recipeIds, warnings: plan.warnings,
   });
   return { ok: true, planId, changed, libraryChanged, gaps: plan.warnings.filter((w) => w.type === "protein_gap").length };
 }

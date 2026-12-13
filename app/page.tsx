@@ -19,7 +19,8 @@ import { TonightCard } from "@/components/today/TonightCard";
 import type { HabitView, MealView, PrepView, SnackView } from "@/components/today/types";
 import { Card, EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { SLOT_LABEL } from "@/lib/format";
-import { dayPart, firstOpenTask, groupNightTasks, layoutFor, planPhase, shopByDate, showNextSteps } from "@/lib/plan/phase";
+import { currentPlan, followingPlan, lastEndedPlan } from "@/lib/plan/current";
+import { dayPart, daysBetween, firstOpenTask, groupNightTasks, layoutFor, planPhase, shopByDate, showNextSteps } from "@/lib/plan/phase";
 import type { PanelId } from "@/lib/plan/phase";
 import { NextSteps } from "@/components/plan/NextSteps";
 import { dietAllows } from "@/lib/planner/diet";
@@ -31,12 +32,14 @@ import { summaryLine } from "@/lib/routines/view";
 import { getData } from "@/lib/server/context";
 import { getPhotoIndex } from "@/lib/server/queries";
 import { loadNight } from "@/lib/server/prep";
-import { getCandidates, getHabitsFor, getPersonRoutines, getPlanView, getTodayRoutines, groceryProgress, lastSetup, latestPlanId, latestPlanMilestones, listPeople, listPlans, proteinTargetOf, toPersonTarget } from "@/lib/server/queries";
+import { getCandidates, getHabitsFor, getPersonRoutines, getPlanView, getTodayRoutines, groceryProgress, lastSetup, getPlanMilestones, listPeople, listPlans, proteinTargetOf, toPersonTarget } from "@/lib/server/queries";
 import { localMinutes, todayISO } from "@/lib/server/time";
 
 export const dynamic = "force-dynamic";
 
 const SLOT_ORDER = ["breakfast", "lunch", "dinner", "snack", "shake"];
+/** How close the following plan has to be for its night-before tasks to show on Today. */
+const NEXT_PLAN_PREP_DAYS = 3;
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const publicMember = await optionalPageMember();
@@ -67,17 +70,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   const part = dayPart(localMinutes(now));
   const tomorrow = addDays(today, 1);
   const candidates = await getCandidates();
-  const planId = await latestPlanId();
-  const view = planId ? await getPlanView(planId, candidates) : undefined;
+  // The plan is chosen by date, so planning next week leaves this week in place.
+  const plans = await listPlans(500);
+  const active = currentPlan(plans, today);
+  const view = active ? await getPlanView(active.id, candidates) : undefined;
+  const ended = view ? undefined : lastEndedPlan(plans, today);
+  // A plan starting within a few days can already need soaking tonight.
+  const next = active ? followingPlan(plans, active) : undefined;
+  const nextView = next && daysBetween(today, next.startDate) <= NEXT_PLAN_PREP_DAYS ? await getPlanView(next.id, candidates) : undefined;
 
   // Night-before prep, grouped for Today. Overdue tasks are shown here as well as on the prep guide.
   const night = view ? await loadNight(view, today) : undefined;
-  const grouped = groupNightTasks(night?.tasks ?? [], today);
-  const toView = (t: NonNullable<typeof night>["tasks"][number]): PrepView => ({ key: t.key, text: t.text, forName: t.forName, dueDate: t.dueDate, done: t.done });
-  const first = night ? firstOpenTask(night.tasks) : undefined;
+  const nextNight = nextView ? await loadNight(nextView, today) : undefined;
+  const nightTasks = [...(night?.tasks ?? []), ...(nextNight?.tasks ?? [])];
+  const grouped = groupNightTasks(nightTasks, today);
+  const toView = (t: (typeof nightTasks)[number]): PrepView => ({ key: t.key, text: t.text, forName: t.forName, dueDate: t.dueDate, done: t.done });
+  const first = firstOpenTask(nightTasks);
 
   const grocery = view ? await groceryProgress(view) : undefined;
-  const phase = planPhase(today, view, grocery, first ? { text: first.text, forName: first.forName, dueDate: first.dueDate } : undefined);
+  const phase = planPhase(today, view ?? ended, grocery, first ? { text: first.text, forName: first.forName, dueDate: first.dueDate } : undefined);
 
   // Morning routines: what the person chose, which fall on today's weekday, and whether each is ticked.
   const catalog = getRoutineCatalog(data);
@@ -160,11 +171,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
 
   const lastSet = await lastSetup();
   const setup: SetupSummary | undefined = lastSet ? { days: lastSet.days, mealTypes: lastSet.mealTypes.map((m) => SLOT_LABEL[m]?.toLowerCase() ?? m), people: lastSet.personIds.length } : undefined;
-  const plans = await listPlans(5);
   const shopBy = view && phase.kind !== "no-plan" ? shopByDate(today, view.startDate, first?.dueDate, view.shoppingDay) : null;
 
-  const latest = view ? await latestPlanMilestones() : null;
-  const strip = view && latest && latest.planId === view.id && showNextSteps(phase.kind, latest.milestones) ? { planId: view.id, milestones: latest.milestones } : null;
+  const milestones = view ? await getPlanMilestones(view.id) : null;
+  const strip = view && milestones && showNextSteps(phase.kind, milestones) ? { planId: view.id, milestones } : null;
 
   const planHasMeals = phase.kind === "mid-plan" || phase.kind === "last-two-days";
   const panels: Record<PanelId, ReactNode> = {
@@ -181,16 +191,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     snack: <SnackNow snacks={snacks} />,
     links: view ? (
       <Card>
-        <h2 className="text-lg font-semibold">Current plan</h2>
+        <h2 className="text-lg font-semibold">{view.name || "Current plan"}</h2>
         <p className="text-sm text-muted">{formatDay(view.startDate).long} to {formatDay(view.endDate).long}, {view.dates.length} days</p>
         <LinkButton href={`/plan/${view.id}`} variant="secondary" className="mt-3 w-full">Open plan</LinkButton>
-        {plans.length > 1 ? (
-          <ul className="mt-3 divide-y divide-line border-t border-line">
-            {plans.slice(1).map((pl) => (
-              <li key={pl.id}><Link href={`/plan/${pl.id}`} className="flex min-h-12 items-center justify-between text-sm hover:text-primary">Earlier: {formatDay(pl.startDate).long} to {formatDay(pl.endDate).short}<span className="font-semibold text-primary">Open</span></Link></li>
-            ))}
-          </ul>
-        ) : null}
+        {next ? <p className="mt-3 text-sm text-muted">Next: <Link href={`/plan/${next.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary">{next.name || `from ${formatDay(next.startDate).long}`}</Link></p> : null}
+        <LinkButton href="/plans" variant="ghost" className="mt-1 w-full">All plans</LinkButton>
       </Card>
     ) : null,
   };
@@ -201,6 +206,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     <>
       <PageTitle title="Today" sub={`${formatDay(today).long}. ${person.name}: ${proteinTargetOf(person)} g protein a day`} action={<LinkButton href="/plan/new" variant={phase.kind === "no-plan" ? "secondary" : "primary"}>New plan</LinkButton>} />
       <PersonSwitch people={people.filter((x) => member.role === "owner" || x.id === member.personId).map((x) => ({ id: x.id, name: x.name }))} activeId={person.id} />
+      {!view && plans.length ? <p className="px-4 pb-2"><Link href="/plans" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">See your earlier plans</Link></p> : null}
       <div className="space-y-4 px-4 pb-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-4">
           {strip ? <NextSteps planId={strip.planId} milestones={strip.milestones} /> : null}

@@ -1,4 +1,4 @@
-import { dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE, SLOT_WEIGHT } from "./energy";
+import { cookedMealTypes, dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE, SLOT_WEIGHT } from "./energy";
 import { acceptable, activeLimit, isCompanion, MAX_SERVINGS, portionsFor, slotShares } from "./rules";
 import { addDays } from "./dates";
 import { mulberry32 } from "./random";
@@ -290,7 +290,8 @@ function sizeMeals(
         }
       }
     }
-    for (const person of input.people) sizeDay(open, fixed, person, input.mealTypes);
+    const cooked = cookedMealTypes(input.mealTypes, meals[0]!.date, input.skipped);
+    for (const person of input.people) sizeDay(open, fixed, person, cooked);
     for (const meal of meals) {
       if (!adjustable.has(mealKey(meal))) continue;
       const sides: PlannedSide[] = open

@@ -15,6 +15,7 @@ export const CreatePlanInput = z.object({
   pinned: z.array(z.string()),
   healthFocus: z.object({ nutrientDense: z.boolean(), lowSugar: z.boolean(), light: z.boolean() }).default({ nutrientDense: true, lowSugar: true, light: true }),
   prepStyle: z.enum(["variety", "leftovers", "batch"]).default("leftovers"),
+  sameBreakfast: z.boolean().optional(),
   prefs: z.record(z.string(), z.object({ liked: z.array(z.string()), avoided: z.array(z.string()) })),
   /** ISO weekdays (1 = Monday ... 7 = Sunday): when to finish shopping and when to batch cook. Optional. */
   shoppingDay: z.number().int().min(1, "Choose a day from Monday to Sunday").max(7, "Choose a day from Monday to Sunday").nullable().optional(),

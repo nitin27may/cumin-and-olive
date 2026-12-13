@@ -233,11 +233,11 @@ test("owner and invited cook finish UI onboarding, keep separate profiles and sh
     await second.goto(plan);
     const title = await page.getByRole("main").getByRole("heading", { level: 1 }).innerText();
     await expect(second.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(title);
-    await page.goto("/groceries");
+    await page.goto(`/groceries?plan=${process.env.E2E_PREP_PLAN_ID}`);
     const tick = page.getByRole("checkbox").first();
     const checked = await tick.isChecked();
     await saveAction(page, () => tick.setChecked(!checked));
-    await second.goto("/groceries");
+    await second.goto(`/groceries?plan=${process.env.E2E_PREP_PLAN_ID}`);
     await expect(second.getByRole("checkbox").first()).toBeChecked({ checked: !checked });
     await second.goto(`${plan}/prep`);
     const prep = second.getByRole("checkbox").first();
@@ -281,7 +281,7 @@ test("owner and invited cook finish UI onboarding, keep separate profiles and sh
     await cookControls.getByRole("button", { name: "Remove cook", exact: true }).click();
     await cookControls.getByRole("button", { name: "Confirm removal", exact: true }).click();
     await expect(cookControls).toHaveCount(0);
-    await second.goto("/groceries");
+    await second.goto(`/groceries?plan=${process.env.E2E_PREP_PLAN_ID}`);
     await expect(second).toHaveURL(/\/sign-in$/);
     expect((await other.request.get(`http://127.0.0.1:3112/api/plan/${process.env.E2E_PREP_PLAN_ID}/export?format=pdf`)).status()).toBe(401);
     const removedDownload = await other.request.get("http://127.0.0.1:3112/api/account/export");
@@ -289,7 +289,7 @@ test("owner and invited cook finish UI onboarding, keep separate profiles and sh
     expect(removedDownload.headers()["cache-control"]).toContain("no-store");
     await page.goto(plan);
     await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(title);
-    await page.goto("/groceries");
+    await page.goto(`/groceries?plan=${process.env.E2E_PREP_PLAN_ID}`);
     await expect(page.getByRole("checkbox").first()).toBeChecked({ checked: !checked });
     await page.goto(`${plan}/prep`);
     await expect(page.getByRole("checkbox").first()).toBeChecked({ checked: !done });
@@ -372,7 +372,7 @@ test("confirmed member and original-owner deletion preserve shared meals and den
     const plan = `/plan/${process.env.E2E_PREP_PLAN_ID}`;
     await second.goto(plan);
     const title = await second.getByRole("main").getByRole("heading", { level: 1 }).innerText();
-    await second.goto("/groceries");
+    await second.goto(`/groceries?plan=${process.env.E2E_PREP_PLAN_ID}`);
     const grocery = await second.getByRole("checkbox").first().isChecked();
     await second.goto(`${plan}/prep`);
     const prep = await second.getByRole("checkbox").first().isChecked();
@@ -400,7 +400,7 @@ test("confirmed member and original-owner deletion preserve shared meals and den
     await expect(page).toHaveURL(/\/sign-in$/);
     await second.goto(plan);
     await expect(second.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(title);
-    await second.goto("/groceries");
+    await second.goto(`/groceries?plan=${process.env.E2E_PREP_PLAN_ID}`);
     await expect(second.getByRole("checkbox").first()).toBeChecked({ checked: grocery });
     await second.goto(`${plan}/prep`);
     await expect(second.getByRole("checkbox").first()).toBeChecked({ checked: prep });

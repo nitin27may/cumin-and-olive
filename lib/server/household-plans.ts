@@ -5,7 +5,7 @@ import { withTx, type Tx } from "../db/tx";
 import { refreshHouseholdAccess, requireHouseholdProfile, type HouseholdAccess } from "../auth/household-access";
 import { HouseholdAccessError } from "../auth/household";
 import { persistIngredientPreferences, persistNewPlan, persistPlanDeletion, persistRegeneratedPlan } from "./plan-persistence";
-import type { PlannedSlot } from "../planner/types";
+import type { PlannedSlot, PlanWarning } from "../planner/types";
 import { PersonInput, newPersonRow, personRow, type PersonInputData } from "../schemas/person";
 import { deletePersonalFeedbackForPerson } from "../human/personal-feedback";
 
@@ -64,7 +64,7 @@ export async function householdPlans(db: Db, access: HouseholdAccess, limit = 10
   await refreshHouseholdAccess(db, access);
   requireHouseholdProfile(access);
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 500) throw new RangeError("Plan limit must be between 1 and 500.");
-  return db.select({ id: s.plans.id, startDate: s.planSetups.startDate, endDate: s.planSetups.endDate, createdAt: s.plans.createdAt })
+  return db.select({ id: s.plans.id, startDate: s.planSetups.startDate, endDate: s.planSetups.endDate, createdAt: s.plans.createdAt, name: s.plans.name, personIds: s.planSetups.personIds })
     .from(s.plans).innerJoin(s.planSetups, and(
       eq(s.planSetups.id, s.plans.setupId), eq(s.planSetups.householdId, access.householdId),
     )).where(eq(s.plans.householdId, access.householdId)).orderBy(desc(s.plans.id)).limit(limit);
@@ -92,13 +92,14 @@ export async function persistHouseholdPlan(db: Db, access: HouseholdAccess, inpu
 
 export async function regenerateHouseholdPlan(
   db: Db, access: HouseholdAccess, planId: number, seed: number, slots: readonly PlannedSlot[], recipeIds: ReadonlyMap<string, number>,
+  warnings: readonly PlanWarning[] = [],
 ) {
   await withTx(db, async (tx) => {
     const { setup } = await lockHouseholdPlan(tx, access, planId);
     await lockHouseholdPeople(tx, access, setup.personIds);
     await checkStoredPortions(tx, planId, setup.personIds);
     checkPortions(setup.personIds, slots, []);
-    await persistRegeneratedPlan(tx, planId, seed, slots, recipeIds);
+    await persistRegeneratedPlan(tx, planId, seed, slots, recipeIds, warnings);
   });
 }
 

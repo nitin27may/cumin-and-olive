@@ -13,9 +13,16 @@ import * as sqlite from "../lib/db/sqlite-schema";
 type PostgresRows = { [K in keyof typeof sqlite]: K extends "syncState"
   ? Omit<(typeof pg)[K]["$inferSelect"], "revision" | "exportedRevision" | "householdId">
   : K extends "people" ? Omit<(typeof pg)[K]["$inferSelect"], "reminderTimezone" | "householdId">
-  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "weekdayMaxActiveMin" | "weekendMaxActiveMin" | "householdId">
+  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "sameBreakfast" | "weekdayMaxActiveMin" | "weekendMaxActiveMin" | "householdId">
+  : K extends "plans" ? Omit<(typeof pg)[K]["$inferSelect"], "name" | "warnings" | "householdId">
+  : K extends "planSlots" ? Omit<(typeof pg)[K]["$inferSelect"], "reasons" | "skip">
   : Omit<(typeof pg)[K]["$inferSelect"], "householdId"> };
 type SQLiteRows = { [K in keyof typeof sqlite]: (typeof sqlite)[K]["$inferSelect"] };
+
+/** Columns added since the move to Postgres, which the legacy SQLite tables never had. */
+const POSTGRES_ONLY: Partial<Record<keyof typeof sqlite, string[]>> = {
+  planSetups: ["pinned_recipes", "same_breakfast", "weekday_max_active_min", "weekend_max_active_min"], plans: ["name", "warnings"], planSlots: ["reasons", "skip"],
+};
 
 describe("Postgres baseline parity", () => {
   it("preserves every application row type", () => {
@@ -36,7 +43,7 @@ describe("Postgres baseline parity", () => {
         enum: c.enumValues, default: c.default,
       })).sort((a, b) => a.name.localeCompare(b.name));
       expect(columns(target).filter((c) => (name !== "syncState" || !["revision", "exported_revision"].includes(c.name)) &&
-        (name !== "people" || c.name !== "reminder_timezone") && (name !== "planSetups" || !["pinned_recipes", "weekday_max_active_min", "weekend_max_active_min"].includes(c.name)) && c.name !== "household_id"), name).toEqual(columns(source));
+        (name !== "people" || c.name !== "reminder_timezone") && !(POSTGRES_ONLY[name] ?? []).includes(c.name) && c.name !== "household_id"), name).toEqual(columns(source));
       const ownership = columns(target).find((c) => c.name === "household_id");
       if (ownership) expect(ownership).toMatchObject({ notNull: false, default: undefined });
       if (name === "people") {
@@ -305,7 +312,7 @@ describe("Postgres migration on PGlite", () => {
     );
     expect(result.rows.map((r) => r.table_name).sort()).toEqual(Object.values(pg).map(getTableName).sort());
     const journal = await client.query("select * from drizzle.__drizzle_migrations");
-    expect(journal.rows).toHaveLength(26);
+    expect(journal.rows).toHaveLength(27);
   });
 
   it("upgrades existing sync timestamps without treating a local export as remote acknowledgement", async () => {

@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createPlan, getSwapOptions, importAnonymousDraft, regeneratePlan, savePerson, swapSlot, toggleLock } from "../app/actions";
+import { createPlan, getSwapOptions, importAnonymousDraft, regeneratePlan, repeatPlan, savePerson, setSkip, swapSlot, toggleLock } from "../app/actions";
 import { requireMember, actionDenial } from "../lib/auth/access";
 import { loadData } from "../lib/data/load";
 import { seedDatabase } from "../lib/db/seed";
@@ -96,6 +96,43 @@ describe("stored sides", () => {
     const swapped = (await getPlanView(planId))!.slots.find((slot) => slot.id === dinner.id)!;
     expect(swapped.recipeSlug).toBe("dal-tadka");
     expect(swapped.sides?.length).toBeGreaterThan(0);
+  });
+});
+
+describe("sides with skipped meals and repeated weeks", () => {
+  it("copies the sides and the time limits to the repeated week", async () => {
+    const planId = await makePlan();
+    const before = (await getPlanView(planId))!;
+    const result = await repeatPlan(planId, "2026-11-09");
+    if (!result.ok) throw new Error(result.error);
+    const after = (await getPlanView(result.planId))!;
+    expect(after.slots.map((slot) => slot.sides)).toEqual(before.slots.map((slot) => slot.sides));
+    expect(after.input.weekdayMaxActiveMin).toBe(15);
+    expect(after.input.weekendMaxActiveMin).toBe(30);
+  });
+
+  it("lowers the day's energy target for a skipped meal and does not fill the gap elsewhere", async () => {
+    const planId = await makePlan();
+    const before = (await getPlanView(planId))!;
+    const dinner = before.slots.find((slot) => slot.slot === "dinner")!;
+    expect(await setSkip(planId, dinner.id, "out")).toEqual({ ok: true });
+    const skipped = (await getPlanView(planId))!;
+    const day = (view: typeof before) => view.days.find((d) => d.date === dinner.date)!;
+    expect(day(skipped).energyTargetKcal).toBeLessThan(day(before).energyTargetKcal * 0.75);
+    expect(skipped.warnings.filter((w) => w.type === "energy_gap" && w.date === dinner.date)).toEqual([]);
+
+    expect(await regeneratePlan(planId)).toEqual({ ok: true });
+    const again = (await getPlanView(planId))!;
+    expect(day(again).kcal).toBeLessThan(day(again).energyTargetKcal * 1.15);
+  });
+
+  it("points out a kept meal that a switch turned on later rules out", async () => {
+    const planId = await makePlan();
+    const before = (await getPlanView(planId))!;
+    const dairy = before.slots.find((slot) => !dietProfile(slot.recipeSlug, data.recipes, data.ingredients).vegan)!;
+    await savePerson({ ...profile, dietFlags: ["vegan"] });
+    const view = (await getPlanView(planId))!;
+    expect(view.warnings).toContainEqual({ type: "off_diet", date: dairy.date, slot: dairy.slot, recipeSlug: dairy.recipeSlug });
   });
 });
 

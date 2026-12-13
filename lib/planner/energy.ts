@@ -46,3 +46,8 @@ export function dayCoverage(mealTypes: readonly Slot[]): number {
   if ((["breakfast", "lunch", "dinner"] as const).every((s) => mealTypes.includes(s))) return 1;
   return Math.min(1, mealTypes.filter((s) => s !== "shake").reduce((sum, s) => sum + SLOT_WEIGHT[s], 0));
 }
+
+/** The meal types still cooked on a date: a skipped meal or a meal out is energy eaten elsewhere. */
+export function cookedMealTypes(mealTypes: readonly Slot[], date: string, skipped: readonly { date: string; slot: Slot }[] = []): Slot[] {
+  return mealTypes.filter((slot) => !skipped.some((x) => x.date === date && x.slot === slot));
+}

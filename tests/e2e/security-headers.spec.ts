@@ -19,6 +19,8 @@ test("the main screens, including the spreadsheet, load with no policy violation
     await page.waitForLoadState("networkidle");
   }
   await page.goto(plan);
+  // The spreadsheet view is offered on wide screens only.
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.getByRole("radio", { name: "Sheet", exact: true }).click();
   await expect(page.locator(".sheet-host canvas").first()).toBeVisible({ timeout: 30_000 });
   await page.waitForLoadState("networkidle");

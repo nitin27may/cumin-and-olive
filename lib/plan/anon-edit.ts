@@ -1,6 +1,7 @@
 import { datesBetween } from "../planner/dates";
 import { dietAllows } from "../planner/diet";
 import { leftoverChanges } from "../planner/leftovers";
+import { swapReason } from "../planner/swap-reason";
 import { generatePlan, summariseDays, suggestSwaps } from "../planner/generate";
 import { composeChanged } from "../planner/compose";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PlanInput, PlannedSlot, Slot } from "../planner/types";
@@ -50,13 +51,12 @@ export function draftSwapOptions(draft: AnonDraft, profile: AnonProfile, library
   const input = draftPlanInput(draft, profile);
   const { slots, days } = draftDays(draft, profile, library);
   const plan: GeneratedPlan = { slots, days, warnings: [] };
-  return suggestSwaps(plan, { date: ref.date, slot: ref.slot as Slot }, input, library.candidates, 3).map((c) => {
-    const liked = input.people.some((p) => [...p.liked].some((l) => c.ingredients.has(l)));
-    return {
-      slug: c.slug, name: c.name, proteinG: Math.round(c.perServing.protein_g * 10) / 10, kcal: Math.round(c.perServing.kcal),
-      activeMin: c.activeMin, reason: liked ? "Uses an ingredient you like" : `${c.activeMin} min of work`,
-    };
-  });
+  const current = slots.find((s) => s.date === ref.date && s.slot === ref.slot);
+  const currentProtein = current ? bySlug(library).get(current.recipeSlug)?.perServing.protein_g : undefined;
+  return suggestSwaps(plan, { date: ref.date, slot: ref.slot as Slot }, input, library.candidates, 3).map((c) => ({
+    slug: c.slug, name: c.name, proteinG: Math.round(c.perServing.protein_g * 10) / 10, kcal: Math.round(c.perServing.kcal),
+    activeMin: c.activeMin, reason: swapReason(c, currentProtein, input.people),
+  }));
 }
 
 function replaceSlot(draft: AnonDraft, ref: { date: string; slot: string }, change: (s: AnonDraft["slots"][number]) => AnonDraft["slots"][number]): AnonDraft["slots"] | null {

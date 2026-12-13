@@ -24,23 +24,22 @@ export function RoutineCard({ option, state, onChange, notice }: { option: Routi
         <h3 id={headingId} className="text-base font-semibold leading-snug">{option.title}</h3>
         <span className="text-sm text-muted">{TIME_OF_DAY_LABEL[option.timeOfDay]}</span>
       </div>
-      <div className="mt-1"><EvidenceBadge grade={option.grade} /></div>
-      <p className="mt-2 text-sm">{option.evidenceNote}</p>
-      {summary || soak ? (
-        <p className="mt-2 text-sm text-muted">
-          {summary}
-          {summary && soak ? " " : ""}
-          {soak ? <strong className="font-semibold text-fg">{soak}.</strong> : null}
-        </p>
-      ) : null}
-      {option.items.length ? (
-        <p className="mt-1 text-sm text-muted tabular-nums">Per serving: {option.items.map((i) => `${i.name} ${i.grams} g`).join(", ")}.</p>
-      ) : null}
-      {option.caution ? <div className="mt-3"><CautionNote caution={option.caution} /></div> : null}
+      {on && soak ? <p className="mt-1 text-sm font-semibold">{soak}.</p> : null}
+      {/* A caution stays in view once the routine is on. */}
+      {on && option.caution ? <div className="mt-2"><CautionNote caution={option.caution} /></div> : null}
 
-      <div className="mt-2 border-t border-line">
-        <SwitchRow checked={on} onChange={(v) => send({ active: v })} title="Do this routine" hint={on ? "Saved for this person. New plans will include it." : undefined} />
-      </div>
+      <SwitchRow checked={on} onChange={(v) => send({ active: v })} title="Do this routine" hint={on ? "Saved for this person. New plans will include it." : undefined} />
+
+      <details className="border-t border-line">
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary">Details</summary>
+        <div className="space-y-2 pb-2">
+          <EvidenceBadge grade={option.grade} />
+          <p className="text-sm">{option.evidenceNote}</p>
+          {summary || soak ? <p className="text-sm text-muted">{summary}{summary && soak ? " " : ""}{soak ? <strong className="font-semibold text-fg">{soak}.</strong> : null}</p> : null}
+          {option.items.length ? <p className="text-sm text-muted tabular-nums">Per serving: {option.items.map((i) => `${i.name} ${i.grams} g`).join(", ")}.</p> : null}
+          {!on && option.caution ? <CautionNote caution={option.caution} /> : null}
+        </div>
+      </details>
 
       {on ? (
         <div className="space-y-4 border-t border-line pt-3">

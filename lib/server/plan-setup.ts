@@ -20,6 +20,7 @@ export interface PlanSetupValues {
   shoppingDay?: number | null;
   prepDay?: number | null;
   pinnedRecipes?: string[];
+  sameBreakfast?: boolean;
   createdAt: string;
 }
 
@@ -42,6 +43,7 @@ export async function insertPlanSetup(tx: Tx, v: PlanSetupValues): Promise<numbe
       shoppingDay: isIsoWeekday(v.shoppingDay) ? v.shoppingDay : null,
       prepDay: isIsoWeekday(v.prepDay) ? v.prepDay : null,
       pinnedRecipes: v.pinnedRecipes ?? [],
+      sameBreakfast: v.sameBreakfast ?? false,
       createdAt: v.createdAt,
     })
     .returning({ id: s.planSetups.id }))[0];

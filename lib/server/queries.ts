@@ -1,14 +1,15 @@
+import { currentPlan } from "@/lib/plan/current";
+import { todayISO } from "@/lib/server/time";
 import { and, desc, eq, inArray, like } from "drizzle-orm";
 import * as s from "@/lib/db/schema";
 import { buildCandidates } from "@/lib/planner/candidates";
 import type { Feedback } from "@/lib/planner/candidates";
 import { datesBetween } from "@/lib/planner/dates";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
-import { summariseDays } from "@/lib/planner/generate";
+import { outcomeWarnings, summariseDays } from "@/lib/planner/generate";
 import { dietFlagsOf } from "@/lib/planner/diet";
 import { estimateKcal } from "@/lib/planner/energy";
 import { dishesOf } from "@/lib/plan/dishes";
-import { todayISO } from "./time";
 import { isIsoWeekday } from "@/lib/planner/weekdays";
 import { groceryProgressFrom } from "@/lib/plan/phase";
 import type { GroceryProgress } from "@/lib/plan/phase";
@@ -19,7 +20,7 @@ import { getRoutineCatalog, catalogByHabit } from "@/lib/routines/catalog";
 import { routineInputs, routineMealRefs } from "@/lib/routines/schedule";
 import type { IsoWeekday, PersonRoutineView, PlanRoutineView } from "@/lib/routines/types";
 import type { RecipeLinkView } from "@/lib/links/types";
-import type { Candidate, DayPersonSummary, PersonTarget, PlanInput, PlannedSlot, Slot } from "@/lib/planner/types";
+import type { Candidate, DayPersonSummary, PersonTarget, PlanInput, PlannedSlot, PlanWarning, Slot } from "@/lib/planner/types";
 import { getData, getDb } from "./context";
 import { recipeLinksFor } from "./link-view";
 import { readPartModes } from "./part-state";
@@ -175,7 +176,15 @@ export interface StoredSlot extends PlannedSlot {
   id: number;
 }
 
+export interface SkippedSlot extends StoredSlot {
+  skip: "skipped" | "out";
+}
+
 export interface PlanView {
+  name: string | null;
+  /** Meals nobody is cooking. They are not in `slots`, so no list, total or export counts them. */
+  skipped: SkippedSlot[];
+  warnings: PlanWarning[];
   id: number;
   setupId: number;
   seed: number;
@@ -195,11 +204,12 @@ export interface PlanView {
   input: PlanInput;
 }
 
-export async function latestPlanId(): Promise<number | undefined> {
-  return (await listPlans(1))[0]?.id;
+/** The plan covering today, else the next to start. Undefined when every saved plan is over. */
+export async function currentPlanId(today = todayISO()): Promise<number | undefined> {
+  return currentPlan(await listPlans(500), today)?.id;
 }
 
-export async function listPlans(limit = 10): Promise<{ id: number; startDate: string; endDate: string; createdAt: string }[]> {
+export async function listPlans(limit = 10): Promise<{ id: number; startDate: string; endDate: string; createdAt: string; name: string | null; personIds: number[] }[]> {
   const db = await getDb();
   return householdPlans(db, await requestHousehold(db), limit);
 }
@@ -235,7 +245,7 @@ export async function getPlanView(planId: number, candidates?: Candidate[]): Pro
     }
     return [...bySlug].map(([recipeSlug, servings]) => ({ recipeSlug, servings }));
   };
-  const slots: StoredSlot[] = slotRows.map((r) => ({
+  const all = slotRows.map((r) => ({
     id: r.id,
     date: r.date,
     slot: r.slot,
@@ -243,9 +253,12 @@ export async function getPlanView(planId: number, candidates?: Candidate[]): Pro
     locked: r.locked,
     isLeftover: r.isLeftover,
     servings: Object.fromEntries(portionRows.filter((p) => p.planSlotId === r.id).map((p) => [String(p.personId), p.servings])),
-    reasons: [],
+    reasons: r.reasons ?? [],
     sides: sidesOf(r.id),
+    skip: r.skip,
   }));
+  const slots: StoredSlot[] = all.filter((x) => !x.skip).map(({ skip: _skip, ...slot }) => slot);
+  const skipped = all.filter((x): x is typeof x & { skip: "skipped" | "out" } => !!x.skip);
   const dates = datesBetween(row.setup.startDate, row.setup.endDate);
   const targets = await Promise.all(people.map((p) => toPersonTarget(p, row.setup.startDate)));
   const input: PlanInput = {
@@ -260,6 +273,8 @@ export async function getPlanView(planId: number, candidates?: Candidate[]): Pro
     prepStyle: row.setup.prepStyle ?? undefined,
     pinnedRecipes: row.setup.pinnedRecipes ?? [],
     locked: slots.filter((x) => x.locked).map((x) => ({ date: x.date, slot: x.slot, recipeSlug: x.recipeSlug, servings: x.servings, sides: x.sides })),
+    skipped: skipped.map((x) => ({ date: x.date, slot: x.slot })),
+    sameBreakfast: row.setup.sameBreakfast ?? false,
     seed: row.plan.seed,
   };
   const byslug = new Map(cands.map((c) => [c.slug, c]));
@@ -278,18 +293,24 @@ export async function getPlanView(planId: number, candidates?: Candidate[]): Pro
     prepDay: isIsoWeekday(row.setup.prepDay) ? row.setup.prepDay : null,
     people,
     slots,
-    days: summariseDays(slots, targets, byslug, dates, input.mealTypes),
+    days: summariseDays(slots, targets, byslug, dates, input.mealTypes, input.skipped),
     input,
+    name: row.plan.name,
+    skipped,
+    warnings: [
+      ...(row.plan.warnings ?? []).map((w) => ({ type: "few_options" as const, ...w, slot: w.slot as Slot })),
+      ...outcomeWarnings(slots, summariseDays(slots, targets, byslug, dates, input.mealTypes, input.skipped), input, byslug),
+    ],
   };
 }
 
-export async function lastSetup(): Promise<{ weekdayMaxActiveMin: number | null; weekendMaxActiveMin: number | null; personIds: number[]; mealTypes: Slot[]; cuisineBalance: number; maxActiveMin: number | null; days: number; healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean } | null; prepStyle: "variety" | "leftovers" | "batch" | null } | undefined> {
+export async function lastSetup(): Promise<{ personIds: number[]; mealTypes: Slot[]; cuisineBalance: number; maxActiveMin: number | null; weekdayMaxActiveMin: number | null; weekendMaxActiveMin: number | null; days: number; healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean } | null; prepStyle: "variety" | "leftovers" | "batch" | null; sameBreakfast: boolean } | undefined> {
   const db = await getDb();
   const access = await requestHousehold(db);
   const [r] = await db.select().from(s.planSetups).where(eq(s.planSetups.householdId, access.householdId)).orderBy(desc(s.planSetups.id)).limit(1);
   if (!r) return undefined;
   const days = datesBetween(r.startDate, r.endDate).length;
-  return { personIds: r.personIds, mealTypes: r.mealTypes as Slot[], cuisineBalance: r.cuisineBalance, maxActiveMin: r.maxActiveMin, weekdayMaxActiveMin: r.weekdayMaxActiveMin, weekendMaxActiveMin: r.weekendMaxActiveMin, days, healthFocus: r.healthFocus, prepStyle: r.prepStyle };
+  return { personIds: r.personIds, mealTypes: r.mealTypes as Slot[], cuisineBalance: r.cuisineBalance, maxActiveMin: r.maxActiveMin, weekdayMaxActiveMin: r.weekdayMaxActiveMin, weekendMaxActiveMin: r.weekendMaxActiveMin, days, healthFocus: r.healthFocus, prepStyle: r.prepStyle, sameBreakfast: r.sameBreakfast ?? false };
 }
 
 export async function groceryChecks(planId: number): Promise<{ checked: Set<string>; manual: { id: number; text: string; checked: boolean }[] }> {
@@ -424,10 +445,4 @@ export async function getPlanMilestones(planId: number): Promise<PlanMilestones>
   const db = await getDb();
   await requestPlan(db, planId);
   return readPlanMilestones(db, planId);
-}
-
-/** Milestones of the newest plan, or null when there is no plan. */
-export async function latestPlanMilestones(): Promise<{ planId: number; milestones: PlanMilestones } | null> {
-  const planId = await latestPlanId();
-  return planId === undefined ? null : { planId, milestones: await getPlanMilestones(planId) };
 }

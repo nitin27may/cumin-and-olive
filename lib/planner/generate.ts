@@ -1,5 +1,5 @@
 import { companionMinutes, composeMeals, mealKey } from "./compose";
-import { dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE } from "./energy";
+import { cookedMealTypes, dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE } from "./energy";
 import { dietAllows } from "./diet";
 import { eligibleForLeftover } from "./leftovers";
 import { mulberry32 } from "./random";
@@ -93,15 +93,16 @@ function recentlyUsed(slug: string, dayIdx: number, ctx: Ctx): boolean {
 
 /**
  * Protein and energy for each person on each day, sides included. `mealTypes` says how much of a day the plan covers;
- * without it, the meal types that appear anywhere in the plan are used.
+ * without it, the meal types that appear anywhere in the plan are used. A skipped meal lowers that day's energy target.
  */
 export function summariseDays(
   slots: readonly PlannedSlot[], people: readonly PersonTarget[], byslug: ReadonlyMap<string, Candidate>, dates: readonly string[],
   mealTypes: readonly Slot[] = [...new Set(slots.map((s) => s.slot))],
+  skipped: PlanInput["skipped"] = [],
 ): DayPersonSummary[] {
-  const coverage = dayCoverage(mealTypes);
   const out: DayPersonSummary[] = [];
   for (const date of dates) {
+    const coverage = dayCoverage(cookedMealTypes(mealTypes, date, skipped));
     for (const p of people) {
       let protein = 0;
       let kcal = 0;
@@ -127,6 +128,43 @@ export function summariseDays(
   return out;
 }
 
+/**
+ * What a set of meals fails to do: protein short, a liked ingredient never used, a pin not placed. Worked out from the
+ * meals as they stand, so it stays right after swaps and skips.
+ */
+export function outcomeWarnings(slots: readonly PlannedSlot[], days: readonly DayPersonSummary[], input: PlanInput, byslug: ReadonlyMap<string, Candidate>): PlanWarning[] {
+  const warnings: PlanWarning[] = [];
+  const shakeOn = input.mealTypes.includes("shake");
+  // A day with a meal left out on purpose is not short of anything.
+  const partDays = new Set((input.skipped ?? []).map((x) => x.date));
+  for (const d of days) {
+    // Ignore shortfalls under 5 g: they are rounding, not a gap worth a banner.
+    if (d.status === "met" || partDays.has(d.date) || d.proteinTargetG - d.proteinG < MIN_GAP_TO_REPORT_G) continue;
+    warnings.push({ type: "protein_gap", date: d.date, personId: d.personId, gapG: Math.round(d.proteinTargetG - d.proteinG), suggestion: shakeOn ? "choose_proteins" : "add_shake" });
+  }
+  for (const d of days) {
+    if (d.energyStatus === "met" || partDays.has(d.date) || d.energyFloorKcal - d.kcal < MIN_GAP_TO_REPORT_KCAL) continue;
+    warnings.push({ type: "energy_gap", date: d.date, personId: d.personId, gapKcal: Math.round(d.energyFloorKcal - d.kcal) });
+  }
+  // A locked meal is kept even when a diet switch turned on later rules it out, so it is pointed out.
+  const offDiet = (slug: string) => {
+    const c = byslug.get(slug);
+    return !!c && !dietAllows(c, input.people);
+  };
+  for (const s of slots) {
+    if ([s, ...(s.sides ?? [])].some((dish) => offDiet(dish.recipeSlug))) warnings.push({ type: "off_diet", date: s.date, slot: s.slot, recipeSlug: s.recipeSlug });
+  }
+  for (const p of input.people) {
+    for (const liked of p.liked) {
+      if (!slots.some((s) => [s, ...(s.sides ?? [])].some((dish) => byslug.get(dish.recipeSlug)?.ingredients.has(liked)))) warnings.push({ type: "liked_unused", personId: p.id, ingredient: liked });
+    }
+  }
+  for (const pin of input.pinnedRecipes) {
+    if (!slots.some((s) => s.recipeSlug === pin)) warnings.push({ type: "pinned_unplaced", recipeSlug: pin });
+  }
+  return warnings;
+}
+
 export function generatePlan(input: PlanInput, candidates: readonly Candidate[]): GeneratedPlan {
   const byslug = new Map(candidates.map((c) => [c.slug, c]));
   const ctx: Ctx = { input, byslug, rng: mulberry32(input.seed), used: new Map(), lastUsedDay: new Map(), indianPlanned: 0, totalPlanned: 0, served: [] };
@@ -141,6 +179,9 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
   const lastBySlot = new Map<Slot, { slug: string; dayIdx: number; run: number }>();
   /** Leftovers style: tomorrow's lunch is tonight's dinner. */
   let leftoverForNextLunch: string | null = null;
+  const sameBreakfast = input.sameBreakfast ?? false;
+  /** The one breakfast repeated through the plan: a locked one if there is one, else the first chosen. */
+  let breakfast = sameBreakfast ? byslug.get(input.locked.find((l) => l.slot === "breakfast")?.recipeSlug ?? "") : undefined;
 
   const place = (date: string, slot: Slot, dayIdx: number, c: Candidate, locked: boolean, reasons: string[], isLeftover = false) => {
     slots.push({ date, slot, recipeSlug: c.slug, servings: portionsFor(c, input.people, shares[slot] ?? 0.25), locked, reasons, isLeftover });
@@ -159,6 +200,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
     leftoverForNextLunch = null;
 
     for (const slot of mealOrder) {
+      if (input.skipped?.some((x) => x.date === date && x.slot === slot)) continue;
       const lock = input.locked.find((l) => l.date === date && l.slot === slot);
       const lockedCandidate = lock ? byslug.get(lock.recipeSlug) : undefined;
       let chosen: Candidate | undefined;
@@ -183,11 +225,17 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
         const placed = slots[slots.length - 1]!;
         if (lock?.servings) placed.servings = { ...lock.servings };
         if (lock?.sides?.length) placed.sides = lock.sides.map((side) => ({ ...side }));
-        if (!dietAllows(chosen, input.people) || lock?.sides?.some((side) => !dietAllows(byslug.get(side.recipeSlug) ?? chosen!, input.people))) {
-          warnings.push({ type: "off_diet", date, slot, recipeSlug: chosen.slug });
-        }
+      } else if (slot === "breakfast" && breakfast && eligible(breakfast, slot, date, input)) {
+        chosen = breakfast;
+        reasons = ["same breakfast every day"];
+        place(date, slot, dayIdx, chosen, false, reasons);
       } else {
-        const pool = candidates.filter((c) => c.activeMin >= 0 && eligible(c, slot, date, input));
+        let pool = candidates.filter((c) => c.activeMin >= 0 && eligible(c, slot, date, input));
+        if (sameBreakfast && slot === "breakfast" && !breakfast) {
+          // Choose one that suits every day of the plan, weekdays included, when there is one.
+          const everyDay = pool.filter((c) => input.dates.every((d) => eligible(c, slot, d, input)));
+          if (everyDay.length) pool = everyDay;
+        }
         // Later days of a batch run are reheats, not cooking, so this looks past the time limit: a weekend dish can
         // still be eaten on Monday.
         const previous = prev ? byslug.get(prev.slug) : undefined;
@@ -225,6 +273,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
         const reheat = chosen === continuing;
         if (reheat) reasons = [...reasons.filter((r) => r === "pinned by you"), "reheated from the last cook, no cooking"];
         place(date, slot, dayIdx, chosen, false, reasons, reheat);
+        if (sameBreakfast && slot === "breakfast") breakfast ??= chosen;
       }
       if (chosen) {
         lastBySlot.set(slot, { slug: chosen.slug, dayIdx, run: last?.slug === chosen.slug ? last.run + 1 : 1 });
@@ -242,7 +291,7 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
 
   // Post-pass: close protein gaps by upgrading the snack, then report what is left.
   let upgraded = false;
-  for (const day of summariseDays(meals, input.people, byslug, input.dates, input.mealTypes)) {
+  for (const day of summariseDays(meals, input.people, byslug, input.dates, input.mealTypes, input.skipped)) {
     if (day.status === "met") continue;
     const snack = slots.find((s) => s.date === day.date && s.slot === "snack" && !s.locked && !s.reasons.includes("pinned by you"));
     if (!snack) continue;
@@ -265,24 +314,9 @@ export function generatePlan(input: PlanInput, candidates: readonly Candidate[])
     }
   }
   if (upgraded) meals = compose();
-  const days = summariseDays(meals, input.people, byslug, input.dates, input.mealTypes);
+  const days = summariseDays(meals, input.people, byslug, input.dates, input.mealTypes, input.skipped);
 
-  const shakeOn = input.mealTypes.includes("shake");
-  for (const d of days) {
-    // Ignore shortfalls under 5 g: they are rounding, not a gap worth a banner.
-    if (d.status === "met" || d.proteinTargetG - d.proteinG < MIN_GAP_TO_REPORT_G) continue;
-    warnings.push({ type: "protein_gap", date: d.date, personId: d.personId, gapG: Math.round(d.proteinTargetG - d.proteinG), suggestion: shakeOn ? "choose_proteins" : "add_shake" });
-  }
-  for (const d of days) {
-    if (d.energyStatus === "met" || d.energyFloorKcal - d.kcal < MIN_GAP_TO_REPORT_KCAL) continue;
-    warnings.push({ type: "energy_gap", date: d.date, personId: d.personId, gapKcal: Math.round(d.energyFloorKcal - d.kcal) });
-  }
-  for (const p of input.people) {
-    for (const liked of p.liked) {
-      if (!meals.some((s) => [s, ...(s.sides ?? [])].some((dish) => byslug.get(dish.recipeSlug)?.ingredients.has(liked)))) warnings.push({ type: "liked_unused", personId: p.id, ingredient: liked });
-    }
-  }
-  for (const p of pins) warnings.push({ type: "pinned_unplaced", recipeSlug: p });
+  warnings.push(...outcomeWarnings(meals, days, input, byslug));
 
   return { slots: meals, days, warnings };
 }

@@ -180,8 +180,15 @@
     {
       "idx": 25,
       "version": "7",
-      "when": 1797140175712,
-      "tag": "0025_plan_sides_and_time_limits",
+      "when": 1797127559275,
+      "tag": "0025_week_flow",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797150678396,
+      "tag": "0026_plan_sides_and_time_limits",
       "breakpoints": true
     }
   ]

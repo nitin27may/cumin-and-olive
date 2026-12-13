@@ -13,5 +13,5 @@ export default async function PlanPage() {
     return <AnonymousPlan title="Plan" sub="A week of high-protein vegetarian meals in about a minute." heading="No plan yet" body="Choose how many days and which meals, and the planner sizes each portion to a protein target. Sign in to open plans you saved." />;
   }
   await requirePageMember();
-  redirect("/");
+  redirect("/plans");
 }

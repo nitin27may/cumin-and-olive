@@ -101,6 +101,10 @@ export interface PlanInput {
   weekendMaxActiveMin?: number | null;
   pinnedRecipes: readonly string[];
   locked: readonly LockedSlot[];
+  /** Meals nobody is cooking (skipped or eating out). They are left empty. */
+  skipped?: readonly { date: string; slot: Slot }[];
+  /** Plan one breakfast and repeat it, where it fits the day's time limit. */
+  sameBreakfast?: boolean;
   seed: number;
 }
 

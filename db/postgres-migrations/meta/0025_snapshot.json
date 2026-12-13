@@ -1,5 +1,5 @@
 {
-  "id": "bb8e09c2-ed1d-4df4-b267-01c032804435",
+  "id": "59b7ada5-cb5a-4e95-ad90-5d855b961574",
   "prevId": "1703cfc1-c694-4793-b27b-8ae69c505a25",
   "version": "7",
   "dialect": "postgresql",
@@ -4181,18 +4181,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "weekday_max_active_min": {
-          "name": "weekday_max_active_min",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "weekend_max_active_min": {
-          "name": "weekend_max_active_min",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
         "health_focus": {
           "name": "health_focus",
           "type": "jsonb",
@@ -4220,6 +4208,12 @@
         "pinned_recipes": {
           "name": "pinned_recipes",
           "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "same_breakfast": {
+          "name": "same_breakfast",
+          "type": "boolean",
           "primaryKey": false,
           "notNull": false
         },
@@ -4355,92 +4349,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.plan_slot_sides": {
-      "name": "plan_slot_sides",
-      "schema": "",
-      "columns": {
-        "plan_slot_id": {
-          "name": "plan_slot_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "recipe_id": {
-          "name": "recipe_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "person_id": {
-          "name": "person_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "servings": {
-          "name": "servings",
-          "type": "double precision",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "plan_slot_sides_plan_slot_id_plan_slots_id_fk": {
-          "name": "plan_slot_sides_plan_slot_id_plan_slots_id_fk",
-          "tableFrom": "plan_slot_sides",
-          "tableTo": "plan_slots",
-          "columnsFrom": [
-            "plan_slot_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "plan_slot_sides_recipe_id_recipes_id_fk": {
-          "name": "plan_slot_sides_recipe_id_recipes_id_fk",
-          "tableFrom": "plan_slot_sides",
-          "tableTo": "recipes",
-          "columnsFrom": [
-            "recipe_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "plan_slot_sides_person_id_people_id_fk": {
-          "name": "plan_slot_sides_person_id_people_id_fk",
-          "tableFrom": "plan_slot_sides",
-          "tableTo": "people",
-          "columnsFrom": [
-            "person_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "plan_slot_sides_plan_slot_id_recipe_id_person_id_pk": {
-          "name": "plan_slot_sides_plan_slot_id_recipe_id_person_id_pk",
-          "columns": [
-            "plan_slot_id",
-            "recipe_id",
-            "person_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.plan_slots": {
       "name": "plan_slots",
       "schema": "",
@@ -4499,6 +4407,18 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
+        },
+        "reasons": {
+          "name": "reasons",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "skip": {
+          "name": "skip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -4602,6 +4522,18 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "warnings": {
+          "name": "warnings",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
