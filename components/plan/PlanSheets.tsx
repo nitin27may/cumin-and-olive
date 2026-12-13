@@ -21,7 +21,12 @@ interface ShareProps {
   planId: number;
   /** The household's name for the plan, if it has one. */
   name: string | null;
-  plan: PlanExport;
+  people: { id: number; name: string }[];
+  weeks: number;
+  /** Null while it is being fetched. Only the text of the week is built from it; the downloads do not wait. */
+  plan: PlanExport | null;
+  planFailed: boolean;
+  onRetry: () => void;
 }
 
 export function ShareSheet({ open, onClose, ...props }: ShareProps & { open: boolean; onClose: () => void }) {
@@ -32,9 +37,7 @@ export function ShareSheet({ open, onClose, ...props }: ShareProps & { open: boo
   );
 }
 
-function ShareOptions({ planId, name, plan }: ShareProps) {
-  const people = plan.people;
-  const weeks = plan.weeks.length;
+function ShareOptions({ planId, name, people, weeks, plan, planFailed, onRetry }: ShareProps) {
   const [paper, setPaper] = usePaper();
   const [week, setWeek] = useState<number | null>(null);
   const [sections, setSections] = useState<PackSection[]>(PACK_SECTIONS.map((s) => s.id));
@@ -57,7 +60,7 @@ function ShareOptions({ planId, name, plan }: ShareProps) {
           </Field>
         ) : null}
       </div>
-      <p className="mt-1! text-sm text-muted">Paper size is remembered on this device.</p>
+      <p className="mt-1! text-sm text-muted">Paper size follows your household until you pick one on this device.</p>
       <fieldset className="space-y-2 border-t border-line pt-3">
         <legend className="float-left w-full text-sm font-semibold">Week pack</legend>
         <div className="clear-both grid grid-cols-2 gap-x-3">
@@ -82,7 +85,10 @@ function ShareOptions({ planId, name, plan }: ShareProps) {
         {sections.length ? <SharePdf url={weekPackUrl(planId, { week, paper, sections, toBuyOnly })} /> : null}
       </fieldset>
       <div className="border-t border-line pt-3">
-        <ShareWeekText text={weekShareText(plan, { name, week })} />
+        {plan ? <ShareWeekText text={weekShareText(plan, { name, week })} />
+        : planFailed ? (
+          <p className="flex flex-wrap items-center gap-2 text-sm text-bad" role="alert">The week could not be loaded.<Button variant="secondary" size="sm" onClick={onRetry}>Try again</Button></p>
+        ) : <p className="text-sm text-muted" role="status">Loading the week to share...</p>}
       </div>
       <div className="border-t border-line pt-3">
         <FridgeSchedule planId={planId} people={people} week={week} paper={paper} />

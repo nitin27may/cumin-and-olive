@@ -31,7 +31,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const model = buildScheduleModel(data.plan, data.prep, { personId: person, week });
   if (!model) return privateJson({ ok: false, error: "That person or week is not in this plan" }, 400);
   try {
-    const file = await buildSchedulePdf(model, paper);
+    const file = await buildSchedulePdf(model, query.has("paper") ? paper : parsePaper(data.plan.paper ?? null)!);
     const disposition = query.get("download") === "1" ? "attachment" : "inline";
     return new NextResponse(new Uint8Array(file), {
       headers: {

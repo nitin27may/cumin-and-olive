@@ -15,7 +15,7 @@ import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
 import { routineMealRefs } from "@/lib/routines/schedule";
 import { getData } from "@/lib/server/context";
 import { mealsOf } from "@/lib/server/prep";
-import { getPartModes, getPlanRoutines, getPlanView, groceryChecks, currentPlanId, listPlans } from "@/lib/server/queries";
+import { getHouseholdSettings, getPartModes, getPlanRoutines, getPlanView, groceryChecks, currentPlanId, listPlans } from "@/lib/server/queries";
 import { getPhotoIndex } from "@/lib/server/queries";
 
 export const metadata: Metadata = { title: "Groceries" };
@@ -42,7 +42,8 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
   }
 
   const data = getData();
-  const today = todayISO();
+  const household = await getHouseholdSettings();
+  const today = todayISO(new Date(), household.timeZone);
   const weeksCount = Math.ceil(view.dates.length / 7);
   const w = sp.w === undefined ? -1 : Math.min(weeksCount - 1, Math.max(0, Number(sp.w) || 0));
   const from = w < 0 ? view.startDate : addDays(view.startDate, w * 7);
@@ -87,14 +88,14 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
         <p className="flex flex-wrap items-center gap-x-3 px-4 pb-1 text-sm">
           <span className="text-muted">Shop for another plan:</span>
           {plans.filter((x) => x.id !== view.id && x.endDate >= today).sort((a, b) => a.startDate.localeCompare(b.startDate)).map((x) => (
-            <Link key={x.id} href={`/groceries?plan=${x.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">{x.name || `${formatDay(x.startDate).long} to ${formatDay(x.endDate).long}`}</Link>
+            <Link key={x.id} href={`/groceries?plan=${x.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">{x.name || `${formatDay(x.startDate, household.locale).long} to ${formatDay(x.endDate, household.locale).long}`}</Link>
           ))}
         </p>
       ) : null}
       <GroceryClient
         key={`${view.id}-${w}`}
         planId={view.id}
-        rangeLabel={`${formatDay(from).long} to ${formatDay(to).long}`}
+        rangeLabel={`${formatDay(from, household.locale).long} to ${formatDay(to, household.locale).long}`}
         weeks={weeks}
         lines={lines}
         singleUse={list.singleUseItems}

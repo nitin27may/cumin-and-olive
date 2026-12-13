@@ -9,10 +9,11 @@ import { ingredientFilters } from "@/lib/filters/ingredients";
 import type { IngredientCard } from "@/lib/filters/ingredients";
 import { aisleLabel } from "@/lib/format";
 import { energySplit } from "@/lib/nutrition/energy";
+import { formatNumber } from "@/lib/locale";
 
 export type { IngredientCard } from "@/lib/filters/ingredients";
 
-const fmt = (n: number) => (Math.round(n * 10) / 10).toLocaleString("en-CA", { maximumFractionDigits: 1 });
+const fmt = (n: number) => formatNumber(Math.round(n * 10) / 10);
 
 export function IngredientsClient({ items, savedDefault, mode = "member" }: { items: IngredientCard[]; savedDefault: string | null; mode?: "member" | "anonymous" }) {
   const def = useMemo(() => ingredientFilters([...new Set(items.map((i) => i.aisle))]), [items]);

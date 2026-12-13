@@ -77,9 +77,16 @@ export const householdBootstrap = pgTable("household_bootstrap", {
 export const households = pgTable("households", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
+  /** Null until chosen; readers fall back to the instance's zone, en-CA and A4. */
+  timeZone: text("time_zone"),
+  locale: text("locale"),
+  paperSize: text("paper_size"),
   createdAt: authTime("created_at").defaultNow().notNull(),
   updatedAt: authTime("updated_at").defaultNow().notNull(),
-}, (t) => [check("households_name_check", sql`length(trim(${t.name})) between 1 and 100`)]);
+}, (t) => [
+  check("households_name_check", sql`length(trim(${t.name})) between 1 and 100`),
+  check("households_paper_size_check", sql`${t.paperSize} in ('a4', 'letter')`),
+]);
 
 // Null ownership is quarantined operator staging, never adopted by self-service household creation.
 const householdId = () => text("household_id").references(() => households.id, { onDelete: "restrict" });

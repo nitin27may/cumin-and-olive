@@ -35,17 +35,19 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
   const plan = await getPlanExport(planId);
   if (!plan) return privateJson({ ok: false, error: "Plan not found" }, 404);
+  // A download that does not name a paper size gets the household's.
+  const size = query.has("paper") ? paper : parsePaper(plan.paper ?? null)!;
   const chosen = week === null ? null : plan.weeks.find((w) => w.n === week);
   if (chosen === undefined) return privateJson({ ok: false, error: "That week is not in this plan" }, 400);
   try {
     let file: Buffer;
     if (format === "xlsx") {
-      file = await buildWorkbook(plan, paper);
+      file = await buildWorkbook(plan, size);
     } else {
       const data = await getWeekPackData(planId, plan);
       const pack = data && buildWeekPack(data, getData(), { week, toBuyOnly: query.get("tobuy") === "1" });
       if (!pack) return privateJson({ ok: false, error: "Plan not found" }, 404);
-      file = await buildPdf(pack, { paper, sections });
+      file = await buildPdf(pack, { paper: size, sections });
     }
     // The workbook always holds the whole plan; only the PDF can be cut to one week.
     const range = format === "pdf" && chosen ? chosen : { from: plan.startDate, to: plan.endDate };

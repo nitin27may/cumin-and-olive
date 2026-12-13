@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Card, LinkButton } from "@/components/ui";
 import { formatDay } from "@/lib/planner/dates";
 import type { PlanPhase } from "@/lib/plan/phase";
+import type { Locale } from "@/lib/locale";
 
 export interface SetupSummary {
   days: number;
@@ -13,7 +14,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 const describe = (s: SetupSummary) => `${plural(s.days, "day")}, ${s.mealTypes.join(", ")}, ${plural(s.people, "person", "people")}`;
 
 /** The one card that says where you are in the plan and what the next step is. */
-export function PhaseCard({ phase, setup, children }: { phase: PlanPhase; setup?: SetupSummary | undefined; children?: ReactNode }) {
+export function PhaseCard({ phase, setup, children, locale }: { locale?: Locale; phase: PlanPhase; setup?: SetupSummary | undefined; children?: ReactNode }) {
   if (phase.kind === "no-plan") {
     const ended = phase.reason === "ended";
     return (
@@ -21,7 +22,7 @@ export function PhaseCard({ phase, setup, children }: { phase: PlanPhase; setup?
         <div>
           <h2 className="text-2xl font-semibold leading-tight">{ended ? "Plan next week" : "Plan your week"}</h2>
           <p className="mt-1 text-muted">
-            {ended && phase.endedOn ? `Your last plan ended ${formatDay(phase.endedOn).long}.` : "Choose days, meals and what you like. Meals, groceries and prep follow from that."}
+            {ended && phase.endedOn ? `Your last plan ended ${formatDay(phase.endedOn, locale).long}.` : "Choose days, meals and what you like. Meals, groceries and prep follow from that."}
             {setup ? ` Last time: ${describe(setup)}.` : ""}
           </p>
         </div>
@@ -43,13 +44,13 @@ export function PhaseCard({ phase, setup, children }: { phase: PlanPhase; setup?
             <p className="mt-1 text-sm text-muted">{soon ? "day to go" : "days to go"}</p>
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-semibold leading-snug">{soon ? "Your plan starts tomorrow" : `Your plan starts ${formatDay(phase.startDate).long}`}</h2>
+            <h2 className="text-xl font-semibold leading-snug">{soon ? "Your plan starts tomorrow" : `Your plan starts ${formatDay(phase.startDate, locale).long}`}</h2>
             <p className="text-muted">Shop and prep before day 1.</p>
           </div>
         </div>
         {phase.firstTask ? (
           <p className="rounded-control bg-surface2 p-3 text-sm">
-            <span className="font-semibold">First prep, {formatDay(phase.firstTask.dueDate).long} evening: </span>
+            <span className="font-semibold">First prep, {formatDay(phase.firstTask.dueDate, locale).long} evening: </span>
             {phase.firstTask.text}, for {phase.firstTask.forName}.
           </p>
         ) : null}
@@ -63,12 +64,12 @@ export function PhaseCard({ phase, setup, children }: { phase: PlanPhase; setup?
     <Card className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl font-semibold leading-snug">Day {phase.dayNumber} of {phase.totalDays}</h2>
-        <p className="text-sm text-muted">Plan runs to {formatDay(phase.endDate).long}</p>
+        <p className="text-sm text-muted">Plan runs to {formatDay(phase.endDate, locale).long}</p>
       </div>
       {children}
       {last ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-accent/40 bg-accentsoft p-3">
-          <p className="text-sm font-semibold">{phase.daysLeft === 0 ? "Your plan ends today." : `Your plan ends ${formatDay(phase.endDate).long}.`} Plan next week.</p>
+          <p className="text-sm font-semibold">{phase.daysLeft === 0 ? "Your plan ends today." : `Your plan ends ${formatDay(phase.endDate, locale).long}.`} Plan next week.</p>
           <LinkButton href="/plan/new" size="sm">Plan next week</LinkButton>
         </div>
       ) : null}

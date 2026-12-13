@@ -34,7 +34,7 @@ test("a member generates a plan and gets a one-page A4 landscape fridge schedule
 
   // Paper applies to every download; the week pack takes the chosen sections.
   const pack = page.getByRole("link", { name: "Download week pack (PDF)", exact: true });
-  await expect(pack).toHaveAttribute("href", `/api/plan/${id}/export?format=pdf`);
+  await expect(pack).toHaveAttribute("href", `/api/plan/${id}/export?format=pdf&paper=a4`);
   await page.getByLabel("Paper", { exact: true }).selectOption("letter");
   await page.getByRole("checkbox", { name: "Nutrition" }).uncheck();
   await expect(pack).toHaveAttribute("href", `/api/plan/${id}/export?format=pdf&paper=letter&sections=week%2Cshopping%2Cprep%2Crecipes`);

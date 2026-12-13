@@ -8,30 +8,35 @@ import { insertPlanSetup } from "./plan-setup";
 import type { PlanSetupValues } from "./plan-setup";
 import type { PlanRoutineRow } from "./routine-state";
 
-/** Writes a meal's sides. The caller removes any previous ones first. */
-export async function insertSides(tx: Pick<Db, "insert">, planSlotId: number, sides: readonly PlannedSide[], recipeIds: ReadonlyMap<string, number>): Promise<void> {
-  for (const side of sides) {
+/** Rows for one meal's sides, one per person per dish. */
+function sideRows(planSlotId: number, sides: readonly PlannedSide[], recipeIds: ReadonlyMap<string, number>) {
+  return sides.flatMap((side) => {
     const recipeId = recipeIds.get(side.recipeSlug);
     if (recipeId === undefined) throw new Error(`Cannot save plan: recipe "${side.recipeSlug}" is missing.`);
-    for (const [personId, servings] of Object.entries(side.servings)) {
-      await tx.insert(s.planSlotSides).values({ planSlotId, recipeId, personId: Number(personId), servings });
-    }
-  }
+    return Object.entries(side.servings).map(([personId, servings]) => ({ planSlotId, recipeId, personId: Number(personId), servings }));
+  });
 }
 
+/** Writes a meal's sides. The caller removes any previous ones first. */
+export async function insertSides(tx: Pick<Db, "insert">, planSlotId: number, sides: readonly PlannedSide[], recipeIds: ReadonlyMap<string, number>): Promise<void> {
+  const rows = sideRows(planSlotId, sides, recipeIds);
+  if (rows.length) await tx.insert(s.planSlotSides).values(rows);
+}
+
+/** Three statements however long the plan is: meals, then every portion, then every side. */
 async function insertSlots(tx: Tx, planId: number, slots: readonly PlannedSlot[], recipeIds: ReadonlyMap<string, number>): Promise<void> {
-  for (const slot of slots) {
+  if (!slots.length) return;
+  const rows = slots.map((slot) => {
     const recipeId = recipeIds.get(slot.recipeSlug);
     if (recipeId === undefined) throw new Error(`Cannot save plan: recipe "${slot.recipeSlug}" is missing.`);
-    const row = (await tx.insert(s.planSlots).values({
-      planId, date: slot.date, slot: slot.slot, recipeId, locked: slot.locked, isLeftover: slot.isLeftover ?? false,
-      reasons: slot.reasons,
-    }).returning({ id: s.planSlots.id }))[0];
-    for (const [personId, servings] of Object.entries(slot.servings)) {
-      await tx.insert(s.planSlotPortions).values({ planSlotId: row!.id, personId: Number(personId), servings });
-    }
-    await insertSides(tx, row!.id, slot.sides ?? [], recipeIds);
-  }
+    return { planId, date: slot.date, slot: slot.slot, recipeId, locked: slot.locked, isLeftover: slot.isLeftover ?? false, reasons: slot.reasons };
+  });
+  // Ids are handed out in the order of the rows, so sorted they line up with the meals.
+  const ids = (await tx.insert(s.planSlots).values(rows).returning({ id: s.planSlots.id })).map((row) => row.id).sort((a, b) => a - b);
+  const portions = slots.flatMap((slot, i) => Object.entries(slot.servings).map(([personId, servings]) => ({ planSlotId: ids[i]!, personId: Number(personId), servings })));
+  if (portions.length) await tx.insert(s.planSlotPortions).values(portions);
+  const sides = slots.flatMap((slot, i) => sideRows(ids[i]!, slot.sides ?? [], recipeIds));
+  if (sides.length) await tx.insert(s.planSlotSides).values(sides);
 }
 
 /** Only what cannot be worked out again from the saved meals is stored. */
@@ -53,7 +58,7 @@ export async function persistNewPlan(
   return withTx(db, async (tx) => {
     const setupId = await insertPlanSetup(tx, input.setup);
     const plan = (await tx.insert(s.plans).values({ householdId: input.setup.householdId, setupId, seed: input.seed, createdAt: input.setup.createdAt, warnings: storedWarnings(input.warnings ?? []) }).returning({ id: s.plans.id }))[0];
-    for (const routine of input.routines) await tx.insert(s.planRoutines).values({ ...routine, planId: plan!.id });
+    if (input.routines.length) await tx.insert(s.planRoutines).values(input.routines.map((routine) => ({ ...routine, planId: plan!.id })));
     await insertSlots(tx, plan!.id, input.slots, input.recipeIds);
     return plan!.id;
   });
@@ -100,6 +105,6 @@ export async function persistIngredientPreferences(
   await withTx(db, async (tx) => {
     await tx.select({ id: s.people.id }).from(s.people).where(eq(s.people.id, personId)).for("update");
     await tx.delete(s.preferences).where(and(eq(s.preferences.personId, personId), inArray(s.preferences.kind, ["like", "avoid"])));
-    for (const choice of choices) await tx.insert(s.preferences).values({ ...choice, personId });
+    if (choices.length) await tx.insert(s.preferences).values(choices.map((choice) => ({ ...choice, personId })));
   });
 }

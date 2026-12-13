@@ -7,7 +7,7 @@ import { optionalPageMember } from "@/lib/auth/public-access";
 import { hasSessionCookie } from "@/lib/auth/session-cookie";
 import { currentPlan, overlapping, planTiming } from "@/lib/plan/current";
 import { formatDay } from "@/lib/planner/dates";
-import { listPeople, listPlans } from "@/lib/server/queries";
+import { getHouseholdSettings, listPeople, listPlans } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 
 export const metadata: Metadata = { title: "Plans" };
@@ -24,11 +24,12 @@ export default async function PlansPage() {
     return <AnonymousPlan title="Plans" sub="A week of high-protein vegetarian meals in about a minute." heading="No plan yet" body="Choose how many days and which meals, and the planner sizes each portion to a protein target. Sign in to open plans you saved." />;
   }
   await requirePageMember();
-  const today = todayISO();
+  const household = await getHouseholdSettings();
+  const today = todayISO(new Date(), household.timeZone);
   const plans = await listPlans(500);
   const people = await listPeople();
   const active = currentPlan(plans, today);
-  const range = (p: { startDate: string; endDate: string }) => `${formatDay(p.startDate).long} to ${formatDay(p.endDate).long}`;
+  const range = (p: { startDate: string; endDate: string }) => `${formatDay(p.startDate, household.locale).long} to ${formatDay(p.endDate, household.locale).long}`;
   const names = (ids: readonly number[]) => ids.map((id) => people.find((x) => x.id === id)?.name).filter(Boolean).join(", ");
 
   return (

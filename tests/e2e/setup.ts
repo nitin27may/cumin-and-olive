@@ -22,6 +22,8 @@ export async function prepareBrowserDatabase() {
     await restoreSqliteSnapshot(handle.db, readSqliteSnapshot(source.file));
     const data = loadData(process.cwd());
     await seedDatabase(handle.db, data);
+    // The imported household has chosen, so no browser test depends on what the test browser would pick for it.
+    await handle.db.update(s.households).set({ timeZone: "UTC", locale: "en-CA", paperSize: "a4" });
     await seedLibraryPhoto(handle.db);
     const recipe = [...data.recipes.values()].find((r) => r.kind === "recipe" && r.meal_slots.includes("dinner") && r.advance_prep.some((p) => p.lead_hours >= 4));
     if (!recipe) throw new Error("Browser fixture requires a dinner recipe with night-before prep.");

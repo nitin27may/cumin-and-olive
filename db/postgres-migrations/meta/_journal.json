@@ -190,6 +190,13 @@
       "when": 1797150678396,
       "tag": "0026_plan_sides_and_time_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797164197472,
+      "tag": "0027_household_settings",
+      "breakpoints": true
     }
   ]
 }

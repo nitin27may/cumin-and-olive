@@ -4,6 +4,7 @@ import { DEFAULT_PAPER, PAPERS, type Paper } from "./paper";
 import type { NutrientKey, Nutrients } from "./model";
 import { fitSchedule, gridContent, MARGIN } from "./schedule-pdf";
 import { duration, SECTIONS, type PrepDayPlan, type RecipeCard, type Section, type ShoppingWeek, type WeekPack } from "./week-pack-model";
+import { formatNumber } from "../locale";
 
 /**
  * The week pack: the week on one landscape page, then portrait pages to shop and cook from (grocery list, prep plan,
@@ -228,7 +229,7 @@ const PDF_NUTRIENTS: { key: NutrientKey; label: string; digits: number }[] = [
   { key: "b12_ug", label: "B12 µg", digits: 2 },
 ];
 
-const num = (n: number, d: number) => n.toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (n: number, d: number) => formatNumber(n, d, d);
 const th = (text: string, align: "left" | "right" = "right"): TableCell => ({ text, bold: true, color: "#ffffff", fillColor: TEAL, fontSize: 7.5, alignment: align });
 const cells = (v: Nutrients, extra: Partial<ContentText> = {}): TableCell[] => PDF_NUTRIENTS.map((n) => ({ text: num(v[n.key], n.digits), fontSize: 7.5, alignment: "right" as const, ...extra }));
 /** Text in the outer columns stands in from the end of the fill and the rules. */

@@ -1,3 +1,5 @@
+import { formatDate, type Locale } from "../locale";
+
 /** Inclusive list of ISO dates between two ISO dates, computed in UTC. */
 export function datesBetween(start: string, end: string): string[] {
   const out: string[] = [];
@@ -18,10 +20,9 @@ export function nextMonday(from: string): string {
   return addDays(from, (8 - d) % 7);
 }
 
-export function formatDay(date: string): { short: string; long: string } {
-  const d = new Date(`${date}T00:00:00Z`);
+export function formatDay(date: string, locale?: Locale): { short: string; long: string } {
   return {
-    short: d.toLocaleDateString("en-CA", { weekday: "short", timeZone: "UTC" }),
-    long: d.toLocaleDateString("en-CA", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" }),
+    short: formatDate(date, { weekday: "short" }, locale),
+    long: formatDate(date, { weekday: "long", month: "short", day: "numeric" }, locale),
   };
 }

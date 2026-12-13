@@ -4,6 +4,7 @@ import type { WizardDraft } from "@/lib/plan/wizard";
 import { DAY_LABEL } from "@/lib/routines/types";
 import { fmtRange, listNames, MEALS, STYLE_LABEL, timeLimitSummary, WEEKDAY_NAME } from "./constants";
 import type { SetupPerson } from "./types";
+import type { Locale } from "@/lib/locale";
 
 /** The same plain-language lines for the live summary on wide screens and the cards on the review step. */
 export interface DraftSummary {
@@ -23,7 +24,7 @@ export interface DraftSummary {
   days: string;
 }
 
-export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (slug: string) => string, recipeName: (slug: string) => string): DraftSummary {
+export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (slug: string) => string, recipeName: (slug: string) => string, locale?: Locale): DraftSummary {
   const selected = people.filter((p) => draft.personIds.includes(p.id));
   const anchor = selected.length ? selected : people.slice(0, 1);
   const names = (key: "liked" | "avoided") => [...new Set(anchor.flatMap((p) => draft.prefs[p.id]?.[key] ?? []))].map(nameOf);
@@ -35,7 +36,7 @@ export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (sl
   return {
     dayCount,
     mealCount: dayCount > 0 ? dayCount * draft.meals.length : 0,
-    range: dayCount > 0 ? fmtRange(draft.start, end) : "Check the dates.",
+    range: dayCount > 0 ? fmtRange(draft.start, end, locale) : "Check the dates.",
     eating: selected.length ? selected.map((p) => `${p.name} (${p.proteinTarget} g)`).join(", ") : "No one selected",
     meals: draft.meals.length ? MEALS.filter((m) => draft.meals.includes(m.id)).map((m) => m.label).join(", ") + (draft.sameBreakfast && draft.meals.includes("breakfast") ? ". Same breakfast every day" : "") : "None selected",
     style: STYLE_LABEL[draft.prepStyle],
