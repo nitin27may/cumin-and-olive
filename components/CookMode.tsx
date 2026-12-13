@@ -37,6 +37,13 @@ interface Props {
 
 const minutesLabel = (sec: number) => (sec % 60 === 0 ? `${sec / 60} min` : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`);
 
+/**
+ * The step and the Back and Next bar share these columns, so they line up. Desktop keeps the timers beside the step;
+ * from 88rem there is room for a matching space on the left, which puts the text in the middle of the screen.
+ */
+const COLUMNS = "mx-auto w-full max-w-3xl px-5 lg:grid lg:max-w-none lg:grid-cols-[minmax(0,48rem)_16rem] lg:justify-center lg:gap-8 lg:px-8 min-[88rem]:grid-cols-[16rem_48rem_16rem]";
+const MAIN_COLUMN = "min-w-0 min-[88rem]:col-start-2";
+
 export function CookMode({ slug, name, servings, planId, input, techniques, ingredients, links }: Props) {
   const hasParts = input.parts.length > 0;
   const [started, setStarted] = useState(!hasParts);
@@ -112,9 +119,11 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-bg">
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5 lg:px-6">
+      {/* Phones give the meal name a row of its own, under the buttons, so it is never cut off. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-line px-3 py-1.5 sm:flex-nowrap lg:px-6">
         <LinkButton href={`/recipes/${slug}${planId ? `?plan=${planId}` : ""}`} variant="ghost" size="sm"><ArrowLeftIcon className="size-4" />Exit</LinkButton>
-        <h1 className="min-w-0 truncate text-center font-display text-base font-semibold" title={name}>{name}</h1>
+        {/* The start screen has its own heading with the same name. */}
+        {started ? <h1 className="order-last w-full min-w-0 text-center font-display text-base font-semibold leading-snug [overflow-wrap:anywhere] sm:order-none sm:w-auto">{name}</h1> : null}
         <div className="flex items-center">
           {links.length ? <Button variant="ghost" size="sm" onClick={() => setShowLinks(true)} aria-label={`Links, ${links.length} saved`}>Links ({links.length})</Button> : null}
           <Button variant="ghost" size="sm" onClick={() => setShowIng(true)}>Ingredients</Button>
@@ -132,8 +141,8 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
           </div>
 
           <div className="flex-1 overflow-y-auto">
-            <div className="mx-auto w-full max-w-6xl px-5 py-6 lg:grid lg:grid-cols-[minmax(0,48rem)_18rem] lg:justify-center lg:gap-8 lg:px-8">
-              <div className="min-w-0">
+            <div className={`${COLUMNS} py-6`}>
+              <div className={MAIN_COLUMN}>
                 <TimerStatus timers={timers} now={now} announcement={announcement} />
                 <TimerBar timers={timers} now={now} onAddTime={addTime} onRemove={remove} />
 
@@ -183,7 +192,7 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
                   </div>
                 ) : null}
 
-                {technique ? <Button variant="secondary" className="mt-5 self-start" onClick={() => setShowTech(true)}>How to: {technique.title}</Button> : null}
+                {technique ? <Button variant="secondary" className="mt-5 max-w-full whitespace-normal! py-2 text-left" onClick={() => setShowTech(true)}>How to: {technique.title}</Button> : null}
 
                 <LinkChips links={stepLinks} onPlay={setPlaying} />
               </div>
@@ -192,8 +201,9 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
             </div>
           </div>
 
-          <div className="border-t border-line bg-surface px-4 pt-3" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
-            <div className="mx-auto max-w-3xl">
+          <div className="border-t border-line bg-surface pt-3" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+            <div className={COLUMNS}>
+              <div className={MAIN_COLUMN}>
               {wakeSupported ? (
                 <div className="mb-1 [&_label]:min-h-11 [&_label]:py-0">
                   <SwitchRow checked={awake} onChange={(on) => void setWake(on)} title="Keep the screen on" />
@@ -202,10 +212,11 @@ export function CookMode({ slug, name, servings, planId, input, techniques, ingr
               <div className="grid grid-cols-3 gap-3">
                 <Button variant="secondary" size="lg" className="min-h-16 text-xl" disabled={index === 0} onClick={() => setI(index - 1)}><ArrowLeftIcon className="size-5" />Back</Button>
                 {last ? (
-                  <LinkButton href={`/recipes/${slug}${planId ? `?plan=${planId}` : ""}`} size="lg" className="col-span-2 min-h-16 bg-ok text-xl text-white">Done</LinkButton>
+                  <LinkButton href={`/recipes/${slug}${planId ? `?plan=${planId}` : ""}`} size="lg" className="col-span-2 min-h-16 text-xl">Done</LinkButton>
                 ) : (
                   <Button size="lg" className="col-span-2 min-h-16 text-xl" onClick={() => setI(index + 1)}>Next step<ChevronRightIcon className="size-5" /></Button>
                 )}
+              </div>
               </div>
             </div>
           </div>

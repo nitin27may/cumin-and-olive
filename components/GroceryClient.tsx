@@ -6,6 +6,7 @@ import { useRequireAccount } from "@/components/auth/RequireAccount";
 import { ANON_TICKS_KEY } from "@/lib/auth/signup-gate";
 import { addManualItem, removeManualItem, setGroceryChecked, setManualChecked } from "@/app/actions";
 import { CheckIcon, PlusIcon, XIcon } from "@/components/icons";
+import { Tick } from "@/components/Tick";
 import { Banner, Button, Chip, Input, SearchField } from "@/components/ui";
 import { filterGroceryLines } from "@/lib/filters/lists";
 import { aisleLabel, grams } from "@/lib/format";
@@ -42,6 +43,19 @@ function lineText(l: GroceryLineView): string {
   const amount = l.packs ? `${l.packs} × pack (${grams(l.buyG)})` : grams(l.buyG);
   const state = l.state === "dry" ? " (dry)" : l.state === "cooked" ? " (cooked)" : "";
   return `${l.name}${state}: ${amount}`;
+}
+
+/**
+ * What Share and Copy send: what is left to buy, then the cupboard staples not yet ticked as at home. The staples
+ * include fresh things such as lemon juice and ginger, so leaving them out would send someone home without them.
+ */
+export function groceryShareText(lines: GroceryLineView[], checked: Record<string, boolean>, manual: GroceryProps["manual"]): string {
+  const left = lines.filter((l) => !checked[l.slug]);
+  const buy = [...left.filter((l) => !l.pantry).map(lineText), ...manual.filter((m) => !m.checked).map((m) => m.text)];
+  // A pinch would print as "0 g", so it goes by name alone.
+  const check = left.filter((l) => l.pantry).map((l) => (l.needG < 1 ? l.name : `${l.name}: ${grams(l.needG)}`));
+  if (check.length === 0) return buy.join("\n");
+  return [...buy, ...(buy.length ? [""] : []), "Check you have:", ...check].join("\n");
 }
 
 function storageKey(planId: number) {
@@ -134,7 +148,7 @@ export function GroceryClient(p: GroceryProps) {
     }
   }
 
-  // Groups feed Share and Copy too, so they stay unfiltered; `visibleGroups` is what the list shows.
+  // `groups` is the whole list to buy; `visibleGroups` is what search and "Hide ticked" leave on screen.
   const groups = useMemo(() => {
     const by = new Map<string, GroceryLineView[]>();
     for (const l of p.lines.filter((x) => !x.pantry)) by.set(l.aisle, [...(by.get(l.aisle) ?? []), l]);
@@ -150,12 +164,10 @@ export function GroceryClient(p: GroceryProps) {
   const total = p.lines.filter((l) => !l.pantry).length;
   const done = total - open.length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const toCheck = pantry.filter((l) => !checked[l.slug]).length;
 
-  function shareText(): string {
-    const lines = groups.flatMap(([, ls]) => ls.filter((l) => !checked[l.slug]).map(lineText));
-    const extra = manual.filter((m) => !m.checked).map((m) => m.text);
-    return [...lines, ...extra].join("\n");
-  }
+  // Share and Copy send the whole list in the order of the screen, whatever search or "Hide ticked" is showing.
+  const shareText = () => groceryShareText([...groups.flatMap(([, ls]) => ls), ...pantry], checked, manual);
 
   async function copy() {
     const t = shareText();
@@ -200,6 +212,7 @@ export function GroceryClient(p: GroceryProps) {
             <div className="h-full rounded-full bg-ok" style={{ width: `${pct}%` }} />
           </div>
           <p className="mt-1 text-sm text-muted">{done} of {total} ticked</p>
+          {toCheck > 0 ? <p className="mt-1 text-sm text-muted">Plus <strong className="font-semibold text-fg tabular-nums">{toCheck}</strong> to check you have, under Check pantry. Share and Copy include {toCheck === 1 ? "it" : "them"}.</p> : null}
 
           <div className="mt-4 space-y-3">
             <SearchField id="grocery-q" label="Search the list" value={q} onChange={setQ} placeholder="Search the list" />
@@ -270,11 +283,11 @@ export function GroceryClient(p: GroceryProps) {
                 {ls.map((l) => (
                   <li key={l.slug}>
                     <label className="flex min-h-14 cursor-pointer items-center gap-3 px-3 py-2 hover:bg-surface2">
-                      <input type="checkbox" disabled={!hydrated} checked={!!checked[l.slug]} onChange={(e) => tick(l.slug, e.target.checked)} className="size-6 shrink-0 accent-[var(--primary)]" />
+                      <Tick disabled={!hydrated} checked={!!checked[l.slug]} onChange={(e) => tick(l.slug, e.target.checked)} />
                       {l.image ? <img src={l.image} alt="" loading="lazy" className="size-10 shrink-0 rounded-control object-cover" /> : <IngredientTile aisle={aisle} className="size-10 shrink-0 rounded-control" />}
                       <span className="min-w-0 flex-1">
                         <span className={`block text-base font-medium leading-snug ${checked[l.slug] ? "text-muted line-through" : ""}`}>{l.name}{l.state === "dry" ? <span className="text-sm font-normal text-muted"> (dry)</span> : null}</span>
-                        <span className="block truncate text-xs text-muted">for {l.recipes.join(", ")}</span>
+                        <span className="line-clamp-2 text-xs text-muted [overflow-wrap:anywhere]">for {l.recipes.join(", ")}</span>
                       </span>
                       <span className="shrink-0 text-right text-base font-semibold tabular-nums">{l.packs ? `${l.packs} pack${l.packs > 1 ? "s" : ""}` : grams(l.buyG)}{l.packs ? <span className="block text-xs font-normal text-muted">{grams(l.buyG)}</span> : null}</span>
                     </label>
@@ -291,7 +304,7 @@ export function GroceryClient(p: GroceryProps) {
                 <ul className="divide-y divide-line">
                   {manual.map((m) => (
                     <li key={m.id} className="flex min-h-14 items-center gap-3 px-3">
-                      <input aria-label={m.text} type="checkbox" disabled={!hydrated} checked={m.checked} onChange={async (e) => { const v = e.target.checked; setManual((c) => c.map((x) => (x.id === m.id ? { ...x, checked: v } : x))); await setManualChecked(m.id, v); }} className="size-6 shrink-0 accent-[var(--primary)]" />
+                      <Tick aria-label={m.text} disabled={!hydrated} checked={m.checked} onChange={async (e) => { const v = e.target.checked; setManual((c) => c.map((x) => (x.id === m.id ? { ...x, checked: v } : x))); await setManualChecked(m.id, v); }} />
                       <span className={`flex-1 text-base ${m.checked ? "text-muted line-through" : ""}`}>{m.text}</span>
                       <button type="button" disabled={!hydrated} aria-label={`Remove ${m.text}`} onClick={async () => { setManual((c) => c.filter((x) => x.id !== m.id)); await removeManualItem(m.id); }} className="flex size-11 items-center justify-center rounded-control text-muted hover:bg-surface2 hover:text-fg lg:size-9"><XIcon className="size-4" /></button>
                     </li>
@@ -313,7 +326,7 @@ export function GroceryClient(p: GroceryProps) {
                 {pantry.map((l) => (
                   <li key={l.slug} className="flex min-h-12 items-center justify-between gap-3 px-3 py-1 text-base">
                     <label className="flex min-h-11 flex-1 cursor-pointer items-center gap-3">
-                      <input type="checkbox" disabled={!hydrated} checked={!!checked[l.slug]} onChange={(e) => tick(l.slug, e.target.checked)} className="size-6 accent-[var(--primary)]" />
+                      <Tick disabled={!hydrated} checked={!!checked[l.slug]} onChange={(e) => tick(l.slug, e.target.checked)} />
                       <span className={checked[l.slug] ? "text-muted line-through" : ""}>{l.name}</span>
                     </label>
                     <span className="tabular-nums text-muted">{grams(l.needG)}</span>
