@@ -1,6 +1,7 @@
 import type { IsoWeekday } from "@/lib/routines/types";
 import { NO_LIMIT } from "@/lib/plan/wizard";
 import type { MealType, PrepStyle, TimeChoice } from "@/lib/plan/wizard";
+import { formatDate, type Locale } from "@/lib/locale";
 
 export const MEALS: { id: MealType; label: string }[] = [
   { id: "breakfast", label: "Breakfast" },
@@ -27,8 +28,8 @@ export function timeLimitSummary(weekday: TimeChoice, weekend: TimeChoice): stri
 
 export const WEEKDAY_NAME: Record<IsoWeekday, string> = { 1: "Monday", 2: "Tuesday", 3: "Wednesday", 4: "Thursday", 5: "Friday", 6: "Saturday", 7: "Sunday" };
 
-export function fmtRange(start: string, end: string): string {
-  const f = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+export function fmtRange(start: string, end: string, locale?: Locale): string {
+  const f = (d: string) => formatDate(d, { weekday: "short", month: "short", day: "numeric" }, locale);
   return `${f(start)} to ${f(end)}`;
 }
 

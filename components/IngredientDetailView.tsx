@@ -13,8 +13,9 @@ import { MICRO_GROUPS, MICRO_LABELS } from "@/lib/nutrition/labels";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { displayName } from "@/lib/schemas";
 import type { PhotoView } from "@/lib/server/photo-index";
+import { formatNumber } from "@/lib/locale";
 
-const fmt = (n: number, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString("en-CA", { maximumFractionDigits: d });
+const fmt = (n: number, d = 1) => formatNumber(Math.round(n * 10 ** d) / 10 ** d, d);
 
 function Tag({ children }: { children: React.ReactNode }) {
   return <span className="inline-flex items-center rounded-full border border-line bg-surface2 px-3 py-1 text-sm">{children}</span>;

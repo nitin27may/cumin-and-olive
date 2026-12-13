@@ -156,7 +156,7 @@ describe("application authorization inventory", () => {
   }
   it("all legacy actions check membership first, including read-only previews", () => {
     const actions = source("app/actions.ts").statements.filter((node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && !!exported(node));
-    expect(actions).toHaveLength(36);
+    expect(actions).toHaveLength(38);
     for (const action of actions) expect(firstCall(action), action.name?.getText()).toBe("actionDenial");
   });
   it("library photo review actions pass the curator gate before validating or working", () => {

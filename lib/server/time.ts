@@ -1,8 +1,9 @@
-/** The household's time zone. Dates in the app are calendar dates in this zone. */
+/** The zone used for a household that has not chosen one. Dates in the app are calendar dates in the household's zone. */
 export const APP_TZ = process.env.APP_TZ ?? "America/Toronto";
 
-export function todayISO(now: Date = new Date()): string {
-  return now.toLocaleDateString("en-CA", { timeZone: APP_TZ });
+/** The calendar date in a zone. `tz` is the household's; without one (a visitor) it is the instance's. */
+export function todayISO(now: Date = new Date(), tz: string = APP_TZ): string {
+  return now.toLocaleDateString("en-CA", { timeZone: tz });
 }
 
 /** Minutes since local midnight in the household's zone. `now` and `tz` are injectable so tests do not depend on the clock. */

@@ -175,7 +175,8 @@ describe("Postgres migration on PGlite", () => {
       const migrations = readMigrationFiles({ migrationsFolder });
       for (const migration of migrations.slice(0, 16)) for (const statement of migration.sql) await old.exec(statement);
       const previous = drizzle(old, { schema: pg });
-      await previous.insert(pg.households).values([{ id: "a", name: "First" }, { id: "b", name: "Second" }]);
+      // By column name: the current schema object has columns this older database does not.
+      await old.exec("insert into households(id,name) values ('a','First'),('b','Second')");
       await previous.insert(pg.ingredients).values({
         id: 1, slug: "fixture", name: "Fixture", aliases: [], state: "ready", kcal: 1, proteinG: 0, carbsG: 0,
         fatG: 0, fibreG: 0, source: "USDA", sourceId: "fixture", aisle: "test", whereToBuy: [],
@@ -312,7 +313,7 @@ describe("Postgres migration on PGlite", () => {
     );
     expect(result.rows.map((r) => r.table_name).sort()).toEqual(Object.values(pg).map(getTableName).sort());
     const journal = await client.query("select * from drizzle.__drizzle_migrations");
-    expect(journal.rows).toHaveLength(27);
+    expect(journal.rows).toHaveLength(28);
   });
 
   it("upgrades existing sync timestamps without treating a local export as remote acknowledgement", async () => {

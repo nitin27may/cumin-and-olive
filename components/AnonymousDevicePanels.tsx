@@ -23,6 +23,7 @@ function useDeviceCopy() {
   return state;
 }
 
+/** Visitors have no household, so these dates use the default style. */
 const range = (d: AnonDraft) => `${formatDay(d.setup.startDate).long} to ${formatDay(d.setup.endDate).long}`;
 
 /** /plan for a visitor: their device plan when there is one, otherwise the invitation to make one. */

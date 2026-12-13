@@ -1,5 +1,5 @@
 import { currentPlan } from "@/lib/plan/current";
-import { todayISO } from "@/lib/server/time";
+import { APP_TZ, todayISO } from "@/lib/server/time";
 import { and, desc, eq, inArray, like } from "drizzle-orm";
 import { cache } from "react";
 import * as s from "@/lib/db/schema";
@@ -30,6 +30,9 @@ import { readPersonRoutines, readPlanRoutines } from "./routine-state";
 import { readTodayRoutines } from "./today-routines";
 import type { TodayRoutine } from "./today-routines";
 import { resetCounts } from "./reset";
+import { readHouseholdSettings } from "./household-settings";
+import { resolveSettings } from "../household/settings";
+import type { HouseholdSettings, StoredHouseholdSettings } from "../household/settings";
 import type { ResetCounts } from "./reset";
 import { defaultViewQuery } from "./saved-views";
 import { householdFeedback, personalFeedback, planningFeedback } from "./feedback";
@@ -49,6 +52,22 @@ export type PersonRow = typeof s.people.$inferSelect;
 
 /** Once per server render (see `requireMember`); outside a render every call checks again. */
 const requestHousehold = cache(async (db: Db) => memberHouseholdAccess(db, await requireMember()));
+
+/** The household's row once per render; `complete` is false while anything is still on a fallback. */
+const householdSettingsRow = cache(async (): Promise<StoredHouseholdSettings | undefined> => {
+  const db = await getDb();
+  return readHouseholdSettings(db, (await requestHousehold(db)).householdId);
+});
+
+export async function getHouseholdSettings(): Promise<HouseholdSettings & { complete: boolean }> {
+  const row = await householdSettingsRow();
+  return { ...resolveSettings(row, APP_TZ), complete: !!(row?.timeZone && row.locale && row.paperSize) };
+}
+
+/** Today's calendar date where the household is. */
+export async function householdToday(now: Date = new Date()): Promise<string> {
+  return todayISO(now, (await getHouseholdSettings()).timeZone);
+}
 
 export async function getPhotoIndex() {
   const db = await getDb();
@@ -133,14 +152,15 @@ export async function getPrefs(personId: number): Promise<{ liked: string[]; avo
   };
 }
 
-export async function toPersonTarget(p: PersonRow, onDate: string = todayISO()): Promise<PersonTarget> {
+export async function toPersonTarget(p: PersonRow, onDate?: string): Promise<PersonTarget> {
+  const date = onDate ?? await householdToday();
   const prefs = await getPrefs(p.id);
   return {
     id: String(p.id),
     name: p.name,
     proteinTargetG: proteinTargetOf(p),
     kcalTarget: p.kcalTarget,
-    estimatedKcal: estimateKcal(p, onDate),
+    estimatedKcal: estimateKcal(p, date),
     diet: dietFlagsOf(p.dietFlags),
     liked: new Set(prefs.liked),
     avoided: new Set(prefs.avoided),
@@ -210,8 +230,8 @@ export interface PlanView {
 }
 
 /** The plan covering today, else the next to start. Undefined when every saved plan is over. */
-export async function currentPlanId(today = todayISO()): Promise<number | undefined> {
-  return currentPlan(await listPlans(500), today)?.id;
+export async function currentPlanId(today?: string): Promise<number | undefined> {
+  return currentPlan(await listPlans(500), today ?? await householdToday())?.id;
 }
 
 export async function listPlans(limit = 10): Promise<{ id: number; startDate: string; endDate: string; createdAt: string; name: string | null; personIds: number[] }[]> {

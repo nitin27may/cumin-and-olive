@@ -15,7 +15,7 @@ import { DEFAULT_WEEKDAY_LIMIT, NO_LIMIT, timeChoice } from "@/lib/plan/wizard";
 import { displayName } from "@/lib/schemas";
 import { getData } from "@/lib/server/context";
 import { getPhotoIndex } from "@/lib/server/queries";
-import { getCandidates, getPersonRoutines, getPrefs, lastSetup, listPeople, listPlans, proteinTargetOf } from "@/lib/server/queries";
+import { getCandidates, getPersonRoutines, getPrefs, householdToday, lastSetup, listPeople, listPlans, proteinTargetOf } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 
 export const metadata: Metadata = { title: "New plan" };
@@ -83,7 +83,8 @@ export default async function NewPlanPage({ searchParams }: { searchParams: Prom
   const data = getData();
   const photos = await getPhotoIndex();
   const last = await lastSetup();
-  const start = nextMonday(todayISO());
+  const today = await householdToday();
+  const start = nextMonday(today);
   const length = last ? (last.days === 14 ? "14" : last.days === 7 ? "7" : "7") : "7";
 
   const ingredients = [...data.ingredients.values()]
@@ -134,7 +135,7 @@ export default async function NewPlanPage({ searchParams }: { searchParams: Prom
       prefs,
       sameBreakfast: last?.sameBreakfast ?? false,
     },
-    existing: (await listPlans(500)).filter((x) => x.endDate >= todayISO()).map((x) => ({ name: x.name, startDate: x.startDate, endDate: x.endDate })),
+    existing: (await listPlans(500)).filter((x) => x.endDate >= today).map((x) => ({ name: x.name, startDate: x.startDate, endDate: x.endDate })),
   };
 
   return (

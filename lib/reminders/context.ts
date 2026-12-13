@@ -15,7 +15,7 @@ import { readPlanRoutines } from "../server/routine-state";
 
 /** System traversal only: identities remain private and no request-selected household grants access. */
 export async function reminderPeople(db: Db, now: Date) {
-  return db.selectDistinct({ person: s.people }).from(s.people)
+  return db.selectDistinct({ person: s.people, householdTimeZone: s.households.timeZone }).from(s.people)
     .innerJoin(s.householdMembers, and(
       eq(s.householdMembers.personId, s.people.id), eq(s.householdMembers.householdId, s.people.householdId),
     ))

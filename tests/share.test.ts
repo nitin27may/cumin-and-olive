@@ -110,13 +110,13 @@ describe("paper choice", () => {
     return { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => void values.set(k, v) };
   };
 
-  it("is A4 until Letter is saved, and tells listeners", () => {
+  it("says nothing until a size is saved, and tells listeners", () => {
     const target = new EventTarget();
     vi.stubGlobal("window", target);
     vi.stubGlobal("localStorage", store());
     const changed = vi.fn();
     const stop = subscribePaper(changed);
-    expect(readPaper()).toBe("a4");
+    expect(readPaper()).toBeNull();
     savePaper("letter");
     expect(readPaper()).toBe("letter");
     target.dispatchEvent(new Event("storage"));
@@ -132,7 +132,7 @@ describe("paper choice", () => {
     vi.stubGlobal("window", new EventTarget());
     vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked });
     expect(() => savePaper("letter")).not.toThrow();
-    expect(readPaper()).toBe("a4");
+    expect(readPaper()).toBeNull();
   });
 });
 
@@ -166,12 +166,12 @@ describe("share controls", () => {
     expect(renderToStaticMarkup(createElement(SharePdf, { url: "/x" }))).toContain("Share week pack (PDF)");
   });
 
-  it("is in the plan's sheet, with A4 chosen", () => {
+  it("is in the plan's sheet, with A4 chosen outside a household", () => {
     const html = renderToStaticMarkup(createElement(ShareSheet, { open: true, onClose: vi.fn(), planId: 7, name: null, plan: plan(14, [[0, "Dinner", "Dal"]]) }));
-    expect(html).toContain("Paper size is remembered on this device.");
+    expect(html).toContain("Paper size follows your household until you pick one on this device.");
     expect(html).toContain('<option value="a4" selected="">A4</option>');
     expect(html).toContain("Week 2");
     expect(html).toContain("Copy as text");
-    expect(html).toContain("/api/plan/7/export?format=pdf");
+    expect(html).toContain("/api/plan/7/export?format=pdf&amp;paper=a4");
   });
 });

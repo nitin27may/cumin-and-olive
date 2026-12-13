@@ -57,7 +57,7 @@ function ShareOptions({ planId, name, plan }: ShareProps) {
           </Field>
         ) : null}
       </div>
-      <p className="mt-1! text-sm text-muted">Paper size is remembered on this device.</p>
+      <p className="mt-1! text-sm text-muted">Paper size follows your household until you pick one on this device.</p>
       <fieldset className="space-y-2 border-t border-line pt-3">
         <legend className="float-left w-full text-sm font-semibold">Week pack</legend>
         <div className="clear-both grid grid-cols-2 gap-x-3">

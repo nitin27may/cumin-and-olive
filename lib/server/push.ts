@@ -65,18 +65,19 @@ export async function dispatchReminders(at?: Date) {
   const databaseNow = await reminderClock(db);
   const now = at ?? databaseNow;
   await expireDeliveryAttempts(db);
-  const { date: householdDate } = localParts(now, APP_TZ);
   const tasksByHousehold = new Map<string, string[]>();
-  for (const { person: p } of await reminderPeople(db, databaseNow)) {
-    if (!isReminderDue(p.reminderTime, now, p.reminderTimezone ?? APP_TZ, false)) continue;
+  for (const { person: p, householdTimeZone } of await reminderPeople(db, databaseNow)) {
+    // A household that has not chosen a zone uses the instance's.
+    const zone = householdTimeZone ?? APP_TZ;
+    if (!isReminderDue(p.reminderTime, now, p.reminderTimezone ?? zone, false)) continue;
     const householdId = p.householdId!;
     let open = tasksByHousehold.get(householdId);
     if (!open) {
-      open = await householdReminderTasks(db, getData(), householdId, householdDate);
+      open = await householdReminderTasks(db, getData(), householdId, localParts(now, zone).date);
       tasksByHousehold.set(householdId, open);
     }
     const msg = buildReminder(p.name, open);
-    const batchId = await prepareReminderBatch(db, { personId: p.id, householdId, householdTimezone: APP_TZ, payload: msg, now });
+    const batchId = await prepareReminderBatch(db, { personId: p.id, householdId, householdTimezone: zone, payload: msg, now });
     if (!batchId) continue;
     const devices = await db.select({ id: s.reminderDeliveries.subscriptionId }).from(s.reminderDeliveries)
       .where(eq(s.reminderDeliveries.batchId, batchId));

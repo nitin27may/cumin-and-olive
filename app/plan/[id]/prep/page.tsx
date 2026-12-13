@@ -11,17 +11,11 @@ import { storageAdvice } from "@/lib/recipes/storage";
 import { displayName } from "@/lib/schemas";
 import { getData } from "@/lib/server/context";
 import { loadNight } from "@/lib/server/prep";
-import { getBatchPrepTicks, getPlanView } from "@/lib/server/queries";
+import { getBatchPrepTicks, getHouseholdSettings, getPlanView } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 
 export const metadata: Metadata = { title: "Prep guide" };
 export const dynamic = "force-dynamic";
-
-const dayLabel = (iso: string) => formatDay(iso).long;
-const shortLabel = (iso: string) => {
-  const f = formatDay(iso);
-  return `${f.short} ${iso.slice(8)}`;
-};
 
 export default async function PrepPage({ params }: { params: Promise<{ id: string }> }) {
   await requirePageMember();
@@ -31,7 +25,10 @@ export default async function PrepPage({ params }: { params: Promise<{ id: strin
   const view = await getPlanView(planId);
   if (!view) notFound();
   const data = getData();
-  const today = todayISO();
+  const { locale, timeZone } = await getHouseholdSettings();
+  const today = todayISO(new Date(), timeZone);
+  const dayLabel = (iso: string) => formatDay(iso, locale).long;
+  const shortLabel = (iso: string) => `${formatDay(iso, locale).short} ${iso.slice(8)}`;
 
   const { guide, tasks } = await loadNight(view, today);
 

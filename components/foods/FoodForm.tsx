@@ -12,6 +12,7 @@ import {
 } from "@/lib/foods/form";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { MICRO_LABELS } from "@/lib/nutrition/labels";
+import { formatNumber } from "@/lib/locale";
 
 const STATE_LABELS: Record<(typeof FOOD_FORM_STATES)[number], string> = { ready: "Ready to eat", dry: "Dry (weighed before cooking)", cooked: "Cooked", raw: "Raw" };
 
@@ -21,8 +22,6 @@ const FIELD_NAMES: Record<string, string> = {
   pieceG: "Piece weight",
 };
 const fieldName = (key: string) => FIELD_NAMES[key] ?? MICRO_LABELS.find((m) => m.key === key)?.label ?? key;
-
-const fmt = (n: number, digits = 1) => n.toLocaleString("en-CA", { maximumFractionDigits: digits });
 
 export interface FoodFormProps {
   /** Present when editing an existing food. */
@@ -233,12 +232,12 @@ export function FoodForm({ uid, initial, existingPhotoSrc = null, existing, usag
           {evaluation.per100g ? (
             <div aria-live="polite">
               <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3" data-testid="per100g-preview">
-                <Stat label="Energy" value={`${fmt(evaluation.per100g.kcal, 0)} kcal`} />
-                <Stat label="Protein" value={`${fmt(evaluation.per100g.protein_g)} g`} />
-                <Stat label="Carbohydrate" value={`${fmt(evaluation.per100g.carbs_g)} g`} />
-                <Stat label="Fat" value={`${fmt(evaluation.per100g.fat_g)} g`} />
-                <Stat label="Fibre" value={evaluation.per100g.fibre_g === null ? "not reported" : `${fmt(evaluation.per100g.fibre_g)} g`} />
-                {evaluation.servingG !== undefined ? <Stat label="One serving" value={`${fmt(evaluation.servingG)} g`} /> : null}
+                <Stat label="Energy" value={`${formatNumber(evaluation.per100g.kcal, 0)} kcal`} />
+                <Stat label="Protein" value={`${formatNumber(evaluation.per100g.protein_g)} g`} />
+                <Stat label="Carbohydrate" value={`${formatNumber(evaluation.per100g.carbs_g)} g`} />
+                <Stat label="Fat" value={`${formatNumber(evaluation.per100g.fat_g)} g`} />
+                <Stat label="Fibre" value={evaluation.per100g.fibre_g === null ? "not reported" : `${formatNumber(evaluation.per100g.fibre_g)} g`} />
+                {evaluation.servingG !== undefined ? <Stat label="One serving" value={`${formatNumber(evaluation.servingG)} g`} /> : null}
               </dl>
               {evaluation.estimated ? <p className="mt-2"><Pill tone="warn">Estimated weight</Pill> <span className="text-sm text-muted">These figures assume 1 ml weighs 1 g.</span></p> : null}
             </div>

@@ -14,7 +14,7 @@ import { planRoutineRows } from "@/lib/routines/view";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { getData } from "@/lib/server/context";
 import { getPlanExport } from "@/lib/server/export";
-import { getCandidates, getPlanMilestones, getPlanRoutines, getPlanView, listPlans, proteinTargetOf } from "@/lib/server/queries";
+import { getCandidates, getHouseholdSettings, getPlanMilestones, getPlanRoutines, getPlanView, listPlans, proteinTargetOf } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 import { getPhotoIndex } from "@/lib/server/queries";
 
@@ -70,12 +70,13 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   const routineRows = planRoutineRows(await getPlanRoutines(planId), getRoutineCatalog(data));
   const sheet = await getPlanExport(planId);
   if (!sheet) notFound();
-  const today = todayISO();
+  const household = await getHouseholdSettings();
+  const today = todayISO(new Date(), household.timeZone);
   const others = (await listPlans(500)).filter((x) => x.id !== planId);
   const clashes = view.endDate < today ? [] : overlapping(others, view.startDate, view.endDate);
   const notes = [
-    ...warningSentences(view.warnings, view.people, (slug) => byslug.get(slug)?.name ?? data.recipes.get(slug)?.name ?? slug, (slug) => data.ingredients.get(slug)?.name ?? slug),
-    ...clashes.map((x) => `${x.name || "Another plan"}, ${formatDay(x.startDate).long} to ${formatDay(x.endDate).long}, covers some of the same days. Today follows the newest plan for a day.`),
+    ...warningSentences(view.warnings, view.people, (slug) => byslug.get(slug)?.name ?? data.recipes.get(slug)?.name ?? slug, (slug) => data.ingredients.get(slug)?.name ?? slug, household.locale),
+    ...clashes.map((x) => `${x.name || "Another plan"}, ${formatDay(x.startDate, household.locale).long} to ${formatDay(x.endDate, household.locale).long}, covers some of the same days. Today follows the newest plan for a day.`),
   ];
   // The next free Monday: after every saved plan, and never in the past.
   const lastDay = [view.endDate, ...others.map((x) => x.endDate), addDays(today, -1)].sort().at(-1)!;
@@ -89,7 +90,7 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       notes={notes}
       repeatStart={repeatStart}
       startIndex={startIndex}
-      dates={view.dates.map((iso) => ({ iso, ...formatDay(iso), dayNum: iso.slice(8) }))}
+      dates={view.dates.map((iso) => ({ iso, ...formatDay(iso, household.locale), dayNum: iso.slice(8) }))}
       mealTypes={view.mealTypes}
       people={view.people.map((p) => ({ id: p.id, name: p.name, target: proteinTargetOf(p) }))}
       days={view.days.map((d) => ({ date: d.date, personId: Number(d.personId), proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}

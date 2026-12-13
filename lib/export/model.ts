@@ -12,6 +12,7 @@ import { buildPrepGuide } from "../prep/session";
 import { routineMealRefs } from "../routines/schedule";
 import type { IsoWeekday, PlanRoutineView, RoutineOption } from "../routines/types";
 import type { Ingredient, MicrosFile, Recipe } from "../schemas";
+import { formatDate, type Locale } from "../locale";
 
 /** Everything the three outputs (spreadsheet grid, Excel, PDF) show. Plain data, safe to send to the client. */
 
@@ -111,6 +112,8 @@ export interface PlanExport {
   startDate: string;
   endDate: string;
   generatedOn: string;
+  /** What the household prints on, used when a download does not say. */
+  paper?: "a4" | "letter";
   weeks: ExportWeek[];
   people: ExportPerson[];
   meals: MealRow[];
@@ -134,6 +137,9 @@ export interface ExportInput {
   startDate: string;
   endDate: string;
   generatedOn: string;
+  /** The household's date style; en-CA without one. */
+  locale?: Locale;
+  paper?: "a4" | "letter";
   people: ExportPerson[];
   slots: ExportSlot[];
   recipes: ReadonlyMap<string, Recipe>;
@@ -151,9 +157,8 @@ const SLOT_LABEL: Record<string, string> = { breakfast: "Breakfast", lunch: "Lun
 const SLOTS: readonly string[] = SLOT_ORDER;
 const r1 = (n: number, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
 
-export function dayLabel(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+export function dayLabel(iso: string, locale?: Locale): string {
+  return formatDate(iso, { weekday: "short", month: "short", day: "numeric" }, locale);
 }
 
 export function weeksOf(startDate: string, endDate: string): ExportWeek[] {
@@ -229,7 +234,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
       meals.push({
         week: weekOf(s.date),
         date: s.date,
-        day: dayLabel(s.date),
+        day: dayLabel(s.date, i.locale),
         slot: SLOT_LABEL[s.slot] ?? s.slot,
         recipe: recipe.name,
         personId: person.id,
@@ -256,7 +261,7 @@ export function buildPlanExport(i: ExportInput): PlanExport {
       days.push({
         week: weekOf(date),
         date,
-        day: dayLabel(date),
+        day: dayLabel(date, i.locale),
         personId: person.id,
         person: person.name,
         proteinTargetG: person.proteinTargetG,
@@ -310,12 +315,13 @@ export function buildPlanExport(i: ExportInput): PlanExport {
     };
   });
 
-  const lastDay = formatDay(i.endDate).long;
+  const lastDay = formatDay(i.endDate, i.locale).long;
   return {
-    title: `Meal plan, ${formatDay(i.startDate).long} to ${lastDay}`,
+    title: `Meal plan, ${formatDay(i.startDate, i.locale).long} to ${lastDay}`,
     startDate: i.startDate,
     endDate: i.endDate,
     generatedOn: i.generatedOn,
+    ...(i.paper ? { paper: i.paper } : {}),
     weeks,
     people: i.people,
     meals,
