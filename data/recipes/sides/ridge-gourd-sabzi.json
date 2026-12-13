@@ -1,0 +1,91 @@
+{
+  "slug": "ridge-gourd-sabzi",
+  "name": "Ridge gourd sabzi",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "ridge-gourd",
+      "grams": 600
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 30
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 15
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pop mustard and cumin in oil, add garlic and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The garlic is pale gold."
+    },
+    {
+      "text": "Add peeled, sliced ridge gourd, tomato, turmeric and salt.",
+      "timer_sec": 120,
+      "cue": "The gourd starts to release water."
+    },
+    {
+      "text": "Cover and cook until soft, then reduce uncovered.",
+      "timer_sec": 600,
+      "cue": "Tender, with a little thick juice."
+    },
+    {
+      "text": "Stir in crushed peanuts and coriander.",
+      "cue": "Some crunch stays against the soft gourd."
+    }
+  ]
+}

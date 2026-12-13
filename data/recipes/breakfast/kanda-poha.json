@@ -1,0 +1,99 @@
+{
+  "slug": "kanda-poha",
+  "name": "Kanda poha",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "snack"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "poha-rice-flakes",
+      "grams": 180
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "potato",
+      "grams": 150
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 50
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 18
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the poha in a sieve and leave to drain with salt and turmeric.",
+      "timer_sec": 300,
+      "cue": "The flakes are soft but not mushy."
+    },
+    {
+      "text": "Pop mustard and cumin in oil with chilli and curry leaves, then cook onion and small potato cubes, covered.",
+      "technique": "tadka-tempering",
+      "timer_sec": 540,
+      "cue": "The potato is tender and the onion soft."
+    },
+    {
+      "text": "Fold in the poha and peanuts, cover and steam on low.",
+      "timer_sec": 180,
+      "cue": "Hot through and fluffy."
+    },
+    {
+      "text": "Finish with lemon and coriander.",
+      "cue": "Yellow, loose and bright."
+    }
+  ]
+}

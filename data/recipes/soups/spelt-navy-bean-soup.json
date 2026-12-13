@@ -1,0 +1,97 @@
+{
+  "slug": "spelt-navy-bean-soup",
+  "name": "Spelt, navy bean and tomato soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 60,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "navy-beans-dry",
+      "grams": 200
+    },
+    {
+      "ingredient": "spelt-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 400
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 150
+    },
+    {
+      "ingredient": "celery",
+      "grams": 150
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 30
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "bay-leaf",
+      "grams": 1
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1400
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "navy-beans-dry",
+      "grams": 200,
+      "lead_hours": 10,
+      "instruction": "Soak the navy beans overnight and drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Soften carrot and celery in oil.",
+      "timer_sec": 300,
+      "cue": "Bright and slightly tender."
+    },
+    {
+      "text": "Add soaked beans, spelt, tomato, herbs and water and pressure cook.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 2100,
+      "cue": "Beans are soft and the grain is tender."
+    },
+    {
+      "text": "Remove the bay leaf, season and add parsley.",
+      "technique": "soup-basics",
+      "timer_sec": 120,
+      "cue": "A thick, chunky soup."
+    }
+  ]
+}

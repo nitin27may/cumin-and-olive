@@ -60,6 +60,40 @@ export function missingTechniqueLinks(recipe: Recipe): boolean {
   return recipe.kind === "recipe" && !recipe.is_indian && !recipe.steps.some((s) => s.technique);
 }
 
+const SIDE_COURSES = new Set(["side", "accompaniment"]);
+
+/**
+ * `course` must agree with the family and the meal slots. The planner leaves out the "sides" and "breads" families, so
+ * this is what keeps a chutney or a roti from being planned as a whole meal.
+ */
+export function courseProblems(recipe: Recipe): string[] {
+  const { course, family, meal_slots: slots } = recipe;
+  if (recipe.kind !== "recipe" || course === undefined) return [];
+  const problems: string[] = [];
+  if (SIDE_COURSES.has(course) !== (family === "sides")) problems.push(`course "${course}" and family "${family}" disagree: sides and accompaniments live in "sides"`);
+  if ((course === "bread") !== (family === "breads")) problems.push(`course "${course}" and family "${family}" disagree: breads live in "breads"`);
+  if (family === "shakes" && course !== "drink") problems.push("a shake is a drink");
+  if (course === "main" && !slots.some((s) => s === "breakfast" || s === "lunch" || s === "dinner")) problems.push("a main needs a breakfast, lunch or dinner slot");
+  if (course === "snack" && !slots.includes("snack")) problems.push("a snack needs the snack slot");
+  return problems;
+}
+
+/** Lowest believable energy per serving. A chutney is meant to be small; a main that small is a mistake. */
+export function kcalFloor(recipe: Recipe): number {
+  switch (recipe.course) {
+    case "side":
+    case "accompaniment":
+      return 15;
+    case "bread":
+      return 80;
+    case "snack":
+    case "drink":
+      return 50;
+    default:
+      return 150;
+  }
+}
+
 /** Technique slugs referenced anywhere in a recipe's steps. */
 export function techniqueRefs(recipe: Recipe): string[] {
   return recipe.steps.flatMap((s) => (s.technique ? [s.technique] : []));

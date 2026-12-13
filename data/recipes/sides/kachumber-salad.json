@@ -1,0 +1,67 @@
+{
+  "slug": "kachumber-salad",
+  "name": "Kachumber salad",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cucumber",
+      "grams": 250
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Dice the vegetables small and even.",
+      "cue": "Pieces about the size of a pea."
+    },
+    {
+      "text": "Toss with lemon juice, toasted cumin, chilli, coriander and salt just before eating.",
+      "cue": "Crisp and juicy, not sitting in water.",
+      "tip": "Salt at the last minute."
+    }
+  ]
+}

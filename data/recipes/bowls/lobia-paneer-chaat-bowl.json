@@ -1,0 +1,90 @@
+{
+  "slug": "lobia-paneer-chaat-bowl",
+  "name": "Lobia paneer chaat bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "breakfast",
+    "lunch"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lobia-brown-dry",
+      "grams": 90
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 100
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 120
+    },
+    {
+      "ingredient": "pomegranate",
+      "grams": 60
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lobia-brown-dry",
+      "grams": 90,
+      "lead_hours": 6,
+      "instruction": "Soak the lobia for at least 6 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Simmer the soaked lobia in salted water until tender, then drain and cool.",
+      "technique": "cook-legumes",
+      "timer_sec": 1500,
+      "cue": "The beans are soft but every one is whole."
+    },
+    {
+      "text": "Toast the cumin in a dry pan and crush it.",
+      "timer_sec": 60,
+      "cue": "It smells nutty and is one shade darker."
+    },
+    {
+      "text": "Toss the beans with diced paneer and vegetables, pomegranate, lemon juice, cumin and salt.",
+      "cue": "The bowl tastes sour, salty and fresh in one bite."
+    }
+  ]
+}

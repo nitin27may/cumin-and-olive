@@ -1,0 +1,103 @@
+{
+  "slug": "cholar-dal",
+  "name": "Cholar dal (Bengali chana dal with coconut)",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "east-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 15,
+  "total_min": 40,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chana-dal",
+      "grams": 220
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 40
+    },
+    {
+      "ingredient": "raisins",
+      "grams": 20
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 18
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "bay-leaf",
+      "grams": 1
+    },
+    {
+      "ingredient": "cinnamon-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "cardamom-green",
+      "grams": 1
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the dal with turmeric and salt until just tender.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "Whole but soft."
+    },
+    {
+      "text": "Brown small coconut pieces in ghee and set aside.",
+      "timer_sec": 180,
+      "cue": "Golden at the edges."
+    },
+    {
+      "text": "In the same ghee bloom the bay leaf, cumin, cinnamon, cardamom and asafoetida, then add ginger and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The kitchen smells of warm spice."
+    },
+    {
+      "text": "Add the dal, raisins and coconut and simmer.",
+      "timer_sec": 480,
+      "cue": "Thick and glossy, with plump raisins."
+    }
+  ]
+}

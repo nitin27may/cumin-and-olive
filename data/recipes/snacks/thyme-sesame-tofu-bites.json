@@ -1,0 +1,75 @@
+{
+  "slug": "thyme-sesame-tofu-bites",
+  "name": "Thyme and sesame tofu bites",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 300
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 3
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 12
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 1
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Press and cube the tofu.",
+      "technique": "press-tofu",
+      "timer_sec": 600,
+      "cue": "The towel is damp and the block feels firm."
+    },
+    {
+      "text": "Toss with oil, thyme, sesame, cumin and salt and roast.",
+      "technique": "oven-basics",
+      "timer_sec": 1320,
+      "cue": "Golden with toasted seeds stuck on."
+    },
+    {
+      "text": "Squeeze lemon over and serve with cucumber.",
+      "cue": "Crisp edges and a sharp finish."
+    }
+  ]
+}

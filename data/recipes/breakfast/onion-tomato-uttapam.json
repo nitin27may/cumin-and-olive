@@ -1,0 +1,87 @@
+{
+  "slug": "onion-tomato-uttapam",
+  "name": "Onion and tomato uttapam",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "component": "idli-dosa-batter",
+      "grams": 720
+    },
+    {
+      "component": "coconut-chutney",
+      "grams": 160
+    },
+    {
+      "ingredient": "onion",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 80
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 20
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 300
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Chop the vegetables small and mix with coriander and chilli.",
+      "cue": "Fine, even dice."
+    },
+    {
+      "text": "Ladle batter onto a medium-hot greased pan without spreading much, and press the topping on.",
+      "cue": "A thick disc with bubbles opening through the toppings."
+    },
+    {
+      "text": "Cover until set, flip and cook the topping side.",
+      "timer_sec": 360,
+      "cue": "The base is golden and the onions have browned spots."
+    },
+    {
+      "text": "Serve with the chutney and a bowl of yogurt.",
+      "cue": "Soft in the middle, crisp at the rim."
+    }
+  ],
+  "serving_unit": {
+    "singular": "uttapam",
+    "plural": "uttapams",
+    "per_serving": 2
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "karela-onion-sabzi",
+  "name": "Karela and onion sabzi",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 20,
+  "active_min": 15,
+  "total_min": 45,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bitter-gourd",
+      "grams": 450
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 25
+    },
+    {
+      "ingredient": "fennel-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Scrape and slice the bitter gourd, rub with salt and leave, then squeeze out the juice.",
+      "timer_sec": 1200,
+      "cue": "The slices are limp and have given up a green liquid."
+    },
+    {
+      "text": "Fry the slices in hot mustard oil, stirring now and then.",
+      "timer_sec": 600,
+      "cue": "Browned and starting to crisp."
+    },
+    {
+      "text": "Add fennel, cumin, onion and ground spices and cook on low.",
+      "timer_sec": 600,
+      "cue": "The onion is soft and sweet and clings to the gourd."
+    },
+    {
+      "text": "Finish with lemon juice.",
+      "cue": "Bitter, sour and savoury in balance."
+    }
+  ]
+}

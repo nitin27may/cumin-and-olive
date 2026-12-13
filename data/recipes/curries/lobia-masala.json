@@ -1,0 +1,117 @@
+{
+  "slug": "lobia-masala",
+  "name": "Lobia (black-eyed pea) masala",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 40,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lobia-brown-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "onion",
+      "grams": 140
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lobia-brown-dry",
+      "grams": 240,
+      "lead_hours": 6,
+      "instruction": "Soak the lobia for at least 6 hours, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked lobia with salt and turmeric for 2 to 3 whistles.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "The beans are creamy inside and still whole.",
+      "tip": "Black-eyed peas cook fast. Much longer and they turn to mush."
+    },
+    {
+      "text": "Brown the onion with cumin in the oil, then add ginger and garlic.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "The onion is golden and the garlic smells sweet."
+    },
+    {
+      "text": "Cook the tomato with chilli powder and crushed coriander seed to a paste.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 360,
+      "cue": "No watery tomato is left and the paste looks glossy."
+    },
+    {
+      "text": "Add the lobia and liquid and simmer.",
+      "timer_sec": 600,
+      "cue": "The gravy has thickened and turned an even brick colour."
+    },
+    {
+      "text": "Stir in lemon juice and coriander off the heat.",
+      "cue": "It tastes bright, with the sourness in the background."
+    }
+  ]
+}

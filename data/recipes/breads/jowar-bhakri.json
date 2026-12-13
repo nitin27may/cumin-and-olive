@@ -1,0 +1,56 @@
+{
+  "slug": "jowar-bhakri",
+  "name": "Jowar bhakri (sorghum flatbread)",
+  "kind": "recipe",
+  "family": "breads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "bread",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "tawa"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "jowar-flour",
+      "grams": 240
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pour hot water over the flour and salt, mix, then knead while still warm.",
+      "technique": "cook-millets",
+      "cue": "A soft, pliable dough with no dry patches.",
+      "tip": "There is no gluten, so warm water and hard kneading are what hold it together."
+    },
+    {
+      "text": "Pat each ball into a round between floured palms or on the board.",
+      "cue": "About 15 cm, even, with small cracks at most."
+    },
+    {
+      "text": "Cook on a hot tawa, dab the top with water, flip once it dries and finish on the flame or pan.",
+      "cue": "It puffs in places and has brown freckles."
+    }
+  ],
+  "serving_unit": {
+    "singular": "bhakri",
+    "plural": "bhakris",
+    "per_serving": 2
+  }
+}

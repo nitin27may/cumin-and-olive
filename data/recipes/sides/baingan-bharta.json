@@ -1,0 +1,101 @@
+{
+  "slug": "baingan-bharta",
+  "name": "Baingan bharta (smoky mashed eggplant)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "eggplant",
+      "grams": 700
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 12
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Roast the whole eggplants in a hot oven or over a flame, turning.",
+      "technique": "oven-basics",
+      "timer_sec": 1800,
+      "cue": "The skin is charred and the flesh collapses when pressed."
+    },
+    {
+      "text": "Peel and mash the flesh.",
+      "cue": "A soft pulp with a few chunks and no skin.",
+      "tip": "A few charred flecks give the smoky taste, so do not rinse the flesh."
+    },
+    {
+      "text": "Heat the mustard oil until it just smokes, lower, add cumin, onion, garlic, ginger and chilli.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "The onion is golden."
+    },
+    {
+      "text": "Add tomato, peas and chilli powder, then the eggplant, and cook together.",
+      "timer_sec": 480,
+      "cue": "It thickens and oil glistens on the surface."
+    },
+    {
+      "text": "Fold in coriander.",
+      "cue": "Smoky, soft and spoonable."
+    }
+  ]
+}

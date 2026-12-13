@@ -1,0 +1,105 @@
+{
+  "slug": "pumpkin-lobia-curry",
+  "name": "Pumpkin and lobia curry",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 35,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lobia-brown-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "pumpkin",
+      "grams": 400
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 50
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lobia-brown-dry",
+      "grams": 220,
+      "lead_hours": 6,
+      "instruction": "Soak the lobia for 6 hours"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked lobia with turmeric.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "Tender and whole."
+    },
+    {
+      "text": "Simmer pumpkin with tomato, salt and a little water.",
+      "timer_sec": 720,
+      "cue": "The pumpkin yields to a spoon."
+    },
+    {
+      "text": "Grind coconut, cumin, ginger and chilli and add with the beans.",
+      "timer_sec": 480,
+      "cue": "The gravy turns thick and fragrant."
+    },
+    {
+      "text": "Temper mustard and curry leaves in oil and pour over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The seeds pop."
+    }
+  ]
+}

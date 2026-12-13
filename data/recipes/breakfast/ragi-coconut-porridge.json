@@ -1,0 +1,73 @@
+{
+  "slug": "ragi-coconut-porridge",
+  "name": "Ragi porridge with coconut milk and banana",
+  "kind": "recipe",
+  "family": "breakfast",
+  "meal_slots": [
+    "breakfast"
+  ],
+  "course": "main",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 5,
+  "active_min": 12,
+  "total_min": 15,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "ragi-finger-millet",
+      "grams": 80
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 120
+    },
+    {
+      "ingredient": "banana",
+      "grams": 150
+    },
+    {
+      "ingredient": "almonds",
+      "grams": 20
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 20
+    },
+    {
+      "ingredient": "cardamom-ground",
+      "grams": 1
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 400
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Whisk the ragi flour into cold water with salt until smooth.",
+      "technique": "cook-millets",
+      "cue": "No lumps cling to the whisk."
+    },
+    {
+      "text": "Cook over medium heat, stirring all the time.",
+      "timer_sec": 540,
+      "cue": "It turns glossy, dark and thick and loses the raw taste."
+    },
+    {
+      "text": "Stir in coconut milk and cardamom; top with banana, almonds and seeds.",
+      "timer_sec": 120,
+      "cue": "Pourable, with soft fruit on top."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "aloo-gobi",
+  "name": "Aloo gobi (potato and cauliflower)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 30,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cauliflower",
+      "grams": 450
+    },
+    {
+      "ingredient": "potato",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 25
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Sizzle cumin in oil, add potato cubes and turmeric and fry.",
+      "timer_sec": 360,
+      "cue": "The potato edges are turning gold."
+    },
+    {
+      "text": "Add cauliflower florets, ginger, chilli, crushed coriander seed, chilli powder and salt.",
+      "timer_sec": 120,
+      "cue": "The florets are coated in spice."
+    },
+    {
+      "text": "Cover and cook on low, turning gently.",
+      "timer_sec": 900,
+      "cue": "A knife goes through the potato and the cauliflower holds its shape.",
+      "tip": "Stir from the bottom with a flat spatula so the florets do not break."
+    },
+    {
+      "text": "Add tomato, cook uncovered, then scatter coriander.",
+      "timer_sec": 240,
+      "cue": "The pan is dry with some browned patches."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "amti-toor-dal",
+  "name": "Amti (tangy Maharashtrian toor dal)",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 5,
+  "active_min": 10,
+  "total_min": 30,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "toor-dal-pigeon-peas",
+      "grams": 220
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 20
+    },
+    {
+      "ingredient": "jaggery",
+      "grams": 8
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the toor dal with turmeric until it collapses, then whisk smooth.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1080,
+      "cue": "No whole pieces remain."
+    },
+    {
+      "text": "Pop mustard and cumin in oil with asafoetida, curry leaves and chilli.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The seeds have stopped popping and the leaves are crisp."
+    },
+    {
+      "text": "Add the dal, tamarind pulp, the small piece of jaggery, ground coriander, chilli powder and salt with water to thin.",
+      "timer_sec": 120,
+      "cue": "It tastes sour first, then faintly sweet.",
+      "tip": "The jaggery only rounds off the tamarind. Leave it out if you avoid added sugar."
+    },
+    {
+      "text": "Boil gently, then scatter over coriander.",
+      "timer_sec": 480,
+      "cue": "The amti is thin, frothing slightly at the edges."
+    }
+  ]
+}

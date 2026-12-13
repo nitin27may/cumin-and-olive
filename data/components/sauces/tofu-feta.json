@@ -7,7 +7,7 @@
     "lunch",
     "dinner"
   ],
-  "cuisine": "greek",
+  "cuisine": "mediterranean",
   "is_indian": false,
   "servings": 1,
   "prep_min": 10,

@@ -1,0 +1,117 @@
+{
+  "slug": "kala-chana-curry",
+  "name": "Kala chana curry",
+  "kind": "recipe",
+  "family": "curries",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 55,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kala-chana",
+      "grams": 240
+    },
+    {
+      "ingredient": "onion",
+      "grams": 150
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 12
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "kala-chana",
+      "grams": 240,
+      "lead_hours": 8,
+      "instruction": "Soak the kala chana overnight, then drain"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pressure cook the soaked chana with salt, turmeric and fresh water to cover by two fingers.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1800,
+      "cue": "A chana squashes between your fingers with no hard centre."
+    },
+    {
+      "text": "Fry cumin in the oil, then onion, ginger, garlic and green chilli until deep golden.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "The onion is golden brown and the raw garlic smell has gone."
+    },
+    {
+      "text": "Add tomato, crushed coriander seed and chilli powder and cook to a thick paste.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 360,
+      "cue": "The paste pulls away from the pan and oil shows at the edges."
+    },
+    {
+      "text": "Tip in the chana with its cooking liquid and simmer, mashing a spoonful against the side to thicken.",
+      "timer_sec": 720,
+      "cue": "The gravy coats a spoon but still pours.",
+      "tip": "Keep all the cooking liquid. It carries most of the flavour."
+    },
+    {
+      "text": "Finish with chopped coriander.",
+      "cue": "The leaves are bright and just wilted."
+    }
+  ]
+}

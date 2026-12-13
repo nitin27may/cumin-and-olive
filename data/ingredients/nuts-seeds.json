@@ -371,5 +371,58 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Pistachio nuts"
+  },
+  {
+    "slug": "pine-nuts",
+    "name": "Nuts, pine nuts, pignolia, dried",
+    "aliases": [
+      "pignoli",
+      "chilgoza"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 673,
+      "protein_g": 13.7,
+      "carbs_g": 13.1,
+      "fat_g": 68.4,
+      "fibre_g": 3.7
+    },
+    "source": "CNF",
+    "source_id": "2586",
+    "aisle": "nuts-seeds",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Pine nuts"
+  },
+  {
+    "slug": "hazelnuts",
+    "name": "Nuts, filberts or hazelnuts, dried, blanched",
+    "aliases": [
+      "filberts"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 629,
+      "protein_g": 13.7,
+      "carbs_g": 17.0,
+      "fat_g": 61.1,
+      "fibre_g": 11.0
+    },
+    "source": "CNF",
+    "source_id": "2568",
+    "aisle": "nuts-seeds",
+    "pack_size_g": null,
+    "where_to_buy": [
+      "Any supermarket"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false,
+    "display_name": "Hazelnuts (blanched)"
   }
 ]

@@ -1,0 +1,47 @@
+{
+  "slug": "almond-stuffed-dates",
+  "name": "Almond-stuffed dates (a sweet treat)",
+  "kind": "recipe",
+  "family": "snacks",
+  "meal_slots": [
+    "snack"
+  ],
+  "course": "snack",
+  "cuisine": "middle-eastern",
+  "is_indian": false,
+  "servings": 3,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 7,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "dates-medjool",
+      "grams": 96
+    },
+    {
+      "ingredient": "almonds",
+      "grams": 24
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 8
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Split each date and take out the stone.",
+      "technique": "high-protein-snacks",
+      "cue": "An open pocket with the date still whole."
+    },
+    {
+      "text": "Tuck in almonds and press closed, then dip the cut side in toasted sesame.",
+      "cue": "The seeds stick to the sticky edge."
+    }
+  ],
+  "storage": "Keep covered in the fridge for up to a week. These are sweet, so they are a treat rather than an everyday snack."
+}
