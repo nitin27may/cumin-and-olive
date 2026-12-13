@@ -189,6 +189,12 @@ describe("diet switches chosen in plan setup", () => {
     expect(mealsOf(view).every((m) => dietProfile(m.recipeSlug, data.recipes, data.ingredients).vegan)).toBe(true);
   });
 
+  it("leaves the profile's switches alone when no plan can be made", async () => {
+    const result = await createPlan({ ...setup, diet: ["vegan"], prefs: { "1": { liked: [], avoided: [...data.ingredients.keys()] } } });
+    expect(result).toEqual({ ok: false, error: "No recipes match these choices. Remove an avoided ingredient, turn off a diet switch or relax the time limit." });
+    expect((await flagsOf())[1]).toEqual([]);
+  });
+
   it("previews the plan with the switches on screen without saving them", async () => {
     const slots = async (diet?: ("vegan")[]) => {
       const result = await previewFeasibility({ ...setup, healthFocus: { nutrientDense: false, lowSugar: false, light: false }, prepStyle: "variety", ...(diet ? { diet } : {}) });

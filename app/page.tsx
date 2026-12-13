@@ -36,6 +36,7 @@ import { getPhotoIndex } from "@/lib/server/queries";
 import { loadNight } from "@/lib/server/prep";
 import { getCandidates, getHabitsFor, getPersonRoutines, getPlanView, getTodayRoutines, groceryProgress, lastSetup, getPlanMilestones, listPeople, listPlans, proteinTargetOf, toPersonTarget } from "@/lib/server/queries";
 import { localMinutes, todayISO } from "@/lib/server/time";
+import { notCounted } from "@/lib/plan/meal-amounts";
 
 export const dynamic = "force-dynamic";
 
@@ -168,7 +169,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   // What each person's routines add on the focus day: its own line, never part of the protein bar.
   const routineChoices = (await Promise.all((view?.people ?? []).map(async (pp) => (await getPersonRoutines(pp.id)).filter((r) => r.active).map((r) => ({ habitSlug: r.habitSlug, days: r.days, servings: r.servings, personId: pp.id }))))).flat();
   const routineTotals = routineDayTotals(routineChoices, [focusDate], options, data.recipes, data.ingredients)[focusDate] ?? {};
-  const partDay = (view?.skipped ?? []).some((sl) => sl.date === focusDate);
+  const leftOut = (view?.skipped ?? []).filter((sl) => sl.date === focusDate).length;
+  const partDay = leftOut > 0;
   const dayOf = (personId: number) => view?.days.find((d) => d.date === focusDate && Number(d.personId) === personId);
   const bars = (view?.people ?? []).map((pp) => ({
     id: pp.id,
@@ -177,6 +179,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     kcal: dayOf(pp.id)?.kcal ?? 0,
     lowEnergy: !partDay && energyShortKcal(dayOf(pp.id)) > 0,
     targetG: proteinTargetOf(pp),
+    note: partDay ? notCounted(leftOut) : undefined,
     routines: routineTotals[pp.id] ? { proteinG: routineTotals[pp.id]!.protein_g, kcal: routineTotals[pp.id]!.kcal } : null,
   }));
 

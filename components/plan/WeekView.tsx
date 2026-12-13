@@ -2,7 +2,7 @@
 
 import type { PlanProps, PlanSlotView } from "@/components/PlanClient";
 import { SLOT_LABEL } from "@/lib/format";
-import { energyShortKcal } from "@/lib/plan/meal-amounts";
+import { energyShortKcal, notCounted } from "@/lib/plan/meal-amounts";
 
 export const SKIP_LABEL = { skipped: "Skipped", out: "Eating out" } as const;
 
@@ -24,6 +24,7 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
   const lowEnergy = (date: string, personId: number) => !slots.some((s) => s.date === date && s.skip)
     && energyShortKcal(days.find((d) => d.date === date && d.personId === personId)) > 0;
 
+  const leftOut = (date: string) => slots.filter((s) => s.date === date && s.skip).length;
   const protein = (date: string) => (
     <ul className="text-xs font-normal text-muted tabular-nums">
       {people.map((person) => {
@@ -35,6 +36,7 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
           </li>
         );
       })}
+      {leftOut(date) ? <li>{notCounted(leftOut(date))}</li> : null}
     </ul>
   );
 

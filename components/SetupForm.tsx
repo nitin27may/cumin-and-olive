@@ -40,6 +40,7 @@ import {
   WIZARD_STEPS,
 } from "@/lib/plan/wizard";
 import { overlapping } from "@/lib/plan/current";
+import { dietProfileNotes } from "@/lib/plan/diet-notice";
 import { formatDay } from "@/lib/planner/dates";
 import type { MealType, WizardDraft, WizardStep } from "@/lib/plan/wizard";
 
@@ -152,6 +153,8 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
   }, [ingredients, anchors]);
   const recipeName = useCallback((slug: string) => recipes.find((r) => r.slug === slug)?.name ?? slug, [recipes]);
   const summary = useMemo(() => summarise(draft, people, nameOf, recipeName), [draft, people, nameOf, recipeName]);
+  // Said wherever Generate can be pressed, because pressing it writes these to the profiles.
+  const profileNote = anonymous ? "" : dietProfileNotes(draft.diet, people.filter((p) => draft.personIds.includes(p.id))).join(" ");
 
   const problems = showProblems ? validateStep(step, draft) : [];
   const complete = validateStep("review", draft).length === 0;
@@ -246,7 +249,12 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
   const showRoutine = step === "routine" || visitedRoutine;
 
   const actionBar = (
-    <StickyActionBar note={step === "review" && blocks.length ? <p className="text-bad lg:hidden" role="alert">{blocks[0]}</p> : null}>
+    <StickyActionBar note={step === "review" && (blocks.length || profileNote) ? (
+      <div className="lg:hidden">
+        {profileNote ? <p className="font-semibold text-warn">{profileNote}</p> : null}
+        {blocks.length ? <p className="text-bad" role="alert">{blocks[0]}</p> : null}
+      </div>
+    ) : null}>
       {back ? <Button variant="secondary" size="lg" onClick={() => go(back)}>Back</Button> : null}
       {step === "review" ? (
         <Button size="lg" className="flex-1 lg:hidden" onClick={generate} loading={pending} disabled={blocks.length > 0}>{pending ? "Planning" : "Generate plan"}</Button>
@@ -281,6 +289,7 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
               onShake={() => setDraft({ meals: withShake(draft).meals })}
               canShake={canShake}
               blockers={blocks}
+              profileNote={profileNote}
               onGenerate={generate}
               pending={pending}
               error={error}
@@ -293,7 +302,7 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
             <div>
               {step === "who" ? <WhoStep {...stepProps} whoSection={anonymous ? <AnonProfileCard form={form} onChange={(patch) => setForm((f) => ({ ...f, ...patch }))} showErrors={showProfileErrors} /> : undefined} /> : null}
               {step === "meals" ? <MealsStep {...stepProps} /> : null}
-              {step === "food" ? <FoodStep {...stepProps} ingredients={ingredients} anchors={anchors} recipes={recipes} /> : null}
+              {step === "food" ? <FoodStep {...stepProps} ingredients={ingredients} anchors={anchors} recipes={recipes} deviceOnly={anonymous} /> : null}
               {showRoutine && anonymous ? (
                 <div hidden={step !== "routine"}>
                   <SectionCard id="routines" title="Daily routine" description="Drinks and small habits on a schedule, such as methi water.">

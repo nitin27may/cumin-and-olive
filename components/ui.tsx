@@ -89,11 +89,11 @@ export function Pill({ children, tone = "info" }: { children: ReactNode; tone?: 
 
 /** Protein progress. Colour is never the only signal: the numbers and a word are always shown. */
 /** `label` names the bar for screen readers; `caption` is what is shown, when the name is already on screen beside it. */
-export function ProteinBar({ value, target, label, caption }: { value: number; target: number; label?: string; caption?: string }) {
+export function ProteinBar({ value, target, label, caption, note }: { value: number; target: number; label?: string; caption?: string; /** Replaces the verdict and takes the colour out: the day is not comparable with the target, and this says why. */ note?: string }) {
   const pct = target > 0 ? Math.min(100, (value / target) * 100) : 0;
   const status = value >= target ? "met" : value >= target * 0.85 ? "near" : "short";
-  const colour = status === "met" ? "bg-ok" : status === "near" ? "bg-warn" : "bg-bad";
-  const word = status === "met" ? "on target" : status === "near" ? "close" : "below";
+  const colour = note ? "bg-muted" : status === "met" ? "bg-ok" : status === "near" ? "bg-warn" : "bg-bad";
+  const word = note ?? (status === "met" ? "on target" : status === "near" ? "close" : "below");
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">

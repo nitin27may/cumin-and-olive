@@ -3,14 +3,15 @@
 import { useMemo, useState } from "react";
 import { IngredientPicker, PrefChip, stateOf, TriState } from "@/components/IngredientPicker";
 import type { PickerIngredient, PrefSet, PrefState } from "@/components/IngredientPicker";
-import { Button, SectionCard, SwitchRow } from "@/components/ui";
+import { Banner, Button, SectionCard, SwitchRow } from "@/components/ui";
+import { dietProfileNotes, dietScopeText } from "@/lib/plan/diet-notice";
 import { effectiveDiet } from "@/lib/plan/wizard";
 import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
 import { PinSheet } from "./PinSheet";
 import type { PinRecipe, StepProps } from "./types";
 
 /** Step 3: what you like and avoid, how Indian the mix is, the healthy focus, and any recipes you want pinned. */
-export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipes }: StepProps & { ingredients: PickerIngredient[]; anchors: { slug: string; label: string }[]; recipes: PinRecipe[] }) {
+export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipes, deviceOnly = false }: StepProps & { ingredients: PickerIngredient[]; anchors: { slug: string; label: string }[]; recipes: PinRecipe[]; /** A visitor has no saved profile for a switch to change. */ deviceOnly?: boolean }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
 
@@ -18,6 +19,8 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
   const anchorPeople = selected.length ? selected : people.slice(0, 1);
   const firstId = anchorPeople[0]?.id ?? 0;
   const diet = effectiveDiet(draft.diet, anchorPeople);
+  const profileNotes = deviceOnly ? [] : dietProfileNotes(draft.diet, anchorPeople);
+  const scope = deviceOnly ? "Only recipes that fit are planned or offered as swaps." : dietScopeText(anchorPeople);
   const prefs = draft.prefs;
   const nameOf = useMemo(() => new Map(ingredients.map((i) => [i.slug, i.name])), [ingredients]);
 
@@ -43,7 +46,7 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
 
   return (
     <div className="space-y-4">
-      <SectionCard id="diet" title="Diet" description={selected.length > 1 ? "One pot feeds everyone, so a switch applies to the whole plan. Changes are saved to the profiles." : "Only recipes that fit are planned or offered as swaps."}>
+      <SectionCard id="diet" title="Diet" description={scope}>
         <div className="divide-y divide-line">
           {DIET_FLAGS.map((flag) => {
             const holder = anchorPeople.find((p) => p.editable === false && p.diet?.includes(flag));
@@ -54,6 +57,7 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
             );
           })}
         </div>
+        {profileNotes.length ? <div className="mt-3"><Banner tone="warn">{profileNotes.join(" ")} Meals in other plans that do not fit will be marked.</Banner></div> : null}
       </SectionCard>
 
       <SectionCard id="likes" title="Likes and avoids" description="Staples you cook with. Like the ones you want more of, avoid the ones you will not eat."

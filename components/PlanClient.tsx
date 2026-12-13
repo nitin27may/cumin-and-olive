@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { ReactNode } from "react";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { deletePlan, setSkip, enableShake, getSwapOptions, regeneratePlan, setPortion, swapSlot, toggleLock } from "@/app/actions";
@@ -10,7 +10,8 @@ import type { SwapOption } from "@/app/actions";
 import { RecipeThumb } from "@/components/RecipeThumb";
 import { announcePlanStep, NextSteps } from "@/components/plan/NextSteps";
 import { Plate } from "@/components/plan/Plate";
-import { energyShortKcal, type SideView } from "@/lib/plan/meal-amounts";
+import { ActionToast, type ActionMessage } from "@/components/plan/ActionToast";
+import { energyShortKcal, notCounted, type SideView } from "@/lib/plan/meal-amounts";
 import { RegenerateButton } from "@/components/plan/RegenerateButton";
 import { RenameSheet, RepeatSheet, ShareSheet } from "@/components/plan/PlanSheets";
 import { SKIP_LABEL, WeekView } from "@/components/plan/WeekView";
@@ -124,7 +125,8 @@ export function PlanClient(p: PlanProps) {
   const [q, setQ] = useState("");
   const [swapTime, setSwapTime] = useState<PickTime>("any");
   const [swapSort, setSwapSort] = useState<PickSort>("protein");
-  const [message, setMessage] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
+  const [message, setMessage] = useState<ActionMessage | null>(null);
+  const dismiss = useCallback(() => setMessage(null), []);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, start] = useTransition();
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -135,6 +137,12 @@ export function PlanClient(p: PlanProps) {
   const sorted = [...todays].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot));
   const columns = inSlotOrder(p.mealTypes);
   const shakeOn = p.mealTypes.includes("shake");
+  const leftOut = todays.filter((s) => s.skip).length;
+  const locked = p.slots.filter((s) => s.locked && !s.skip).length;
+  const replaceable = p.slots.filter((s) => !s.locked && !s.skip).length;
+  // A dialog covers the page, so an error raised from one is shown inside it.
+  const sheetOpen = mealId !== null || !!swapFor || !!portionFor;
+  const sheetError = message?.tone === "bad" ? <Banner tone="bad">{message.text}</Banner> : null;
 
   useEffect(() => {
     tabsRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ inline: "center", block: "nearest" });
@@ -206,7 +214,7 @@ export function PlanClient(p: PlanProps) {
       <LinkButton href={`/groceries?plan=${p.planId}`} size="lg" className="w-full">Groceries</LinkButton>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <LinkButton href={`/plan/${p.planId}/prep`} variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Prep guide</LinkButton>
-        <RegenerateButton pending={pending} onConfirm={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")} />
+        <RegenerateButton pending={pending} replaced={replaceable} locked={locked} onConfirm={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")} />
         <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
         <Button variant="secondary" onClick={() => setPanel("repeat")}>Repeat this plan</Button>
         <Button variant="secondary" onClick={() => setPanel("rename")}>{p.name ? "Rename" : "Name this plan"}</Button>
@@ -255,8 +263,6 @@ export function PlanClient(p: PlanProps) {
         <div className="px-4 pt-3"><Banner tone="info" title="Worth knowing"><ul className="list-disc space-y-0.5 pl-5">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul></Banner></div>
       ) : null}
 
-      {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
-
       {/* Date strip */}
       {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" onKeyDown={(e) => onRovingKeyDown(e, "tab")} className={`sticky top-14 z-10 border-b border-line bg-bg/95 py-2 backdrop-blur lg:top-0 lg:px-4 ${p.dates.length <= 14 ? "grid grid-cols-7 gap-1 px-2" : "flex gap-1.5 overflow-x-auto px-3"}`}>
         {p.dates.map((d, i) => {
@@ -293,7 +299,7 @@ export function PlanClient(p: PlanProps) {
                         {energyShortKcal(d) && !todays.some((s) => s.skip) ? <span className="font-semibold text-warn"> · low</span> : null}
                       </p>
                     </div>
-                    <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} caption="Protein" />
+                    <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} caption="Protein" note={leftOut ? notCounted(leftOut) : undefined} />
                   </div>
                 );
               })}
@@ -337,7 +343,7 @@ export function PlanClient(p: PlanProps) {
                     </div>
                   </div>
                 </div>
-                <div className="border-t border-line p-3 md:px-4"><Plate meal={s} people={p.people} recipeHref={recipeHref} /></div>
+                <div className="border-t border-line p-3 md:px-4">{s.skip ? <p className="text-sm text-muted">Not counted in protein or energy.</p> : <Plate meal={s} people={p.people} recipeHref={recipeHref} />}</div>
                 <div className="flex gap-2 border-t border-line p-2">
                   {s.skip ? <Button variant="secondary" size="sm" className="flex-1" disabled={pending} onClick={() => setSkipped(s, null)}>Cook it after all</Button> : (
                     <>
@@ -363,15 +369,16 @@ export function PlanClient(p: PlanProps) {
       <Sheet open={!!meal} onClose={() => setMealId(null)} title="Meal">
         {meal ? (
           <div className="space-y-3 p-4">
+            {sheetError}
             <div>
               <p className="text-sm font-semibold text-primary">{SLOT_LABEL[meal.slot]}, {p.dates.find((d) => d.iso === meal.date)?.long}</p>
               <Link href={p.draft ? `/recipes/${meal.recipeSlug}` : `/recipes/${meal.recipeSlug}?plan=${p.planId}`} className="flex min-h-11 items-center text-lg font-semibold leading-snug hover:underline">{meal.recipeName}</Link>
               {meal.skip || meal.leftover ? null : <p className="text-sm text-muted">{meal.activeMin} min hands-on</p>}
               {meal.offDiet ? <p className="mt-1 text-sm font-semibold text-bad">Not in your diet. Swap it, or turn the switch off.</p> : null}
-              {meal.skip ? <p className="mt-1 text-sm font-semibold">{SKIP_LABEL[meal.skip]}. It is not on the grocery list or in the prep guide.</p> : null}
+              {meal.skip ? <p className="mt-1 text-sm font-semibold">{SKIP_LABEL[meal.skip]}. It is not counted in protein or energy, and is not on the grocery list or in the prep guide.</p> : null}
               {meal.leftover ? <p className="mt-1 text-sm text-muted">Leftover, no cooking</p> : null}
               {!meal.skip && meal.reasons?.length ? <p className="mt-1 text-sm text-muted">Why it is here: {meal.reasons.join(", ")}.</p> : null}
-              <div className="mt-2"><Plate meal={meal} people={p.people} recipeHref={recipeHref} /></div>
+              {meal.skip ? null : <div className="mt-2"><Plate meal={meal} people={p.people} recipeHref={recipeHref} /></div>}
             </div>
             {meal.skip ? (
               <Button className="w-full" disabled={pending} onClick={() => setSkipped(meal, null)}>Cook it after all</Button>
@@ -406,6 +413,7 @@ export function PlanClient(p: PlanProps) {
       <Sheet open={!!swapFor} onClose={() => setSwapFor(null)} title="Swap meal">
         {swapFor ? (
           <div className="p-4">
+            {sheetError}
             <p className="text-sm text-muted">{SLOT_LABEL[swapFor.slot]}, now: <strong className="text-fg">{swapFor.recipeName}</strong> ({Math.round(swapFor.proteinG)} g protein per serving)</p>
             {swapFor.reasons?.length ? <p className="text-sm text-muted">Why it is here: {swapFor.reasons.join(", ")}.</p> : null}
             {!showAll ? (
@@ -458,6 +466,7 @@ export function PlanClient(p: PlanProps) {
       <Sheet open={!!portionFor} onClose={() => setPortionFor(null)} title="Portions">
         {portionFor ? (
           <div className="space-y-4 p-4">
+            {sheetError}
             <p className="text-sm text-muted">{portionFor.recipeName}. One recipe is cooked once; each person eats their own portion.{portionFor.sides?.length ? " Sides keep their own portions." : ""}</p>
             {p.people.map((person) => {
               const cur = p.slots.find((x) => x.id === portionFor.id)?.servings[String(person.id)] ?? 0;
@@ -479,6 +488,8 @@ export function PlanClient(p: PlanProps) {
           </div>
         ) : null}
       </Sheet>
+
+      <ActionToast message={sheetOpen && message?.tone === "bad" ? null : message} onDismiss={dismiss} />
     </fieldset>
   );
 }
