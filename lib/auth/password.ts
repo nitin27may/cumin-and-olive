@@ -1,7 +1,8 @@
-import { and, eq, ne, sql } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "../db/client";
-import { authAccounts, authRateLimits, authSessions } from "../db/schema";
+import { authAccounts, authSessions } from "../db/schema";
+import { takeAttempt } from "./attempts";
 
 /** Same bounds as the Better Auth emailAndPassword configuration and the reset-password screen. */
 export const PASSWORD_MIN_LENGTH = 12;
@@ -17,17 +18,7 @@ export const PASSWORD_ATTEMPTS = { window: 60, max: 5 } as const;
 
 /** Atomically counts one attempt; false once the window's allowance is spent. Persists across auth instances. */
 export async function takePasswordAttempt(db: Db, userId: string, now = Date.now()) {
-  const key = `account-password:${userId}`;
-  const windowMs = PASSWORD_ATTEMPTS.window * 1000;
-  const [row] = await db.insert(authRateLimits).values({ id: crypto.randomUUID(), key, count: 1, lastRequest: now })
-    .onConflictDoUpdate({
-      target: authRateLimits.key,
-      set: {
-        count: sql`case when ${authRateLimits.lastRequest} < ${now - windowMs} then 1 else ${authRateLimits.count} + 1 end`,
-        lastRequest: sql`case when ${authRateLimits.lastRequest} < ${now - windowMs} then ${now} else ${authRateLimits.lastRequest} end`,
-      },
-    }).returning({ count: authRateLimits.count });
-  return (row?.count ?? 1) <= PASSWORD_ATTEMPTS.max;
+  return takeAttempt(db, `account-password:${userId}`, PASSWORD_ATTEMPTS, now);
 }
 
 export async function accountHasPassword(db: Db, userId: string) {

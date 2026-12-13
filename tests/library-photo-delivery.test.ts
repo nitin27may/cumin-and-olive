@@ -25,14 +25,14 @@ describe("service worker", () => {
 });
 
 describe("next.config headers", () => {
-  it("keeps everything private by default except the library photo route, which gets only the security headers", async () => {
+  it("keeps everything private by default except the two photo routes, which get only the security headers", async () => {
     const entries = await config.headers!();
     const matches = (source: string, path: string) => pathToRegexp(source).test(path);
     const forPath = (path: string) => entries.filter((e) => matches(e.source, path)).flatMap((e) => e.headers.map((x) => `${x.key}: ${x.value}`));
-    for (const path of ["/", "/recipes", "/photos/abc/master", "/api/health"]) {
+    for (const path of ["/", "/recipes", "/photos/review", "/api/health"]) {
       expect(forPath(path), path).toContain("Cache-Control: private, no-store");
     }
-    for (const path of ["/library-photos/abc/master", "/library-photos/abc/thumb"]) {
+    for (const path of ["/library-photos/abc/master", "/library-photos/abc/thumb", "/photos/abc/master", "/photos/abc/thumb"]) {
       const headers = forPath(path);
       expect(headers.some((h) => h.startsWith("Cache-Control")), path).toBe(false);
       expect(headers).toEqual(expect.arrayContaining(["X-Content-Type-Options: nosniff", "X-Frame-Options: DENY", "Referrer-Policy: same-origin"]));

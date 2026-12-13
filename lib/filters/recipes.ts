@@ -1,4 +1,16 @@
+import type { Course, Cuisine } from "../schemas";
 import { defineFilters } from "./index";
+
+/** Keyed by the schema's own lists, so a new course or cuisine does not compile until it has a label here. */
+export const COURSE_LABELS: Record<Course, string> = {
+  main: "Main", side: "Side", bread: "Bread", accompaniment: "Accompaniment", snack: "Snack", drink: "Drink",
+};
+export const CUISINE_LABELS: Record<Cuisine, string> = {
+  indian: "Indian", "indian-fusion": "Indian fusion", mediterranean: "Mediterranean", "middle-eastern": "Middle Eastern",
+  mexican: "Mexican", "asian-fusion": "Asian fusion", global: "Global",
+};
+export const DIET_LABELS = { "no-onion-garlic": "No onion or garlic", "dairy-free": "Dairy-free", vegan: "Vegan" } as const;
+export type DietClaim = keyof typeof DIET_LABELS;
 
 export interface RecipeCardData {
   slug: string;
@@ -6,12 +18,15 @@ export interface RecipeCardData {
   /** "component" is a part of a meal (hummus, a dressing). Hidden unless "Show parts" is on. */
   kind: "recipe" | "component";
   family: string;
-  cuisine: string;
+  cuisine: Cuisine;
+  /** Meals only; a part of a meal has no course. */
+  course: Course | null;
+  /** Computed from the ingredients (`lib/nutrition/diet.ts`), never typed. */
+  diet: DietClaim[];
   slots: string[];
   proteinG: number;
   kcal: number;
   activeMin: number;
-  isIndian: boolean;
   tags: string[];
   lowSugar: boolean;
   light: boolean;
@@ -29,7 +44,7 @@ export interface RecipeCardData {
 const density = (r: RecipeCardData) => (r.kcal > 0 ? r.proteinG / r.kcal : 0);
 
 export const recipeFilters = defineFilters<RecipeCardData>({
-  search: (r) => [r.name, r.cuisine, r.family, ...r.slots, ...r.tags, ...(r.keywords ?? [])],
+  search: (r) => [r.name, CUISINE_LABELS[r.cuisine], r.family, r.course ?? "", ...r.slots, ...r.tags, ...(r.keywords ?? [])],
   defaultSort: "protein",
   sorts: [
     { value: "protein", label: "Most protein", compare: (a, b) => b.proteinG - a.proteinG || a.name.localeCompare(b.name) },
@@ -47,6 +62,27 @@ export const recipeFilters = defineFilters<RecipeCardData>({
       options: ["breakfast", "lunch", "dinner", "snack", "shake"].map((v) => ({ value: v, label: v[0]!.toUpperCase() + v.slice(1), test: (r: RecipeCardData) => r.slots.includes(v) })),
     },
     {
+      key: "course",
+      label: "Course",
+      mode: "multi",
+      combine: "or",
+      options: Object.entries(COURSE_LABELS).map(([value, label]) => ({ value, label, test: (r: RecipeCardData) => r.course === value })),
+    },
+    {
+      key: "cuisine",
+      label: "Cuisine",
+      mode: "multi",
+      combine: "or",
+      options: Object.entries(CUISINE_LABELS).map(([value, label]) => ({ value, label, test: (r: RecipeCardData) => r.cuisine === value })),
+    },
+    {
+      key: "diet",
+      label: "Diet",
+      mode: "multi",
+      combine: "and",
+      options: Object.entries(DIET_LABELS).map(([value, label]) => ({ value, label, test: (r: RecipeCardData) => r.diet.includes(value as DietClaim) })),
+    },
+    {
       key: "time",
       label: "Active time",
       mode: "single",
@@ -57,15 +93,6 @@ export const recipeFilters = defineFilters<RecipeCardData>({
       label: "Protein per serving",
       mode: "single",
       options: [20, 30].map((g) => ({ value: String(g), label: `${g} g or more`, test: (r: RecipeCardData) => r.proteinG >= g })),
-    },
-    {
-      key: "cuisine",
-      label: "Cuisine",
-      mode: "single",
-      options: [
-        { value: "indian", label: "Indian", test: (r) => r.isIndian },
-        { value: "global", label: "Global", test: (r) => !r.isIndian },
-      ],
     },
     {
       key: "health",

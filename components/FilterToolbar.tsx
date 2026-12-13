@@ -23,7 +23,8 @@ export function FilterToolbar<T>({ list, def, items, savedDefault, canSaveView =
   noun: { one: string; many: string };
   searchLabel: string;
   searchPlaceholder: string;
-  children: (shown: T[], tools: { clear: () => void }) => React.ReactNode;
+  /** `query` names the current search, sort and filters, so a list can tell when they change. */
+  children: (shown: T[], tools: { clear: () => void; query: string }) => React.ReactNode;
 }) {
   const f = useUrlFilters(def, savedDefault);
   const gate = useRequireAccount();
@@ -70,7 +71,7 @@ export function FilterToolbar<T>({ list, def, items, savedDefault, canSaveView =
           <Button variant="secondary" className="mt-3" onClick={f.clear}>Clear filters</Button>
         </div>
       ) : (
-        children(shown, { clear: f.clear })
+        children(shown, { clear: f.clear, query: f.query })
       )}
 
       <Sheet open={open} onClose={() => setOpen(false)} title="Filters" side="right">

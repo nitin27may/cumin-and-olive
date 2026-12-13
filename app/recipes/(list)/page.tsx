@@ -1,7 +1,7 @@
 import { requirePageMember } from "@/lib/auth/access";
 import { optionalPageMember } from "@/lib/auth/public-access";
 import { libraryPhotoManifest } from "@/lib/library-photos/manifest";
-import { libraryRecipeCards, recipeKeywords } from "@/lib/library/anonymous";
+import { libraryRecipeCards, recipeDiet, recipeKeywords } from "@/lib/library/anonymous";
 import type { Metadata } from "next";
 import { RecipesClient } from "@/components/RecipesClient";
 import type { RecipeCardData } from "@/components/RecipesClient";
@@ -40,11 +40,12 @@ export default async function RecipesPage() {
       name: c.name,
       family: c.family,
       cuisine: r.cuisine,
+      course: r.course ?? null,
+      diet: recipeDiet(c.slug, data),
       slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots],
       proteinG: c.perServing.protein_g,
       kcal: c.perServing.kcal,
       activeMin: c.activeMin,
-      isIndian: c.isIndian,
       keywords: recipeKeywords(c.slug, data),
       tags: autoTags(r, c.perServing, c.activeMin),
       lowSugar: c.lowSugar,
@@ -71,11 +72,12 @@ export default async function RecipesPage() {
         kind: "component" as const,
         family: r.family,
         cuisine: r.cuisine,
+        course: null,
+        diet: recipeDiet(r.slug, data),
         slots: [],
         proteinG: m.protein_g,
         kcal: m.kcal,
         activeMin: r.active_min,
-        isIndian: r.is_indian,
         keywords: recipeKeywords(r.slug, data),
         tags: [],
         lowSugar: false,

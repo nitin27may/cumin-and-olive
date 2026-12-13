@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { getAuth } from "./server";
 import { HouseholdAccessError } from "./household";
 import { AuthConfigurationError, authConfiguration } from "./config";
@@ -35,8 +36,13 @@ export interface MemberAccess {
   readonly householdAccess?: HouseholdAccess;
 }
 
-export async function requireMember(requestHeaders?: Headers): Promise<MemberAccess> {
-  const identity = await verifiedSessionIdentity(requestHeaders);
+/**
+ * React's cache lasts for one server render, so the shell, the page and its queries share one session and membership
+ * lookup. It does nothing in Server Actions and route handlers, and every mutation re-reads membership in its own
+ * transaction.
+ */
+const memberFor = cache(async (incoming: Headers): Promise<MemberAccess> => {
+  const identity = await verifiedSessionIdentity(incoming);
   let access: HouseholdAccess;
   try { access = await resolveSessionHouseholdAccess(await getDb(), identity); }
   catch (error) {
@@ -47,6 +53,10 @@ export async function requireMember(requestHeaders?: Headers): Promise<MemberAcc
     throw new AccessDenied("Finish household and profile onboarding before continuing.");
   }
   return { userId: access.userId, role: access.role, personId: access.personId, householdAccess: access };
+});
+
+export async function requireMember(requestHeaders?: Headers): Promise<MemberAccess> {
+  return memberFor(requestHeaders ?? await headers());
 }
 
 export type AccessPolicy = "member" | "owner" | { personId: number };

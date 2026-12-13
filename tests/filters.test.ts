@@ -174,7 +174,7 @@ describe("saved default view", () => {
 });
 
 const recipe = (over: Partial<RecipeCardData>): RecipeCardData => ({
-  slug: "r", name: "Recipe", kind: "recipe", family: "bowls", cuisine: "indian", slots: ["dinner"], proteinG: 25, kcal: 500, activeMin: 20, isIndian: true,
+  slug: "r", name: "Recipe", kind: "recipe", family: "bowls", cuisine: "indian", course: "main", diet: [], slots: ["dinner"], proteinG: 25, kcal: 500, activeMin: 20,
   tags: [], lowSugar: false, light: false, dense: false, image: null, thumbs: [], favourite: false, tested: false, rating: null, banned: false, ...over,
 });
 
@@ -198,6 +198,20 @@ describe("recipe filters", () => {
   it("counts what showing parts and hidden recipes would add", () => {
     const c = facetCounts(recipeFilters, list, defaultState(recipeFilters));
     expect(c.show).toEqual({ parts: 1, hidden: 1 });
+  });
+
+  it("filters by course and cuisine (any of the chosen) and by diet (all of them)", () => {
+    const some = [
+      recipe({ slug: "dal", cuisine: "indian", diet: ["dairy-free", "vegan"], proteinG: 30 }),
+      recipe({ slug: "raita", cuisine: "indian", course: "accompaniment", diet: ["no-onion-garlic"], proteinG: 20 }),
+      recipe({ slug: "salad", cuisine: "mediterranean", course: "side", diet: ["no-onion-garlic", "dairy-free", "vegan"], proteinG: 10 }),
+    ];
+    const slugs = (query: string) => applyFilters(recipeFilters, some, parseFilterParams(recipeFilters, query)).map((r) => r.slug);
+    expect(slugs("course=side,accompaniment")).toEqual(["raita", "salad"]);
+    expect(slugs("cuisine=indian,mediterranean&course=main")).toEqual(["dal"]);
+    expect(slugs("diet=vegan")).toEqual(["dal", "salad"]);
+    expect(slugs("diet=vegan,no-onion-garlic")).toEqual(["salad"]);
+    expect(facetCounts(recipeFilters, some, parseFilterParams(recipeFilters, "diet=vegan")).cuisine).toMatchObject({ indian: 1, mediterranean: 1, mexican: 0 });
   });
 
   it("maps the presets to the filters in the plan", () => {
