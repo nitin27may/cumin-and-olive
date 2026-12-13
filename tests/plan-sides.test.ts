@@ -63,6 +63,18 @@ describe("the plan's export model on demand", () => {
   });
 });
 
+describe("repeating a plan", () => {
+  it("copies every meal with its own portions and sides", async () => {
+    const planId = await makePlan();
+    const copied = await repeatPlan(planId, "2026-12-07");
+    if (!copied.ok) throw new Error(copied.error);
+    const meals = async (id: number) => (await getPlanView(id))!.slots.map((slot) => ({
+      slot: slot.slot, recipeSlug: slot.recipeSlug, servings: slot.servings, sides: slot.sides,
+    }));
+    expect(await meals(copied.planId)).toEqual(await meals(planId));
+  });
+});
+
 describe("stored sides", () => {
   it("saves sides and limits and reads them back for every consumer", async () => {
     const planId = await makePlan();

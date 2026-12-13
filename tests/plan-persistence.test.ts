@@ -5,7 +5,7 @@ import { openDb } from "./helpers/db";
 import type { DbHandle } from "./helpers/db";
 import * as s from "../lib/db/schema";
 import type { PlannedSlot } from "../lib/planner/types";
-import { persistIngredientPreferences, persistNewPlan, persistPlanDeletion, persistRegeneratedPlan } from "../lib/server/plan-persistence";
+import { insertSides, persistIngredientPreferences, persistNewPlan, persistPlanDeletion, persistRegeneratedPlan } from "../lib/server/plan-persistence";
 
 let h: DbHandle;
 let personId: number;
@@ -70,6 +70,39 @@ describe("atomic plan persistence", () => {
     expect(await h.db.select().from(s.planSlotSides)).toHaveLength(2);
     await persistRegeneratedPlan(h.db, planId, 2, [locked, slot("fixture", false, "2026-11-03")], recipes);
     expect(await h.db.select().from(s.planSlotSides)).toMatchObject([{ personId, servings: 0.5 }]);
+  });
+
+  it("keeps each meal's portions and sides with it, in a fixed number of inserts", async () => {
+    const dates = Array.from({ length: 14 }, (_, i) => `2026-11-${String(i + 2).padStart(2, "0")}`);
+    const meals = dates.map((date, i) => ({ ...slot("fixture", false, date), servings: { [personId]: i + 1 }, sides: [{ recipeSlug: "fixture", servings: { [personId]: (i + 1) / 10 } }] }));
+    await h.client.exec(`CREATE TABLE statements (name text);
+      CREATE FUNCTION count_insert() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO statements VALUES (TG_TABLE_NAME); RETURN NULL; END $$;
+      CREATE TRIGGER a AFTER INSERT ON plan_slots EXECUTE FUNCTION count_insert();
+      CREATE TRIGGER b AFTER INSERT ON plan_slot_portions EXECUTE FUNCTION count_insert();
+      CREATE TRIGGER c AFTER INSERT ON plan_slot_sides EXECUTE FUNCTION count_insert();`);
+    await create(meals);
+    expect((await h.client.query("select name from statements")).rows).toHaveLength(3);
+    const stored = await h.db.select().from(s.planSlots);
+    const portions = await h.db.select().from(s.planSlotPortions);
+    const sides = await h.db.select().from(s.planSlotSides);
+    expect(stored).toHaveLength(14);
+    for (const [i, date] of dates.entries()) {
+      const id = stored.find((row) => row.date === date)!.id;
+      expect(portions.filter((p) => p.planSlotId === id).map((p) => p.servings), date).toEqual([i + 1]);
+      expect(sides.filter((x) => x.planSlotId === id).map((x) => x.servings), date).toEqual([(i + 1) / 10]);
+    }
+  });
+
+  it("saves a plan with nothing to add to it, and clears preferences with an empty choice", async () => {
+    const planId = await persistNewPlan(h.db, { setup: { ...setup, personIds: [personId] }, seed: 1, slots: [], recipeIds: recipes, routines: [] });
+    expect(await h.db.select().from(s.planSlots)).toEqual([]);
+    expect(await h.db.select().from(s.planRoutines)).toEqual([]);
+    await persistRegeneratedPlan(h.db, planId, 2, [{ ...slot(), servings: {} }], recipes);
+    expect(await h.db.select().from(s.planSlots)).toHaveLength(1);
+    expect(await h.db.select().from(s.planSlotPortions)).toEqual([]);
+    await insertSides(h.db, 1, [], recipes);
+    await persistIngredientPreferences(h.db, personId, []);
+    expect(await h.db.select().from(s.preferences)).toEqual([]);
   });
 
   it("saves nothing when a side cannot be saved", async () => {
