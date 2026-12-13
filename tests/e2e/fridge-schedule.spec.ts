@@ -53,7 +53,8 @@ test("a member generates a plan and gets a one-page A4 landscape fridge schedule
     const out = text(pdf);
     expect(out).toContain("Monday");
     expect(out).toMatch(/Week of Mon \d+ \w+ to Sun \d+ \w+/);
-    expect(out).toContain("Breakfast");
+    // Columns are the meals this plan has, which depends on the household's remembered setup.
+    expect(out).toMatch(/Day\s+(Breakfast|Lunch|Dinner)/);
   }
 
   const download = await request.get(`/api/plan/${id}/schedule?download=1&week=1`);

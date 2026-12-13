@@ -17,6 +17,7 @@ import { RenameSheet, RepeatSheet, ShareSheet } from "@/components/plan/PlanShee
 import { SKIP_LABEL, WeekView } from "@/components/plan/WeekView";
 import { PlanRoutinesCard } from "@/components/routines/PlanRoutinesCard";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
+import { splitNotes, type PlanNote } from "@/lib/plan/warnings";
 import type { PlanRoutineRow } from "@/lib/routines/view";
 import { Sheet } from "@/components/Sheet";
 import { CheckIcon, SlidersIcon } from "@/components/icons";
@@ -100,7 +101,9 @@ export interface PlanProps {
   /** The first day offered when the plan is repeated. */
   repeatStart?: string;
   /** What the plan could not do, in sentences. */
-  notes?: string[];
+  notes?: PlanNote[];
+  /** Every day of the plan is past, so there is nothing left to get ready. */
+  ended?: boolean;
   /** The three below are absent for a plan drafted on the device. */
   sheet?: PlanExport;
   /** Routines this plan was made with, ready to show. */
@@ -238,14 +241,29 @@ export function PlanClient(p: PlanProps) {
 
   const routinesCard = p.draft ? null : <PlanRoutinesCard rows={p.routines!} people={p.people.map((x) => ({ id: x.id, name: x.name }))} />;
 
-  return (
-    <fieldset disabled={!hydrated} className="min-w-0 pb-6">
-      {p.draft ? <div className="px-4 pt-3">{p.draft.banner}</div> : null}
+  const { problems, rest } = splitNotes(p.notes ?? []);
+  const list = (texts: string[]) => <ul className="list-disc space-y-0.5 pl-5">{texts.map((n) => <li key={n}>{n}</li>)}</ul>;
+  /** Everything about the plan as a whole, as opposed to its meals. */
+  const guidance = (
+    <>
       {p.makeAheadWeekMin > 0 ? (
         <p className={`px-4 pt-2 text-sm ${p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? "font-semibold text-warn" : "text-muted"}`}>
           Make-ahead work this week: about {p.makeAheadWeekMin} min, done on your prep day{p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? ". That is a lot for one session; swap a meal or buy a part." : "."}
         </p>
       ) : null}
+      {p.draft || p.ended || view === "sheet" ? null : <NextSteps planId={p.planId} milestones={p.milestones!} className="mx-4 mt-4" />}
+      {view === "sheet" ? null : (
+        <>
+          {problems ? <div className="px-4 pt-3"><Banner tone="warn" title={problems.title}>{list(problems.texts)}</Banner></div> : null}
+          {rest.length ? <div className="px-4 pt-3"><Banner tone="info" title="Worth knowing">{list(rest)}</Banner></div> : null}
+        </>
+      )}
+    </>
+  );
+
+  return (
+    <fieldset disabled={!hydrated} className="min-w-0 pb-6">
+      {p.draft ? <div className="px-4 pt-3">{p.draft.banner}</div> : null}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 lg:px-4">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold leading-tight [overflow-wrap:anywhere]">{title}</h1>
@@ -257,11 +275,7 @@ export function PlanClient(p: PlanProps) {
         </div>
       </div>
 
-      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} className="mx-4 mt-4" />}
-
-      {p.notes?.length && view !== "sheet" ? (
-        <div className="px-4 pt-3"><Banner tone="info" title="Worth knowing"><ul className="list-disc space-y-0.5 pl-5">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul></Banner></div>
-      ) : null}
+      {view === "day" ? null : guidance}
 
       {/* Date strip */}
       {view !== "day" ? null : <div ref={tabsRef} role="tablist" aria-label="Days" onKeyDown={(e) => onRovingKeyDown(e, "tab")} className={`sticky top-14 z-10 border-b border-line bg-bg/95 py-2 backdrop-blur lg:top-0 lg:px-4 ${p.dates.length <= 14 ? "grid grid-cols-7 gap-1 px-2" : "flex gap-1.5 overflow-x-auto px-3"}`}>
@@ -362,6 +376,9 @@ export function PlanClient(p: PlanProps) {
           </ul>
         </div>
       )}
+
+      {/* In the day view the day comes first: on a phone these would fill the first screen. */}
+      {view === "day" ? <div className="pt-1">{guidance}</div> : null}
 
       <div className={`mt-6 space-y-4 px-4 ${view === "day" ? "lg:hidden" : "lg:max-w-md"}`}><div data-print="hide">{actions}</div>{routinesCard}</div>
 

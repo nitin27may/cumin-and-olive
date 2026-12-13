@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { warningSentences } from "../lib/plan/warnings";
+import { splitNotes, warningSentences as warningNotes } from "../lib/plan/warnings";
 
 const people = [{ id: 1, name: "Asha" }];
 const name = (slug: string) => slug;
+
+const warningSentences = (...args: Parameters<typeof warningNotes>) => warningNotes(...args).map((note) => note.text);
 
 describe("warningSentences", () => {
   it("gathers protein gaps per person and reports the largest", () => {
@@ -33,5 +35,22 @@ describe("warningSentences", () => {
 
   it("names unused likes and unplaced pins", () => {
     expect(warningSentences([{ type: "liked_unused", personId: "1", ingredient: "paneer" }, { type: "pinned_unplaced", recipeSlug: "dal" }], people, name, name)).toHaveLength(2);
+  });
+});
+
+describe("splitNotes", () => {
+  it("names the one problem in the title and keeps the rest apart", () => {
+    expect(splitNotes([{ problem: "protein", text: "Short." }, { text: "Paneer unused." }])).toEqual({ problems: { title: "Protein is under target", texts: ["Short."] }, rest: ["Paneer unused."] });
+  });
+  it("lists several problems, diet first", () => {
+    expect(splitNotes([{ problem: "energy", text: "Low." }, { problem: "diet", text: "Off." }]).problems).toEqual({ title: "Check this plan: diet, energy", texts: ["Off.", "Low."] });
+  });
+  it("has no warning when nothing is wrong", () => {
+    expect(splitNotes([{ text: "Fine." }])).toEqual({ problems: null, rest: ["Fine."] });
+  });
+  it("marks each sentence with the problem it describes", () => {
+    const off = { type: "off_diet" as const, date: "2026-11-02", slot: "dinner" as const, recipeSlug: "dal" };
+    const thin = { type: "few_options" as const, date: "2026-11-02", slot: "dinner" as const, options: 0 };
+    expect(warningNotes([off, thin, { type: "pinned_unplaced", recipeSlug: "dal" }], [{ id: 1, name: "Asha" }], (s) => s, (s) => s).map((n) => n.problem)).toEqual(["empty", "diet", undefined]);
   });
 });

@@ -35,14 +35,14 @@ export function ShareWeekText({ text }: { text: string }) {
 
 /**
  * Sends the week pack as a file. The share sheet must open straight from a tap and the PDF takes a moment to build, so
- * the first tap makes the file and the second sends it. Shows nothing where files cannot be shared: download it instead.
+ * the first tap makes the file and the second sends it. Where files cannot be shared it says to download it.
  */
 export function SharePdf({ url }: { url: string }) {
   const [supported] = useState(canSharePdf);
   // Both belong to the address they were made from: changing what is in the pack starts again.
   const [made, setMade] = useState<{ url: string; file: File | null } | null>(null);
   const [problem, setProblem] = useState<{ url: string; text: string } | null>(null);
-  if (!supported) return null;
+  if (!supported) return <p className="text-sm text-muted">To send the PDF, download it and attach it.</p>;
   const current = made?.url === url ? made : null;
 
   function prepare() {

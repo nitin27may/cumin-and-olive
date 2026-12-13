@@ -24,7 +24,7 @@ export function FridgeSchedule({ planId, people, week, paper }: { planId: number
         </div>
       ) : null}
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-        <a href={scheduleUrl(planId, person, false, range)} target="_blank" rel="noopener" className={`${link} bg-primary text-primaryfg hover:opacity-90`}>Print schedule</a>
+        <a href={scheduleUrl(planId, person, false, range)} target="_blank" rel="noopener" className={`${link} border border-line bg-surface text-fg hover:bg-surface2`}>Print schedule</a>
         <a href={scheduleUrl(planId, person, true, range)} className={`${link} border border-line bg-surface text-fg hover:bg-surface2`}>Download PDF</a>
       </div>
       <p className="text-sm text-muted">One landscape page per week. Print at 100% scale.</p>

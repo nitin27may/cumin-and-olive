@@ -161,7 +161,7 @@ describe("share controls", () => {
 
   it("offers the PDF to the share sheet only where files can be shared", () => {
     vi.stubGlobal("navigator", {});
-    expect(renderToStaticMarkup(createElement(SharePdf, { url: "/x" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(SharePdf, { url: "/x" }))).toContain("download it and attach it");
     vi.stubGlobal("navigator", { share: vi.fn(), canShare: () => true });
     expect(renderToStaticMarkup(createElement(SharePdf, { url: "/x" }))).toContain("Share week pack (PDF)");
   });

@@ -31,7 +31,7 @@ const links = [
   { href: "/plans", label: "Plans", hint: "Current, upcoming and past", icon: NAV_ICONS.plans, match: (p: string) => p.startsWith("/plan") },
   { href: "/recipes", label: "Recipes", hint: "Browse and cook", icon: NAV_ICONS.recipes, match: (p: string) => p.startsWith("/recipes") },
   { href: "/ingredients", label: "Ingredients", hint: "Nutrition and how to eat", icon: NAV_ICONS.ingredients, match: (p: string) => p.startsWith("/ingredients") },
-  { href: "/foods", label: "Your foods", hint: "Packaged foods from their labels", icon: NAV_ICONS.foods, match: (p: string) => p.startsWith("/foods") },
+  { href: "/foods", label: "Your foods", hint: "Packaged foods from their labels", icon: NAV_ICONS.foods, match: (p: string) => p.startsWith("/foods"), signedIn: true },
   { href: "/groceries", label: "Groceries", hint: "The grocery list", icon: NAV_ICONS.groceries, match: (p: string) => p.startsWith("/groceries") },
   { href: "/profiles", label: "Profiles", hint: "People and targets", icon: NAV_ICONS.profiles, match: (p: string) => p.startsWith("/profiles") },
 ];
@@ -59,6 +59,18 @@ export function HeaderSettingsLink() {
   );
 }
 
+const AUTH_ROUTES = ["/sign-in", "/sign-up", "/verify-email", "/reset-password"];
+
+/** The visitor's way in from the phone header. The sign-in pages carry their own, so it is left out there. */
+export function HeaderSignInLink() {
+  if (AUTH_ROUTES.includes(usePathname())) return null;
+  return (
+    <Link href="/sign-in" className="flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-sm font-semibold text-primary">
+      Sign in
+    </Link>
+  );
+}
+
 /** Desktop navigation rail. Phones use the header and bottom bar instead. */
 export function Sidebar({ account, photoReview }: { account: "visitor" | "setup" | "member"; photoReview: boolean }) {
   const path = usePathname();
@@ -66,7 +78,7 @@ export function Sidebar({ account, photoReview }: { account: "visitor" | "setup"
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex">
       <Link href="/" className="px-5 pb-5 pt-6 font-display text-xl font-bold leading-none text-primary">Protein Kitchen</Link>
       <nav aria-label="Main" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3">
-        {links.map((l) => <NavLink key={l.href} l={l} active={l.match(path)} />)}
+        {links.filter((l) => account !== "visitor" || !l.signedIn).map((l) => <NavLink key={l.href} l={l} active={l.match(path)} />)}
       </nav>
       <div className="space-y-2 border-t border-line p-3">
         {account === "member" ? (

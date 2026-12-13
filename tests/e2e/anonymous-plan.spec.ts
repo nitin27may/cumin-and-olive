@@ -258,7 +258,7 @@ test("the anonymous plan survives reopening the page and is cleared once it is i
   await page.getByRole("button", { name: "Close Create your account to continue" }).click();
 
   await page.goto("/plan/draft");
-  await page.getByRole("button", { name: "Export PDF", exact: true }).click();
+  await page.getByRole("button", { name: "Save plan to print, share and prep", exact: true }).click();
   await signUpInSheet(page, email);
   await finishProfile(page);
   await expect(page).toHaveURL(/\/plan\/\d+$/, { timeout: 60_000 });

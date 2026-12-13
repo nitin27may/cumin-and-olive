@@ -120,8 +120,6 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
       router.push(`/plan/${r.planId}`);
     });
   }
-  const needAccount = () => gate.require({ intent: { kind: "save-plan" }, returnTo: "/plan/draft" });
-
   const bindings: DraftBindings = {
     swapOptions: (slot) => draftSwapOptions(draft, profile, library, ref(slot)),
     swap: (slot, recipe) => apply(swapDraftSlot(draft, profile, library, ref(slot), recipe)),
@@ -140,16 +138,12 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
     actions: (
       <Card className="space-y-3">
         <h2 className="text-base font-semibold">This plan</h2>
-        <Button variant="secondary" size="lg" className="w-full" onClick={savePlan} loading={saving}>Save plan</Button>
+        <Button variant="secondary" className="h-auto w-full whitespace-normal! py-2 text-center" onClick={savePlan} loading={saving}>Save plan to print, share and prep</Button>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <LinkButton href="/groceries" variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Groceries</LinkButton>
-          <Button variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2" onClick={needAccount}>Prep guide</Button>
-          <Button variant="secondary" onClick={needAccount}>Export PDF</Button>
-          <Button variant="secondary" onClick={needAccount}>Export spreadsheet</Button>
           <RegenerateButton replaced={slots.filter((s) => !s.locked).length} locked={slots.filter((s) => s.locked).length} onConfirm={() => { const r = apply(regenerateDraft(draft, profile, library, seed(), new Date())); setNote(r.ok ? { tone: "ok", text: "New plan made. Locked meals were kept." } : { tone: "bad", text: r.error ?? "Something went wrong" }); }} />
           <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
         </div>
-        <p className="text-sm text-muted">Prep guide and exports need an account. Saving carries this plan with you.</p>
         <div className="border-t border-line pt-3">
           {confirmDiscard ? (
             <div className="space-y-2" role="alertdialog" aria-label="Confirm discard draft">

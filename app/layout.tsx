@@ -3,7 +3,7 @@ import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/googl
 import { headers } from "next/headers";
 import Link from "next/link";
 import { BottomNav } from "@/components/BottomNav";
-import { HeaderSettingsLink, Sidebar } from "@/components/Sidebar";
+import { HeaderSettingsLink, HeaderSignInLink, Sidebar } from "@/components/Sidebar";
 import { RegisterSW } from "@/components/RegisterSW";
 import { PrintPreparer } from "@/components/PrintPreparer";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -66,9 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {account.kind === "visitor" ? (
                     <>
                       <ThemeToggle />
-                      <Link href="/sign-in" className="flex min-h-11 items-center whitespace-nowrap rounded-control px-3 text-sm font-semibold text-primary">
-                        Sign in
-                      </Link>
+                      <HeaderSignInLink />
                     </>
                   ) : account.kind === "setup" ? (
                     <>
