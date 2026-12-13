@@ -1,0 +1,83 @@
+{
+  "slug": "carrot-beans-thoran",
+  "name": "Carrot and bean thoran",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "south-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 15,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "carrot",
+      "grams": 250
+    },
+    {
+      "ingredient": "green-beans",
+      "grams": 200
+    },
+    {
+      "ingredient": "coconut-meat-raw",
+      "grams": 60
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 5
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Temper mustard and cumin in coconut oil with curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The mustard has popped."
+    },
+    {
+      "text": "Add small-diced carrot and beans, chilli, turmeric and salt with a splash of water; cover.",
+      "timer_sec": 600,
+      "cue": "The vegetables are tender-crisp."
+    },
+    {
+      "text": "Mix in coconut and cook uncovered briefly.",
+      "timer_sec": 120,
+      "cue": "It looks dry and bright."
+    }
+  ]
+}

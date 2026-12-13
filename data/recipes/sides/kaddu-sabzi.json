@@ -1,0 +1,86 @@
+{
+  "slug": "kaddu-sabzi",
+  "name": "Kaddu sabzi (spiced pumpkin)",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "side",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "pumpkin",
+      "grams": 700
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 15
+    },
+    {
+      "ingredient": "fenugreek-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat the oil and add fenugreek, cumin and asafoetida.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "Fenugreek is reddish brown; past that it turns bitter."
+    },
+    {
+      "text": "Add ginger, chilli, pumpkin cubes, ground spices and salt; cover.",
+      "timer_sec": 900,
+      "cue": "The pumpkin yields easily to a spoon."
+    },
+    {
+      "text": "Mash a few pieces and add lime juice.",
+      "cue": "Soft, thick, sweet and sour."
+    }
+  ]
+}
