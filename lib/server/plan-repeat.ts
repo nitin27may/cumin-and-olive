@@ -35,17 +35,18 @@ export async function repeatHouseholdPlan(db: Db, access: HouseholdAccess, planI
     const sides = slots.length
       ? await tx.select().from(s.planSlotSides).where(inArray(s.planSlotSides.planSlotId, slots.map((x) => x.id)))
       : [];
-    for (const { id, skip: _skip, ...slot } of slots) {
-      const [added] = await tx.insert(s.planSlots).values({ ...slot, planId: copy!.id, date: shift(slot.date) }).returning({ id: s.planSlots.id });
-      for (const portion of portions.filter((p) => p.planSlotId === id)) {
-        await tx.insert(s.planSlotPortions).values({ ...portion, planSlotId: added!.id });
-      }
-      for (const side of sides.filter((x) => x.planSlotId === id)) {
-        await tx.insert(s.planSlotSides).values({ ...side, planSlotId: added!.id });
-      }
+    if (slots.length) {
+      const added = await tx.insert(s.planSlots)
+        .values(slots.map(({ id: _id, skip: _skip, ...slot }) => ({ ...slot, planId: copy!.id, date: shift(slot.date) })))
+        .returning({ id: s.planSlots.id });
+      // Ids are handed out in the order of the rows, so sorted they line up with the originals.
+      const ids = added.map((row) => row.id).sort((a, b) => a - b);
+      const copyOf = new Map(slots.map((slot, i) => [slot.id, ids[i]!]));
+      if (portions.length) await tx.insert(s.planSlotPortions).values(portions.map((p) => ({ ...p, planSlotId: copyOf.get(p.planSlotId)! })));
+      if (sides.length) await tx.insert(s.planSlotSides).values(sides.map((x) => ({ ...x, planSlotId: copyOf.get(x.planSlotId)! })));
     }
     const routines = await tx.select().from(s.planRoutines).where(eq(s.planRoutines.planId, planId));
-    for (const routine of routines) await tx.insert(s.planRoutines).values({ ...routine, planId: copy!.id });
+    if (routines.length) await tx.insert(s.planRoutines).values(routines.map((routine) => ({ ...routine, planId: copy!.id })));
     return copy!.id;
   });
 }
