@@ -22,6 +22,7 @@ import type { PlanExport } from "@/lib/export/model";
 import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
 import { setupCuisines } from "@/lib/planner/cuisine";
 import { composeChanged } from "@/lib/planner/compose";
+import { sideAlternatives, sideChanges } from "@/lib/planner/sides";
 import { applyDietChange, dietAllows, dietFlagsOf, planDiet } from "@/lib/planner/diet";
 import { leftoverChanges } from "@/lib/planner/leftovers";
 import { insertSides } from "@/lib/server/plan-persistence";
@@ -491,6 +492,60 @@ export async function swapSlot(planId: number, slotId: number, recipeSlug: strin
       for (const [pid, servings] of Object.entries(meal.servings)) await tx.insert(s.planSlotPortions).values({ planSlotId: stored.id, personId: Number(pid), servings });
       await tx.delete(s.planSlotSides).where(eq(s.planSlotSides.planSlotId, stored.id));
       await insertSides(tx, stored.id, meal.sides ?? [], rid.bySlug);
+    }
+    return { ok: true };
+  });
+  if (written.ok) refresh(planId);
+  return written;
+}
+
+export interface SideOption {
+  slug: string;
+  name: string;
+  proteinG: number;
+  kcal: number;
+  activeMin: number;
+}
+
+/** A meal that is being cooked and the plan's recipes, when `side` really is on its plate. */
+async function sideContext(planId: number, slotId: number, side: string) {
+  const view = await getPlanView(planId);
+  const slot = view?.slots.find((x) => x.id === slotId);
+  if (!view || !slot?.sides?.some((x) => x.recipeSlug === side)) return undefined;
+  return { view, slot, candidates: await getCandidates(view.people.map((p) => p.id)) };
+}
+
+export async function getSideOptions(planId: number, slotId: number, side: string): Promise<Result<{ options: SideOption[] }>> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const found = await sideContext(planId, slotId, side);
+  if (!found) return fail("That side is not on this meal any more.");
+  const options = sideAlternatives(found.slot, side, found.view.input, found.candidates).map((c) => ({
+    slug: c.slug, name: c.name, proteinG: Math.round(c.perServing.protein_g * 10) / 10, kcal: Math.round(c.perServing.kcal), activeMin: c.activeMin,
+  }));
+  return { ok: true, options };
+}
+
+/** Replaces one side of a meal, or removes it (`next` is null). Meals reheating this one change with it. */
+export async function changeSide(planId: number, slotId: number, side: string, next: string | null): Promise<Result> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const found = await sideContext(planId, slotId, side);
+  if (!found) return fail("That side is not on this meal any more.");
+  const { view, slot, candidates } = found;
+  if (slot.locked) return fail("Unlock this meal to change its sides.");
+  // Diet switches and time limits hold for a side picked by hand too, so only what was offered is accepted.
+  const to = next === null ? null : sideAlternatives(slot, side, view.input, candidates).find((c) => c.slug === next);
+  if (to === undefined) return fail("That side does not fit this meal's time limit or the plan's diet switches.");
+  const changes = sideChanges(view.slots, slot, side, to, candidates);
+  const ids = (await recipeIds()).bySlug;
+  const written = await planMutation(planId, async (tx) => {
+    if (!(await slotBelongsToPlan(tx, planId, slotId))) return fail("Meal not found in this plan.");
+    for (const change of changes) {
+      const meal = view.slots.find((x) => x.date === change.date && x.slot === change.slot);
+      if (!meal) continue;
+      await tx.delete(s.planSlotSides).where(eq(s.planSlotSides.planSlotId, meal.id));
+      await insertSides(tx, meal.id, change.sides, ids);
     }
     return { ok: true };
   });

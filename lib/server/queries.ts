@@ -240,6 +240,13 @@ export async function listPlans(limit = 10): Promise<{ id: number; startDate: st
   return householdPlans(db, await requestHousehold(db), limit);
 }
 
+/** Whether this household has the plan: cheap enough to answer before anything is streamed, so a miss is still a 404. */
+export async function planAvailable(planId: number): Promise<boolean> {
+  if (!Number.isSafeInteger(planId) || planId <= 0) return false;
+  const db = await getDb();
+  return !!(await householdPlan(db, await requestHousehold(db), planId));
+}
+
 /** The page and the export model both need the view; a render builds it once. */
 const planViewFor = cache((planId: number) => buildPlanView(planId));
 

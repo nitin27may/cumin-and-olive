@@ -78,6 +78,10 @@ on a cuisine tint (`CourseTile`); an ingredient gets its aisle icon; meal cards 
 Every list has an empty state that says why it is empty and what to do (`EmptyState`). Every action answers next to where
 it was made (`Banner`, or the button's `loading`). Errors are in plain words, with the next step.
 
+Today and the plan page show a skeleton (`PageSkeleton`) while the server builds them. The plan page uses `Suspense`
+inside the page, because a `loading.tsx` above a `notFound()` would turn a 404 into a 200. Without a connection,
+`OfflineNotice` says so under the header on every page.
+
 ## First run
 
 | Path | Taps (typing not counted) |

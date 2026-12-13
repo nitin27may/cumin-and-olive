@@ -17,7 +17,7 @@ const STARCH_GRAIN_G = 20;
 const STARCH_SIDE_GRAIN_G = 15;
 const STEP = 0.25;
 /** Even when the main uses the whole time limit, a plate that needs rice or bread still gets one this quick. */
-const STAPLE_MINUTES = 5;
+export const STAPLE_MINUTES = 5;
 const CHUTNEY_MINUTES = 10;
 /** A day may overshoot the target by this share before companions are cut back: less when the person chose the number. */
 const CEILING_CHOSEN = 1.05;
@@ -64,7 +64,7 @@ function mainPlate(main: Candidate): Plate {
 }
 
 /** Indian dishes go with Indian companions, Mediterranean with Mediterranean; other kitchens borrow plain ones. */
-function cuisineFits(main: Candidate, companion: Candidate, role: PlateRole, slot: Slot): boolean {
+export function cuisineFits(main: Candidate, companion: Candidate, role: PlateRole, slot: Slot): boolean {
   // Raitas and pickles are too much at breakfast: a chutney is what belongs there.
   if (slot === "breakfast") return companion.slug.endsWith("chutney") && INDIAN.has(companion.cuisine);
   if (INDIAN.has(main.cuisine)) return INDIAN.has(companion.cuisine);
@@ -173,7 +173,7 @@ function chooseCompanions(
 }
 
 /** A tiffin chutney that keeps for days is made ahead, so it takes nothing from breakfast's time. */
-const minutesFor = (c: Candidate, role: PlateRole, slot: Slot) => (slot === "breakfast" && role === "relish" && c.fridgeDays >= 3 ? 0 : c.activeMin);
+export const minutesFor = (c: Candidate, role: PlateRole, slot: Slot) => (slot === "breakfast" && role === "relish" && c.fridgeDays >= 3 ? 0 : c.activeMin);
 
 const kcalOf = (items: readonly Item[], id: string) => items.reduce((sum, i) => sum + i.candidate.perServing.kcal * (i.servings[id] ?? 0), 0);
 
