@@ -1,4 +1,6 @@
+import { SLOT_LABEL } from "../format";
 import { addDays, datesBetween } from "../planner/dates";
+import { SLOT_ORDER } from "../planner/slot-order";
 import type { MealRow, PlanExport } from "./model";
 
 /** What the fridge sheet shows, as plain data. The PDF builder only lays this out. */
@@ -55,7 +57,6 @@ export interface ScheduleOptions {
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const BASE_SLOTS = ["Breakfast", "Lunch", "Snack", "Dinner"];
 
 const weekdayOf = (iso: string) => WEEKDAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()]!;
 /** "2 Nov". Built by hand so the output does not depend on the ICU build. */
@@ -97,7 +98,8 @@ export function buildScheduleModel(plan: PlanExport, prep: readonly SchedulePrep
   if (chosen.length === 0) return undefined;
 
   const meals = person ? plan.meals.filter((m) => m.personId === person.id) : plan.meals;
-  const slots = plan.meals.some((m) => m.slot === "Shake") ? [...BASE_SLOTS, "Shake"] : BASE_SLOTS;
+  const shake = plan.meals.some((m) => m.slot === "Shake");
+  const slots = SLOT_ORDER.filter((s) => s !== "shake" || shake).map((s) => SLOT_LABEL[s]!);
   const audience = person ? `For ${person.name}` : plan.people.length > 1 ? `For everyone: ${plan.people.map((p) => p.name).join(", ")}` : plan.people.length === 1 ? `For ${plan.people[0]!.name}` : "For everyone";
 
   const weeks = chosen.map((w): ScheduleWeek => {

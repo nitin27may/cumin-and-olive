@@ -24,3 +24,26 @@ export async function readPdf(pdf: Uint8Array): Promise<PdfPage[]> {
     await doc.loadingTask.destroy();
   }
 }
+
+export interface PdfRun {
+  text: string;
+  left: number;
+  right: number;
+  /** Distance from the bottom of the page to the baseline. */
+  base: number;
+}
+
+/** Where each run of text sits on every page, for checks on layout. */
+export async function readPdfRuns(pdf: Uint8Array): Promise<PdfRun[][]> {
+  const doc = await getDocument({ data: new Uint8Array(pdf), useSystemFonts: false, verbosity: 0 }).promise;
+  try {
+    const pages: PdfRun[][] = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const content = await (await doc.getPage(n)).getTextContent();
+      pages.push(content.items.flatMap((i) => ("str" in i && i.str.trim() ? [{ text: i.str, left: i.transform[4] as number, right: (i.transform[4] as number) + i.width, base: i.transform[5] as number }] : [])));
+    }
+    return pages;
+  } finally {
+    await doc.loadingTask.destroy();
+  }
+}

@@ -1,4 +1,4 @@
-import type { Content, ContentColumns, ContentText, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
+import type { Content, ContentColumns, ContentText, CustomTableLayout, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
 import { renderPdf } from "./fonts";
 import { DEFAULT_PAPER, PAPERS, type Paper } from "./paper";
 import type { NutrientKey, Nutrients } from "./model";
@@ -53,6 +53,9 @@ const ticked = (body: ContentText, done = false, margin: [number, number, number
 
 // ---------- Shopping ----------
 
+/** Shopping rows are set close, so a week with a full cupboard list still tends to fit one Letter page. */
+const ROW: [number, number, number, number] = [0, 0, 0, 1];
+
 interface Block {
   lines: number;
   content: Content;
@@ -61,26 +64,36 @@ interface Block {
 function shoppingBlocks(week: ShoppingWeek): Block[] {
   const block = (title: string, items: Content[], lines: number): Block => {
     const stack: Content[] = [{ text: title, bold: true, fontSize: 11, color: TEAL, margin: [0, 0, 0, 3] }, ...items];
-    return { lines: lines + 2, content: { stack, unbreakable: items.length <= 22, margin: [0, 0, 0, 8] } };
+    return { lines: lines + 2, content: { stack, unbreakable: items.length <= 22, margin: [0, 0, 0, 6] } };
   };
   const blocks = week.aisles.map((a) =>
     block(
       a.aisle,
-      a.items.map((i) => ticked({ text: [{ text: i.amount, bold: true }, { text: `  ${i.name}` }, ...(i.detail ? [{ text: ` (${i.detail})`, color: MUTED, fontSize: 8.5 }] : [])], fontSize: 10 }, i.done)),
+      a.items.map((i) => ticked({ text: [{ text: i.amount, bold: true }, ...(i.name ? [{ text: `  ${i.name}` }] : []), ...(i.detail ? [{ text: ` (${i.detail})`, color: MUTED, fontSize: 8.5 }] : [])], fontSize: 10 }, i.done, ROW)),
       a.items.reduce((n, i) => n + (i.amount.length + i.name.length + i.detail.length > 46 ? 2 : 1), 0),
     ),
   );
-  if (week.extra.length) blocks.push(block("Also on your list", week.extra.map((e) => ticked({ text: e.text, fontSize: 10 }, e.done)), week.extra.length));
-  if (week.pantry.length) {
-    blocks.push(
-      block(
-        "Check you have",
-        week.pantry.map((p) => ticked({ text: [{ text: p.name }, ...(p.need ? [{ text: ` (${p.need})`, color: MUTED }] : [])], fontSize: 9.5 }, p.done)),
-        week.pantry.length,
-      ),
-    );
-  }
+  if (week.extra.length) blocks.push(block("Also on your list", week.extra.map((e) => ticked({ text: e.text, fontSize: 10 }, e.done, ROW)), week.extra.length));
   return blocks;
+}
+
+/**
+ * Staples go across the foot of the list in three columns. Stacked under an aisle column they ran a line or two onto a
+ * page of their own; this block is short, and moves as one piece when it does not fit.
+ */
+function pantryContent(pantry: ShoppingWeek["pantry"]): Content {
+  const per = Math.ceil(pantry.length / 3);
+  const column = (k: number) => ({
+    width: "*",
+    stack: pantry.slice(k * per, (k + 1) * per).map((p) => ticked({ text: [{ text: p.name }, ...(p.need ? [{ text: ` (${p.need})`, color: MUTED }] : [])], fontSize: 9.5 }, p.done, ROW)),
+  });
+  return {
+    unbreakable: true,
+    stack: [
+      { text: "Check you have", bold: true, fontSize: 11, color: TEAL, margin: [0, 0, 0, 3] },
+      { columns: [column(0), column(1), column(2)], columnGap: 12 },
+    ],
+  };
 }
 
 /** Two columns of about the same length, each aisle kept in one piece and in order. */
@@ -92,22 +105,43 @@ function twoColumns(blocks: Block[]): Content {
   return { columns: [{ width: "*", stack: blocks.slice(0, split).map((b) => b.content) }, { width: "*", stack: blocks.slice(split).map((b) => b.content) }], columnGap: 18 };
 }
 
-function shoppingContent(week: ShoppingWeek): Content[] {
-  const count = week.aisles.reduce((n, a) => n + a.items.length, 0) + week.extra.length;
-  const blocks = shoppingBlocks(week);
+/**
+ * The count line under "Shopping list". The app's "to buy" number leaves out ticked items, its "Check pantry" staples
+ * and the household's own lines, so say which of those are in this count.
+ */
+export function shoppingSummary(week: ShoppingWeek): string {
+  const items = week.aisles.flatMap((a) => a.items);
+  const all = [...items, ...week.extra];
+  const open = all.filter((i) => !i.done).length;
+  const staples = items.filter((i) => i.staple && !i.done).length;
+  const own = week.extra.filter((e) => !e.done).length;
+  const beyond = [staples ? `${staples} from the app's "Check pantry" list` : "", own ? `${own} you added` : ""].filter(Boolean).join(" and ");
   return [
-    heading("Shopping list", `${week.title}. ${count} ${count === 1 ? "thing" : "things"} to buy. Weights are as the recipes weigh them.`),
-    blocks.length ? twoColumns(blocks) : { text: "Nothing left to buy.", fontSize: 11 },
+    `${open} ${open === 1 ? "thing" : "things"} to buy.`,
+    all.length > open ? `${all.length - open} already ticked.` : "",
+    beyond ? `Includes ${beyond}, which the app's "to buy" number leaves out.` : "",
+  ].filter(Boolean).join(" ");
+}
+
+function shoppingContent(week: ShoppingWeek): Content[] {
+  const blocks = shoppingBlocks(week);
+  const body: Content[] = [...(blocks.length ? [twoColumns(blocks)] : []), ...(week.pantry.length ? [pantryContent(week.pantry)] : [])];
+  return [
+    heading("Shopping list", `${week.title}. ${shoppingSummary(week)} Weights are as the recipes weigh them.`),
+    ...(body.length ? body : [{ text: "Nothing left to buy.", fontSize: 11 }]),
   ];
 }
 
 // ---------- Prep ----------
 
+/** Space between a cooking line and its card page, so "Keeps to Thu" and "Card p. 7" do not read as one. */
+const REF_GAP = 10;
+
 function prepDayContent(d: PrepDayPlan, start: string, cards: boolean, width: number): Content {
   const stack: Content[] = [{ text: d.date < start ? `Before you start: ${d.label}` : d.label, fontSize: 12, bold: true, color: TEAL, margin: [0, 0, 0, 3] }];
   for (const c of d.cook) {
     const meta = [c.amount, `For ${c.eatenAt}`, `${duration(c.activeMin)} hands-on, ${duration(c.totalMin)} in all`, c.keeps].filter(Boolean).join(". ");
-    const line = ticked({ text: [{ text: `Make ${c.name}`, bold: true }, { text: `  ${meta}.`, color: MUTED, fontSize: 9 }], fontSize: 10 });
+    const line = ticked({ text: [{ text: `Make ${c.name}`, bold: true }, { text: `  ${meta}.`, color: MUTED, fontSize: 9 }], fontSize: 10, margin: [0, 0, cards ? REF_GAP : 0, 0] });
     // The reference has its own column: pdfmake resolves a page reference only on the first line of a paragraph.
     if (cards) (line as ContentColumns).columns.push({ width: 62, noWrap: true, text: ["Card p. ", { pageReference: c.cardId }], fontSize: 9, color: MUTED });
     stack.push(line);
@@ -122,6 +156,9 @@ function prepDayContent(d: PrepDayPlan, start: string, cards: boolean, width: nu
 }
 
 // ---------- Recipe cards ----------
+
+/** A card up to this tall is kept on one page. */
+const MAX_WHOLE_CARD = 560;
 
 /** Rough height in points, on the generous side: a block taller than a page must be allowed to break. */
 function cardHeight(card: RecipeCard): number {
@@ -172,7 +209,7 @@ function cardContent(card: RecipeCard, width: number): Content {
     ...(card.storage ? [{ text: [{ text: "Keeping: ", bold: true }, { text: card.storage }], fontSize: 8.5, color: MUTED, margin: [0, 4, 0, 0] as [number, number, number, number] }] : []),
     rule(width),
   ];
-  return { stack, unbreakable: cardHeight(card) <= 560 };
+  return { stack, unbreakable: cardHeight(card) <= MAX_WHOLE_CARD };
 }
 
 // ---------- Nutrition appendix ----------
@@ -194,7 +231,18 @@ const PDF_NUTRIENTS: { key: NutrientKey; label: string; digits: number }[] = [
 const num = (n: number, d: number) => n.toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
 const th = (text: string, align: "left" | "right" = "right"): TableCell => ({ text, bold: true, color: "#ffffff", fillColor: TEAL, fontSize: 7.5, alignment: align });
 const cells = (v: Nutrients, extra: Partial<ContentText> = {}): TableCell[] => PDF_NUTRIENTS.map((n) => ({ text: num(v[n.key], n.digits), fontSize: 7.5, alignment: "right" as const, ...extra }));
-const tight = { hLineWidth: (i: number) => (i === 0 ? 0 : 0.5), vLineWidth: () => 0, hLineColor: () => RULE, paddingLeft: () => 2, paddingRight: () => 2, paddingTop: () => 1, paddingBottom: () => 1 };
+/** Text in the outer columns stands in from the end of the fill and the rules. */
+const inset: Pick<CustomTableLayout, "paddingLeft" | "paddingRight"> = {
+  paddingLeft: (i) => (i === 0 ? 5 : 2),
+  paddingRight: (i, node) => (i === node.table.widths!.length - 1 ? 5 : 2),
+};
+const tight: CustomTableLayout = { hLineWidth: (i) => (i === 0 ? 0 : 0.5), vLineWidth: () => 0, hLineColor: () => RULE, ...inset, paddingTop: () => 1, paddingBottom: () => 1 };
+const people: CustomTableLayout = {
+  hLineWidth: (i, node) => (i === 0 || i === node.table.body.length ? 0 : i === 1 ? 2 : 1),
+  vLineWidth: () => 0,
+  hLineColor: (i) => (i === 1 ? "#000000" : RULE),
+  ...inset,
+};
 
 function nutritionContent(n: WeekPack["nutrition"]): Content[] {
   const widths = [42, "*", 70, 54, ...PDF_NUTRIENTS.map(() => 33)];
@@ -213,7 +261,7 @@ function nutritionContent(n: WeekPack["nutrition"]): Content[] {
           }),
         ],
       },
-      layout: "lightHorizontalLines",
+      layout: people,
     },
     ...(n.averages.length > 0 ? [{ text: "Averages cover the whole plan.", fontSize: 8, color: MUTED, margin: [0, 2, 0, 0] as [number, number, number, number] }] : []),
     { text: n.notes.join(" "), fontSize: 8, color: MUTED, margin: [0, 4, 0, 10] },
@@ -253,6 +301,20 @@ function nutritionContent(n: WeekPack["nutrition"]): Content[] {
 interface Part {
   orientation: Orientation;
   content: Content[];
+  /** Follow on from the part before instead of starting a page. The first block must not be breakable. */
+  joins?: boolean;
+}
+
+/**
+ * Recipe cards carry on under the end of the prep plan, which often stops high on its page. The heading and the first
+ * card move together, so the heading is never left at a page foot. A card too tall to be kept whole starts a page.
+ */
+function cardsPart(cards: readonly RecipeCard[], width: number, afterPrep: boolean): Part {
+  const [first, ...rest] = cards.map((c) => cardContent(c, width)) as [Content, ...Content[]];
+  const title = heading("Recipe cards", "Amounts are for what this plan cooks.");
+  const joins = afterPrep && cardHeight(cards[0]!) <= MAX_WHOLE_CARD;
+  const opening: Content[] = joins ? [{ unbreakable: true, stack: [title, first], margin: [0, 12, 0, 0] }] : [title, first];
+  return { orientation: "portrait", content: [...opening, ...rest], joins };
 }
 
 /** The document for a pack, with the week grid at a level that already fits one page a week. */
@@ -270,12 +332,12 @@ export function packDefinition(pack: WeekPack, level: Parameters<typeof gridCont
     parts.push({ orientation: "portrait", content: [heading("Prep plan", "What to cook each day, and what to start the evening before."), ...pack.prep.map((d) => prepDayContent(d, start, has("recipes"), portrait))] });
   }
   if (has("recipes") && pack.cards.length) {
-    parts.push({ orientation: "portrait", content: [heading("Recipe cards", "Amounts are for what this plan cooks."), ...pack.cards.map((c) => cardContent(c, portrait))] });
+    parts.push(cardsPart(pack.cards, portrait, has("prep") && pack.prep.length > 0));
   }
   if (has("nutrition")) parts.push({ orientation: "landscape", content: nutritionContent(pack.nutrition) });
 
   const content = parts.flatMap((part, i): Content[] => {
-    if (i === 0) return part.content;
+    if (i === 0 || part.joins) return part.content;
     const [first, ...rest] = part.content;
     return [{ stack: [first!], pageBreak: "before", pageOrientation: part.orientation }, ...rest];
   });
