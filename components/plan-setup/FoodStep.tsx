@@ -3,14 +3,15 @@
 import { useMemo, useState } from "react";
 import { IngredientPicker, PrefChip, stateOf, TriState } from "@/components/IngredientPicker";
 import type { PickerIngredient, PrefSet, PrefState } from "@/components/IngredientPicker";
-import { Banner, Button, SectionCard, SwitchRow } from "@/components/ui";
+import { Banner, Button, Chip, SectionCard, SwitchRow } from "@/components/ui";
 import { dietProfileNotes, dietScopeText } from "@/lib/plan/diet-notice";
 import { effectiveDiet } from "@/lib/plan/wizard";
+import { CUISINE_CHOICE_LABEL, CUISINE_CHOICES, cuisineChoices } from "@/lib/planner/cuisine";
 import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
 import { PinSheet } from "./PinSheet";
 import type { PinRecipe, StepProps } from "./types";
 
-/** Step 3: what you like and avoid, how Indian the mix is, the healthy focus, and any recipes you want pinned. */
+/** Step 3: what you like and avoid, which cuisines, the healthy focus, and any recipes you want pinned. */
 export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipes, deviceOnly = false }: StepProps & { ingredients: PickerIngredient[]; anchors: { slug: string; label: string }[]; recipes: PinRecipe[]; /** A visitor has no saved profile for a switch to change. */ deviceOnly?: boolean }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
@@ -91,10 +92,18 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
         </SectionCard>
 
         <div className="space-y-4">
-          <SectionCard id="cuisine" title="Cuisine mix" description="How much of the plan is Indian food.">
-            <label htmlFor="cuisine" className="sr-only">Cuisine mix</label>
-            <input id="cuisine" type="range" min={0} max={1} step={0.1} value={draft.cuisine} onChange={(e) => setDraft({ cuisine: Number(e.target.value) })} className="h-11 w-full accent-[var(--primary)]" aria-valuetext={`${Math.round(draft.cuisine * 100)} percent Indian`} />
-            <div className="flex justify-between text-xs text-muted"><span>More global</span><span className="font-semibold text-fg">{Math.round(draft.cuisine * 100)}% Indian</span><span>More Indian</span></div>
+          <SectionCard id="cuisine" title="Cuisines" description="Pick any number. None picked means all of them.">
+            <div role="group" aria-label="Cuisines" className="flex flex-wrap gap-2">
+              {CUISINE_CHOICES.map((choice) => {
+                const on = draft.cuisines.includes(choice);
+                return (
+                  <Chip key={choice} on={on} onClick={() => setDraft({ cuisines: cuisineChoices(on ? draft.cuisines.filter((c) => c !== choice) : [...draft.cuisines, choice]) })}>
+                    {CUISINE_CHOICE_LABEL[choice]}
+                  </Chip>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm text-muted">Mediterranean includes Middle Eastern. Where your cuisines have too few recipes for these days, others fill the gap, and the plan says so.</p>
           </SectionCard>
 
           <SectionCard id="pins" title="Pin recipes" description="Pinned recipes are placed once each across the plan.">

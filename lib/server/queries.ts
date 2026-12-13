@@ -5,6 +5,7 @@ import { cache } from "react";
 import * as s from "@/lib/db/schema";
 import { buildCandidates } from "@/lib/planner/candidates";
 import type { Feedback } from "@/lib/planner/candidates";
+import { setupCuisines, type CuisineChoice } from "@/lib/planner/cuisine";
 import { datesBetween } from "@/lib/planner/dates";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
 import { outcomeWarnings, summariseDays } from "@/lib/planner/generate";
@@ -218,7 +219,7 @@ export interface PlanView {
   endDate: string;
   dates: string[];
   mealTypes: Slot[];
-  cuisineBalance: number;
+  cuisines: CuisineChoice[];
   maxActiveMin: number | null;
   /** Chosen weekdays (ISO 1 to 7), or null when the plan has no preference. */
   shoppingDay: IsoWeekday | null;
@@ -237,6 +238,13 @@ export async function currentPlanId(today?: string): Promise<number | undefined>
 export async function listPlans(limit = 10): Promise<{ id: number; startDate: string; endDate: string; createdAt: string; name: string | null; personIds: number[] }[]> {
   const db = await getDb();
   return householdPlans(db, await requestHousehold(db), limit);
+}
+
+/** Whether this household has the plan: cheap enough to answer before anything is streamed, so a miss is still a 404. */
+export async function planAvailable(planId: number): Promise<boolean> {
+  if (!Number.isSafeInteger(planId) || planId <= 0) return false;
+  const db = await getDb();
+  return !!(await householdPlan(db, await requestHousehold(db), planId));
 }
 
 /** The page and the export model both need the view; a render builds it once. */
@@ -297,7 +305,7 @@ async function buildPlanView(planId: number, candidates?: Candidate[]): Promise<
     dates,
     mealTypes: row.setup.mealTypes as Slot[],
     people: targets,
-    cuisineBalance: row.setup.cuisineBalance,
+    cuisines: setupCuisines(row.setup.cuisines, row.setup.cuisineBalance),
     maxActiveMin: row.setup.maxActiveMin,
     weekdayMaxActiveMin: row.setup.weekdayMaxActiveMin,
     weekendMaxActiveMin: row.setup.weekendMaxActiveMin,
@@ -319,7 +327,7 @@ async function buildPlanView(planId: number, candidates?: Candidate[]): Promise<
     endDate: row.setup.endDate,
     dates,
     mealTypes: input.mealTypes as Slot[],
-    cuisineBalance: row.setup.cuisineBalance,
+    cuisines: input.cuisines as CuisineChoice[],
     maxActiveMin: row.setup.maxActiveMin,
     shoppingDay: isIsoWeekday(row.setup.shoppingDay) ? row.setup.shoppingDay : null,
     prepDay: isIsoWeekday(row.setup.prepDay) ? row.setup.prepDay : null,
@@ -336,13 +344,13 @@ async function buildPlanView(planId: number, candidates?: Candidate[]): Promise<
   };
 }
 
-export async function lastSetup(): Promise<{ personIds: number[]; mealTypes: Slot[]; cuisineBalance: number; maxActiveMin: number | null; weekdayMaxActiveMin: number | null; weekendMaxActiveMin: number | null; days: number; healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean } | null; prepStyle: "variety" | "leftovers" | "batch" | null; sameBreakfast: boolean } | undefined> {
+export async function lastSetup(): Promise<{ personIds: number[]; mealTypes: Slot[]; cuisines: CuisineChoice[]; maxActiveMin: number | null; weekdayMaxActiveMin: number | null; weekendMaxActiveMin: number | null; days: number; healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean } | null; prepStyle: "variety" | "leftovers" | "batch" | null; sameBreakfast: boolean } | undefined> {
   const db = await getDb();
   const access = await requestHousehold(db);
   const [r] = await db.select().from(s.planSetups).where(eq(s.planSetups.householdId, access.householdId)).orderBy(desc(s.planSetups.id)).limit(1);
   if (!r) return undefined;
   const days = datesBetween(r.startDate, r.endDate).length;
-  return { personIds: r.personIds, mealTypes: r.mealTypes as Slot[], cuisineBalance: r.cuisineBalance, maxActiveMin: r.maxActiveMin, weekdayMaxActiveMin: r.weekdayMaxActiveMin, weekendMaxActiveMin: r.weekendMaxActiveMin, days, healthFocus: r.healthFocus, prepStyle: r.prepStyle, sameBreakfast: r.sameBreakfast ?? false };
+  return { personIds: r.personIds, mealTypes: r.mealTypes as Slot[], cuisines: setupCuisines(r.cuisines, r.cuisineBalance), maxActiveMin: r.maxActiveMin, weekdayMaxActiveMin: r.weekdayMaxActiveMin, weekendMaxActiveMin: r.weekendMaxActiveMin, days, healthFocus: r.healthFocus, prepStyle: r.prepStyle, sameBreakfast: r.sameBreakfast ?? false };
 }
 
 export async function groceryChecks(planId: number): Promise<{ checked: Set<string>; manual: { id: number; text: string; checked: boolean }[] }> {

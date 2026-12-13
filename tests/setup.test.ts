@@ -6,7 +6,6 @@ const setup = {
   start_date: "2026-11-03",
   end_date: "2026-11-09",
   meal_types: ["breakfast", "lunch", "dinner"],
-  cuisine_balance: 0.5,
   pinned_recipes: [],
 };
 

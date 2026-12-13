@@ -2,6 +2,8 @@ import { requirePageMember } from "@/lib/auth/access";
 import { servingWeightG } from "@/lib/nutrition/portion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { PlanClient } from "@/components/PlanClient";
 import type { PlanSlotView } from "@/components/PlanClient";
 import { addDays, formatDay, nextMonday } from "@/lib/planner/dates";
@@ -13,7 +15,7 @@ import { getRoutineCatalog } from "@/lib/routines/catalog";
 import { planRoutineRows } from "@/lib/routines/view";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
 import { getData } from "@/lib/server/context";
-import { getCandidates, getHouseholdSettings, getPlanMilestones, getPlanRoutines, getPlanView, listPlans, proteinTargetOf } from "@/lib/server/queries";
+import { getCandidates, getHouseholdSettings, getPlanMilestones, getPlanRoutines, getPlanView, listPlans, planAvailable, proteinTargetOf } from "@/lib/server/queries";
 import { todayISO } from "@/lib/server/time";
 import { getPhotoIndex } from "@/lib/server/queries";
 
@@ -24,7 +26,17 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   await requirePageMember();
   const { id } = await params;
   const planId = Number(id);
-  if (!Number.isInteger(planId)) notFound();
+  // Answered before the skeleton is sent: once streaming starts the response is already 200.
+  if (!(await planAvailable(planId))) notFound();
+  // Not a loading.tsx for the same reason.
+  return (
+    <Suspense key={planId} fallback={<PageSkeleton title="Your plan" />}>
+      <Plan planId={planId} />
+    </Suspense>
+  );
+}
+
+async function Plan({ planId }: { planId: number }) {
   const view = await getPlanView(planId);
   if (!view) notFound();
   const candidates = await getCandidates(view.people.map((p) => p.id));

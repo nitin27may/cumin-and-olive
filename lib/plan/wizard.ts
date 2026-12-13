@@ -1,4 +1,5 @@
 import type { FeasibilityInput, FeasibilityResult, OptionalDay } from "../planner/feasibility-types";
+import { cuisineChoices, cuisinesFromBalance, type CuisineChoice } from "../planner/cuisine";
 import { addDays, datesBetween } from "../planner/dates";
 import { dietFlagsOf } from "../planner/diet";
 import type { DietFlag } from "../planner/diet";
@@ -55,7 +56,8 @@ export interface WizardDraft {
   weekendLimit: TimeChoice;
   /** Diet switches chosen here, for everyone eating. Null follows the profiles as they are. */
   diet: DietFlag[] | null;
-  cuisine: number;
+  /** Empty means all. */
+  cuisines: CuisineChoice[];
   health: HealthFocus;
   pinned: string[];
   prefs: Record<number, PrefLists>;
@@ -185,7 +187,7 @@ export function toFeasibilityInput(d: WizardDraft): FeasibilityInput {
     startDate: d.start,
     endDate: draftEnd(d),
     mealTypes: [...d.meals],
-    cuisineBalance: d.cuisine,
+    cuisines: d.cuisines,
     maxActiveMin: null,
     weekdayMaxActiveMin: d.weekdayLimit,
     weekendMaxActiveMin: d.weekendLimit,
@@ -264,7 +266,9 @@ export function parseDraft(raw: string | null | undefined, fallback: WizardDraft
     weekdayLimit: isTimeChoice(d.weekdayLimit) ? d.weekdayLimit : fallback.weekdayLimit,
     weekendLimit: isTimeChoice(d.weekendLimit) ? d.weekendLimit : fallback.weekendLimit,
     diet: d.diet === null ? null : isStringArray(d.diet) ? [...dietFlagsOf(d.diet)] : fallback.diet,
-    cuisine: typeof d.cuisine === "number" && d.cuisine >= 0 && d.cuisine <= 1 ? d.cuisine : fallback.cuisine,
+    // A draft kept from before the choices holds the slider value as `cuisine`.
+    cuisines: Array.isArray(d.cuisines) ? cuisineChoices(d.cuisines)
+      : typeof d.cuisine === "number" && d.cuisine >= 0 && d.cuisine <= 1 ? cuisinesFromBalance(d.cuisine) : fallback.cuisines,
     health:
       health && typeof health.nutrientDense === "boolean" && typeof health.lowSugar === "boolean" && typeof health.light === "boolean"
         ? { nutrientDense: health.nutrientDense, lowSugar: health.lowSugar, light: health.light }

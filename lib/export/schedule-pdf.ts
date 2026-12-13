@@ -2,6 +2,7 @@ import type { Content, TableCell, TDocumentDefinitions } from "pdfmake/interface
 import { renderPdf } from "./fonts";
 import { DEFAULT_PAPER, PAPERS, type Paper } from "./paper";
 import type { ScheduleEntry, ScheduleModel, ScheduleWeek } from "./schedule-model";
+import { BRAND } from "../brand";
 
 /**
  * The fridge sheet: one landscape page (A4 or Letter) per plan week, black on white, no colour needed. Text is as large
@@ -170,7 +171,7 @@ function weekContent(model: ScheduleModel, week: ScheduleWeek, level: FitLevel, 
     {
       columns: [
         { text: week.title, fontSize: 22, bold: true, color: INK, width: "*" },
-        { text: [{ text: `${model.audience}\n`, bold: true }, { text: total > 1 ? `Week ${week.n} of ${total}` : "Protein Kitchen" }], fontSize: 10, alignment: "right", color: INK, width: 230 },
+        { text: [{ text: `${model.audience}\n`, bold: true }, { text: total > 1 ? `Week ${week.n} of ${total}` : BRAND.name }], fontSize: 10, alignment: "right", color: INK, width: 230 },
       ],
       columnGap: 10,
       margin: [0, 0, 0, 8],
@@ -215,8 +216,8 @@ export function scheduleDefinition(model: ScheduleModel, level: FitLevel, paper:
     pageOrientation: "landscape",
     pageMargins: [MARGIN.left, MARGIN.top, MARGIN.right, MARGIN.bottom],
     defaultStyle: { font: "Roboto", fontSize: level.fontSize, color: INK },
-    info: { title: model.weeks.length === 1 ? model.weeks[0]!.title : "Weekly meal schedule", creator: "Protein Kitchen" },
-    footer: () => ({ text: `Generated ${model.generatedOn}. Protein Kitchen`, alignment: "right", fontSize: 9, color: INK, margin: [0, 8, MARGIN.right, 0] }),
+    info: { title: model.weeks.length === 1 ? model.weeks[0]!.title : "Weekly meal schedule", creator: BRAND.name },
+    footer: () => ({ text: `Generated ${model.generatedOn}. ${BRAND.name}`, alignment: "right", fontSize: 9, color: INK, margin: [0, 8, MARGIN.right, 0] }),
     content: gridContent(model, level, { paper, moreAt: "in the app" }),
   };
 }

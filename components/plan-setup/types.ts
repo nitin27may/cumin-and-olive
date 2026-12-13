@@ -1,3 +1,4 @@
+import type { CuisineChoice } from "@/lib/planner/cuisine";
 import type { PickerIngredient, PrefSet } from "@/components/IngredientPicker";
 import type { StepProblem, TimeChoice, WizardDraft } from "@/lib/plan/wizard";
 import type { DietFlag } from "@/lib/planner/diet";
@@ -37,7 +38,7 @@ export interface SetupProps {
     start: string;
     end: string;
     meals: string[];
-    cuisineBalance: number;
+    cuisines: CuisineChoice[];
     weekdayLimit: TimeChoice;
     weekendLimit: TimeChoice;
     health: { nutrientDense: boolean; lowSugar: boolean; light: boolean };

@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { test, expect } from "./member-fixture";
+import { makeFullDayPlan } from "./side-picker";
 import { readPdf } from "../helpers/pdf-text";
 
 const SIZES = { A4: [595, 842], Letter: [612, 792] } as const;
@@ -35,9 +36,8 @@ async function expectNoChrome(page: Page) {
 
 test("the plan, grocery list, prep guide and a recipe print without the app around them", async ({ page }) => {
   test.setTimeout(240_000);
-  await page.goto("/plan/new");
-  await page.getByRole("button", { name: "Generate plan", exact: true }).click();
-  await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/, { timeout: 60_000 });
+  // The wizard repeats the household's last meals, which an earlier spec may have left at dinner only, with no sides.
+  await makeFullDayPlan(page);
   const planPath = new URL(page.url()).pathname;
   const side = (await page.getByTestId("sides").first().textContent())!.replace(/^with /, "").split(", ")[0]!;
   const dish = await page.getByTestId("week").locator('button[data-print="keep"] span.block.font-semibold:visible').first().textContent();

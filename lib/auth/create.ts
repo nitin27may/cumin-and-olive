@@ -13,6 +13,7 @@ import { isAllowlisted, normaliseEmail, type SignupAllowlist } from "./allowlist
 import { accountDeletion } from "./account-deletion";
 import { EMAIL_CODE_ATTEMPTS, EMAIL_CODE_LENGTH, EMAIL_CODE_TTL_SECONDS } from "./email-code";
 import { accountHasPassword, revokeOtherSessions, takePasswordAttempt, type PasswordOutcome } from "./password";
+import { BRAND } from "../brand";
 
 export interface AuthCodeMail {
   email: string;
@@ -64,7 +65,7 @@ export function createAuth(db: Db, options: AuthOptions) {
   const linkErrorCallback = "/sign-in?emailLinkError=1";
   const ipHeader = options.isVercel ? "x-vercel-forwarded-for" : "x-forwarded-for";
   const auth = betterAuth({
-    appName: "Protein Kitchen",
+    appName: BRAND.name,
     baseURL: options.baseURL,
     secret: options.secret,
     logger: {

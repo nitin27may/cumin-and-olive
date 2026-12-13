@@ -1,4 +1,4 @@
-# UI and UX research: Protein Kitchen
+# UI and UX research: Cumin & Olive
 
 Status: research and recommendations, 2026-10-22. Scope: the plan-setup flow, week preview, swaps, groceries, cook mode, Today card, and the PWA constraints that shape them. Product intent is in `PLAN.md`; this document turns it into interaction decisions.
 

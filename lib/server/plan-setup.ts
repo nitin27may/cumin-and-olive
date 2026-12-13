@@ -1,5 +1,6 @@
 import * as s from "../db/schema";
 import type { Tx } from "../db/tx";
+import { balanceForCuisines, type CuisineChoice } from "../planner/cuisine";
 import { isIsoWeekday } from "../planner/weekdays";
 
 /** Relative imports only, so tests can run this against an in-memory database. */
@@ -10,7 +11,10 @@ export interface PlanSetupValues {
   startDate: string;
   endDate: string;
   mealTypes: string[];
-  cuisineBalance: number;
+  /** The cuisines asked for; empty means all. */
+  cuisines?: CuisineChoice[];
+  /** Only for rows written without `cuisines`, as before there were choices. */
+  cuisineBalance?: number;
   maxActiveMin: number | null;
   weekdayMaxActiveMin?: number | null;
   weekendMaxActiveMin?: number | null;
@@ -34,7 +38,8 @@ export async function insertPlanSetup(tx: Tx, v: PlanSetupValues): Promise<numbe
       startDate: v.startDate,
       endDate: v.endDate,
       mealTypes: v.mealTypes,
-      cuisineBalance: v.cuisineBalance,
+      cuisines: v.cuisines ?? null,
+      cuisineBalance: v.cuisines ? balanceForCuisines(v.cuisines) : (v.cuisineBalance ?? 0.6),
       maxActiveMin: v.maxActiveMin,
       weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null,
       weekendMaxActiveMin: v.weekendMaxActiveMin ?? null,

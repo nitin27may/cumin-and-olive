@@ -14,10 +14,11 @@ import { aisleLabel, grams } from "@/lib/format";
 import {
   anonProteinTargetG, browserStores, clearAllAnonState, type AnonDraft, type AnonProfile,
 } from "@/lib/plan/anon-draft";
-import { draftDays, draftPlanInput, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
+import { changeDraftSide, draftCuisineNotes, draftDays, draftPlanInput, draftSideOptions, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
 import { deviceGroceryLines } from "@/lib/plan/anon-groceries";
 import { sideViews } from "@/lib/plan/meal-amounts";
 import { dietAllows } from "@/lib/planner/diet";
+import { REFERENCE_KCAL } from "@/lib/planner/energy";
 import type { AnonLibrary } from "@/lib/plan/anon-library";
 import { draftScreen } from "@/lib/plan/draft-state";
 import { useDeviceDraft } from "@/lib/plan/use-device-draft";
@@ -127,11 +128,14 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
     swap: (slot, recipe) => apply(swapDraftSlot(draft, profile, library, ref(slot), recipe)),
     lock: (slot, locked) => apply(toggleDraftLock(draft, ref(slot), locked)),
     portion: (slot, _person, servings) => apply(setDraftPortion(draft, ref(slot), servings)),
+    sideOptions: (slot, side) => draftSideOptions(draft, profile, library, ref(slot), side),
+    side: (slot, side, next) => apply(changeDraftSide(draft, profile, library, ref(slot), side, next)),
     addShake: () => apply(enableDraftShake(draft, profile, library, seed(), new Date())),
     banner: (
       <div className="space-y-3" data-testid="device-banner">
         <Banner tone="warn" title="This plan is on this device only">
           <p>It is not saved to an account yet. Save it to keep it, share the grocery list and open the prep guide.</p>
+          {profile.kcalTarget === null ? <p className="mt-1">Portions here assume about {REFERENCE_KCAL.toLocaleString("en-US")} kcal a day. Saving fits them to your age and height, so protein per meal can change.</p> : null}
           <Button className="mt-2" size="lg" onClick={savePlan} loading={saving}>Save plan</Button>
         </Banner>
         {warning ? <Banner tone="info">{warning}</Banner> : null}
@@ -173,6 +177,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
         days={days.map((d) => ({ date: d.date, personId: 1, proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}
         slots={slots}
         makeAheadWeekMin={0}
+        notes={draftCuisineNotes(draft, profile, library)}
         allRecipes={library.candidates.filter((c) => dietAllows(c, eating)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
       />
       <BuyList draft={draft} library={library} />

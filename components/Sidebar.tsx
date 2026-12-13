@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SignOutButton } from "./auth/SignOutButton";
+import { BRAND } from "@/lib/brand";
 
 function icon(d: string): ReactNode {
   return (
@@ -76,7 +77,10 @@ export function Sidebar({ account, photoReview }: { account: "visitor" | "setup"
   const path = usePathname();
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex">
-      <Link href="/" className="px-5 pb-5 pt-6 font-display text-xl font-bold leading-none text-primary">Protein Kitchen</Link>
+      <div className="px-5 pb-5 pt-6">
+        <Link href="/" className="font-display text-xl font-bold leading-none text-primary">{BRAND.name}</Link>
+        <p className="mt-1 text-xs text-muted">{BRAND.tagline}</p>
+      </div>
       <nav aria-label="Main" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3">
         {links.filter((l) => account !== "visitor" || !l.signedIn).map((l) => <NavLink key={l.href} l={l} active={l.match(path)} />)}
       </nav>

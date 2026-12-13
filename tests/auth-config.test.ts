@@ -80,7 +80,7 @@ describe("explicit, awaited auth code delivery", () => {
     const body = request.mock.calls[0]![1]!.body;
     expect(typeof body).toBe("string");
     expect(JSON.parse(String(body))).toMatchObject({
-      from: mailEnv.AUTH_EMAIL_FROM, to: [mail.email], subject: "Verify your Protein Kitchen email",
+      from: mailEnv.AUTH_EMAIL_FROM, to: [mail.email], subject: "Verify your Cumin & Olive email",
       text: expect.stringContaining("123456"),
     });
   });
@@ -108,8 +108,8 @@ describe("explicit, awaited auth code delivery", () => {
     const url = "https://kitchen.example.test/api/auth/magic-link/verify?token=synthetic";
     await resendAuthSender(mailEnv, request)({ email: mail.email, type: "sign-in-link", url });
     expect(JSON.parse(String(request.mock.calls[0]![1]!.body))).toEqual({
-      from: mailEnv.AUTH_EMAIL_FROM, to: [mail.email], subject: "Your Protein Kitchen sign-in link",
-      text: `Sign in to Protein Kitchen:\n${url}\n\nThis link can be used once and expires in five minutes. If you did not request it, ignore this email.`,
+      from: mailEnv.AUTH_EMAIL_FROM, to: [mail.email], subject: "Your Cumin & Olive sign-in link",
+      text: `Sign in to Cumin & Olive:\n${url}\n\nThis link can be used once and expires in five minutes. If you did not request it, ignore this email.`,
     });
   });
   it("notifies an email address without exposing household identity or an acceptance token", async () => {
@@ -120,7 +120,7 @@ describe("explicit, awaited auth code delivery", () => {
     });
     const body = JSON.parse(String(request.mock.calls[0]![1]!.body));
     expect(body).toMatchObject({
-      to: [mail.email], subject: "A Protein Kitchen household is ready for you",
+      to: [mail.email], subject: "A Cumin & Olive household is ready for you",
       text: expect.stringContaining(url),
     });
     expect(body.text).not.toContain("household name");

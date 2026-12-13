@@ -1,6 +1,7 @@
 import type { Db } from "../db/client";
 import { requireHouseholdProfile, type HouseholdAccess } from "../auth/household-access";
 import { planMatchesDraft, type AnonDraft } from "../plan/anon-draft";
+import { setupCuisines } from "../planner/cuisine";
 import { datesBetween } from "../planner/dates";
 import { eligibleForLeftover } from "../planner/leftovers";
 import { generatePlan, portionsFor, slotShares } from "../planner/generate";
@@ -93,14 +94,15 @@ export async function importDraftPlan(args: {
   const personId = requireHouseholdProfile(access);
   const check = PlanSetupSchema.safeParse({
     person_ids: [String(personId)], start_date: v.startDate, end_date: v.endDate, meal_types: v.mealTypes,
-    cuisine_balance: v.cuisineBalance, max_active_min: v.maxActiveMin ?? undefined, pinned_recipes: v.pinned,
+    max_active_min: v.maxActiveMin ?? undefined, pinned_recipes: v.pinned,
     shopping_day: v.shoppingDay ?? null, prep_day: v.prepDay ?? null,
   });
   if (!check.success) return { ok: false, error: check.error.issues[0]?.message ?? "Check the dates" };
 
+  const cuisines = setupCuisines(v.cuisines, v.cuisineBalance);
   const input: PlanInput = {
     dates: datesBetween(v.startDate, v.endDate), mealTypes: v.mealTypes as Slot[], people: [target],
-    cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin,
+    cuisines, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin,
     weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
     pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed: draft.seed,
   };
@@ -113,7 +115,7 @@ export async function importDraftPlan(args: {
   const routines = await planRoutineRowsFor(args.db, [personId], v.startDate, v.endDate, 0);
   const planId = await persistHouseholdPlan(args.db, access, {
     setup: {
-      personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance,
+      personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisines,
       maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
       weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null,
       shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: args.now.toISOString(),

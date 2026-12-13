@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/googl
 import { headers } from "next/headers";
 import Link from "next/link";
 import { BottomNav } from "@/components/BottomNav";
+import { OfflineNotice } from "@/components/OfflineNotice";
 import { HeaderSettingsLink, HeaderSignInLink, Sidebar } from "@/components/Sidebar";
 import { RegisterSW } from "@/components/RegisterSW";
 import { PrintPreparer } from "@/components/PrintPreparer";
@@ -20,14 +21,15 @@ import { getHouseholdSettings } from "@/lib/server/queries";
 import { DEFAULT_LOCALE } from "@/lib/locale";
 import "./globals.css";
 import "./print.css";
+import { BRAND } from "@/lib/brand";
 
 const body = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--nf-body", display: "swap" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--nf-display", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Protein Kitchen", template: "%s · Protein Kitchen" },
-  description: "Vegetarian meal plans with computed protein, groceries and cook mode.",
-  appleWebApp: { capable: true, title: "Kitchen", statusBarStyle: "default" },
+  title: { default: BRAND.name, template: `%s · ${BRAND.name}` },
+  description: `${BRAND.tagline} Vegetarian meal plans with computed protein, groceries and cook mode.`,
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -66,7 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur lg:hidden">
               <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
                 <Link href="/" className="inline-flex min-h-11 items-center whitespace-nowrap text-lg font-bold text-primary">
-                  Protein Kitchen
+                  {BRAND.name}
                 </Link>
                 <div className="flex min-w-0 items-center">
                   {account.kind === "visitor" ? (
@@ -93,6 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </header>
             <main id="main" className="mx-auto max-w-2xl lg:max-w-[88rem] lg:px-6">
+              <OfflineNotice />
               {children}
             </main>
           </div>

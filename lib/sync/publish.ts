@@ -6,6 +6,7 @@ import { stableJson } from "../human/util";
 import type { GitTreeEntry, PrivateStateRepository } from "./github";
 import { StateGitHubError } from "./github";
 import { STATE_SYNC_CLASSES, type StateSnapshot } from "./snapshot";
+import { BRAND } from "../brand";
 
 const ROOT = "protein-kitchen/";
 const CHECKPOINT = `${ROOT}manifest.json`;
@@ -145,7 +146,7 @@ export async function publishState(
   if (!same(managed(proposed), desired) || JSON.stringify(unmanaged(proposed)) !== JSON.stringify(unmanaged(currentTree))) {
     throw new Error("State repository returned an incorrect proposed tree.");
   }
-  const commit = await repository.createCommit(head, tree, "Sync selected Protein Kitchen state");
+  const commit = await repository.createCommit(head, tree, `Sync selected ${BRAND.name} state`);
   try { await repository.advance(commit); }
   catch (error) {
     if (error instanceof StateGitHubError && (error.retryable || error.status === 409 || error.status === 422)) {

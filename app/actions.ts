@@ -20,7 +20,9 @@ import { loadNight } from "@/lib/server/prep";
 import { getPlanExport } from "@/lib/server/export";
 import type { PlanExport } from "@/lib/export/model";
 import { generatePlan, suggestSwaps } from "@/lib/planner/generate";
+import { setupCuisines } from "@/lib/planner/cuisine";
 import { composeChanged } from "@/lib/planner/compose";
+import { sideAlternatives, sideChanges } from "@/lib/planner/sides";
 import { applyDietChange, dietAllows, dietFlagsOf, planDiet } from "@/lib/planner/diet";
 import { leftoverChanges } from "@/lib/planner/leftovers";
 import { insertSides } from "@/lib/server/plan-persistence";
@@ -206,7 +208,6 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
     start_date: v.startDate,
     end_date: v.endDate,
     meal_types: v.mealTypes,
-    cuisine_balance: v.cuisineBalance,
     max_active_min: v.maxActiveMin ?? undefined,
     pinned_recipes: v.pinned,
     shopping_day: v.shoppingDay ?? null,
@@ -243,12 +244,13 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
     if (pref) await savePrefs(db, access, p.id, pref.liked, pref.avoided);
   }
 
+  const cuisines = setupCuisines(v.cuisines, v.cuisineBalance);
   const dates = datesBetween(v.startDate, v.endDate);
   const targets = await Promise.all(chosen.map((person) => toPersonTarget(person, v.startDate)));
   const seed = Math.floor(Math.random() * 2 ** 31);
   const candidates = await getCandidates(v.personIds);
   const plan = generatePlan(
-    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin, weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed },
+    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisines, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin, weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed },
     candidates,
   );
   if (plan.slots.length === 0) return fail("No recipes match these choices. Remove an avoided ingredient, turn off a diet switch or relax the time limit.");
@@ -259,7 +261,7 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   // Routine choices of the people in the plan are copied into the plan, so its groceries and prep stay stable if a choice changes later.
   const routineRows = await planRoutineRowsFor(db, v.personIds, v.startDate, v.endDate, 0);
   const planId = await persistHouseholdPlan(db, access, {
-    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: now },
+    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisines, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: now },
     seed, slots: plan.slots, routines: routineRows, recipeIds: (await recipeIds()).bySlug, warnings: plan.warnings,
   });
   refresh(planId);
@@ -354,7 +356,6 @@ export async function previewFeasibility(input: FeasibilityInput): Promise<Resul
     start_date: v.startDate,
     end_date: v.endDate,
     meal_types: v.mealTypes,
-    cuisine_balance: v.cuisineBalance,
     max_active_min: v.maxActiveMin ?? undefined,
     pinned_recipes: v.pinned,
   });
@@ -371,7 +372,7 @@ export async function previewFeasibility(input: FeasibilityInput): Promise<Resul
     const withDiet = v.diet ? { ...t, diet: new Set(v.diet) } : t;
     return pref ? { ...withDiet, liked: new Set(pref.liked.filter((l) => !pref.avoided.includes(l))), avoided: new Set(pref.avoided) } : withDiet;
   });
-  const result = computeFeasibility({ ...v, mealTypes: v.mealTypes as FeasibilityInput["mealTypes"] }, await getCandidates(v.personIds), targets);
+  const result = computeFeasibility({ ...v, cuisines: setupCuisines(v.cuisines, v.cuisineBalance), mealTypes: v.mealTypes as FeasibilityInput["mealTypes"] }, await getCandidates(v.personIds), targets);
   return { ok: true, result };
 }
 
@@ -491,6 +492,60 @@ export async function swapSlot(planId: number, slotId: number, recipeSlug: strin
       for (const [pid, servings] of Object.entries(meal.servings)) await tx.insert(s.planSlotPortions).values({ planSlotId: stored.id, personId: Number(pid), servings });
       await tx.delete(s.planSlotSides).where(eq(s.planSlotSides.planSlotId, stored.id));
       await insertSides(tx, stored.id, meal.sides ?? [], rid.bySlug);
+    }
+    return { ok: true };
+  });
+  if (written.ok) refresh(planId);
+  return written;
+}
+
+export interface SideOption {
+  slug: string;
+  name: string;
+  proteinG: number;
+  kcal: number;
+  activeMin: number;
+}
+
+/** A meal that is being cooked and the plan's recipes, when `side` really is on its plate. */
+async function sideContext(planId: number, slotId: number, side: string) {
+  const view = await getPlanView(planId);
+  const slot = view?.slots.find((x) => x.id === slotId);
+  if (!view || !slot?.sides?.some((x) => x.recipeSlug === side)) return undefined;
+  return { view, slot, candidates: await getCandidates(view.people.map((p) => p.id)) };
+}
+
+export async function getSideOptions(planId: number, slotId: number, side: string): Promise<Result<{ options: SideOption[] }>> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const found = await sideContext(planId, slotId, side);
+  if (!found) return fail("That side is not on this meal any more.");
+  const options = sideAlternatives(found.slot, side, found.view.input, found.candidates).map((c) => ({
+    slug: c.slug, name: c.name, proteinG: Math.round(c.perServing.protein_g * 10) / 10, kcal: Math.round(c.perServing.kcal), activeMin: c.activeMin,
+  }));
+  return { ok: true, options };
+}
+
+/** Replaces one side of a meal, or removes it (`next` is null). Meals reheating this one change with it. */
+export async function changeSide(planId: number, slotId: number, side: string, next: string | null): Promise<Result> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const found = await sideContext(planId, slotId, side);
+  if (!found) return fail("That side is not on this meal any more.");
+  const { view, slot, candidates } = found;
+  if (slot.locked) return fail("Unlock this meal to change its sides.");
+  // Diet switches and time limits hold for a side picked by hand too, so only what was offered is accepted.
+  const to = next === null ? null : sideAlternatives(slot, side, view.input, candidates).find((c) => c.slug === next);
+  if (to === undefined) return fail("That side does not fit this meal's time limit or the plan's diet switches.");
+  const changes = sideChanges(view.slots, slot, side, to, candidates);
+  const ids = (await recipeIds()).bySlug;
+  const written = await planMutation(planId, async (tx) => {
+    if (!(await slotBelongsToPlan(tx, planId, slotId))) return fail("Meal not found in this plan.");
+    for (const change of changes) {
+      const meal = view.slots.find((x) => x.date === change.date && x.slot === change.slot);
+      if (!meal) continue;
+      await tx.delete(s.planSlotSides).where(eq(s.planSlotSides.planSlotId, meal.id));
+      await insertSides(tx, meal.id, change.sides, ids);
     }
     return { ok: true };
   });

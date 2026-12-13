@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { authRequest } from "@/lib/auth/browser";
 import { Banner, Button, Field, Input } from "@/components/ui";
+import { BRAND } from "@/lib/brand";
 
 type Method = "code" | "password";
 
@@ -33,7 +34,7 @@ export function DeleteAccountControls({ email, hasPassword, onlyMember }: { emai
   async function sendCode() {
     await authRequest("/email-otp/send-verification-otp", { email, type: "email-verification" });
     setSent(true); setCode("");
-    setNotice(`We sent a six-digit code to ${email}. The subject reads "Verify your Protein Kitchen email". It expires in five minutes and works once.`);
+    setNotice(`We sent a six-digit code to ${email}. The subject reads "Verify your ${BRAND.name} email". It expires in five minutes and works once.`);
   }
   const ready = confirmation === "DELETE" && (method === "password" ? password.length > 0 : /^\d{6}$/.test(code));
   return <section className="space-y-3" aria-labelledby="delete-heading">

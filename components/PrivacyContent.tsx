@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CONTACT_NOT_SET, type PrivacyContact } from "@/lib/privacy-contact";
+import { BRAND } from "@/lib/brand";
 
 const link = "font-semibold text-primary underline-offset-2 hover:underline";
 
@@ -19,7 +20,7 @@ export function PrivacyContent({ contact }: { contact: PrivacyContact }) {
   return <article className="mx-auto max-w-2xl space-y-8 px-4 pb-28 pt-8">
     <header className="space-y-3">
       <h1 className="text-2xl font-bold">Privacy</h1>
-      <p>Protein Kitchen is a personal meal planner. This page lists what it stores, where it is kept, how your email address is used, and how to download or delete your data. It is not legal advice.</p>
+      <p>{BRAND.name} is a personal meal planner. This page lists what it stores, where it is kept, how your email address is used, and how to download or delete your data. It is not legal advice.</p>
     </header>
 
     <Section id="store" title="What we store">

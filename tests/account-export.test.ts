@@ -141,7 +141,7 @@ describe("account download route", () => {
     expect(result.status).toBe(200);
     expect(result.headers.get("cache-control")).toBe("private, no-store");
     expect(result.headers.get("content-type")).toContain("application/json");
-    expect(result.headers.get("content-disposition")).toBe('attachment; filename="protein-kitchen-account.json"');
+    expect(result.headers.get("content-disposition")).toBe('attachment; filename="cumin-and-olive-account.json"');
     expect(await result.json()).toMatchObject({ account: { email: "first@example.test" }, profile: { name: "Synthetic First private profile" } });
     expect(routeAccess).toHaveBeenCalledWith(expect.any(Request));
   });
