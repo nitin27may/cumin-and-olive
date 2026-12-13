@@ -86,7 +86,8 @@ export function Pill({ children, tone = "info" }: { children: ReactNode; tone?: 
 }
 
 /** Protein progress. Colour is never the only signal: the numbers and a word are always shown. */
-export function ProteinBar({ value, target, label }: { value: number; target: number; label?: string }) {
+/** `label` names the bar for screen readers; `caption` is what is shown, when the name is already on screen beside it. */
+export function ProteinBar({ value, target, label, caption }: { value: number; target: number; label?: string; caption?: string }) {
   const pct = target > 0 ? Math.min(100, (value / target) * 100) : 0;
   const status = value >= target ? "met" : value >= target * 0.85 ? "near" : "short";
   const colour = status === "met" ? "bg-ok" : status === "near" ? "bg-warn" : "bg-bad";
@@ -94,7 +95,7 @@ export function ProteinBar({ value, target, label }: { value: number; target: nu
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-        <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{label ?? "Protein"}</span>
+        <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{caption ?? label ?? "Protein"}</span>
         <span className="shrink-0 tabular-nums">
           <strong>{Math.round(value)}</strong> of {Math.round(target)} g <span className="text-muted">({word})</span>
         </span>

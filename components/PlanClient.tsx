@@ -9,6 +9,7 @@ import { deletePlan, enableShake, getSwapOptions, regeneratePlan, setPortion, sw
 import type { SwapOption } from "@/app/actions";
 import { RecipeThumb } from "@/components/RecipeThumb";
 import { announcePlanStep, NextSteps } from "@/components/plan/NextSteps";
+import { RegenerateButton } from "@/components/plan/RegenerateButton";
 import { FridgeSchedule } from "@/components/FridgeSchedule";
 import { PlanRoutinesCard } from "@/components/routines/PlanRoutinesCard";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
@@ -170,7 +171,7 @@ export function PlanClient(p: PlanProps) {
       <LinkButton href="/groceries" size="lg" className="w-full">Open grocery list</LinkButton>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <LinkButton href={`/plan/${p.planId}/prep`} variant="secondary" className="sm:col-span-2 lg:col-span-1 xl:col-span-2">Meal prep guide</LinkButton>
-        <Button variant="secondary" loading={pending} onClick={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")}>Regenerate</Button>
+        <RegenerateButton pending={pending} onConfirm={() => run(() => regeneratePlan(p.planId), "New plan made. Locked meals were kept.")} />
         <LinkButton href="/plan/new" variant="secondary">New plan</LinkButton>
       </div>
       <FridgeSchedule planId={p.planId} people={p.people.map((x) => ({ id: x.id, name: x.name }))} />
@@ -194,7 +195,7 @@ export function PlanClient(p: PlanProps) {
 
   return (
     <fieldset disabled={!hydrated} className="min-w-0 pb-6">
-      {p.draft ? <div className="px-4 pt-3">{p.draft.banner}</div> : <NextSteps planId={p.planId} milestones={p.milestones!} />}
+      {p.draft ? <div className="px-4 pt-3">{p.draft.banner}</div> : null}
       {p.makeAheadWeekMin > 0 ? (
         <p className={`px-4 pt-2 text-sm ${p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? "font-semibold text-warn" : "text-muted"}`}>
           Make-ahead work this week: about {p.makeAheadWeekMin} min, done on your prep day{p.makeAheadWeekMin > MAKE_AHEAD_WEEK_WARN_MIN ? ". That is a lot for one session; swap a meal or buy a part." : "."}
@@ -218,6 +219,8 @@ export function PlanClient(p: PlanProps) {
         <h1 className="text-2xl font-bold leading-tight">{view === "day" ? current.long : view === "sheet" ? "Spreadsheet" : "Whole plan"}</h1>
         <Segmented value={view} onChange={setView} label="View" options={[{ value: "day", label: "Day" }, { value: "overview", label: "Overview" }, ...(p.draft ? [] : [{ value: "sheet" as const, label: "Sheet" }])]} />
       </div>
+
+      {p.draft ? null : <NextSteps planId={p.planId} milestones={p.milestones!} />}
 
       {message ? <div className="px-4 pt-3 lg:px-4"><Banner tone={message.tone === "ok" ? "ok" : "bad"}>{message.text}</Banner></div> : null}
 
@@ -265,7 +268,7 @@ export function PlanClient(p: PlanProps) {
                       </div>
                       <p className="text-sm text-muted tabular-nums">{kcalFor(person.id)} kcal</p>
                     </div>
-                    <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} />
+                    <ProteinBar value={prot} target={person.target} label={p.people.length > 1 ? person.name : "Protein today"} caption="Protein" />
                   </div>
                 );
               })}
