@@ -65,7 +65,13 @@ const withWeekday = (iso: string) => `${weekdayOf(iso).slice(0, 3)} ${shortDate(
 /** "about 440 g" reads "440 g" on the fridge. A non-breaking space keeps the unit with its number. */
 const short = (portion: string) => portion.replace(/^about /, "").replace(/ g$/, "\u00A0g");
 
-function entriesFor(rows: MealRow[], everyone: boolean, peopleCount: number): ScheduleEntry[] {
+/** Cells are narrow: a person goes by their first name when no one else in the plan shares it. */
+export function cellNames(people: PlanExport["people"]): Map<number, string> {
+  const first = (name: string) => name.trim().split(/\s+/)[0]!;
+  return new Map(people.map((p) => [p.id, people.filter((o) => first(o.name) === first(p.name)).length === 1 ? first(p.name) : p.name]));
+}
+
+function entriesFor(rows: MealRow[], everyone: boolean, peopleCount: number, names: Map<number, string>): ScheduleEntry[] {
   const byRecipe = new Map<string, MealRow[]>();
   for (const r of rows) {
     const key = `${r.leftover ? "L" : "F"}|${r.recipe}`;
@@ -74,7 +80,7 @@ function entriesFor(rows: MealRow[], everyone: boolean, peopleCount: number): Sc
   return [...byRecipe.values()].map((group) => {
     const first = group[0]!;
     const portion = short(first.portion);
-    const perPerson = group.map((g) => `${g.person}: ${short(g.portion)}`);
+    const perPerson = group.map((g) => `${names.get(g.personId) ?? g.person}: ${short(g.portion)}`);
     let detail: string;
     if (!everyone || peopleCount <= 1) detail = portion;
     else if (group.length === peopleCount && group.every((g) => g.portion === first.portion)) detail = `Each: ${portion}`;
@@ -100,7 +106,7 @@ export function buildScheduleModel(plan: PlanExport, prep: readonly SchedulePrep
       const cells: Record<string, ScheduleEntry[]> = {};
       for (const slot of slots) {
         const rows = meals.filter((m) => m.date === date && m.slot === slot);
-        if (rows.length > 0) cells[slot] = entriesFor(rows, !person, plan.people.length);
+        if (rows.length > 0) cells[slot] = entriesFor(rows, !person, plan.people.length, cellNames(plan.people));
       }
       return { date, weekday: weekdayOf(date), dateLabel: shortDate(date), cells };
     });

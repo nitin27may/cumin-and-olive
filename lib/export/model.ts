@@ -86,6 +86,7 @@ export interface DayRow extends Nutrients {
 }
 
 export interface GroceryRow {
+  slug: string;
   aisle: string;
   item: string;
   state: string;
@@ -274,10 +275,14 @@ export function buildPlanExport(i: ExportInput): PlanExport {
   const grocery: GroceryRow[] = whole.lines.map((l) => {
     const ing = i.ingredients.get(l.ingredient)!;
     return {
+      slug: l.ingredient,
       aisle: aisleLabel(l.aisle),
       item: l.name,
       state: l.state,
-      weekG: perWeek.map((m) => Math.round(m.get(l.ingredient) ?? 0)),
+      weekG: perWeek.map((m) => {
+        const g = m.get(l.ingredient) ?? 0;
+        return g > 0 ? Math.max(1, Math.round(g)) : 0;
+      }),
       needG: Math.round(l.grams),
       buyG: l.buyGrams,
       packs: l.packs,
