@@ -17,7 +17,7 @@ function plan(days: number, opts: { names?: (i: number, slot: string) => string;
   const meals: MealRow[] = [];
   for (let i = 0; i < days; i++) {
     const date = addDay(start, i);
-    for (const slot of ["Breakfast", "Lunch", "Snack", "Dinner", ...(opts.shake ? ["Shake"] : [])]) {
+    for (const slot of ["Breakfast", "Lunch", "Dinner", "Snack", ...(opts.shake ? ["Shake"] : [])]) {
       people.forEach((p, k) => meals.push(meal(date, slot, opts.names?.(i, slot) ?? `${slot} dish ${i}`, p, k === 0 ? "2 rotis" : "1 roti", { week: Math.floor(i / 7) + 1, personId: k + 1 })));
     }
   }
@@ -47,12 +47,12 @@ describe("buildScheduleModel", () => {
     const m = buildScheduleModel(plan(7), [])!;
     expect(m.weeks[0]!.title).toBe("Week of Mon 2 Nov to Sun 8 Nov");
     expect(m.weeks[0]!.days.map((d) => d.weekday)).toEqual(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
-    expect(m.slots).toEqual(["Breakfast", "Lunch", "Snack", "Dinner"]);
+    expect(m.slots).toEqual(["Breakfast", "Lunch", "Dinner", "Snack"]);
     expect(shortDate("2026-12-09")).toBe("9 Dec");
   });
   it("adds a Shake column only when the plan uses one", () => {
     expect(buildScheduleModel(plan(7), [])!.slots).not.toContain("Shake");
-    expect(buildScheduleModel(plan(7, { shake: true }), [])!.slots).toEqual(["Breakfast", "Lunch", "Snack", "Dinner", "Shake"]);
+    expect(buildScheduleModel(plan(7, { shake: true }), [])!.slots).toEqual(["Breakfast", "Lunch", "Dinner", "Snack", "Shake"]);
   });
   it("leaves cells empty when nothing is planned", () => {
     const p = plan(7);

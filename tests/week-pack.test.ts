@@ -2,14 +2,16 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadData } from "../lib/data/load";
 import { buildPlanExport, type ExportSlot } from "../lib/export/model";
-import { measure, purchase } from "../lib/export/kitchen-units";
+import { besideAmount, measure, purchase } from "../lib/export/kitchen-units";
 import { fallbackRuns } from "../lib/export/fonts";
 import { buildCookedGroceryList, buildGroceryList } from "../lib/grocery/aggregate";
 import { buildPrepGuide } from "../lib/prep/session";
 import { parsePaper } from "../lib/export/paper";
-import { buildPdf } from "../lib/export/pdf";
+import { buildPdf, shoppingSummary } from "../lib/export/pdf";
 import { buildWeekPack, parseSections, type WeekPackData } from "../lib/export/week-pack-model";
-import { readPdf } from "./helpers/pdf-text";
+import { SLOT_LABEL } from "../lib/format";
+import { SLOT_ORDER } from "../lib/planner/slot-order";
+import { readPdf, readPdfRuns } from "./helpers/pdf-text";
 
 const data = loadData(path.resolve(__dirname, ".."));
 const addDay = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -68,6 +70,19 @@ describe("kitchen units", () => {
     expect(measure("onion", 150)).toBe("150 g (about 1 onion)");
     expect(measure("paneer", 212)).toBe("210 g");
   });
+  it("uses whole grams for small weights, and keeps a fraction only under a gram", () => {
+    expect([measure("dill-weed-fresh", 4.5), measure("dill-weed-fresh", 12.4), measure("asafoetida", 0.5)]).toEqual(["5 g", "12 g", "0.5 g"]);
+  });
+  it("does not print the noun twice beside a count", () => {
+    const beside = (name: string, slug: string, g: number) => besideAmount(name, purchase(slug, g));
+    expect(beside("Onion", "onion", 930)).toEqual({ name: "", amount: "7 onions", detail: "about 930 g" });
+    expect(beside("Tomato", "tomato", 1750).name).toBe("");
+    expect(beside("Lemon juice", "lemon-juice", 105)).toEqual({ name: "", amount: "3 lemons", detail: "for juice, about 105 g" });
+    expect(beside("Eggplant (brinjal)", "eggplant", 600)).toEqual({ name: "", amount: "2 eggplants", detail: "brinjal, about 600 g" });
+    expect(beside("Green capsicum", "capsicum-green", 500).name).toBe("Green capsicum");
+    expect(beside("Paneer", "paneer", 280).name).toBe("Paneer");
+    expect(beside("Dill weed", "dill-weed-fresh", 12)).toEqual({ name: "Dill weed", amount: "20 g", detail: "" });
+  });
 });
 
 describe("buildWeekPack", () => {
@@ -113,6 +128,29 @@ describe("buildWeekPack", () => {
     expect(pantry).toContain("Salt, table");
     for (const produce of ["Lemon juice", "Ginger root", "Hot chili pepper"]) expect(pantry).not.toContain(produce);
     expect(bought.filter((n) => pantry.includes(n))).toEqual([]);
+  });
+  it("lists the columns in the order the app shows meals", () => {
+    const shown = SLOT_ORDER.filter((s) => s !== "shake").map((s) => SLOT_LABEL[s]!);
+    expect(pack.schedule.slots).toEqual(shown);
+    const withShake = packData(1);
+    withShake.plan.meals.push({ ...withShake.plan.meals[0]!, slot: "Shake" });
+    expect(buildWeekPack(withShake, data)!.schedule.slots).toEqual([...shown, "Shake"]);
+  });
+  it("counts what the app counts, and says what it adds on top", () => {
+    const manual = [{ text: "Foil", checked: false }];
+    const one = buildWeekPack(packData(7, ["Asha", "Ben"], { manual }), data)!.shopping[0]!;
+    // The Groceries page: the whole plan's list without pantry staples.
+    const app = buildGroceryList(d.meals, data.recipes, data.ingredients).lines.filter((l) => !l.isPantryStaple).length;
+    const items = one.aisles.flatMap((a) => a.items);
+    const staples = items.filter((i) => i.staple).length;
+    expect(staples).toBeGreaterThan(0);
+    expect(items.length - staples).toBe(app);
+    expect(shoppingSummary(one)).toBe(`${app + staples + 1} things to buy. Includes ${staples} from the app's "Check pantry" list and 1 you added, which the app's "to buy" number leaves out.`);
+  });
+  it("does not count what is already ticked as still to buy", () => {
+    const week = (done: boolean[]) => ({ title: "", pantry: [], extra: [], aisles: [{ aisle: "Dairy", items: done.map((d) => ({ name: "Paneer", amount: "1 block", detail: "", done: d, staple: false })) }] });
+    expect(shoppingSummary(week([false, true, true]))).toBe("1 thing to buy. 2 already ticked.");
+    expect(shoppingSummary(week([false, false]))).toBe("2 things to buy.");
   });
   it("marks what is ticked, or leaves it out when only what is left is wanted", () => {
     const withTick = packData(7, ["Asha", "Ben"], { ticked: new Set(["onion"]), manual: [{ text: "Foil", checked: true }] });
@@ -167,10 +205,12 @@ describe("week pack PDF", () => {
     expect(pages[0]!.text).toContain("Week of Mon 2 Nov to Sun 8 Nov");
     for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) expect(pages[0]!.text).toContain(day);
     const at = (title: string) => pages.findIndex((p) => p.text.startsWith(title));
-    const [shopping, prep, cards, nutrition] = ["Shopping list", "Prep plan", "Recipe cards", "Appendix: nutrition"].map(at) as [number, number, number, number];
+    const [shopping, prep, nutrition] = ["Shopping list", "Prep plan", "Appendix: nutrition"].map(at) as [number, number, number];
+    // The cards may start under the end of the prep plan.
+    const cards = pages.findIndex((p) => p.text.includes("Recipe cards"));
     expect(shopping).toBe(1);
     expect(prep).toBeGreaterThan(shopping);
-    expect(cards).toBeGreaterThan(prep);
+    expect(cards).toBeGreaterThanOrEqual(prep);
     expect(nutrition).toBeGreaterThan(cards);
     for (const p of pages.slice(shopping, nutrition)) expect([p.width, p.height]).toEqual([short, long]);
     for (const p of pages.slice(nutrition)) expect([p.width, p.height]).toEqual([long, short]);
@@ -186,6 +226,44 @@ describe("week pack PDF", () => {
     expect(pages[cardPage - 1]!.text).toContain(first.name);
     expect(pages.length).toBeLessThanOrEqual(20);
     expect(pages[pages.length - 1]!.text).toContain(`Page ${pages.length} of ${pages.length}`);
+  }, 30_000);
+
+  it.each(["A4", "LETTER"] as const)("keeps the card page reference apart from the line it belongs to on %s", async (paper) => {
+    const pack = buildWeekPack(packData(14), data)!;
+    const pages = await readPdfRuns(await buildPdf(pack, { paper, sections: ["prep", "recipes"] }));
+    let references = 0;
+    for (const runs of pages) {
+      for (const ref of runs.filter((r) => r.text.startsWith("Card p."))) {
+        references++;
+        const before = runs.filter((r) => Math.abs(r.base - ref.base) < 2 && r.left < ref.left);
+        expect(Math.min(...before.map((r) => ref.left - r.right))).toBeGreaterThanOrEqual(10);
+      }
+      // An unresolved reference prints as its placeholder.
+      expect(runs.map((r) => r.text).join(" ")).not.toContain("00000");
+    }
+    expect(references).toBe(pack.prep.flatMap((p) => p.cook).length);
+  }, 30_000);
+
+  it("starts the recipe cards under the end of the prep plan, with each reference still naming the card's page", async () => {
+    const pack = buildWeekPack(packData(7), data)!;
+    const pages = (await readPdf(await buildPdf(pack, { sections: ["prep", "recipes"] }))).map((p) => p.text);
+    const at = pages.findIndex((t) => t.includes("Recipe cards"));
+    expect(pages[at]!.startsWith("Recipe cards")).toBe(false);
+    expect(pages[at]).toContain(pack.cards[0]!.name);
+    for (const line of pack.prep.flatMap((p) => p.cook)) {
+      const name = line.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const page = Number(new RegExp(`Make ${name}.*?Card p\\. (\\d+)`).exec(pages.join(" "))?.[1]);
+      expect(pages[page - 1], line.name).toContain(line.name);
+    }
+  }, 30_000);
+
+  it("keeps the pantry check in one piece under the shopping list", async () => {
+    const pack = buildWeekPack(packData(14), data)!;
+    const pages = (await readPdf(await buildPdf(pack, { paper: "LETTER", sections: ["shopping"] }))).map((p) => squash(p.text));
+    for (const week of pack.shopping) {
+      const names = week.pantry.map((p) => squash(p.name));
+      expect(pages.some((t) => t.includes("Checkyouhave") && names.every((n) => t.includes(n)))).toBe(true);
+    }
   }, 30_000);
 
   it("holds a two-week plan: a grid page and a shopping list for each week", async () => {
