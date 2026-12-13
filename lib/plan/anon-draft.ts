@@ -169,12 +169,15 @@ export function draftToPlannedSlots(draft: AnonDraft): PlannedSlot[] {
  */
 export function planMatchesDraft(draft: AnonDraft, slots: readonly PlannedSlot[], personId: string): boolean {
   if (slots.length !== draft.slots.length) return false;
-  const key = (date: string, slot: string, recipe: string, locked: boolean, leftover: boolean, servings: number) =>
-    `${date}|${slot}|${recipe}|${locked}|${leftover}|${servings}`;
+  const plate = (sides: readonly { recipeSlug: string; servings: number }[]) =>
+    sides.map((side) => `${side.recipeSlug}x${side.servings}`).sort().join(",");
+  const key = (date: string, slot: string, recipe: string, locked: boolean, leftover: boolean, servings: number, sides: string) =>
+    `${date}|${slot}|${recipe}|${locked}|${leftover}|${servings}|${sides}`;
   const wanted = new Set(draft.slots.map((s) =>
-    key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, draft.portions[portionKey(s.date, s.slot)] ?? 1)));
+    key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, draft.portions[portionKey(s.date, s.slot)] ?? 1, plate(s.sides ?? []))));
   if (wanted.size !== draft.slots.length) return false;
-  return slots.every((s) => wanted.has(key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, s.servings[personId] ?? 1)));
+  return slots.every((s) => wanted.has(key(s.date, s.slot, s.recipeSlug, s.locked, s.isLeftover ?? false, s.servings[personId] ?? 1,
+    plate((s.sides ?? []).flatMap((side) => (side.servings[personId] ? [{ recipeSlug: side.recipeSlug, servings: side.servings[personId] }] : []))))));
 }
 
 export function draftExpiresAt(draft: Pick<AnonDraft, "createdAt">): number {

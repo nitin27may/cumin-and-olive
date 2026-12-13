@@ -1,7 +1,8 @@
 import type { DetailProps } from "@/components/RecipeDetail";
 import type { DataSet } from "@/lib/data/load";
 import type { IngredientCard } from "@/lib/filters/ingredients";
-import type { RecipeCardData } from "@/lib/filters/recipes";
+import type { DietClaim, RecipeCardData } from "@/lib/filters/recipes";
+import { dietProfile } from "@/lib/nutrition/diet";
 import { EMPTY_LIBRARY_MANIFEST, libraryCoverUrls, libraryCreditLines, libraryViews, type LibraryPhotoManifest } from "@/lib/library-photos/model";
 import type { CreditedPhoto } from "@/lib/photos/view";
 import { recipeThumbs } from "@/lib/recipes/thumbs";
@@ -25,6 +26,13 @@ export function recipeKeywords(slug: string, data: DataSet): string[] {
   return [...names.flat(), ...(data.recipes.get(slug)?.tags ?? [])];
 }
 
+/** The diet filters a recipe passes. */
+export function recipeDiet(slug: string, data: DataSet): DietClaim[] {
+  const p = dietProfile(slug, data.recipes, data.ingredients);
+  const claims: [boolean, DietClaim][] = [[p.noOnionGarlic, "no-onion-garlic"], [p.dairyFree, "dairy-free"], [p.vegan, "vegan"]];
+  return claims.flatMap(([ok, claim]) => (ok ? [claim] : []));
+}
+
 const candidateCache = new WeakMap<DataSet, ReturnType<typeof buildCandidates>>();
 const candidates = (data: DataSet) => {
   let c = candidateCache.get(data);
@@ -41,7 +49,7 @@ export function libraryRecipeCards(data: DataSet, manifest: LibraryPhotoManifest
     if (r.kind === "routine") continue;
     const c = meals.get(r.slug);
     const m = c?.perServing ?? perServing(r.slug, data.recipes, data.ingredients);
-    const base = { slug: r.slug, name: r.name, family: r.family, cuisine: r.cuisine, proteinG: m.protein_g, kcal: m.kcal, isIndian: r.is_indian, image: covers.get(r.slug) ?? null, thumbs: c && ingredientCovers.size ? recipeThumbs(r.slug, data.recipes, data.ingredients, ingredientCovers) : [], favourite: false, tested: false, rating: null, banned: false, keywords: recipeKeywords(r.slug, data) };
+    const base = { slug: r.slug, name: r.name, family: r.family, cuisine: r.cuisine, course: r.course ?? null, diet: recipeDiet(r.slug, data), proteinG: m.protein_g, kcal: m.kcal, image: covers.get(r.slug) ?? null, thumbs: c && ingredientCovers.size ? recipeThumbs(r.slug, data.recipes, data.ingredients, ingredientCovers) : [], favourite: false, tested: false, rating: null, banned: false, keywords: recipeKeywords(r.slug, data) };
     cards.push(c
       ? { ...base, kind: "recipe", slots: r.family === "shakes" ? ["shake"] : [...c.mealSlots], activeMin: c.activeMin, tags: autoTags(r, m, c.activeMin), lowSugar: c.lowSugar, light: c.light, dense: c.nutrientDense }
       : { ...base, kind: "component", slots: [], activeMin: r.active_min, tags: [], lowSugar: false, light: false, dense: false });

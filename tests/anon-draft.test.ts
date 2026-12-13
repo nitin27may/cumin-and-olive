@@ -59,6 +59,11 @@ describe("anonymous draft", () => {
     expect(planMatchesDraft(d, [slots[0]!], "1")).toBe(false);
     expect(planMatchesDraft({ ...d, slots: [d.slots[0]!, d.slots[0]!] }, [slots[0]!, slots[0]!], "1")).toBe(false);
     expect(planMatchesDraft(d, slots, "9")).toBe(false);
+    const rice = { recipeSlug: "d-rice", servings: { "1": 1 } };
+    expect(planMatchesDraft(d, [{ ...slots[0]!, sides: [rice] }, slots[1]!], "1")).toBe(false);
+    const withRice = { ...d, slots: [{ ...d.slots[0]!, sides: [{ recipeSlug: "d-rice", servings: 1 }] }, d.slots[1]!] };
+    expect(planMatchesDraft(withRice, draftToPlannedSlots(withRice), "1")).toBe(true);
+    expect(planMatchesDraft(withRice, slots, "1")).toBe(false);
   });
 
   it("expires after 14 days and deletes the draft", () => {

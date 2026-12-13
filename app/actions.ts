@@ -41,6 +41,7 @@ import { resetHouseholdData, ResetPhotoCleanupError } from "@/lib/server/househo
 import type { ResetScope } from "@/lib/server/reset";
 import { writePartMode } from "@/lib/server/part-state";
 import { writePlanStep } from "@/lib/server/plan-progress";
+import { rateLimitMessage } from "@/lib/server/rate-limit";
 import { changeHouseholdDefaultView, VIEW_LISTS } from "@/lib/server/saved-views";
 import { getCandidates, getPlanView, getPrefs, ingredientIds, recipeIds, toPersonTarget } from "@/lib/server/queries";
 import { actionDenial, requireMember } from "@/lib/auth/access";
@@ -218,6 +219,8 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   if (access.role !== "owner" && people.some((person) => person.id !== access.personId && v.prefs[String(person.id)] !== undefined)) {
     return fail("You can only change your own ingredient preferences.");
   }
+  const limited = await rateLimitMessage(db, "plan-generate", access.userId);
+  if (limited) return fail(limited);
   // Turning off a switch that someone else's profile holds needs that person or an owner.
   let chosen = people;
   if (v.diet) {
@@ -278,6 +281,8 @@ async function importDraftCore(parsed: AnonDraft): Promise<Result<ImportDraftDat
   if (!saved) return fail("Your profile is not available in this household.");
   const flags = [...dietFlagsOf([...saved.dietFlags, ...(parsed.setup.diet ?? [])])];
   const person = { ...saved, dietFlags: flags };
+  const limited = await rateLimitMessage(db, "plan-generate", access.userId);
+  if (limited) return fail(limited);
   // Likes and avoids made on the device join the saved ones for this plan; they are stored only after the plan is.
   const draftPrefs = parsed.setup.prefs[ANON_PERSON_ID] ?? { liked: [], avoided: [] };
   const stored = await getPrefs(personId);
@@ -384,6 +389,10 @@ export async function regeneratePlan(planId: number): Promise<Result> {
   if (denied) return denied;
   const view = await getPlanView(planId);
   if (!view) return fail("Plan not found");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  const limited = await rateLimitMessage(context.db, "plan-generate", context.access.userId);
+  if (limited) return fail(limited);
   const seed = Math.floor(Math.random() * 2 ** 31);
   const plan = generatePlan({ ...view.input, seed }, await getCandidates(view.people.map((p) => p.id)));
   const ids = (await recipeIds()).bySlug;
@@ -606,6 +615,10 @@ export async function uploadRecipePhoto(formData: FormData): Promise<Result<{ ui
   const slug = formData.get("recipe");
   const file = formData.get("photo");
   if (typeof slug !== "string" || !(file instanceof File)) return fail("Choose a photo first.");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  const limited = await rateLimitMessage(context.db, "photo-upload", context.access.userId);
+  if (limited) return fail(limited);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const result = await photoMutation<{ uid: string; recipeSlug: string }>((db, scope) =>
     addRecipePhotoChecked(db, getBlobStore(), { ...scope, recipeSlug: slug, bytes }));

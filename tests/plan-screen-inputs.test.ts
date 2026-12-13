@@ -78,7 +78,7 @@ describe("what a screen says a person eats", () => {
     const serving = () => ({ servingG: 100, unit: null });
     const views = sideViews([{ recipeSlug: "rice", servings: { "1": 1 } }, { recipeSlug: "gone", servings: {} }],
       (slug) => (slug === "rice" ? { name: "Rice", perServing: { protein_g: 4, kcal: 200 } } : undefined), serving);
-    expect(views.map((v) => [v.name, v.proteinG, v.kcal])).toEqual([["Rice", 4, 200], ["gone", 0, 0]]);
+    expect(views.map((v) => [v.name, v.proteinG, v.kcal])).toEqual([["gone", 0, 0], ["Rice", 4, 200]]);
     expect(sideViews(undefined, () => undefined, serving)).toEqual([]);
   });
 });

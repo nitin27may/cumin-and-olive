@@ -40,11 +40,12 @@ export function sideViews(
   recipe: (slug: string) => { name: string; perServing: { protein_g: number; kcal: number } } | undefined,
   serving: (slug: string) => { servingG: number; unit: ServingUnit | null },
 ): SideView[] {
+  // By name, so a plan reads the same whether it was drafted on the device or read back from the database.
   return (sides ?? []).map((side) => {
     const c = recipe(side.recipeSlug);
     return {
       slug: side.recipeSlug, name: c?.name ?? side.recipeSlug, proteinG: c?.perServing.protein_g ?? 0,
       kcal: c?.perServing.kcal ?? 0, servings: side.servings, ...serving(side.recipeSlug),
     };
-  });
+  }).sort((a, b) => a.name.localeCompare(b.name));
 }

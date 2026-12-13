@@ -47,7 +47,7 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
         {withSlot ? <span className="w-20 shrink-0 text-sm font-semibold text-primary">{SLOT_LABEL[s.slot]}</span> : <span className="sr-only">{SLOT_LABEL[s.slot]} </span>}
         <span className="min-w-0 flex-1">
           <span className={`block text-sm font-semibold leading-snug [overflow-wrap:anywhere] ${s.skip ? "text-muted line-through" : ""}`}>{s.recipeName}</span>
-          {s.sides?.length ? <span className={`block text-xs text-muted [overflow-wrap:anywhere] ${s.skip ? "line-through" : ""}`}>with {s.sides.map((side) => side.name).join(", ")}</span> : null}
+          {s.sides?.length ? <span data-testid="sides" className={`block text-xs text-muted [overflow-wrap:anywhere] ${s.skip ? "line-through" : ""}`}>with {s.sides.map((side) => side.name).join(", ")}</span> : null}
           {s.offDiet ? <span className="block text-xs font-semibold text-bad">Not in your diet</span> : null}
           {tags.length ? <span className="block text-xs font-medium text-muted">{tags.join(" · ")}</span> : null}
           <span className="sr-only">, {longDate}</span>
