@@ -40,7 +40,8 @@ describe("anonymous loaders with the library manifest", () => {
     const detail = libraryRecipeDetail(data, slug, full)!;
     expect(detail.image).toBe("/library-photos/11111111-1111-4111-8111-111111111111/master");
     expect(detail.photos.map((p) => [p.scope, p.isCover])).toEqual([["library", true], ["library", false]]);
-    expect(libraryHighlights(data, 50, full).some((c) => c.image !== null)).toBe(true);
+    // Ask for every recipe: the one with a photo may sit anywhere in the list as the library grows.
+    expect(libraryHighlights(data, data.recipes.size, full).some((c) => c.image !== null)).toBe(true);
   });
 
   it("build the ingredient-photo collage only from 3 or more ingredient photos", () => {
