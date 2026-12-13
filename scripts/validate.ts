@@ -2,13 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "../lib/data/load";
-import { displayName } from "../lib/schemas";
+import { COURSES, CUISINES, displayName, INDIAN_REGIONS, MEAL_SLOTS } from "../lib/schemas";
+import type { Recipe } from "../lib/schemas";
 import {
   componentJustified,
   componentStepsWithoutCue,
+  courseProblems,
   dietFlagProblems,
   effectiveActiveMin,
   habitProblems,
+  kcalFloor,
   makeAheadMin,
   missingSoakDeep,
   missingTechniqueLinks,
@@ -21,6 +24,7 @@ import {
   timesInconsistent,
   weeknightTooLong,
 } from "../lib/data/rules";
+import { dietProfile, dietTextProblems } from "../lib/nutrition/diet";
 import { anchorIngredients, CycleError, kcalDeviationOk, perServing, recipeTotals, UnknownReferenceError } from "../lib/nutrition/macros";
 import type { RecipeTotals } from "../lib/nutrition/macros";
 import { autoTags } from "../lib/nutrition/tags";
@@ -136,15 +140,18 @@ for (const [slug, recipe] of data.recipes) {
   for (const r of stepsRepeatingParts(recipe, data.recipes)) {
     warnings.push(`${file}: step ${r.step + 1} repeats step ${r.partStep + 1} of its part "${r.part}" (${Math.round(r.overlap * 100)}% of words); point to the part instead`);
   }
-  if (recipe.tags.some((t) => ["high-protein", "quick", "protein-dense", "high-fibre"].includes(t))) {
+  for (const p of courseProblems(recipe)) errors.push(`${file}: ${p}`);
+  const diet = dietProfile(slug, data.recipes, data.ingredients);
+  // A routine is not planned as a meal, so it makes no diet claim for a filter to rely on.
+  for (const p of recipe.kind === "routine" ? [] : dietTextProblems(recipe, diet)) errors.push(`${file}: ${p}`);
+  if (recipe.tags.some((t) => ["high-protein", "quick", "protein-dense", "high-fibre", "vegan", "dairy-free", "no-onion-garlic"].includes(t))) {
     errors.push(`${file}: auto-tags must not be hand-written`);
   }
 
   try {
     const m = perServing(slug, data.recipes, data.ingredients, memo);
     if (recipe.kind === "recipe") {
-      // Snacks and shakes may be light on purpose, so their floor is lower than a meal's.
-      const floor = recipe.meal_slots.every((s) => s === "snack" || s === "shake") ? 50 : 150;
+      const floor = kcalFloor(recipe);
       if ((m.kcal < floor || m.kcal > 900) && !data.overrides.kcal_per_serving_ok[slug]) warnings.push(`${file}: ${m.kcal.toFixed(0)} kcal per serving looks implausible`);
       const tags = autoTags(recipe, m, effectiveActiveMin(recipe, data.recipes));
       const q = qualityPerServing(slug, m, data.recipes, data.ingredients, data.micros);
@@ -163,6 +170,9 @@ for (const [slug, recipe] of data.recipes) {
         String(recipe.active_min),
         String(effectiveActiveMin(recipe, data.recipes)),
         String(makeAheadMin(recipe, data.recipes)),
+        recipe.course ?? "",
+        recipe.region ? `${recipe.cuisine} (${recipe.region})` : recipe.cuisine,
+        [diet.noOnionGarlic ? "no-onion-garlic" : "", diet.dairyFree ? "dairy-free" : "", diet.vegan ? "vegan" : ""].filter(Boolean).join(","),
       ]);
     }
   } catch (e) {
@@ -187,12 +197,30 @@ for (const row of rows) {
 }
 
 // Report
-const header = ["recipe", "srv", "prot g", "kcal", "carb", "fat", "fibre", "p/100kcal", "auto-tags", "anchors", "min own", "min eff", "ahead min", "free sug g", "NRF-style", "health tags"];
+const header = ["recipe", "srv", "prot g", "kcal", "carb", "fat", "fibre", "p/100kcal", "auto-tags", "anchors", "min own", "min eff", "ahead min", "course", "cuisine", "diet", "free sug g", "NRF-style", "health tags"];
 const widths = header.map((h, i) => Math.max(h.length, ...rows.map((r) => (r[i] ?? "").length)));
 const fmt = (r: string[]) => r.map((c, i) => c.padEnd(widths[i] ?? 0)).join("  ");
 console.log(`Ingredients: ${data.ingredients.size}  Recipes+components+routines: ${data.recipes.size}  Techniques: ${data.techniques.size}  Habits: ${data.habits.length}\n`);
 console.log(fmt(header));
 for (const r of rows.sort((a, b) => Number(b[2]) - Number(a[2]))) console.log(fmt(r));
+const meals = [...data.recipes.values()].filter((r) => r.kind === "recipe");
+const tally = (title: string, keys: readonly string[], test: (r: Recipe, key: string) => boolean) => {
+  const table = [[title, ...MEAL_SLOTS, "total"], ...keys.map((k) => {
+    const in_ = meals.filter((r) => test(r, k));
+    return [k, ...MEAL_SLOTS.map((s) => String(in_.filter((r) => r.meal_slots.includes(s)).length)), String(in_.length)];
+  })];
+  const w = table[0]!.map((_, i) => Math.max(...table.map((r) => r[i]!.length)));
+  console.log(`\n${table.map((r) => r.map((c, i) => c.padEnd(w[i]!)).join("  ")).join("\n")}`);
+};
+tally("cuisine", CUISINES, (r, k) => r.cuisine === k);
+tally("course", COURSES, (r, k) => r.course === k);
+tally("region", INDIAN_REGIONS, (r, k) => r.region === k);
+const profiles = new Map(meals.map((r) => [r.slug, dietProfile(r.slug, data.recipes, data.ingredients)]));
+tally("diet", ["no-onion-garlic", "dairy-free", "vegan"], (r, k) => {
+  const d = profiles.get(r.slug)!;
+  return k === "vegan" ? d.vegan : k === "dairy-free" ? d.dairyFree : d.noOnionGarlic;
+});
+console.log(`\nRecipes: ${meals.length}`);
 console.log(`Cooking steps with a "done when" cue: ${cookingWithCue} of ${cookingSteps}`);
 if (warnings.length) console.log(`\nWarnings (${warnings.length}):\n${warnings.map((w) => `  - ${w}`).join("\n")}`);
 if (errors.length) {

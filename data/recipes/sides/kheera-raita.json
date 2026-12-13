@@ -7,6 +7,7 @@
     "lunch",
     "dinner"
   ],
+  "course": "accompaniment",
   "cuisine": "indian",
   "is_indian": true,
   "servings": 2,

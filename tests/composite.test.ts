@@ -28,7 +28,7 @@ function recipe(over: Partial<Recipe> & Pick<Recipe, "slug" | "kind">): Recipe {
     name: over.slug,
     family: "bowls",
     meal_slots: ["lunch"],
-    cuisine: "test",
+    cuisine: "global",
     is_indian: true,
     servings: 1,
     prep_min: 0,
@@ -41,6 +41,7 @@ function recipe(over: Partial<Recipe> & Pick<Recipe, "slug" | "kind">): Recipe {
     items: [{ ingredient: "salt-table", grams: 1 }],
     advance_prep: [],
     steps: [{ text: "Do it." }],
+    ...(over.kind === "recipe" ? { course: "main" } : {}),
     ...over,
   } as Recipe;
 }

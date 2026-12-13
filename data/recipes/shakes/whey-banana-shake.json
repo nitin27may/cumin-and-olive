@@ -6,6 +6,7 @@
   "meal_slots": [
     "shake"
   ],
+  "course": "drink",
   "cuisine": "global",
   "is_indian": true,
   "servings": 1,

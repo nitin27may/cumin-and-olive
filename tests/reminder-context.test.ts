@@ -18,7 +18,7 @@ const date = "2026-11-02";
 const tomorrow = "2026-11-03";
 const now = new Date("2026-11-02T21:00:00Z");
 const recipe = (slug: string, extra: Partial<Recipe> = {}): Recipe => ({
-  slug, name: slug, kind: "recipe", family: "test", meal_slots: ["dinner"], cuisine: "test", is_indian: false,
+  slug, name: slug, kind: "recipe", family: "test", meal_slots: ["dinner"], cuisine: "global", is_indian: false,
   servings: 1, prep_min: 0, active_min: 5, total_min: 10, equipment: [], tags: [], fridge_days: 1, status: "draft",
   items: [{ ingredient: "synthetic", grams: 100 }], steps: [{ text: "Synthetic step", cue: "Ready" }],
   advance_prep: [{ kind: "soak", lead_hours: 12, grams: 100, instruction: `Soak ${slug}` }], ...extra,
