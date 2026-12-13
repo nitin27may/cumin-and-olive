@@ -1,0 +1,99 @@
+{
+  "slug": "cabbage-chana-dal",
+  "name": "Chana dal with cabbage",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 40,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chana-dal",
+      "grams": 220
+    },
+    {
+      "ingredient": "cabbage-savoy",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the chana dal with turmeric and salt until tender but still separate.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "A piece of dal presses flat but the pot is not mush."
+    },
+    {
+      "text": "Sizzle cumin and asafoetida in oil, then add ginger, chilli and tomato.",
+      "technique": "tadka-tempering",
+      "timer_sec": 240,
+      "cue": "The tomato has softened and smells fragrant."
+    },
+    {
+      "text": "Add shredded cabbage and chilli powder, cover and cook.",
+      "timer_sec": 480,
+      "cue": "The cabbage is tender with a little crunch left."
+    },
+    {
+      "text": "Stir in the dal with a splash of water and simmer, then add lemon juice.",
+      "timer_sec": 480,
+      "cue": "It is thick enough to eat with roti and not watery."
+    }
+  ]
+}

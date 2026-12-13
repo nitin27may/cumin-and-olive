@@ -1,0 +1,91 @@
+{
+  "slug": "palak-chana-dal",
+  "name": "Spinach chana dal",
+  "kind": "recipe",
+  "family": "dals",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "region": "north-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 35,
+  "equipment": [
+    "pressure cooker"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chana-dal",
+      "grams": 220
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 300
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 150
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 10
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1.5
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 6
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pressure cook the chana dal with turmeric and salt.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "The dal presses flat between your fingers."
+    },
+    {
+      "text": "Fry cumin and garlic in ghee, add ginger, tomato and chilli powder.",
+      "technique": "tadka-tempering",
+      "timer_sec": 300,
+      "cue": "The garlic is pale gold and the tomato soft."
+    },
+    {
+      "text": "Fold in chopped spinach until it wilts.",
+      "timer_sec": 180,
+      "cue": "The spinach is dark green, not khaki."
+    },
+    {
+      "text": "Add the dal and simmer briefly.",
+      "timer_sec": 420,
+      "cue": "It is spoonable and thick."
+    }
+  ]
+}
