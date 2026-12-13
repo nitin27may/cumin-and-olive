@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { DEFAULT_PAPER, PAPERS, type Paper } from "./paper";
 import { NUTRIENT_COLS, type DayRow, type MealRow, type PlanExport } from "./model";
 
 const TEAL = "FF0F6B7A";
@@ -51,7 +52,7 @@ const dayCells = (r: DayRow): (string | number | boolean | null)[] => [
   r.day, r.person, r.meals, ...NUTRIENT_COLS.map((c) => r[c.key]), r.proteinTargetG, r.proteinPct / 100, r.kcalTarget,
 ];
 
-export async function buildWorkbook(plan: PlanExport): Promise<Buffer> {
+export async function buildWorkbook(plan: PlanExport, paper: Paper = DEFAULT_PAPER): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Protein Kitchen";
   wb.created = new Date(`${plan.generatedOn}T12:00:00Z`);
@@ -159,5 +160,6 @@ export async function buildWorkbook(plan: PlanExport): Promise<Buffer> {
   });
   finishSheet(gs, 4, 2, [14, 28, 9, ...weekHeads.map(() => 12), 14, 12, 8, 12, 10, 26, 44, 9]);
 
+  for (const ws of wb.worksheets) ws.pageSetup.paperSize = PAPERS[paper].xlsxPaperSize as ExcelJS.PaperSize;
   return Buffer.from(await wb.xlsx.writeBuffer());
 }

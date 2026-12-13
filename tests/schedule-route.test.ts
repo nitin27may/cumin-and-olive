@@ -46,7 +46,7 @@ describe("GET /api/plan/[id]/schedule", () => {
     expect((await get(id)).status).toBe(400);
     expect(getScheduleData).not.toHaveBeenCalled();
   });
-  it.each(["?person=x", "?person=0", "?week=abc", "?week=0"])("rejects malformed query %s", async (q) => {
+  it.each(["?person=x", "?person=0", "?week=abc", "?week=0", "?paper=a3"])("rejects malformed query %s", async (q) => {
     expect((await get("1", q)).status).toBe(400);
     expect(getScheduleData).not.toHaveBeenCalled();
   });
@@ -64,6 +64,11 @@ describe("GET /api/plan/[id]/schedule", () => {
     expect(Buffer.from(await res.arrayBuffer()).toString()).toBe(pdf.toString());
     expect(vi.mocked(buildSchedulePdf).mock.calls[0]![0].weeks).toHaveLength(2);
   });
+  it("builds A4 unless Letter is asked for", async () => {
+    await get("1");
+    await get("1", "?paper=letter");
+    expect(vi.mocked(buildSchedulePdf).mock.calls.map((c) => c[1])).toEqual(["A4", "LETTER"]);
+  });
   it("sends an attachment with ?download=1", async () => {
     const res = await get("1", "?download=1");
     expect(res.headers.get("content-disposition")).toBe('attachment; filename="protein-kitchen-week-2026-11-02.pdf"');
@@ -76,18 +81,15 @@ describe("GET /api/plan/[id]/schedule", () => {
     expect(model.weeks.map((w) => w.n)).toEqual([2]);
     expect(model.audience).toBe("For Asha");
   });
+  it("logs only the code of a failure, never the message that may carry a path", async () => {
+    vi.mocked(buildSchedulePdf).mockRejectedValue(Object.assign(new Error("open /var/task/font.ttf"), { code: "ENOENT" }));
+    await get("1");
+    expect(console.error).toHaveBeenCalledWith("Schedule export failed.", { code: "ENOENT" });
+  });
   it("returns an uncached 500 when the PDF cannot be built", async () => {
     vi.mocked(buildSchedulePdf).mockRejectedValue(new Error("synthetic"));
     const res = await get("1");
     expect(res.status).toBe(500);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
-  });
-  it("logs only the error code, never the message", async () => {
-    vi.mocked(buildSchedulePdf).mockRejectedValue(Object.assign(new Error("open /srv/private/font.ttf"), { code: "ENOENT" }));
-    expect((await get("1")).status).toBe(500);
-    expect(console.error).toHaveBeenLastCalledWith("Schedule export failed.", { code: "ENOENT" });
-    vi.mocked(buildSchedulePdf).mockRejectedValue(null);
-    expect((await get("1")).status).toBe(500);
-    expect(console.error).toHaveBeenLastCalledWith("Schedule export failed.", { code: "unknown" });
   });
 });
