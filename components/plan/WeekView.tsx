@@ -31,14 +31,14 @@ export function WeekView({ dates, slots, days, people, columns, onOpen, onDay }:
   const meal = (s: PlanSlotView, longDate: string, withSlot: boolean) => {
     const tags = [s.skip ? SKIP_LABEL[s.skip] : null, s.locked ? "Locked" : null, s.leftover ? "Leftover" : null].filter(Boolean);
     return (
+      // The button is named by its own text, so voice control finds it by what it says; the rest is for screen readers.
       <button key={s.id} type="button" onClick={() => onOpen(s)}
-        // The name starts with the text on the button, so voice control finds it by what it says.
-        aria-label={`${[SLOT_LABEL[s.slot] ?? s.slot, s.recipeName, ...tags].join(" ")}, ${longDate}`}
         className={`flex min-h-11 w-full items-start gap-3 rounded-control border px-2.5 py-2 text-left hover:bg-surface2 ${s.locked ? "border-primary/60" : "border-line"}`}>
-        {withSlot ? <span className="w-20 shrink-0 text-sm font-semibold text-primary">{SLOT_LABEL[s.slot]}</span> : null}
+        {withSlot ? <span className="w-20 shrink-0 text-sm font-semibold text-primary">{SLOT_LABEL[s.slot]}</span> : <span className="sr-only">{SLOT_LABEL[s.slot]} </span>}
         <span className="min-w-0 flex-1">
           <span className={`block text-sm font-semibold leading-snug [overflow-wrap:anywhere] ${s.skip ? "text-muted line-through" : ""}`}>{s.recipeName}</span>
           {tags.length ? <span className="block text-xs font-medium text-muted">{tags.join(" · ")}</span> : null}
+          <span className="sr-only">, {longDate}</span>
         </span>
       </button>
     );

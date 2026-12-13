@@ -61,9 +61,9 @@ async function deviceKeys(page: Page) {
 async function overview(page: Page) {
   await page.getByRole("radio", { name: "Week", exact: true }).click();
   // The meals only: the saved profile may word the protein target differently from the device one.
-  const meals = page.getByTestId("week").locator("ul button[aria-label]");
+  const meals = page.getByTestId("week").locator("ul > li button.w-full");
   await expect(meals.first()).toBeVisible();
-  return (await meals.evaluateAll((all) => all.map((button) => button.getAttribute("aria-label")))).join(" | ");
+  return (await meals.evaluateAll((all) => all.map((button) => button.textContent))).join(" | ");
 }
 
 async function withDb<T>(task: (db: ReturnType<typeof openPostgres>["db"]) => Promise<T>) {
