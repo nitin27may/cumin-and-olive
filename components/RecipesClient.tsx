@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { FilterToolbar } from "@/components/FilterToolbar";
 import { RecipeThumb } from "@/components/RecipeThumb";
-import { Pill } from "@/components/ui";
-import { anonymousRecipeFilters, recipeFilters } from "@/lib/filters/recipes";
+import { Button, Pill } from "@/components/ui";
+import { anonymousRecipeFilters, COURSE_LABELS, CUISINE_LABELS, recipeFilters } from "@/lib/filters/recipes";
 import type { RecipeCardData } from "@/lib/filters/recipes";
+import { pageCount, visiblePage } from "@/lib/filters/paging";
+import { MIN_COLLAGE_PHOTOS } from "@/lib/recipes/thumbs";
 
 export type { RecipeCardData } from "@/lib/filters/recipes";
 
@@ -14,31 +18,74 @@ export function RecipesClient({ recipes, savedDefault, mode = "member" }: { reci
   return (
     <FilterToolbar list="recipes" def={anonymous ? anonymousRecipeFilters : recipeFilters} items={recipes} savedDefault={anonymous ? null : savedDefault} canSaveView
       noun={{ one: "recipe", many: "recipes" }} searchLabel="Search recipes" searchPlaceholder="Search recipes, ingredients or cuisines">
-      {(shown) => (
-        <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-          {shown.map((r) => (
-            <li key={r.slug}>
-              <Link href={`/recipes/${r.slug}`} className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-primary">
-                <RecipeThumb image={r.image} thumbs={r.thumbs} label={r.family} className="aspect-[4/3] w-full" />
-                <div className="flex flex-1 flex-col p-3">
-                  <h2 className="text-base font-semibold leading-snug group-hover:underline">{r.name}</h2>
-                  <p className="mt-1 font-display text-2xl font-bold tabular-nums leading-none">{Math.round(r.proteinG)}<span className="ml-1 text-sm font-medium text-muted">g protein</span></p>
-                  <p className="mt-1 text-sm text-muted tabular-nums">{Math.round(r.kcal)} kcal, {r.activeMin} min active</p>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {r.dense ? <Pill tone="ok">Nutrient-dense</Pill> : null}
-                    {r.light ? <Pill tone="info">Light</Pill> : null}
-                    {r.lowSugar ? <Pill tone="info">Low sugar</Pill> : null}
-                    {r.tags.includes("high-fibre") ? <Pill tone="info">High fibre</Pill> : null}
-                    {anonymous ? null : r.favourite ? <Pill tone="warn">Favourite</Pill> : null}
-                    {r.kind === "component" ? <Pill>Part of a meal</Pill> : anonymous ? null : r.tested ? <Pill tone="ok">Tested{r.rating ? ` ${r.rating}/5` : ""}</Pill> : <Pill>Draft</Pill>}
-                    {r.banned ? <Pill tone="bad">Hidden</Pill> : null}
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      {(shown, { query }) => <RecipeList recipes={shown} query={query} anonymous={anonymous} />}
     </FilterToolbar>
+  );
+}
+
+/**
+ * One page of cards with a button for more. The page number is also kept in the URL, so Back from a recipe returns to the
+ * same length of list. A change of search, sort or filter starts again at the first page (and drops it from the URL).
+ */
+function RecipeList({ recipes, query, anonymous }: { recipes: RecipeCardData[]; query: string; anonymous: boolean }) {
+  const params = useSearchParams();
+  const [paged, setPaged] = useState(() => ({ query, wanted: params.get("page") }));
+  if (paged.query !== query) setPaged({ query, wanted: null });
+  const pages = pageCount(paged.query === query ? paged.wanted : null, recipes.length);
+  const shown = visiblePage(recipes, pages);
+  const list = useRef<HTMLUListElement>(null);
+  const focusFrom = useRef<number | null>(null);
+
+  // The button moves below the new cards, so keyboard and screen reader users are taken to the first of them.
+  useEffect(() => {
+    if (focusFrom.current === null) return;
+    list.current?.querySelectorAll("a")[focusFrom.current]?.focus({ preventScroll: true });
+    focusFrom.current = null;
+  }, [shown.length]);
+
+  const showMore = () => {
+    const next = new URLSearchParams(window.location.search);
+    next.set("page", String(pages + 1));
+    focusFrom.current = shown.length;
+    setPaged({ query, wanted: next.get("page") });
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}?${next}`);
+  };
+
+  return (
+    <>
+      <ul ref={list} className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
+        {shown.map((r) => <li key={r.slug}><RecipeCard recipe={r} anonymous={anonymous} /></li>)}
+      </ul>
+      {shown.length < recipes.length ? (
+        <div className="mt-4 flex flex-col items-center gap-2">
+          <p className="text-sm text-muted tabular-nums">Showing {shown.length} of {recipes.length}</p>
+          <Button variant="secondary" onClick={showMore}>Show more</Button>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/** A compact row. The picture takes space only when there is one to show. */
+function RecipeCard({ recipe: r, anonymous }: { recipe: RecipeCardData; anonymous: boolean }) {
+  const pictured = r.image !== null || r.thumbs.length >= MIN_COLLAGE_PHOTOS;
+  return (
+    <Link href={`/recipes/${r.slug}`} className="group flex h-full gap-3 rounded-card border border-line bg-surface p-3 transition-colors hover:border-primary">
+      {pictured ? <RecipeThumb image={r.image} thumbs={r.thumbs} label={r.family} className="size-20 shrink-0 self-start rounded-control" /> : null}
+      <div className="min-w-0 flex-1">
+        <h2 className="text-base font-semibold leading-snug group-hover:underline">{r.name}</h2>
+        <p className="mt-0.5 text-sm text-muted">{CUISINE_LABELS[r.cuisine]}, {r.course ? COURSE_LABELS[r.course].toLowerCase() : "part of a meal"}</p>
+        <p className="mt-1 text-sm tabular-nums"><span className="font-display text-lg font-bold">{Math.round(r.proteinG)} g protein</span><span className="text-muted">, {Math.round(r.kcal)} kcal, {r.activeMin} min active</span></p>
+        <div className="mt-1.5 flex flex-wrap gap-1 empty:hidden">
+          {r.dense ? <Pill tone="ok">Nutrient-dense</Pill> : null}
+          {r.light ? <Pill tone="info">Light</Pill> : null}
+          {r.lowSugar ? <Pill tone="info">Low sugar</Pill> : null}
+          {r.tags.includes("high-fibre") ? <Pill tone="info">High fibre</Pill> : null}
+          {anonymous ? null : r.favourite ? <Pill tone="warn">Favourite</Pill> : null}
+          {r.kind === "component" || anonymous ? null : r.tested ? <Pill tone="ok">Tested{r.rating ? ` ${r.rating}/5` : ""}</Pill> : <Pill>Draft</Pill>}
+          {r.banned ? <Pill tone="bad">Hidden</Pill> : null}
+        </div>
+      </div>
+    </Link>
   );
 }

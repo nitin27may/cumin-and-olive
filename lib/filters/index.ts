@@ -153,6 +153,25 @@ function variants(word: string): string[] {
   return out;
 }
 
+interface Haystack { first: string; nameWords: string[]; restWords: string[]; restText: string }
+
+/**
+ * An item's search text, normalised once. Counting every filter option searches the whole list again, and with hundreds
+ * of recipes and their ingredient names that was slow enough to lag typing. Keyed by the list's `search` function.
+ */
+const haystacks = new WeakMap<object, WeakMap<object, Haystack>>();
+
+function haystack<T>(def: FilterDef<T>, item: T): Haystack {
+  let byItem = haystacks.get(def.search);
+  if (!byItem) haystacks.set(def.search, byItem = new WeakMap());
+  let h = byItem.get(item as object);
+  if (!h) {
+    const [first = "", ...rest] = def.search(item).map(norm);
+    byItem.set(item as object, h = { first, nameWords: first.split(" "), restWords: rest.flatMap((f) => f.split(" ")), restText: rest.join(" ") });
+  }
+  return h;
+}
+
 /**
  * How well an item matches a search, or null when it does not match. Every word must match somewhere. The first
  * field `search` returns is the name and counts most; later fields (aliases, cuisine, tags, ingredients) count less.
@@ -161,10 +180,7 @@ function variants(word: string): string[] {
 export function searchScore<T>(def: FilterDef<T>, item: T, q: string): number | null {
   const qn = norm(q);
   if (!qn) return 0;
-  const [first = "", ...rest] = def.search(item).map(norm);
-  const nameWords = first.split(" ");
-  const restWords = rest.flatMap((f) => f.split(" "));
-  const restText = rest.join(" ");
+  const { first, nameWords, restWords, restText } = haystack(def, item);
   let total = 0;
   for (const w of qn.split(" ")) {
     let best = 0;
