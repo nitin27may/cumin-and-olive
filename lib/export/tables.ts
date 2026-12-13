@@ -47,7 +47,7 @@ export function buildTables(plan: PlanExport): SheetTable[] {
     ],
     ratioCol: 3,
     rows: plan.people.map((p) => {
-      const a = plan.averages.find((x) => x.person === p.name);
+      const a = plan.averages.find((x) => x.personId === p.id);
       return [p.name, p.proteinTargetG, a?.protein_g ?? 0, (a?.proteinPct ?? 0) / 100, p.kcalTarget, a?.kcal ?? 0, a?.fibre_g ?? 0, a?.freeSugar_g ?? 0, a?.sodium_mg ?? 0];
     }),
   });

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { loadData } from "../lib/data/load";
 import { buildPlanExport, weeksOf, type ExportInput } from "../lib/export/model";
 import { buildWorkbook } from "../lib/export/xlsx";
-import { buildPdf } from "../lib/export/pdf";
 
 const data = loadData(path.resolve(__dirname, ".."));
 
@@ -41,6 +40,14 @@ describe("buildPlanExport", () => {
     expect(plan.meals.length).toBe(14 * 3);
     expect(plan.meals.filter((m) => m.person === "B" && m.slot === "Breakfast")).toHaveLength(0);
   });
+  it("keeps two people who share a name apart", () => {
+    const i = input(2);
+    const same = buildPlanExport({ ...i, people: i.people.map((p) => ({ ...p, name: "Sam" })) });
+    for (const id of [1, 2]) {
+      expect(same.days.filter((d) => d.personId === id).map((d) => d.protein_g)).toEqual(buildPlanExport(i).days.filter((d) => d.personId === id).map((d) => d.protein_g));
+      expect(same.averages.find((a) => a.personId === id)!.protein_g).toBe(buildPlanExport(i).averages.find((a) => a.personId === id)!.protein_g);
+    }
+  });
   it("assigns weeks and totals each day per person", () => {
     expect(plan.weeks).toHaveLength(2);
     expect(plan.meals.filter((m) => m.week === 2)).toHaveLength(7 * 3);
@@ -69,8 +76,12 @@ describe("file builders", () => {
     await wb.xlsx.load(buf as unknown as ArrayBuffer);
     expect(wb.worksheets.map((w) => w.name)).toEqual(["Summary", "Week 1", "Week 2", "Daily totals", "Groceries"]);
   });
-  it("writes a PDF", async () => {
-    const buf = await buildPdf(buildPlanExport(input(7)));
-    expect(buf.subarray(0, 4).toString()).toBe("%PDF");
+  it("sets every sheet to the chosen paper", async () => {
+    const ExcelJS = (await import("exceljs")).default;
+    for (const [paper, size] of [["A4", 9], ["LETTER", 1]] as const) {
+      const wb = new ExcelJS.Workbook();
+      await wb.xlsx.load((await buildWorkbook(buildPlanExport(input(7)), paper)) as unknown as ArrayBuffer);
+      expect(wb.worksheets.map((w) => w.pageSetup.paperSize)).toEqual(wb.worksheets.map(() => size));
+    }
   });
 });

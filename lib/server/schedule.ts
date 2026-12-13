@@ -1,6 +1,7 @@
 import { buildNight } from "@/lib/prep/night";
 import { effectivePrepDay } from "@/lib/prep/session";
 import type { PlanExport } from "@/lib/export/model";
+import { neededWeights } from "@/lib/export/prep-weights";
 import type { SchedulePrepTask } from "@/lib/export/schedule-model";
 import { getData } from "./context";
 import { getPlanExport } from "./export";
@@ -21,7 +22,7 @@ export async function getScheduleData(planId: number): Promise<ScheduleData | un
   if (!view) return undefined;
   const plan = await getPlanExport(planId);
   if (!plan) return undefined;
-  const { tasks } = buildNight({
+  const night = buildNight({
     planId: view.id,
     meals: mealsOf(view),
     recipes: getData().recipes,
@@ -30,5 +31,5 @@ export async function getScheduleData(planId: number): Promise<ScheduleData | un
     prepDay: effectivePrepDay(view.prepDay, view.input.prepStyle),
     routines: (await routineContext(view)).inputs,
   });
-  return { plan, prep: tasks.map((t) => ({ dueDate: t.dueDate, text: t.text, forName: t.forName })) };
+  return { plan, prep: neededWeights(night, getData().recipes).map((t) => ({ dueDate: t.dueDate, text: t.text, forName: t.forName })) };
 }
