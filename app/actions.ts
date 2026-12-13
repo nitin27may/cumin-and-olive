@@ -20,6 +20,8 @@ import { loadNight } from "@/lib/server/prep";
 import { todayISO } from "@/lib/server/time";
 import { generatePlan, portionsFor, slotShares, suggestSwaps } from "@/lib/planner/generate";
 import { leftoverChanges } from "@/lib/planner/leftovers";
+import { swapReason } from "@/lib/planner/swap-reason";
+import { repeatHouseholdPlan } from "@/lib/server/plan-repeat";
 import type { GeneratedPlan, Slot } from "@/lib/planner/types";
 import { PlanSetupSchema } from "@/lib/schemas";
 import { CreatePlanInput } from "@/lib/plan/create-plan-input";
@@ -36,6 +38,7 @@ import { resetHouseholdData, ResetPhotoCleanupError } from "@/lib/server/househo
 import type { ResetScope } from "@/lib/server/reset";
 import { writePartMode } from "@/lib/server/part-state";
 import { writePlanStep } from "@/lib/server/plan-progress";
+import { rateLimitMessage } from "@/lib/server/rate-limit";
 import { changeHouseholdDefaultView, VIEW_LISTS } from "@/lib/server/saved-views";
 import { getCandidates, getPlanView, getPrefs, ingredientIds, recipeIds, toPersonTarget } from "@/lib/server/queries";
 import { actionDenial, requireMember } from "@/lib/auth/access";
@@ -212,6 +215,8 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   if (access.role !== "owner" && people.some((person) => person.id !== access.personId && v.prefs[String(person.id)] !== undefined)) {
     return fail("You can only change your own ingredient preferences.");
   }
+  const limited = await rateLimitMessage(db, "plan-generate", access.userId);
+  if (limited) return fail(limited);
   for (const p of people) {
     const pref = v.prefs[String(p.id)];
     if (pref) await savePrefs(db, access, p.id, pref.liked, pref.avoided);
@@ -222,7 +227,7 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   const seed = Math.floor(Math.random() * 2 ** 31);
   const candidates = await getCandidates(v.personIds);
   const plan = generatePlan(
-    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, locked: [], seed },
+    { dates, mealTypes: v.mealTypes as Slot[], people: targets, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed },
     candidates,
   );
   if (plan.slots.length === 0) return fail("No recipes match these choices. Remove an avoided ingredient or relax the time limit.");
@@ -231,8 +236,8 @@ export async function createPlan(input: CreatePlanData): Promise<Result<{ planId
   // Routine choices of the people in the plan are copied into the plan, so its groceries and prep stay stable if a choice changes later.
   const routineRows = await planRoutineRowsFor(db, v.personIds, v.startDate, v.endDate, 0);
   const planId = await persistHouseholdPlan(db, access, {
-    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, createdAt: now },
-    seed, slots: plan.slots, routines: routineRows, recipeIds: (await recipeIds()).bySlug,
+    setup: { personIds: v.personIds, startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisineBalance: v.cuisineBalance, maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle, shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: now },
+    seed, slots: plan.slots, routines: routineRows, recipeIds: (await recipeIds()).bySlug, warnings: plan.warnings,
   });
   refresh(planId);
   return { ok: true, planId, gaps: plan.warnings.filter((w) => w.type === "protein_gap").length };
@@ -254,6 +259,8 @@ async function importDraftCore(parsed: AnonDraft): Promise<Result<ImportDraftDat
   }
   const person = (await householdPeople(db, access)).find((p) => p.id === personId);
   if (!person) return fail("Your profile is not available in this household.");
+  const limited = await rateLimitMessage(db, "plan-generate", access.userId);
+  if (limited) return fail(limited);
   // Likes and avoids made on the device join the saved ones for this plan; they are stored only after the plan is.
   const draftPrefs = parsed.setup.prefs[ANON_PERSON_ID] ?? { liked: [], avoided: [] };
   const stored = await getPrefs(personId);
@@ -358,11 +365,15 @@ export async function regeneratePlan(planId: number): Promise<Result> {
   if (denied) return denied;
   const view = await getPlanView(planId);
   if (!view) return fail("Plan not found");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  const limited = await rateLimitMessage(context.db, "plan-generate", context.access.userId);
+  if (limited) return fail(limited);
   const seed = Math.floor(Math.random() * 2 ** 31);
   const plan = generatePlan({ ...view.input, seed }, await getCandidates(view.people.map((p) => p.id)));
   const ids = (await recipeIds()).bySlug;
   const written = await planMutation(planId, async (db, access) => {
-    await regenerateHouseholdPlan(db, access, planId, seed, plan.slots, ids);
+    await regenerateHouseholdPlan(db, access, planId, seed, plan.slots, ids, plan.warnings);
     return { ok: true };
   });
   if (written.ok) refresh(planId);
@@ -398,15 +409,15 @@ export async function getSwapOptions(planId: number, slotId: number): Promise<Re
   if (!view || !slot) return fail("Meal not found");
   const candidates = await getCandidates(view.people.map((p) => p.id));
   const generated: GeneratedPlan = { slots: view.slots, days: view.days, warnings: [] };
+  const currentProtein = candidates.find((c) => c.slug === slot.recipeSlug)?.perServing.protein_g;
   const options = suggestSwaps(generated, { date: slot.date, slot: slot.slot }, view.input, candidates, 3).map((c) => {
-    const liked = view.input.people.some((p) => [...p.liked].some((l) => c.ingredients.has(l)));
     return {
       slug: c.slug,
       name: c.name,
       proteinG: Math.round(c.perServing.protein_g * 10) / 10,
       kcal: Math.round(c.perServing.kcal),
       activeMin: c.activeMin,
-      reason: liked ? "Uses an ingredient you like" : `${c.activeMin} min of work`,
+      reason: swapReason(c, currentProtein, view.input.people),
     };
   });
   return { ok: true, options, current: slot.recipeSlug };
@@ -433,7 +444,7 @@ export async function swapSlot(planId: number, slotId: number, recipeSlug: strin
       for (const [pid, servings] of Object.entries(portions)) await tx.insert(s.planSlotPortions).values({ planSlotId: id, personId: Number(pid), servings });
     };
     // A swapped meal is cooked fresh, so it is no longer a leftover.
-    await tx.update(s.planSlots).set({ recipeId, isLeftover: false }).where(and(eq(s.planSlots.id, slotId), eq(s.planSlots.planId, planId)));
+    await tx.update(s.planSlots).set({ recipeId, isLeftover: false, reasons: ["chosen by you"] }).where(and(eq(s.planSlots.id, slotId), eq(s.planSlots.planId, planId)));
     await resize(slotId, slot.slot);
     for (const change of changes) {
       const meal = view.slots.find((x) => x.date === change.date && x.slot === change.slot);
@@ -447,6 +458,61 @@ export async function swapSlot(planId: number, slotId: number, recipeSlug: strin
   });
   if (written.ok) refresh(planId);
   return written;
+}
+
+/**
+ * Marks a meal as not being cooked, or puts it back (`null`). Anything that was going to eat its leftovers is cooked
+ * fresh instead.
+ */
+export async function setSkip(planId: number, slotId: number, skip: "skipped" | "out" | null): Promise<Result> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  if (skip !== null && skip !== "skipped" && skip !== "out") return fail("Choose skipped or eating out");
+  const view = await getPlanView(planId);
+  const slot = [...(view?.slots ?? []), ...(view?.skipped ?? [])].find((x) => x.id === slotId);
+  if (!view || !slot) return fail("Meal not found");
+  const changes = skip ? leftoverChanges(view.slots, slot, null, view.input.people) : [];
+  const written = await planMutation(planId, async (tx) => {
+    if (!(await slotBelongsToPlan(tx, planId, slotId))) return fail("Meal not found in this plan.");
+    await tx.update(s.planSlots).set({ skip, isLeftover: false }).where(and(eq(s.planSlots.id, slotId), eq(s.planSlots.planId, planId)));
+    for (const change of changes) {
+      const meal = view.slots.find((x) => x.date === change.date && x.slot === change.slot);
+      if (meal) await tx.update(s.planSlots).set({ isLeftover: change.isLeftover }).where(and(eq(s.planSlots.id, meal.id), eq(s.planSlots.planId, planId)));
+    }
+    return { ok: true };
+  });
+  if (written.ok) refresh(planId);
+  return written;
+}
+
+export async function renamePlan(planId: number, name: string): Promise<Result> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  const parsed = z.string().trim().max(60, "Use 60 characters or fewer").safeParse(name);
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Check the name");
+  const written = await planMutation(planId, async (db) => {
+    await db.update(s.plans).set({ name: parsed.data || null }).where(eq(s.plans.id, planId));
+    return { ok: true };
+  });
+  if (written.ok) refresh(planId);
+  return written;
+}
+
+/** A copy of the plan on new dates, with the same meals. */
+export async function repeatPlan(planId: number, startDate: string): Promise<Result<{ planId: number }>> {
+  const denied = await actionDenial();
+  if (denied) return denied;
+  if (!z.iso.date().safeParse(startDate).success) return fail("Choose a start date");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  try {
+    const copy = await repeatHouseholdPlan(context.db, context.access, planId, startDate, new Date().toISOString());
+    refresh(copy);
+    return { ok: true, planId: copy };
+  } catch (error) {
+    if (error instanceof HouseholdAccessError) return fail(error.message);
+    throw error;
+  }
 }
 
 export async function setPortion(planId: number, slotId: number, personId: number, servings: number): Promise<Result> {
@@ -514,6 +580,10 @@ export async function uploadRecipePhoto(formData: FormData): Promise<Result<{ ui
   const slug = formData.get("recipe");
   const file = formData.get("photo");
   if (typeof slug !== "string" || !(file instanceof File)) return fail("Choose a photo first.");
+  const context = await householdContext();
+  if (!context.ok) return context;
+  const limited = await rateLimitMessage(context.db, "photo-upload", context.access.userId);
+  if (limited) return fail(limited);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const result = await photoMutation<{ uid: string; recipeSlug: string }>((db, scope) =>
     addRecipePhotoChecked(db, getBlobStore(), { ...scope, recipeSlug: slug, bytes }));
@@ -646,7 +716,7 @@ export async function enableShake(planId: number): Promise<Result> {
   const ids = (await recipeIds()).bySlug;
   const written = await planMutation(planId, async (db, access) => {
     await db.update(s.planSetups).set({ mealTypes }).where(eq(s.planSetups.id, view.setupId));
-    await regenerateHouseholdPlan(db, access, planId, seed, plan.slots, ids);
+    await regenerateHouseholdPlan(db, access, planId, seed, plan.slots, ids, plan.warnings);
     return { ok: true };
   });
   if (written.ok) refresh(planId);

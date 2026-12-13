@@ -31,7 +31,7 @@ test("an approved library photo is public, credited, served with public headers,
     await expect(anon.getByText("Photo:", { exact: false }).first()).toContainText("Synthetic library falafel");
     await expect(anon.getByRole("link", { name: "all credits" }).first()).toHaveAttribute("href", "/credits");
     expect(await anon.content()).not.toContain("/photos/");
-    await anon.goto("/recipes");
+    await anon.goto("/recipes?q=falafel+bowl");
     await expect(anon.locator(`img[src="/library-photos/${uid}/thumb"]`).first()).toBeAttached();
     await anon.goto("/credits");
     await expect(anon.getByRole("heading", { name: "Photo credits", exact: true })).toBeVisible();

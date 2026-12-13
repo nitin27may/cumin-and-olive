@@ -26,7 +26,8 @@ vi.mock("../lib/auth/public-access", () => ({ optionalPageMember: vi.fn(async ()
 vi.mock("../lib/auth/session-cookie", () => ({ hasSessionCookie: vi.fn(async () => true) }));
 vi.mock("../lib/server/context", () => ({ getData: () => data, getDb: vi.fn() }));
 vi.mock("../lib/server/queries", () => ({
-  latestPlanId: vi.fn(async () => 1),
+  currentPlanId: vi.fn(async () => 1),
+  listPlans: vi.fn(async () => []),
   getPlanView: vi.fn(async () => view),
   getPartModes: vi.fn(async () => ({})),
   getPlanRoutines: vi.fn(async () => routines),

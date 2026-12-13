@@ -21,15 +21,24 @@ test("a member generates a plan and gets a one-page A4 landscape fridge schedule
   await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/, { timeout: 60_000 });
   const id = /\/plan\/(\d+)/.exec(page.url())![1]!;
 
-  // The plan page offers the sheet: new tab, no opener, 44 px target, print hint.
+  // The plan header offers the sheet: new tab, no opener, 44 px target, print hint.
+  await page.getByRole("button", { name: "Print or share", exact: true }).click();
   const print = page.getByRole("link", { name: "Print schedule", exact: true });
   await expect(print).toBeVisible();
   await expect(print).toHaveAttribute("target", "_blank");
   await expect(print).toHaveAttribute("rel", /noopener/);
   await expect(print).toHaveAttribute("href", new RegExp(`/api/plan/${id}/schedule`));
   expect((await print.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await expect(page.getByText("A4 landscape. Print at 100% scale.").locator("visible=true")).toBeVisible();
+  await expect(page.getByText("One landscape page per week. Print at 100% scale.").locator("visible=true")).toBeVisible();
   await expect(page.getByRole("link", { name: "Download PDF", exact: true })).toBeVisible();
+
+  // Paper applies to every download; the week pack takes the chosen sections.
+  const pack = page.getByRole("link", { name: "Download week pack (PDF)", exact: true });
+  await expect(pack).toHaveAttribute("href", `/api/plan/${id}/export?format=pdf`);
+  await page.getByLabel("Paper", { exact: true }).selectOption("letter");
+  await page.getByRole("checkbox", { name: "Nutrition" }).uncheck();
+  await expect(pack).toHaveAttribute("href", `/api/plan/${id}/export?format=pdf&paper=letter&sections=week%2Cshopping%2Cprep%2Crecipes`);
+  await expect(print).toHaveAttribute("href", `/api/plan/${id}/schedule?paper=letter`);
 
   const res = await request.get(`/api/plan/${id}/schedule`);
   expect(res.status()).toBe(200);

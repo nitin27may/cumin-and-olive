@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { IngredientPicker, nextState, PrefChip, stateOf } from "@/components/IngredientPicker";
-import type { PickerIngredient, PrefSet } from "@/components/IngredientPicker";
+import { IngredientPicker, PrefChip, stateOf, TriState } from "@/components/IngredientPicker";
+import type { PickerIngredient, PrefSet, PrefState } from "@/components/IngredientPicker";
 import { Button, SectionCard, SwitchRow } from "@/components/ui";
 import { PinSheet } from "./PinSheet";
 import type { PinRecipe, StepProps } from "./types";
@@ -18,17 +18,15 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
   const prefs = draft.prefs;
   const nameOf = useMemo(() => new Map(ingredients.map((i) => [i.slug, i.name])), [ingredients]);
 
-  /** The staple chips act on every selected person at once, so one tap covers the household. */
-  function cycleAnchor(slug: string) {
-    const base = prefs[firstId] ?? { liked: [], avoided: [] };
-    const target = nextState(base, slug);
+  /** The staple rows act on every selected person at once, so one tap covers the household. */
+  function setStaple(slug: string, value: PrefState) {
     const next = { ...prefs };
     for (const p of anchorPeople) {
       const prev = next[p.id] ?? { liked: [], avoided: [] };
       const liked = prev.liked.filter((s) => s !== slug);
       const avoided = prev.avoided.filter((s) => s !== slug);
-      if (target.liked.includes(slug)) liked.push(slug);
-      if (target.avoided.includes(slug)) avoided.push(slug);
+      if (value === "like") liked.push(slug);
+      if (value === "avoid") avoided.push(slug);
       next[p.id] = { liked, avoided };
     }
     setDraft({ prefs: next });
@@ -42,13 +40,24 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
 
   return (
     <div className="space-y-4">
-      <SectionCard id="likes" title="Likes and avoids" description="Staples you cook with. Tap to like, tap again to avoid, once more to clear."
+      <SectionCard id="likes" title="Likes and avoids" description="Staples you cook with. Like the ones you want more of, avoid the ones you will not eat."
         action={<Button variant="secondary" size="sm" onClick={() => setPickerOpen(true)}>All ingredients</Button>}>
-        <div className="flex flex-wrap gap-2">
-          {anchors.map((a) => <PrefChip key={a.slug} name={a.label} state={stateOf(prefs[firstId] ?? { liked: [], avoided: [] }, a.slug)} onClick={() => cycleAnchor(a.slug)} />)}
-          {extraLiked.map((sl) => <PrefChip key={sl} name={nameOf.get(sl) ?? sl} state="like" onClick={() => setPickerOpen(true)} />)}
-          {extraAvoided.map((sl) => <PrefChip key={sl} name={nameOf.get(sl) ?? sl} state="avoid" onClick={() => setPickerOpen(true)} />)}
-        </div>
+        <ul className="grid gap-x-6 gap-y-2 md:grid-cols-2">
+          {anchors.map((a) => (
+            <li key={a.slug} className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-base font-semibold">{a.label}</span>
+              <div className="w-56 max-w-full">
+                <TriState name={a.label} labelled value={stateOf(prefs[firstId] ?? { liked: [], avoided: [] }, a.slug)} onChange={(v) => setStaple(a.slug, v)} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        {extraLiked.length || extraAvoided.length ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {extraLiked.map((sl) => <PrefChip key={sl} name={nameOf.get(sl) ?? sl} state="like" onClick={() => setPickerOpen(true)} />)}
+            {extraAvoided.map((sl) => <PrefChip key={sl} name={nameOf.get(sl) ?? sl} state="avoid" onClick={() => setPickerOpen(true)} />)}
+          </div>
+        ) : null}
         <p className="mt-3 text-sm text-muted">{totalLiked} liked, {totalAvoided} avoided{selected.length > 1 ? ". Staples apply to everyone selected; use All ingredients to set one person" : ""}.</p>
       </SectionCard>
 

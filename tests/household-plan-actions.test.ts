@@ -8,6 +8,7 @@ import { getData, getDb } from "../lib/server/context";
 import { getPlanView } from "../lib/server/queries";
 import { loadNight } from "../lib/server/prep";
 import { todayISO } from "../lib/server/time";
+import { RATE_LIMITS, rateLimitMessage } from "../lib/server/rate-limit";
 import { persistNewPlan } from "../lib/server/plan-persistence";
 import {
   addManualItem, deletePlan, enableShake, getSwapOptions, markPlanStep, regeneratePlan, removeManualItem,
@@ -16,6 +17,7 @@ import {
   setRecipeFeedback,
   addLink, updateLink, moveLink, removeLink,
   resetScope,
+  setSkip, renamePlan, repeatPlan,
 } from "../app/actions";
 import { openDb, type DbHandle } from "./helpers/db";
 import sharp from "sharp";
@@ -374,6 +376,9 @@ it("refuses every foreign plan and shopping mutation even for a household owner"
     () => setManualChecked(item!.id, true),
     () => removeManualItem(item!.id),
     () => setPartMode(foreign, "baked-falafel", "have"),
+    () => setSkip(foreign, foreignSlot, "out"),
+    () => renamePlan(foreign, "Must never persist"),
+    () => repeatPlan(foreign, "2026-12-07"),
     () => setPrepDone("2026-11-03", `night:${foreign}:2026-11-03:component:baked-falafel:0`, true),
   ]) expect((await action()).ok).toBe(false);
   expect(await h.db.select().from(s.planSlots)).toEqual(before);
@@ -448,4 +453,61 @@ it("propagates persistence failures and rolls shake setup changes back when rege
   await h.failWrite("plan_slots", "INSERT", "synthetic_regeneration_failure");
   await expect(enableShake(own)).rejects.toThrow();
   expect(await h.db.select().from(s.planSetups)).toEqual(before);
+});
+
+it("skips a meal, takes it off the shopping, and puts it back", async () => {
+  expect((await setSkip(own, ownSlot, "out")).ok).toBe(true);
+  let view = (await getPlanView(own, []))!;
+  expect(view.slots).toEqual([]);
+  expect(view.skipped).toMatchObject([{ id: ownSlot, skip: "out" }]);
+  expect((await setSkip(own, foreignSlot, "out")).ok).toBe(false);
+  expect((await setSkip(own, ownSlot, null)).ok).toBe(true);
+  view = (await getPlanView(own, []))!;
+  expect(view.slots).toHaveLength(1);
+  expect(view.skipped).toEqual([]);
+});
+
+it("names a plan and clears the name", async () => {
+  expect((await renamePlan(own, "  Diwali week  ")).ok).toBe(true);
+  expect((await getPlanView(own, []))!.name).toBe("Diwali week");
+  expect((await renamePlan(own, "x".repeat(61))).ok).toBe(false);
+  expect((await renamePlan(own, "")).ok).toBe(true);
+  expect((await getPlanView(own, []))!.name).toBeNull();
+});
+
+it("repeats a plan onto new dates with the same meals and portions, without skips", async () => {
+  await h.db.update(s.plans).set({ warnings: [{ date: "2026-11-03", slot: "dinner", options: 1 }] }).where(eq(s.plans.id, own));
+  await toggleLock(own, ownSlot, true);
+  await setSkip(own, ownSlot, "skipped");
+  expect((await repeatPlan(own, "not-a-date")).ok).toBe(false);
+  const result = await repeatPlan(own, "2026-12-07");
+  expect(result.ok).toBe(true);
+  if (!result.ok) return;
+  const copy = (await getPlanView(result.planId, []))!;
+  expect([copy.startDate, copy.endDate]).toEqual(["2026-12-07", "2026-12-13"]);
+  expect(copy.skipped).toEqual([]);
+  expect(copy.slots).toMatchObject([{ date: "2026-12-09", slot: "dinner", recipeSlug: "falafel-bowl", locked: true, servings: { "1": 1 } }]);
+  // The original is untouched.
+  expect((await getPlanView(own, []))!.skipped).toHaveLength(1);
+  const [stored] = await h.db.select().from(s.plans).where(eq(s.plans.id, result.planId));
+  const [source] = await h.db.select().from(s.planSetups).innerJoin(s.plans, eq(s.plans.setupId, s.planSetups.id)).where(eq(s.plans.id, own));
+  const moved = new Date(Date.parse("2026-11-03") + Date.parse("2026-12-07") - Date.parse(source!.plan_setups.startDate));
+  expect(stored!.warnings).toEqual([{ date: moved.toISOString().slice(0, 10), slot: "dinner", options: 1 }]);
+});
+
+it("refuses plan regeneration and photo upload once the account has used its allowance", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  try {
+    for (const action of ["plan-generate", "photo-upload"] as const) {
+      for (let i = 0; i < RATE_LIMITS[action].windows[0].max; i++) expect(await rateLimitMessage(h.db, action, "a")).toBeNull();
+    }
+    const before = await h.db.select().from(s.planSlots);
+    expect(await regeneratePlan(own)).toEqual({ ok: false, error: RATE_LIMITS["plan-generate"].message });
+    expect(await h.db.select().from(s.planSlots)).toEqual(before);
+    const upload = new FormData();
+    upload.set("recipe", "falafel-bowl");
+    upload.set("photo", new File([new Uint8Array([1])], "photo.jpg", { type: "image/jpeg" }));
+    expect(await uploadRecipePhoto(upload)).toEqual({ ok: false, error: RATE_LIMITS["photo-upload"].message });
+    expect(await h.db.select().from(s.photos)).toEqual([]);
+  } finally { warn.mockRestore(); }
 });

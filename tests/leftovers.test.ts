@@ -40,4 +40,9 @@ describe("meals that follow a swapped meal", () => {
   it("cooks the next day of a run when the new recipe cannot be batched", () => {
     expect(leftoverChanges(run(), first, candidate({ batchFriendly: false }), people)).toEqual([{ date: "2026-11-03", slot: "lunch", recipeSlug: "old", isLeftover: false }]);
   });
+
+  it("cooks everything that depended on a skipped meal", () => {
+    expect(leftoverChanges(pair(), dinner, null, people)).toEqual([{ date: "2026-11-03", slot: "lunch", recipeSlug: "old", isLeftover: false }]);
+    expect(leftoverChanges(run(), first, null, people)).toEqual([{ date: "2026-11-03", slot: "lunch", recipeSlug: "old", isLeftover: false }]);
+  });
 });

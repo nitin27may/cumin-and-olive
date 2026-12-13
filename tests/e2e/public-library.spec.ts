@@ -7,7 +7,7 @@ test("a visitor gets the member shell on desktop, with an account slot and the s
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
-  for (const name of ["Plan", "Recipes", "Ingredients", "Groceries", "Profiles"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
+  for (const name of ["Today", "Recipes", "Ingredients", "Groceries", "Profiles"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
   const slot = page.getByRole("group", { name: "Account" });
   await expect(slot.getByRole("link", { name: "Create account", exact: true })).toBeVisible();
   await expect(slot.getByRole("link", { name: "Sign in", exact: true })).toBeVisible();

@@ -3,6 +3,8 @@ import { optionalPageMember } from "@/lib/auth/public-access";
 import { hasSessionCookie } from "@/lib/auth/session-cookie";
 import { AnonymousGroceries } from "@/components/AnonymousDevicePanels";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { todayISO } from "@/lib/server/time";
 import { GroceryClient } from "@/components/GroceryClient";
 import type { GroceryLineView } from "@/components/GroceryClient";
 import { EmptyState, LinkButton, PageTitle } from "@/components/ui";
@@ -13,7 +15,7 @@ import { catalogByHabit, getRoutineCatalog } from "@/lib/routines/catalog";
 import { routineMealRefs } from "@/lib/routines/schedule";
 import { getData } from "@/lib/server/context";
 import { mealsOf } from "@/lib/server/prep";
-import { getPartModes, getPlanRoutines, getPlanView, groceryChecks, latestPlanId } from "@/lib/server/queries";
+import { getPartModes, getPlanRoutines, getPlanView, groceryChecks, currentPlanId, listPlans } from "@/lib/server/queries";
 import { getPhotoIndex } from "@/lib/server/queries";
 
 export const metadata: Metadata = { title: "Groceries" };
@@ -25,18 +27,22 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
   }
   await requirePageMember();
   const sp = await searchParams;
-  const planId = sp.plan && Number.isInteger(Number(sp.plan)) ? Number(sp.plan) : await latestPlanId();
+  const planId = sp.plan && Number.isInteger(Number(sp.plan)) ? Number(sp.plan) : await currentPlanId();
   const view = planId ? await getPlanView(planId) : undefined;
+  const plans = await listPlans(500);
   if (!view) {
+    // Only "every plan is over" is worth saying when no particular plan was asked for.
+    const over = sp.plan === undefined && plans.length > 0;
     return (
       <>
         <PageTitle title="Groceries" />
-        <EmptyState title="No list yet" body="Make a plan and the shopping list is built from it, grouped by aisle." action={<LinkButton href="/plan/new">Make a plan</LinkButton>} />
+        <EmptyState title={over ? "Nothing to shop for" : "No list yet"} body={over ? "Your saved plans are over. Make a new one, or repeat an earlier one." : "Make a plan and the shopping list is built from it, grouped by aisle."} action={<LinkButton href={over ? "/plans" : "/plan/new"}>{over ? "See your plans" : "Make a plan"}</LinkButton>} />
       </>
     );
   }
 
   const data = getData();
+  const today = todayISO();
   const weeksCount = Math.ceil(view.dates.length / 7);
   const w = sp.w === undefined ? -1 : Math.min(weeksCount - 1, Math.max(0, Number(sp.w) || 0));
   const from = w < 0 ? view.startDate : addDays(view.startDate, w * 7);
@@ -71,12 +77,20 @@ export default async function GroceriesPage({ searchParams }: { searchParams: Pr
 
   const weeks =
     weeksCount > 1
-      ? [{ label: "Whole plan", href: "/groceries", active: w < 0 }, ...Array.from({ length: weeksCount }, (_, i) => ({ label: `Week ${i + 1}`, href: `/groceries?w=${i}`, active: w === i }))]
+      ? [{ label: "Whole plan", href: `/groceries?plan=${view.id}`, active: w < 0 }, ...Array.from({ length: weeksCount }, (_, i) => ({ label: `Week ${i + 1}`, href: `/groceries?plan=${view.id}&w=${i}`, active: w === i }))]
       : [];
 
   return (
     <>
       <PageTitle title="Groceries" sub={w < 0 ? "Amounts are rounded up so you do not run short." : "For what you cook this week. Amounts are rounded up so you do not run short."} />
+      {plans.some((x) => x.id !== view.id && x.endDate >= today) ? (
+        <p className="flex flex-wrap items-center gap-x-3 px-4 pb-1 text-sm">
+          <span className="text-muted">Shop for another plan:</span>
+          {plans.filter((x) => x.id !== view.id && x.endDate >= today).sort((a, b) => a.startDate.localeCompare(b.startDate)).map((x) => (
+            <Link key={x.id} href={`/groceries?plan=${x.id}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-2 hover:underline">{x.name || `${formatDay(x.startDate).long} to ${formatDay(x.endDate).long}`}</Link>
+          ))}
+        </p>
+      ) : null}
       <GroceryClient
         key={`${view.id}-${w}`}
         planId={view.id}

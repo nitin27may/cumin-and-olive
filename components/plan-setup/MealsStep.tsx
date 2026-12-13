@@ -1,6 +1,6 @@
 "use client";
 
-import { Chip, ChoiceCard, SectionCard, Segmented } from "@/components/ui";
+import { Chip, ChoiceCard, SectionCard, Segmented, SwitchRow } from "@/components/ui";
 import type { MealType, TimeLimit } from "@/lib/plan/wizard";
 import { MEALS, STYLE_OPTIONS, TIME_HINT } from "./constants";
 import type { StepProps } from "./types";
@@ -16,6 +16,11 @@ export function MealsStep({ draft, setDraft, problems }: StepProps) {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Meals to plan">
           {MEALS.map((m) => <Chip key={m.id} on={draft.meals.includes(m.id)} onClick={() => toggle(m.id)}>{m.label}</Chip>)}
         </div>
+        {draft.meals.includes("breakfast") ? (
+          <div className="mt-2 border-t border-line">
+            <SwitchRow checked={!!draft.sameBreakfast} onChange={(sameBreakfast) => setDraft({ sameBreakfast })} title="Same breakfast every day" hint="Plan one breakfast and repeat it." />
+          </div>
+        ) : null}
         {mealsProblem ? <p className="mt-2 text-sm text-bad" role="alert">{mealsProblem.message}</p> : null}
       </SectionCard>
 

@@ -1,9 +1,9 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import type { Db } from "../db/client";
 import * as s from "../db/schema";
 import { withTx } from "../db/tx";
 import type { Tx } from "../db/tx";
-import type { PlannedSlot } from "../planner/types";
+import type { PlannedSlot, PlanWarning } from "../planner/types";
 import { insertPlanSetup } from "./plan-setup";
 import type { PlanSetupValues } from "./plan-setup";
 import type { PlanRoutineRow } from "./routine-state";
@@ -14,12 +14,17 @@ async function insertSlots(tx: Tx, planId: number, slots: readonly PlannedSlot[]
     if (recipeId === undefined) throw new Error(`Cannot save plan: recipe "${slot.recipeSlug}" is missing.`);
     const row = (await tx.insert(s.planSlots).values({
       planId, date: slot.date, slot: slot.slot, recipeId, locked: slot.locked, isLeftover: slot.isLeftover ?? false,
+      reasons: slot.reasons,
     }).returning({ id: s.planSlots.id }))[0];
     for (const [personId, servings] of Object.entries(slot.servings)) {
       await tx.insert(s.planSlotPortions).values({ planSlotId: row!.id, personId: Number(personId), servings });
     }
   }
 }
+
+/** Only what cannot be worked out again from the saved meals is stored. */
+const storedWarnings = (warnings: readonly PlanWarning[]) =>
+  warnings.flatMap((w) => (w.type === "few_options" ? [{ date: w.date, slot: w.slot, options: w.options }] : []));
 
 /** Setup, routine snapshot, meals and portions either all persist or all roll back. */
 export async function persistNewPlan(
@@ -30,11 +35,12 @@ export async function persistNewPlan(
     slots: readonly PlannedSlot[];
     routines: readonly PlanRoutineRow[];
     recipeIds: ReadonlyMap<string, number>;
+    warnings?: readonly PlanWarning[];
   },
 ): Promise<number> {
   return withTx(db, async (tx) => {
     const setupId = await insertPlanSetup(tx, input.setup);
-    const plan = (await tx.insert(s.plans).values({ householdId: input.setup.householdId, setupId, seed: input.seed, createdAt: input.setup.createdAt }).returning({ id: s.plans.id }))[0];
+    const plan = (await tx.insert(s.plans).values({ householdId: input.setup.householdId, setupId, seed: input.seed, createdAt: input.setup.createdAt, warnings: storedWarnings(input.warnings ?? []) }).returning({ id: s.plans.id }))[0];
     for (const routine of input.routines) await tx.insert(s.planRoutines).values({ ...routine, planId: plan!.id });
     await insertSlots(tx, plan!.id, input.slots, input.recipeIds);
     return plan!.id;
@@ -48,18 +54,20 @@ export async function persistRegeneratedPlan(
   seed: number,
   slots: readonly PlannedSlot[],
   recipeIds: ReadonlyMap<string, number>,
+  warnings: readonly PlanWarning[] = [],
 ): Promise<void> {
   await withTx(db, async (tx) => {
     const plan = (await tx.select({ id: s.plans.id }).from(s.plans).where(eq(s.plans.id, planId)).for("update"))[0];
     if (!plan) throw new Error("Cannot regenerate plan: plan no longer exists.");
-    await tx.delete(s.planSlots).where(and(eq(s.planSlots.planId, planId), eq(s.planSlots.locked, false)));
+    // Skipped meals are the household's decision, so they survive like locked ones.
+    await tx.delete(s.planSlots).where(and(eq(s.planSlots.planId, planId), eq(s.planSlots.locked, false), isNull(s.planSlots.skip)));
     await insertSlots(tx, planId, slots.filter((slot) => !slot.locked), recipeIds);
     // A locked meal keeps its recipe and portions, but whether it is now cooked or reheated depends on its new neighbours.
     for (const slot of slots.filter((x) => x.locked)) {
       await tx.update(s.planSlots).set({ isLeftover: slot.isLeftover ?? false })
         .where(and(eq(s.planSlots.planId, planId), eq(s.planSlots.date, slot.date), eq(s.planSlots.slot, slot.slot), eq(s.planSlots.locked, true)));
     }
-    await tx.update(s.plans).set({ seed }).where(eq(s.plans.id, planId));
+    await tx.update(s.plans).set({ seed, warnings: storedWarnings(warnings) }).where(eq(s.plans.id, planId));
   });
 }
 

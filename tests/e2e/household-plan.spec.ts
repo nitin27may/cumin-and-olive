@@ -28,6 +28,7 @@ test("plan generation, swap and locked regeneration survive reload", async ({ pa
   await expect(page.getByRole("button", { name: "Generate plan", exact: true })).toBeVisible();
   await mutation(page, () => page.getByRole("button", { name: "Generate plan", exact: true }).click());
   await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/, { timeout: 60_000 });
+  await page.getByRole("radio", { name: "Day", exact: true }).click();
   await page.getByRole("button", { name: "Swap", exact: true }).first().click();
   const pick = page.getByRole("button", { name: "Pick this", exact: true }).first();
   await expect(pick).toBeVisible();
@@ -35,12 +36,14 @@ test("plan generation, swap and locked regeneration survive reload", async ({ pa
   await mutation(page, () => pick.click());
   await page.reload();
   await expect(page.getByRole("main")).toContainText(candidate);
+  await page.getByRole("radio", { name: "Day", exact: true }).click();
   await mutation(page, () => page.getByRole("button", { name: "Lock", exact: true }).first().click());
   // Regenerating asks first.
   await page.getByRole("button", { name: "Regenerate", exact: true }).click();
   await mutation(page, () => page.getByRole("button", { name: "Replace meals", exact: true }).click());
   await page.reload();
   await expect(page.getByRole("main")).toContainText(candidate);
+  await page.getByRole("radio", { name: "Day", exact: true }).click();
   await expect(page.getByRole("button", { name: "Locked", exact: true })).toBeVisible();
 });
 
@@ -67,14 +70,17 @@ test("plan setup and reloaded plan controls wait for hydration rather than disca
     await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/);
     pauseScripts();
     await page.reload({ waitUntil: "commit" });
-    const lock = page.getByRole("button", { name: "Lock", exact: true }).first();
-    await expect(lock).toBeVisible();
-    await expect(lock).toBeDisabled();
+    const dayView = page.getByRole("radio", { name: "Day", exact: true });
+    await expect(dayView).toBeVisible();
+    await expect(dayView).toBeDisabled();
     release();
-    await expect(lock).toBeEnabled();
+    await expect(dayView).toBeEnabled();
+    await dayView.click();
+    const lock = page.getByRole("button", { name: "Lock", exact: true }).first();
     await mutation(page, () => lock.click());
     await expect(page.getByRole("button", { name: "Locked", exact: true })).toBeVisible();
     await page.reload();
+    await page.getByRole("radio", { name: "Day", exact: true }).click();
     await expect(page.getByRole("button", { name: "Locked", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= Math.ceil(window.visualViewport?.width ?? window.innerWidth))).toBe(true);
   } finally {
@@ -365,6 +371,7 @@ test("household Settings reset keeps the recovery gate closed for ordinary and t
     const photos = await handle.db.select().from(s.photos);
     for (const title of ["plans", "everything"]) {
       await page.goto("/settings");
+      await page.getByText("Advanced", { exact: true }).click();
       const section = page.getByRole("region", { name: "Reset data" });
       await expect(section).toContainText("Resets affect only this household");
       await section.getByRole("button", { name: `Reset ${title}`, exact: true }).click();
@@ -459,7 +466,9 @@ test("private photo upload, reload and deletion preserve actual WebP bytes and r
   expect(url).toMatch(/^\/photos\/[0-9a-f-]+\/thumb$/);
   const response = await page.request.get(url!);
   expect(response.status()).toBe(200);
-  expect(response.headers()["cache-control"]).toBe("private, no-store");
+  expect(response.headers()["cache-control"]).toBe("private, no-cache");
+  const revalidated = await page.request.get(url!, { headers: { "If-None-Match": response.headers().etag! } });
+  expect(revalidated.status()).toBe(304);
   const metadata = await sharp(await response.body()).metadata();
   expect(metadata.format).toBe("webp");
   expect(metadata.exif).toBeUndefined();

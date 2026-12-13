@@ -23,6 +23,7 @@ import {
   blockers as draftBlockers,
   canSkip,
   DRAFT_KEY,
+  draftEnd,
   feasibilityKey,
   MEAL_TYPES,
   nextStep,
@@ -38,6 +39,8 @@ import {
   withShake,
   WIZARD_STEPS,
 } from "@/lib/plan/wizard";
+import { overlapping } from "@/lib/plan/current";
+import { formatDay } from "@/lib/planner/dates";
 import type { MealType, WizardDraft, WizardStep } from "@/lib/plan/wizard";
 
 export type { SetupPerson, SetupProps } from "@/components/plan-setup/types";
@@ -57,6 +60,7 @@ function makeDraft(initial: SetupProps["initial"]): WizardDraft {
     health: initial.health,
     pinned: [],
     prefs: initial.prefs,
+    sameBreakfast: initial.sameBreakfast ?? false,
   };
 }
 
@@ -67,7 +71,7 @@ const STEPS = WIZARD_STEPS.map((id) => ({ id, label: STEP_LABEL[id] }));
  * address (`?step=`) so the browser's Back button works; the choices live in sessionStorage so a refresh keeps them.
  * Nothing is saved to the database until Generate, except routines, which save to the profile as they are changed.
  */
-export function SetupForm({ people: memberPeople, ingredients, anchors, recipes, hasLastPlan, routines, initial, anonymous = false }: SetupProps & { /** A visitor without an account: one device-only profile, planning on the device, nothing sent to the server. */ anonymous?: boolean }) {
+export function SetupForm({ people: memberPeople, ingredients, anchors, recipes, hasLastPlan, routines, initial, existing = [], anonymous = false }: SetupProps & { /** A visitor without an account: one device-only profile, planning on the device, nothing sent to the server. */ anonymous?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const step = openingStep(params.get("step"), hasLastPlan);
@@ -274,6 +278,7 @@ export function SetupForm({ people: memberPeople, ingredients, anchors, recipes,
               onGenerate={generate}
               pending={pending}
               error={error}
+              clashes={overlapping(existing, draft.start, draftEnd(draft)).map((x) => `${x.name || "A plan"} from ${formatDay(x.startDate).long} to ${formatDay(x.endDate).long}`)}
             />
             {actionBar}
           </>
