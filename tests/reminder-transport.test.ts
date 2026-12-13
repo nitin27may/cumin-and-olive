@@ -51,12 +51,18 @@ describe("synthetic transport boundary", () => {
   });
   it("uses the existing real web-push contract only without a fixture override", async () => {
     expect(() => syntheticPushTarget({ ...env, REMINDER_TEST_PUSH_URL: undefined })).toThrow();
-    await sendPush(registration, payload, {});
+    const real = { ...registration, endpoint: "https://fcm.googleapis.com/fcm/send/device" };
+    await sendPush(real, payload, {});
     expect(fetch).not.toHaveBeenCalled();
     expect(sendNotification).toHaveBeenCalledWith(
-      { endpoint: registration.endpoint, keys: { p256dh: registration.p256dh, auth: registration.auth } },
+      { endpoint: real.endpoint, keys: { p256dh: registration.p256dh, auth: registration.auth } },
       JSON.stringify(payload), { TTL: 21600, timeout: 10000 },
     );
+  });
+  it("never contacts an endpoint outside the known push services, and reports it as gone", async () => {
+    await expect(sendPush(registration, payload, {})).rejects.toMatchObject({ statusCode: 410 });
+    expect(sendNotification).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
   });
   it("propagates a fixture network failure without falling back to a real provider", async () => {
     vi.mocked(fetch).mockRejectedValue(new Error("Synthetic network failure"));
