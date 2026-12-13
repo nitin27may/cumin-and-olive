@@ -90,7 +90,7 @@ export function AnonymousProfiles(props: { title: string; sub?: string; heading:
           </div>
           <dl className="grid grid-cols-2 gap-2 border-t border-line pt-3">
             <div><dt className="text-sm text-muted">Protein a day</dt><dd className="font-display text-2xl font-bold tabular-nums">{target} g</dd></div>
-            <div><dt className="text-sm text-muted">Calories</dt><dd className="font-display text-2xl font-bold tabular-nums">{profile.kcalTarget ?? "--"}</dd></div>
+            <div><dt className="text-sm text-muted">Calories</dt><dd className="font-display text-2xl font-bold tabular-nums">{profile.kcalTarget ?? "Not set"}</dd></div>
           </dl>
           <p className="text-sm text-muted">Create an account to keep this profile, add other people and set a prep reminder.</p>
           {actions}
