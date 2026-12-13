@@ -46,8 +46,12 @@ export async function makeFullDayPlan(page: Page): Promise<void> {
     await expect(chip).toBeEnabled();
     if (await chip.getAttribute("aria-pressed") !== "true") await chip.click();
   }
-  // Meals is step 2 of 5.
-  for (let step = 2; step < 5; step++) await page.getByRole("button", { name: "Next", exact: true }).click();
+  // Meals is step 2 of 5. The step follows the address a render later, so wait for each one: a click made before then
+  // acts on the step it has already left.
+  for (let step = 2; step < 5; step++) {
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(page.getByText(`Step ${step + 1} of 5`)).toBeVisible();
+  }
   await page.getByRole("button", { name: "Generate plan", exact: true }).click();
   await expect(page).toHaveURL(/\/plan\/\d+(\?.*)?$/, { timeout: 90_000 });
 }
