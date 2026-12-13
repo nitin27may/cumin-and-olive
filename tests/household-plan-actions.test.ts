@@ -8,6 +8,7 @@ import { getData, getDb } from "../lib/server/context";
 import { getPlanView } from "../lib/server/queries";
 import { loadNight } from "../lib/server/prep";
 import { todayISO } from "../lib/server/time";
+import { RATE_LIMITS, rateLimitMessage } from "../lib/server/rate-limit";
 import { persistNewPlan } from "../lib/server/plan-persistence";
 import {
   addManualItem, deletePlan, enableShake, getSwapOptions, markPlanStep, regeneratePlan, removeManualItem,
@@ -492,4 +493,21 @@ it("repeats a plan onto new dates with the same meals and portions, without skip
   const [source] = await h.db.select().from(s.planSetups).innerJoin(s.plans, eq(s.plans.setupId, s.planSetups.id)).where(eq(s.plans.id, own));
   const moved = new Date(Date.parse("2026-11-03") + Date.parse("2026-12-07") - Date.parse(source!.plan_setups.startDate));
   expect(stored!.warnings).toEqual([{ date: moved.toISOString().slice(0, 10), slot: "dinner", options: 1 }]);
+});
+
+it("refuses plan regeneration and photo upload once the account has used its allowance", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  try {
+    for (const action of ["plan-generate", "photo-upload"] as const) {
+      for (let i = 0; i < RATE_LIMITS[action].windows[0].max; i++) expect(await rateLimitMessage(h.db, action, "a")).toBeNull();
+    }
+    const before = await h.db.select().from(s.planSlots);
+    expect(await regeneratePlan(own)).toEqual({ ok: false, error: RATE_LIMITS["plan-generate"].message });
+    expect(await h.db.select().from(s.planSlots)).toEqual(before);
+    const upload = new FormData();
+    upload.set("recipe", "falafel-bowl");
+    upload.set("photo", new File([new Uint8Array([1])], "photo.jpg", { type: "image/jpeg" }));
+    expect(await uploadRecipePhoto(upload)).toEqual({ ok: false, error: RATE_LIMITS["photo-upload"].message });
+    expect(await h.db.select().from(s.photos)).toEqual([]);
+  } finally { warn.mockRestore(); }
 });

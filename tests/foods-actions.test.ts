@@ -11,6 +11,7 @@ import { draftFromValues, emptyFormValues, type FoodFormValues } from "../lib/fo
 import { logFoodEntry } from "../lib/human/food-log";
 import { foodLabelKeys } from "../lib/photos/keys";
 import * as writers from "../lib/human/household-foods";
+import { RATE_LIMITS, rateLimitMessage } from "../lib/server/rate-limit";
 import { getDb } from "../lib/server/context";
 import { getHouseholdFood } from "../lib/server/food-queries";
 import { openDb, type DbHandle } from "./helpers/db";
@@ -317,6 +318,22 @@ describe("archive, restore, delete", () => {
     expect(await foods()).toHaveLength(1);
     expect((await getHouseholdFood(h.db, "a", uid))!.archived).toBe(false);
     expect(await photoFiles()).toHaveLength(2);
+  });
+});
+
+describe("photo upload limit", () => {
+  it("refuses a photo once the allowance is spent but still saves a typed food", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    for (let i = 0; i < RATE_LIMITS["photo-upload"].windows[0].max; i++) await rateLimitMessage(h.db, "photo-upload", OWNER.userId);
+    expect(await createFood(await form(pancake(), { photo: await jpeg() }))).toEqual({ ok: false, error: RATE_LIMITS["photo-upload"].message });
+    expect(await foods()).toEqual([]);
+    const saved = await createFood(await form(pancake()));
+    if (!saved.ok) throw new Error(saved.error);
+    const refused = { ok: false, error: RATE_LIMITS["photo-upload"].message };
+    expect(await updateFood(saved.uid, await form(pancake(), { photo: await jpeg() }))).toEqual(refused);
+    const upload = new FormData();
+    upload.set("photo", new File([Buffer.from(await jpeg())], "label.jpg", { type: "image/jpeg" }));
+    expect(await attachLabelPhoto(saved.uid, upload)).toEqual(refused);
   });
 });
 

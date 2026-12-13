@@ -16,6 +16,7 @@ import { MAX_UPLOAD_BYTES, PhotoError } from "@/lib/photos/process";
 import { FoodSaveInput, type FoodSaveData } from "@/lib/schemas/food-draft";
 import { getDb } from "@/lib/server/context";
 import { getHouseholdFood } from "@/lib/server/food-queries";
+import { rateLimitMessage } from "@/lib/server/rate-limit";
 
 /**
  * The owner's master list of foods. Every action checks the owner role first, resolves the household from the session
@@ -49,11 +50,11 @@ async function guarded<T extends object>(task: () => Promise<FoodResult<T>>): Pr
   }
 }
 
-async function scopeOf(): Promise<{ db: Db; scope: FoodScope }> {
+async function scopeOf(): Promise<{ db: Db; scope: FoodScope; userId: string }> {
   const member = await requireMember();
   const db = await getDb();
   const access = await memberHouseholdAccess(db, member);
-  return { db, scope: { householdId: access.householdId, personId: requireHouseholdProfile(access) } };
+  return { db, scope: { householdId: access.householdId, personId: requireHouseholdProfile(access) }, userId: access.userId };
 }
 
 function parseSave(formData: FormData): { save: FoodSaveData } | { error: string; fields: Record<string, string> } {
@@ -105,7 +106,9 @@ export async function createFood(formData: FormData): Promise<FoodResult<{ uid: 
   if ("error" in photo) return fail(photo.error);
   if (photo.bytes && !photoWritesEnabled()) return fail(PREVIEW_PHOTO_MESSAGE);
   return guarded(async () => {
-    const { db, scope } = await scopeOf();
+    const { db, scope, userId } = await scopeOf();
+    const limited = photo.bytes ? await rateLimitMessage(db, "photo-upload", userId) : null;
+    if (limited) return fail(limited);
     const built = buildFoodRecord(parsed.save.draft, { hasLabelPhoto: photo.bytes !== null, checkedAgainstLabel: parsed.save.checkedAgainstLabel, now: new Date() });
     if (!built.ok) return fail(built.message, built.fieldErrors);
     const { uid } = await createHouseholdFood(db, scope, built.input);
@@ -130,9 +133,11 @@ export async function updateFood(uid: string, formData: FormData): Promise<FoodR
   if ("error" in photo) return fail(photo.error);
   if (photo.bytes && !photoWritesEnabled()) return fail(PREVIEW_PHOTO_MESSAGE);
   return guarded(async () => {
-    const { db, scope } = await scopeOf();
+    const { db, scope, userId } = await scopeOf();
     const existing = await getHouseholdFood(db, scope.householdId, uid);
     if (!existing) return fail(NOT_FOUND);
+    const limited = photo.bytes ? await rateLimitMessage(db, "photo-upload", userId) : null;
+    if (limited) return fail(limited);
     const built = buildFoodRecord(parsed.save.draft, { hasLabelPhoto: existing.hasLabelPhoto || photo.bytes !== null, checkedAgainstLabel: parsed.save.checkedAgainstLabel, now: new Date() });
     if (!built.ok) return fail(built.message, built.fieldErrors);
     // The photo goes first so the stored source (LABEL) never outruns the photo that backs it.
@@ -197,9 +202,11 @@ export async function attachLabelPhoto(uid: string, formData: FormData): Promise
   if (!photoWritesEnabled()) return fail(PREVIEW_PHOTO_MESSAGE);
   const bytes = photo.bytes;
   return guarded(async () => {
-    const { db, scope } = await scopeOf();
+    const { db, scope, userId } = await scopeOf();
     const existing = await getHouseholdFood(db, scope.householdId, uid);
     if (!existing) return fail(NOT_FOUND);
+    const limited = await rateLimitMessage(db, "photo-upload", userId);
+    if (limited) return fail(limited);
     if (existing.source === "MANUAL") return fail("Add the photo from Edit, so you check the numbers against the label at the same time.");
     const problem = await storePhoto(db, scope, uid, bytes);
     if (problem) return fail(problem);
