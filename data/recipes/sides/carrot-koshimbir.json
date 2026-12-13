@@ -1,0 +1,73 @@
+{
+  "slug": "carrot-koshimbir",
+  "name": "Carrot peanut koshimbir",
+  "kind": "recipe",
+  "family": "sides",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "accompaniment",
+  "region": "west-indian",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 10,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 1,
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "carrot",
+      "grams": 300
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 40
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 4
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 0.5
+    },
+    {
+      "ingredient": "oil-peanut",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Grate the carrot and mix with peanuts, lemon, coriander and salt.",
+      "cue": "Moist, orange and speckled."
+    },
+    {
+      "text": "Temper mustard, asafoetida and chilli in oil and pour over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 60,
+      "cue": "It sizzles briefly."
+    }
+  ]
+}
