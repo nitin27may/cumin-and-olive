@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IngredientTile } from "@/components/IngredientTile";
 import { PhotoCredit } from "@/components/photos/PhotoCredit";
-import { RecipeThumb } from "@/components/RecipeThumb";
+import { hasPicture, RecipeThumb } from "@/components/RecipeThumb";
 import type { DataSet } from "@/lib/data/load";
 import { expandRecipe } from "@/lib/grocery/aggregate";
 import { aisleLabel } from "@/lib/format";
@@ -90,18 +90,35 @@ export function IngredientDetailView({ data, slug, sex, cover, recipePhotos, ing
         <Link href="/ingredients" className="inline-flex min-h-11 items-center font-semibold text-primary">← All ingredients</Link>
       </nav>
 
+      <header className="mb-4">
+        <div className="flex items-start gap-3">
+          {cover ? null : <IngredientTile aisle={ing.aisle} className="size-12 shrink-0 rounded-control" />}
+          <div className="min-w-0">
+            <h1 className="text-3xl font-bold leading-tight">{displayName(ing)}</h1>
+            {ing.name !== displayName(ing) ? <p className="text-sm text-muted">{ing.name}</p> : null}
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Tag>{aisleLabel(ing.aisle)}</Tag>
+          <Tag>{ing.state}</Tag>
+          {ing.is_dairy ? <Tag>dairy</Tag> : null}
+          {ing.is_pantry_staple ? <Tag>pantry staple</Tag> : null}
+          {ing.aliases.slice(0, 4).map((a) => <Tag key={a}>{a}</Tag>)}
+        </div>
+      </header>
+
       <div className="lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-4 lg:self-start">
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-card bg-primarysoft">
-            {cover ? (
-              <img src={cover.url} alt={displayName(ing)} className="size-full object-cover" />
-            ) : (
-              <IngredientTile aisle={ing.aisle} name={displayName(ing)} state={ing.state} size="card" />
-            )}
-          </div>
-          {cover ? <div className="mt-1"><PhotoCredit cover={cover} /></div> : null}
+          {cover ? (
+            <div className="mb-4">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-card bg-primarysoft">
+                <img src={cover.url} alt={displayName(ing)} className="size-full object-cover" />
+              </div>
+              <div className="mt-1"><PhotoCredit cover={cover} /></div>
+            </div>
+          ) : null}
 
-          <div className="mt-4 rounded-card border border-line bg-surface p-4">
+          <div className="rounded-card border border-line bg-surface p-4">
             <h2 className="text-lg font-semibold">Buying and diet</h2>
             <dl className="mt-2 space-y-2 text-sm">
               <div className="flex justify-between gap-3"><dt className="text-muted">Aisle</dt><dd className="font-medium">{aisleLabel(ing.aisle)}</dd></div>
@@ -117,18 +134,6 @@ export function IngredientDetailView({ data, slug, sex, cover, recipePhotos, ing
         </aside>
 
         <div className="mt-6 min-w-0 space-y-6 lg:mt-0">
-          <header>
-            <h1 className="text-3xl font-bold leading-tight">{displayName(ing)}</h1>
-            {ing.name !== displayName(ing) ? <p className="text-sm text-muted">{ing.name}</p> : null}
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Tag>{aisleLabel(ing.aisle)}</Tag>
-              <Tag>{ing.state}</Tag>
-              {ing.is_dairy ? <Tag>dairy</Tag> : null}
-              {ing.is_pantry_staple ? <Tag>pantry staple</Tag> : null}
-              {ing.aliases.slice(0, 4).map((a) => <Tag key={a}>{a}</Tag>)}
-            </div>
-          </header>
-
           {ing.note ? (
             <section className="rounded-card border border-primary/30 bg-primarysoft p-4">
               <h2 className="text-lg font-semibold text-primary">How to get the most from it</h2>
@@ -138,7 +143,7 @@ export function IngredientDetailView({ data, slug, sex, cover, recipePhotos, ing
 
           <section aria-labelledby="macros">
             <h2 id="macros" className="mb-2 text-lg font-semibold text-fg">Per 100 g ({ing.state})</h2>
-            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
               {stats.map(([label, value, unit]) => (
                 <div key={label} className="rounded-card border border-line bg-surface p-4">
                   <dt className="text-sm text-muted">{label}</dt>
@@ -209,7 +214,11 @@ export function IngredientDetailView({ data, slug, sex, cover, recipePhotos, ing
                 {usedIn.slice(0, 12).map(({ r, protein }) => (
                   <li key={r.slug}>
                     <Link href={`/recipes/${r.slug}`} className="flex gap-3 rounded-card border border-line bg-surface p-3 hover:bg-surface2">
-                      <RecipeThumb image={recipePhotos.get(r.slug) ?? null} thumbs={recipeThumbs(r.slug, data.recipes, data.ingredients, ingredientPhotos)} label={r.family} className="aspect-[4/3] w-24 shrink-0 rounded-control" />
+                      {(() => {
+                        const image = recipePhotos.get(r.slug) ?? null;
+                        const thumbs = recipeThumbs(r.slug, data.recipes, data.ingredients, ingredientPhotos);
+                        return hasPicture(image, thumbs) ? <RecipeThumb image={image} thumbs={thumbs} className="aspect-[4/3] w-24 shrink-0 rounded-control" /> : null;
+                      })()}
                       <div className="min-w-0">
                         <p className="font-semibold leading-snug">{r.name}</p>
                         <p className="text-sm text-muted tabular-nums"><strong className="text-fg">{Math.round(protein)} g</strong> protein per serving</p>

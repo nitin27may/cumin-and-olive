@@ -203,3 +203,11 @@ dialog.sheet.full {
 [data-full] .sheet-host {
   block-size: calc(100dvh - 4.5rem);
 }
+
+/* A meal card with no photo draws no tile (components/RecipeThumb). From md up the plan card takes its top padding from
+   the photo that sat above the text, so the text gets it back here. */
+@media (min-width: 48rem) {
+  [data-no-photo] + div {
+    padding-top: 0.75rem;
+  }
+}

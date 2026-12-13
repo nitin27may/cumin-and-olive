@@ -4,6 +4,7 @@ import { IngredientTile } from "@/components/IngredientTile";
 import Link from "next/link";
 import { useMemo } from "react";
 import { FilterToolbar } from "@/components/FilterToolbar";
+import { SavedViewNote } from "@/components/SavedViewNote";
 import { ingredientFilters } from "@/lib/filters/ingredients";
 import type { IngredientCard } from "@/lib/filters/ingredients";
 import { aisleLabel } from "@/lib/format";
@@ -17,23 +18,23 @@ export function IngredientsClient({ items, savedDefault, mode = "member" }: { it
   const def = useMemo(() => ingredientFilters([...new Set(items.map((i) => i.aisle))]), [items]);
   return (
     <FilterToolbar list="ingredients" def={def} items={items} savedDefault={mode === "anonymous" ? null : savedDefault} canSaveView
-      noun={{ one: "ingredient", many: "ingredients" }} searchLabel="Search ingredients" searchPlaceholder="Search by name, or Hindi or Punjabi name">
-      {(shown) => (
+      noun={{ one: "ingredient", many: "ingredients" }} searchLabel="Search ingredients" searchPlaceholder="Name, Hindi or Punjabi">
+      {(shown, { query, clear }) => (
         <>
+          {mode === "anonymous" ? null : <SavedViewNote savedDefault={savedDefault} query={query} onClear={clear} />}
           <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {shown.map((i) => {
           const e = energySplit(i.proteinG, i.carbsG, i.fatG);
           return (
             <li key={i.slug}>
               <Link href={`/ingredients/${i.slug}`} className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface hover:border-primary">
-                <div className="aspect-[4/3] w-full overflow-hidden bg-primarysoft">
-                  {i.image ? (
+                {i.image ? (
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-primarysoft">
                     <img src={i.image} alt="" loading="lazy" className="size-full object-cover transition-transform group-hover:scale-105" />
-                  ) : (
-                    <IngredientTile aisle={i.aisle} name={i.name} state={i.state} size="card" />
-                  )}
-                </div>
+                  </div>
+                ) : null}
                 <div className="flex flex-1 flex-col p-3">
+                  {i.image ? null : <IngredientTile aisle={i.aisle} className="mb-2 size-10 rounded-control" />}
                   <h2 className="text-base font-semibold leading-snug">{i.name}</h2>
                   <p className="text-xs text-muted">{aisleLabel(i.aisle)} · {i.state}</p>
                   <p className="mt-2 text-sm tabular-nums"><strong>{fmt(i.proteinG)} g</strong> protein <span className="text-muted">· {Math.round(i.kcal)} kcal</span></p>
