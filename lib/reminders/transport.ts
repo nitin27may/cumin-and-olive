@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import { sendNotification } from "web-push";
 import { validatePostgresTarget } from "../db/postgres/target";
 import type { ReminderMessage } from "./due";
 
@@ -40,6 +40,6 @@ export async function sendPush(registration: Registration, payload: ReminderMess
     if (!response.ok) throw Object.assign(new Error("Synthetic provider rejected the notification."), { statusCode: response.status });
     return;
   }
-  await webpush.sendNotification({ endpoint: registration.endpoint, keys: { p256dh: registration.p256dh, auth: registration.auth } },
+  await sendNotification({ endpoint: registration.endpoint, keys: { p256dh: registration.p256dh, auth: registration.auth } },
     JSON.stringify(payload), { TTL: 60 * 60 * 6, timeout: 10_000 });
 }
