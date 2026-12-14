@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -59,17 +61,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Use cooled cooked lentils so they keep their shape.",
+      "text": "Use cooked lentils that have cooled. From dry, simmer rinsed lentils in salted water until just tender, using about two fifths of the listed weight, then drain.",
       "technique": "cook-legumes",
-      "cue": "The lentils are tender with a slight bite and the skins are not split."
+      "cue": "Tender with a slight bite and skins mostly whole.",
+      "tip": "Overcooked lentils turn to paste in a salad."
     },
     {
-      "text": "Dress the lentils first with some vinaigrette, then fold in vegetables and olives.",
-      "technique": "salad-formula"
+      "text": "Wash and dry everything. Dice cucumber, tomato and onion, halve the olives and chop the parsley.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
     },
     {
-      "text": "Top with tofu feta and parsley just before serving.",
-      "technique": "salad-formula"
+      "text": "Dress the lentils with the vinaigrette first and leave them to take it in.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "Glossy lentils that taste sharp and salty."
+    },
+    {
+      "text": "Fold in the vegetables and olives.",
+      "cue": "Evenly mixed, with the lentils still whole."
+    },
+    {
+      "text": "Divide between bowls: lentil salad, cottage cheese and tofu feta, finished with parsley.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

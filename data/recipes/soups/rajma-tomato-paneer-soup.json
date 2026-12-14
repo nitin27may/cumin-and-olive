@@ -1,0 +1,145 @@
+{
+  "slug": "rajma-tomato-paneer-soup",
+  "name": "Rajma tomato soup with paneer",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 70,
+  "equipment": [
+    "pressure cooker",
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kidney-beans-dry",
+      "grams": 240
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1320
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 600
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 240
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 20
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 12
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 180
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 32
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "kidney-beans-dry",
+      "grams": 240,
+      "lead_hours": 8,
+      "instruction": "Soak overnight in plenty of cold water, then drain and discard the water"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Drain the soaked rajma and pressure cook with half the listed water and a little salt for 7 to 8 whistles. Let the pressure drop on its own and keep the liquid.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1800,
+      "cue": "A bean squashes to a smooth paste between finger and thumb.",
+      "tip": "Kidney beans must be boiled hard until fully soft. Never cook them only on low heat or in a slow cooker."
+    },
+    {
+      "text": "Wash and peel the vegetables as needed. Chop the onion, carrot and tomato small and grate the ginger and garlic.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the ghee in a large heavy pot on medium. Fry the cumin, then onion, carrot, ginger and garlic. Add tomato, chilli and crushed coriander and cook until the tomato breaks down.",
+      "technique": "soup-basics",
+      "timer_sec": 420,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Tip in the rajma with its liquid and the rest of the water. Simmer, then blend about a third of the soup.",
+      "technique": "soup-basics",
+      "timer_sec": 900,
+      "cue": "The broth is thick and red with plenty of whole beans.",
+      "tip": "Vent the blender lid; hot liquid expands."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high without extra fat, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Ladle into bowls and top each with seared paneer cubes and coriander.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

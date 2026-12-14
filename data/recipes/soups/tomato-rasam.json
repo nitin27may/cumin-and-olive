@@ -20,6 +20,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -86,28 +88,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Pressure cook the dal with turmeric and whisk into water.",
+      "text": "Rinse the dal and pressure cook with turmeric and water until mushy, then whisk smooth.",
       "technique": "pressure-cooker-basics",
       "timer_sec": 1080,
       "cue": "A thin, yellow lentil stock."
     },
     {
-      "text": "Crush pepper, cumin, coriander seed and garlic coarsely.",
-      "cue": "Broken, not powdered."
-    },
-    {
-      "text": "Simmer crushed tomato and tamarind with the spices and salt.",
+      "text": "Soak the tamarind in warm water and squeeze out the pulp. Chop the tomato and crush pepper, cumin, coriander seed and garlic coarsely.",
       "timer_sec": 600,
-      "cue": "The tomato has softened and the sharp raw smell is gone."
+      "cue": "Smooth tamarind water with no seeds; spices broken, not powdered."
     },
     {
-      "text": "Add the lentil water and heat until it froths, without a hard boil.",
+      "text": "Simmer tomato and tamarind with the spices and salt.",
+      "technique": "soup-basics",
+      "timer_sec": 600,
+      "cue": "The tomato has softened and the raw smell is gone."
+    },
+    {
+      "text": "Add the dal water and heat until it froths, without a hard boil.",
       "timer_sec": 300,
       "cue": "A ring of foam rises round the edge.",
-      "tip": "Boiling hard after this dulls the aroma."
+      "tip": "Boiling hard dulls the aroma."
     },
     {
-      "text": "Temper mustard, asafoetida and curry leaves in ghee; pour over with coriander.",
+      "text": "Heat the ghee, pop the mustard seed, add asafoetida and curry leaves and pour over, then add coriander.",
       "technique": "tadka-tempering",
       "timer_sec": 60,
       "cue": "Fragrant the moment it hits."

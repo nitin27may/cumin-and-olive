@@ -18,7 +18,9 @@
     "stove"
   ],
   "tags": [],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -81,26 +83,37 @@
   ],
   "steps": [
     {
-      "text": "Boil the soaked beans in fresh water for 10 minutes, then drain.",
+      "text": "Drain the soaked beans, cover with fresh water, boil hard and then drain.",
       "technique": "cook-legumes",
       "timer_sec": 600,
       "cue": "Foam has risen and been discarded."
     },
     {
-      "text": "Soften onion, carrot and celery in some of the oil with tomato paste.",
+      "text": "Wash and peel the vegetables as needed. Dice onion, carrot and celery and chop the parsley.",
+      "cue": "Even pieces that will cook in the same time."
+    },
+    {
+      "text": "Heat half the oil on medium and soften onion, carrot and celery with the tomato paste.",
       "technique": "soup-basics",
       "timer_sec": 480,
-      "cue": "The vegetables are glossy and the paste is darker."
+      "cue": "Glossy vegetables and a darker paste."
     },
     {
-      "text": "Add the beans, herbs and water to cover well; simmer until the beans are creamy.",
+      "text": "Add the beans, thyme, bay and hot water to cover by 5 cm. Simmer, covered, topping up as needed, and salt halfway.",
+      "technique": "cook-legumes",
       "timer_sec": 4200,
       "cue": "A bean crushes to a smooth paste on the roof of your mouth.",
-      "tip": "Add the salt only once the beans are soft."
+      "tip": "A pressure cooker does this in about 25 minutes."
     },
     {
-      "text": "Stir in the remaining oil, lemon and parsley and serve with pita.",
+      "text": "Remove the bay leaf and stir in the rest of the oil, lemon and parsley.",
+      "technique": "soup-basics",
       "cue": "A thick, golden-red broth."
+    },
+    {
+      "text": "Warm the pita in a dry pan or oven and serve alongside.",
+      "timer_sec": 120,
+      "cue": "Warm and pliable."
     }
   ]
 }

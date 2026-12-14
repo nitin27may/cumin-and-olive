@@ -1,0 +1,55 @@
+{
+  "slug": "smoky-lime-tempeh",
+  "name": "Smoky lime tempeh",
+  "kind": "component",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 40,
+  "equipment": [
+    "stove",
+    "steamer"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "storage": "Cool, then keep in a sealed box in the fridge for up to 4 days. Reheat in a hot pan until steaming.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tempeh",
+      "grams": 400
+    },
+    {
+      "component": "lime-paprika-marinade",
+      "grams": 76
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cut the tempeh into cubes of about 1.5 cm. Steam them over simmering water.",
+      "technique": "steaming-basics",
+      "timer_sec": 600,
+      "cue": "The cubes are plumper and smell mild and nutty.",
+      "tip": "Steaming softens bitterness and helps the marinade soak in."
+    },
+    {
+      "text": "Toss the warm tempeh with the marinade and leave to soak it up.",
+      "timer_sec": 900,
+      "cue": "Most of the liquid has been absorbed."
+    },
+    {
+      "text": "Heat a wide non-stick pan on medium and cook the tempeh in one layer, turning now and then. Recipe weights are for tempeh and marinade before cooking.",
+      "timer_sec": 600,
+      "cue": "Deep golden and crisp at the edges, with a dry pan.",
+      "tip": "Lower the heat if the syrup or spices darken too fast."
+    }
+  ]
+}

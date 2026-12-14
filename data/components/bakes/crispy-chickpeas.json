@@ -1,0 +1,68 @@
+{
+  "slug": "crispy-chickpeas",
+  "name": "Crispy roasted chickpeas",
+  "kind": "component",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "global",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 40,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [
+    "batch-friendly"
+  ],
+  "fridge_days": 3,
+  "storage": "Cool completely and keep in a loosely covered jar at room temperature for up to 2 days, or 3 days in the fridge; re-crisp at 200°C for 5 minutes.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 240
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat the oven to 200°C. Rinse the chickpeas, drain and rub them dry in a towel.",
+      "technique": "roast-chickpeas",
+      "cue": "No wet shine is left on the skins.",
+      "tip": "Dryness is what makes them crisp."
+    },
+    {
+      "text": "Toss with the oil and salt, spread in one layer and roast, shaking the tray halfway.",
+      "technique": "roast-chickpeas",
+      "timer_sec": 1800,
+      "cue": "Golden and they rattle when the tray is shaken.",
+      "tip": "Convection or air fryer: 185°C for a shorter time."
+    },
+    {
+      "text": "Toss the hot chickpeas with the paprika and crushed cumin and let them cool on the tray.",
+      "cue": "The spices cling and the chickpeas crisp further as they cool.",
+      "tip": "Adding spices before roasting scorches them."
+    }
+  ]
+}

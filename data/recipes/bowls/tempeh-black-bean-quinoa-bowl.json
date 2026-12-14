@@ -1,0 +1,108 @@
+{
+  "slug": "tempeh-black-bean-quinoa-bowl",
+  "name": "Smoky tempeh and black bean quinoa bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "stove",
+    "steamer",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "black-beans-cooked",
+      "grams": 260
+    },
+    {
+      "ingredient": "corn-sweet",
+      "grams": 120
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 160
+    },
+    {
+      "ingredient": "avocado",
+      "grams": 60
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "component": "smoky-lime-tempeh",
+      "grams": 202
+    },
+    {
+      "component": "salsa-fresca",
+      "grams": 140,
+      "label": "Salsa"
+    },
+    {
+      "component": "silken-lime-crema",
+      "grams": 90,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Tip the black beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The black beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry the vegetables. Slice the red pepper into thin strips. Cut the avocado last, just before serving.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Char the corn and pepper together in a hot dry pan.",
+      "timer_sec": 360,
+      "cue": "Brown blisters on some pieces; the pepper still has a little crunch."
+    },
+    {
+      "text": "Reheat the smoky tempeh in a hot pan.",
+      "timer_sec": 240,
+      "cue": "Hot through with crisp edges."
+    },
+    {
+      "text": "Divide between bowls: quinoa, black beans, tempeh, corn and pepper, salsa and avocado. Drizzle the lime crema on top just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

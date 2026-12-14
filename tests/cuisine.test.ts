@@ -153,7 +153,8 @@ describe("review step", () => {
   });
 
   it("says when there are recipes but too few for the days", () => {
-    const out = computeFeasibility({ ...ask, mealTypes: ["lunch", "dinner"], cuisines: ["mexican"] }, candidates, [person()]).notes.join(" ");
+    // Without onion or garlic only a handful of Mexican dishes are left, fewer than the week needs.
+    const out = computeFeasibility({ ...ask, mealTypes: ["lunch", "dinner"], cuisines: ["mexican"] }, candidates, [person(["no_onion_garlic"])]).notes.join(" ");
     expect(out).toMatch(/too few Mexican recipes that fit to fill these days\. About \d+ of 14 meals/);
   });
 

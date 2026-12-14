@@ -1,0 +1,134 @@
+{
+  "slug": "pinto-hominy-tofu-pozole",
+  "name": "Pinto bean and hominy pozole with tofu",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "pinto-beans-cooked",
+      "grams": 640
+    },
+    {
+      "ingredient": "hominy-canned",
+      "grams": 320
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 560
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 400
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 12
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 4
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 840
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "red-cabbage",
+      "grams": 240
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 40
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    },
+    {
+      "component": "silken-lime-crema",
+      "grams": 160,
+      "label": "Topping"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Chop onion and tomato, mince the garlic, shred the cabbage finely and cube the tofu.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Cook the onion, then add garlic, paprika, chilli, crushed cumin and oregano for a minute.",
+      "technique": "soup-basics",
+      "timer_sec": 360,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add tomato, pinto beans, drained hominy, water and salt. Mash a few beans and simmer.",
+      "technique": "soup-basics",
+      "timer_sec": 1200,
+      "cue": "A brick-red broth that has thickened a little."
+    },
+    {
+      "text": "Add the tofu and simmer.",
+      "timer_sec": 300,
+      "cue": "Hot through and stained red by the broth."
+    },
+    {
+      "text": "Take off the heat, stir in the lime juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with raw cabbage, coriander and the lime crema.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

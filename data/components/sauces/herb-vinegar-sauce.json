@@ -1,0 +1,68 @@
+{
+  "slug": "herb-vinegar-sauce",
+  "name": "Green herb vinegar sauce",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 4,
+  "storage": "Keep covered in the fridge for up to 4 days. The colour dulls after the second day but the flavour stays. Stir before using.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 30
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "vinegar-cider",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 40
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 20
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash the parsley and coriander, dry them well and chop very finely, stems included.",
+      "cue": "An even, fine green heap with no whole leaves.",
+      "tip": "Wet herbs make a thin, dull sauce."
+    },
+    {
+      "text": "Stir the herbs with the oregano, chilli powder, salt, vinegar and water, then stir in the oil and leave to stand.",
+      "timer_sec": 600,
+      "cue": "After 10 minutes the dried oregano has softened and the sauce smells sharp and green."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "roasted-chickpea-kale-cottage-salad-bowl",
+  "name": "Crispy chickpea and kale salad bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kale",
+      "grams": 120
+    },
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 60
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 140
+    },
+    {
+      "ingredient": "cottage-cheese-1pct",
+      "grams": 200
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "hemp-seeds-hulled",
+      "grams": 16
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
+    },
+    {
+      "component": "crispy-chickpeas",
+      "grams": 103
+    },
+    {
+      "component": "lemon-tahini-dressing",
+      "grams": 80,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Strip the kale from its stems, wash and dry it, and tear it small. Massage it with a spoonful of the dressing.",
+      "technique": "salad-formula",
+      "timer_sec": 120,
+      "cue": "Darker, softer and about half the volume.",
+      "tip": "Massaging takes the toughness out of raw kale."
+    },
+    {
+      "text": "Wash and dry everything. Cut the cucumber and tomato into chunks and grate the carrot.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Divide between bowls: kale, quinoa, vegetables, cottage cheese and crispy chickpeas, with hemp seeds on top. Pour the rest of the tahini dressing over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

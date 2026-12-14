@@ -20,7 +20,9 @@
   "tags": [
     "batch-friendly"
   ],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -79,25 +81,32 @@
   ],
   "steps": [
     {
-      "text": "Pressure cook soaked moong with turmeric and water (about 300 ml for each serving), 4 whistles.",
-      "technique": "cook-legumes",
+      "text": "Drain the soaked moong and pressure cook with turmeric and water (about 300 ml for each serving), 4 whistles. Let the pressure drop on its own.",
+      "technique": "pressure-cooker-basics",
       "timer_sec": 900,
       "cue": "A moong bean crushes easily between two fingers."
     },
     {
-      "text": "Fry cumin, onion, garlic and ginger in ghee and add to the moong with spinach.",
-      "technique": "soup-basics",
+      "text": "Wash and peel the vegetables as needed. Chop onion and spinach and grate garlic and ginger.",
+      "cue": "Even pieces that will cook in the same time."
+    },
+    {
+      "text": "Heat the ghee, fry the cumin until it sizzles, then onion, garlic and ginger. Add to the moong with the spinach and salt.",
+      "technique": "tadka-tempering",
       "timer_sec": 420,
-      "cue": "The cumin sizzles and the onion is soft."
+      "cue": "The onion is soft and golden."
     },
     {
-      "text": "Simmer 5 minutes, blend partly, and finish with lemon juice.",
+      "text": "Simmer, blend about half, and finish with lemon juice.",
       "technique": "soup-basics",
-      "cue": "The soup is creamy where it was blended and the spinach is tender."
+      "timer_sec": 300,
+      "cue": "Creamy where blended, with tender spinach.",
+      "tip": "Vent the blender lid for hot soup."
     },
     {
-      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
-      "cue": "The yogurt is cold and the soup is hot. Serve at once."
+      "text": "Just before serving, top each bowl with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
+      "cue": "The yoghurt is cold and the soup is hot. Serve at once.",
+      "tip": "Stir the yoghurt in the bowl, not the pot, so it does not split."
     }
   ]
 }

@@ -19,6 +19,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold. Keep roasted chickpeas in a loosely covered jar.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
     {
@@ -62,20 +64,31 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Roast the extra chickpeas at 200°C for 25 minutes until crisp.",
+      "text": "Heat the oven to 200°C. Rinse the chickpeas, rub them very dry and roast on a tray, shaking once.",
       "technique": "roast-chickpeas",
       "timer_sec": 1500,
-      "cue": "The chickpeas are golden and rattle on the tray when shaken. They crisp further as they cool.",
-      "tip": "Dry the chickpeas well first. Wet chickpeas steam and stay soft."
+      "cue": "Golden and they rattle on the tray; they crisp further as they cool."
     },
     {
-      "text": "Warm the quinoa and fill the bowls.",
+      "text": "Warm the cooked quinoa in a pan with a splash of water. From dry, cook about one third of the listed weight.",
       "technique": "cook-grains-for-salads",
-      "cue": "The quinoa is warm through and fluffy, after 1 to 2 minutes in a pan or the microwave."
+      "timer_sec": 120,
+      "cue": "Warm through and fluffy."
     },
     {
-      "text": "Add hummus, cucumber, tomato, olives and tofu feta, then top with roasted chickpeas and dressing.",
-      "technique": "salad-formula"
+      "text": "Pour boiling water over the edamame, leave a minute and drain.",
+      "timer_sec": 60,
+      "cue": "Bright green and warm."
+    },
+    {
+      "text": "Wash and dry everything. Dice cucumber and tomato about 1 cm and halve the olives.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Fill bowls with quinoa, hummus, edamame, vegetables, olives and tofu feta. Top with the roasted chickpeas and dressing just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits separately and the chickpeas are still crisp."
     }
   ]
 }

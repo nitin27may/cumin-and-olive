@@ -1,0 +1,149 @@
+{
+  "slug": "rajma-paneer-rice-bowl",
+  "name": "Rajma and paneer rice bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "pressure cooker",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kidney-beans-dry",
+      "grams": 110
+    },
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 110
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 10
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 160
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "component": "mint-yogurt-chutney",
+      "grams": 90,
+      "label": "Sauce"
+    },
+    {
+      "component": "pickled-onions",
+      "grams": 50,
+      "label": "Pickle"
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "kidney-beans-dry",
+      "grams": 110,
+      "lead_hours": 8,
+      "instruction": "Soak overnight in plenty of cold water, then drain and discard the water"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Drain the soaked rajma and put it in a pressure cooker with fresh water to cover by 5 cm and a little salt. Bring to full pressure on high, lower to medium and cook for 6 to 8 whistles. Let the pressure drop on its own, then drain.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1500,
+      "cue": "A rajma crushes easily between finger and thumb with no chalky centre.",
+      "tip": "Kidney beans must be boiled hard until fully soft. Never cook them only on low heat or in a slow cooker. Canned rajma works too: use 2.6 times the dry weight."
+    },
+    {
+      "text": "Rinse the rice in a bowl until the water is nearly clear. Put it in a small heavy pan with the water from the ingredient list (twice the weight of the rice) and a pinch of the salt. Bring to a boil on high, then cover and cook on the lowest heat.",
+      "technique": "cook-rice",
+      "timer_sec": 720,
+      "cue": "All the water is gone and small steam holes show on the surface.",
+      "tip": "Do not lift the lid or stir while it cooks."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Wash and dry the vegetables. Finely chop the onion and tomato, grate the ginger, and dice the cucumber, about 1 cm.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Heat half the oil on medium, add cumin, then onion. Cook until golden, then add ginger, tomato, crushed coriander, chilli and salt. Add the rajma with a splash of water, mash a few beans and simmer.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 600,
+      "cue": "A thick gravy that coats the beans, with oil showing at the edges.",
+      "tip": "Cook the tomato until soft before the beans go in, or the gravy tastes raw."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high with the oil, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Divide between bowls: rice, rajma, paneer and cucumber, with pickled onion at the side and coriander on top. Spoon over the mint chutney just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

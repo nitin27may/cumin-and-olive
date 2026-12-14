@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -63,23 +65,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Warm the oil with cumin and chilli, then add chopped chard stems and potato.",
+      "text": "Wash and peel the vegetables as needed. Separate chard stems and leaves and chop both, and cut the potato into cubes of about 2 cm.",
+      "cue": "Even pieces that will cook in the same time."
+    },
+    {
+      "text": "Warm the oil on medium with cumin and chilli, then add chard stems and potato.",
+      "technique": "soup-basics",
       "timer_sec": 300,
       "cue": "The cumin smells toasted and the potato edges turn glossy."
     },
     {
-      "text": "Add chickpeas and water and simmer until the potato is soft.",
+      "text": "Add the rinsed chickpeas and water and simmer covered.",
       "technique": "soup-basics",
       "timer_sec": 1080,
-      "cue": "A cube crushes against the side of the pot."
+      "cue": "A cube of potato crushes against the side of the pot."
     },
     {
-      "text": "Mash a ladleful, add the chard leaves and cook until tender.",
+      "text": "Mash a ladleful against the pot, add the chard leaves and cook.",
+      "technique": "soup-basics",
       "timer_sec": 300,
       "cue": "The broth is thicker and the leaves are dark and soft."
     },
     {
-      "text": "Finish with lemon, parsley and salt.",
+      "text": "Finish with lemon juice, parsley and salt to taste.",
+      "technique": "soup-basics",
       "cue": "Sharp and fresh."
     }
   ]

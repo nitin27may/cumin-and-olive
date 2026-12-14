@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
     {
@@ -48,39 +50,53 @@
       "grams": 20
     },
     {
-      "ingredient": "oil-olive",
-      "grams": 35
-    },
-    {
-      "ingredient": "lemon-juice",
-      "grams": 40
-    },
-    {
       "ingredient": "salt-table",
       "grams": 3
     },
     {
       "ingredient": "water-tap",
       "grams": 450
+    },
+    {
+      "component": "lemon-oil-dressing",
+      "grams": 75,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Pour boiling water over the bulgur, cover and leave.",
+      "text": "Put the bulgur in a bowl with a pinch of salt, pour over the listed water just off the boil, cover and leave.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 900,
       "cue": "The grains are tender and the water has gone."
     },
     {
-      "text": "Rinse and quarter the artichokes and brown them in a little of the oil.",
+      "text": "Drain the artichokes, quarter them and pat dry. Brown them in a dry non-stick pan on medium-high.",
       "timer_sec": 360,
-      "cue": "Golden on the cut sides."
+      "cue": "Golden on the cut sides.",
+      "tip": "Dry artichokes brown; wet ones steam."
     },
     {
-      "text": "Toss everything with capers, the remaining oil, lemon and salt.",
+      "text": "Tip the white beans into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
+    },
+    {
+      "text": "Wash and dry everything. Dice cucumber and tomato about 1 cm and chop the parsley.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Toss bulgur and beans with the capers and half the dressing.",
       "technique": "vinaigrette-ratio",
       "cue": "Each grain is lightly coated."
+    },
+    {
+      "text": "Divide between bowls: bulgur and beans, artichokes, cucumber, tomato and parsley, with the rest of the dressing.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

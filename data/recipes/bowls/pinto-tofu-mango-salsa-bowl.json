@@ -1,0 +1,118 @@
+{
+  "slug": "pinto-tofu-mango-salsa-bowl",
+  "name": "Pinto bean, tofu and mango salsa bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "oven",
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "pinto-beans-cooked",
+      "grams": 300
+    },
+    {
+      "ingredient": "cabbage-savoy",
+      "grams": 80
+    },
+    {
+      "ingredient": "avocado",
+      "grams": 80
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 16
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 20
+    },
+    {
+      "component": "smoky-lime-tofu",
+      "grams": 316
+    },
+    {
+      "component": "mango-salsa",
+      "grams": 160,
+      "label": "Salsa"
+    },
+    {
+      "component": "silken-lime-crema",
+      "grams": 80,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the brown rice. Bring it to a boil on high in a heavy pan with the water from the ingredient list (a little over twice the weight of the rice) and a pinch of the salt, then cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The water is absorbed and a grain is tender with a light chew.",
+      "tip": "Soaking it for 30 minutes first shortens the cooking a little."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Tip the pinto beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The pinto beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry the vegetables. Shred the cabbage very thinly and toss it with the lime juice and a pinch of salt.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Toast the pumpkin seeds in a dry pan.",
+      "timer_sec": 180,
+      "cue": "They puff and a few pop."
+    },
+    {
+      "text": "Warm the smoky tofu in a hot pan.",
+      "technique": "crisp-tofu",
+      "timer_sec": 300,
+      "cue": "Hot through with browned edges."
+    },
+    {
+      "text": "Divide between bowls: rice, pinto beans, tofu, cabbage, mango salsa and sliced avocado, with the seeds scattered on top. Drizzle the lime crema just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

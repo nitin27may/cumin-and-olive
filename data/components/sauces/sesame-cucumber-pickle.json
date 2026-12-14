@@ -1,0 +1,66 @@
+{
+  "slug": "sesame-cucumber-pickle",
+  "name": "Sesame cucumber pickle",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 25,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Keep covered in the fridge and eat within 3 days. It softens as it sits.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "cucumber",
+      "grams": 250
+    },
+    {
+      "ingredient": "vinegar-cider",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 6
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 6
+    },
+    {
+      "ingredient": "sugar-white",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash the cucumber and cut it into coins about 3 mm thick. Toss with the salt in a bowl and leave, then tip off the water.",
+      "technique": "quick-pickles",
+      "timer_sec": 600,
+      "cue": "The slices bend without breaking and a little water has collected."
+    },
+    {
+      "text": "Toast the sesame seeds in a dry pan on low. Stir the vinegar, water, sugar and sesame oil together, add the cucumber and seeds and chill.",
+      "timer_sec": 120,
+      "cue": "The seeds are pale gold and the cucumber is glossy and tangy.",
+      "tip": "Sesame seeds jump and burn quickly; keep them moving."
+    }
+  ]
+}

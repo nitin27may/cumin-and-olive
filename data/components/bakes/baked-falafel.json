@@ -21,6 +21,7 @@
     "batch-friendly"
   ],
   "fridge_days": 4,
+  "storage": "Keep cooked falafel in a sealed box in the fridge for up to 4 days, or freeze for a month. Re-crisp at 180°C.",
   "status": "draft",
   "items": [
     {

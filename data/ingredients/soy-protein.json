@@ -210,5 +210,61 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Soy yogurt (plain)"
+  },
+  {
+    "slug": "soybeans-cooked",
+    "name": "Soybeans, mature, boiled",
+    "display_name": "Soybeans, cooked",
+    "aliases": [
+      "bhatt cooked",
+      "soya beans"
+    ],
+    "state": "cooked",
+    "per100g": {
+      "kcal": 173,
+      "protein_g": 16.6,
+      "carbs_g": 9.9,
+      "fat_g": 9.0,
+      "fibre_g": 6.3
+    },
+    "source": "CNF",
+    "source_id": "3401",
+    "aisle": "soy-protein",
+    "pack_size_g": 540,
+    "where_to_buy": [
+      "Asian grocer",
+      "No Frills"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "tofu-silken-firm",
+    "name": "Tofu, silken, firm",
+    "display_name": "Silken tofu, firm",
+    "aliases": [
+      "soft tofu",
+      "japanese tofu"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 62,
+      "protein_g": 6.9,
+      "carbs_g": 2.4,
+      "fat_g": 2.7,
+      "fibre_g": 0.1
+    },
+    "source": "CNF",
+    "source_id": "4911",
+    "aisle": "soy-protein",
+    "pack_size_g": 350,
+    "where_to_buy": [
+      "No Frills",
+      "Asian grocer"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
   }
 ]

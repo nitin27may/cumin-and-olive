@@ -759,5 +759,61 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Spelt"
+  },
+  {
+    "slug": "hominy-canned",
+    "name": "Hominy, canned, yellow",
+    "display_name": "Hominy, canned",
+    "aliases": [
+      "pozole corn"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 72,
+      "protein_g": 1.5,
+      "carbs_g": 14.3,
+      "fat_g": 0.9,
+      "fibre_g": 2.5
+    },
+    "source": "CNF",
+    "source_id": "4467",
+    "aisle": "grains",
+    "pack_size_g": 425,
+    "where_to_buy": [
+      "Latin grocer",
+      "Walmart"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "rice-noodles-dry",
+    "name": "Rice noodles, dry",
+    "display_name": "Rice noodles, dry",
+    "aliases": [
+      "rice vermicelli",
+      "rice sticks"
+    ],
+    "state": "dry",
+    "cooked_yield": 3.4,
+    "per100g": {
+      "kcal": 364,
+      "protein_g": 6.0,
+      "carbs_g": 80.2,
+      "fat_g": 0.6,
+      "fibre_g": 1.6
+    },
+    "source": "CNF",
+    "source_id": "4888",
+    "aisle": "grains",
+    "pack_size_g": 400,
+    "where_to_buy": [
+      "Asian grocer",
+      "No Frills"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
   }
 ]

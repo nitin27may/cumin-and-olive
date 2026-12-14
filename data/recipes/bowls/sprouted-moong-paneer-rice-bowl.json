@@ -1,0 +1,130 @@
+{
+  "slug": "sprouted-moong-paneer-rice-bowl",
+  "name": "Sprouted moong rice bowl with coconut chutney",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "south-indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-sprouts",
+      "grams": 300
+    },
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 120
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 8
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 16
+    },
+    {
+      "component": "coconut-chutney",
+      "grams": 70,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the brown rice. Bring it to a boil on high in a heavy pan with the water from the ingredient list (a little over twice the weight of the rice) and a pinch of the salt, then cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The water is absorbed and a grain is tender with a light chew.",
+      "tip": "Soaking it for 30 minutes first shortens the cooking a little."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Rinse the sprouts well. Heat the oil, pop the mustard seed and curry leaves, add turmeric, sprouts, salt and a splash of water, cover and cook on low.",
+      "technique": "tadka-tempering",
+      "timer_sec": 600,
+      "cue": "The sprouts are tender and steaming hot all the way through.",
+      "tip": "Cook sprouts thoroughly; raw ones carry a food poisoning risk."
+    },
+    {
+      "text": "Wash and dry the vegetables. Grate the carrot, dice the cucumber and cube the paneer and tofu, about 1.5 cm.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high with the oil, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Add the tofu cubes to the same pan with a pinch of salt and turmeric and toss until hot.",
+      "technique": "crisp-tofu",
+      "timer_sec": 240,
+      "cue": "Hot through and lightly golden."
+    },
+    {
+      "text": "Divide between bowls: rice, sprouts, paneer, tofu, carrot and cucumber, with a squeeze of lemon. Spoon the coconut chutney over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

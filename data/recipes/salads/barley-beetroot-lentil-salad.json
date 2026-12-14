@@ -18,7 +18,9 @@
     "stove"
   ],
   "tags": [],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -42,48 +44,60 @@
       "grams": 40
     },
     {
-      "ingredient": "oil-olive",
-      "grams": 25
-    },
-    {
-      "ingredient": "vinegar-balsamic",
-      "grams": 25
-    },
-    {
-      "ingredient": "mustard-prepared",
-      "grams": 10
-    },
-    {
       "ingredient": "cottage-cheese-1pct",
       "grams": 250
     },
     {
       "ingredient": "salt-table",
       "grams": 4
+    },
+    {
+      "component": "balsamic-mustard-vinaigrette",
+      "grams": 42,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Simmer the barley in salted water, drain and cool.",
+      "text": "Rinse the barley and simmer it in plenty of salted water, then drain and spread on a tray to cool.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 1800,
-      "cue": "Tender with a springy bite."
+      "cue": "Tender with a springy bite.",
+      "tip": "Start this first; it takes longest."
     },
     {
-      "text": "Roast or boil the beetroot, cool, peel and cube.",
+      "text": "Scrub the beetroot and simmer it whole in water until tender, or wrap and roast at 200°C. Cool, rub off the skins and cube.",
       "timer_sec": 2100,
-      "cue": "A knife slides through."
+      "cue": "A knife slides through to the middle.",
+      "tip": "Small beetroot cook faster; halve large ones."
     },
     {
-      "text": "Shake oil, vinegar, mustard and salt into a dressing.",
-      "technique": "vinaigrette-ratio",
-      "cue": "It turns cloudy and thick."
+      "text": "Use cooked lentils that have cooled. From dry, simmer rinsed lentils in salted water until just tender, using about two fifths of the listed weight, then drain.",
+      "technique": "cook-legumes",
+      "cue": "Tender with a slight bite and skins mostly whole.",
+      "tip": "Overcooked lentils turn to paste in a salad."
     },
     {
-      "text": "Toss barley and lentils with most of the dressing; top with beetroot, leaves, walnuts and cottage cheese.",
-      "cue": "Layers stay distinct and the leaves crisp.",
-      "tip": "Add the beetroot last so it does not stain everything."
+      "text": "Wash and dry everything. Spin the rocket dry and roughly break the walnuts.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Toast the walnuts in a dry pan on low.",
+      "timer_sec": 180,
+      "cue": "Fragrant and a shade darker."
+    },
+    {
+      "text": "Toss the barley and lentils with most of the vinaigrette and leave to soak it up.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "Every grain is glossy."
+    },
+    {
+      "text": "Divide between bowls: barley and lentils, rocket, beetroot, cottage cheese and walnuts, with the rest of the vinaigrette over the leaves.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

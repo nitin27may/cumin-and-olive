@@ -19,6 +19,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -61,19 +63,32 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Soak bulgur in an equal volume of boiling water for 15 minutes, drain any extra and fluff.",
+      "text": "Put the bulgur in a bowl, pour over the same volume of just-boiled water, cover and leave. Drain any extra and fluff.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 900,
-      "cue": "The bulgur is tender and the water is absorbed. Drain any extra and fluff.",
-      "tip": "Cover the bowl tightly while it soaks."
+      "cue": "The bulgur is tender and the water is absorbed."
     },
     {
-      "text": "Chop parsley and mint finely and dice the tomato.",
-      "technique": "salad-formula"
+      "text": "Tip the chickpeas into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
     },
     {
-      "text": "Mix everything with the vinaigrette. Tabbouleh should be mostly herbs.",
-      "technique": "vinaigrette-ratio"
+      "text": "Wash and dry everything. Chop parsley, mint and spring onion very finely and dice the tomato small.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Toss bulgur, chickpeas, herbs, tomato and vinaigrette together and taste for salt.",
+      "technique": "salad-formula",
+      "cue": "Mostly green, juicy and sharp.",
+      "tip": "Tabbouleh is a herb salad first; the grain is the small part."
+    },
+    {
+      "text": "Divide between bowls: the tabbouleh, with tofu feta and sunflower seeds on top.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

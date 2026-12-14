@@ -1,0 +1,129 @@
+{
+  "slug": "split-pea-crispy-chickpea-soup",
+  "name": "Split pea soup with crispy chickpeas",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "global",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 15,
+  "total_min": 75,
+  "equipment": [
+    "stove",
+    "blender",
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "split-peas-dry",
+      "grams": 260
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1520
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 280
+    },
+    {
+      "ingredient": "celery",
+      "grams": 160
+    },
+    {
+      "ingredient": "potato",
+      "grams": 240
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 24
+    },
+    {
+      "ingredient": "bay-leaf",
+      "grams": 1.2
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 2.8
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 32
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 20
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 240
+    },
+    {
+      "component": "crispy-chickpeas",
+      "grams": 154,
+      "label": "Topping"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Dice onion, carrot, celery and potato.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Cook the onion, carrot and celery until soft.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add rinsed split peas, potato, bay, thyme and water. Skim the foam, cover partly and simmer, stirring now and then.",
+      "technique": "cook-legumes",
+      "timer_sec": 3600,
+      "cue": "The peas have collapsed into a thick soup.",
+      "tip": "Stir more often near the end; it catches on the bottom."
+    },
+    {
+      "text": "Remove the bay leaf and blend partly or fully.",
+      "technique": "soup-basics",
+      "cue": "Thick and even, falling from the ladle.",
+      "tip": "Add hot water until it is as thick as you like."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice and pepper, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with a spoon of yoghurt, the crispy chickpeas and parsley.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

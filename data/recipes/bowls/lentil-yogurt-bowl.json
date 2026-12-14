@@ -19,6 +19,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
     {
@@ -61,19 +63,27 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Warm the lentils with cumin, oil and salt.",
-      "technique": "cook-legumes",
-      "cue": "The lentils are hot through and smell of toasted cumin."
-    },
-    {
-      "text": "Soak bulgur in boiling water for 15 minutes.",
+      "text": "Put the bulgur in a bowl, pour over twice its volume of boiling salted water, cover and leave. Drain any extra and fluff.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 900,
-      "cue": "The grains are tender and the water is absorbed. Drain any extra and fluff."
+      "cue": "Tender and fluffy."
     },
     {
-      "text": "Assemble bulgur, lentils, vegetables and chutney.",
-      "technique": "salad-formula"
+      "text": "Heat the oil on medium, add the cumin until it sizzles, then the cooked lentils, salt and a splash of water.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "Hot through and smelling of toasted cumin.",
+      "tip": "From dry, simmer rinsed lentils until tender first, about two fifths of the listed weight."
+    },
+    {
+      "text": "Wash and dry everything. Dice cucumber and tomato and slice the onion thinly.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Fill bowls with bulgur, lentils and vegetables, and spoon the mint chutney over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Warm lentils, cool vegetables and a bright green sauce."
     }
   ]
 }

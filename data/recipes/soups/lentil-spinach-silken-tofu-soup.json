@@ -1,0 +1,133 @@
+{
+  "slug": "lentil-spinach-silken-tofu-soup",
+  "name": "Creamy lentil spinach soup with silken tofu",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 60,
+  "equipment": [
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly, refrigerate within 2 hours and eat within 3 days. Freeze only the lentil base, before the tofu goes in, for up to 3 months. Reheat until steaming hot, stirring, without a hard boil.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lentils-green-brown-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "tofu-silken-firm",
+      "grams": 400
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 320
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 240
+    },
+    {
+      "ingredient": "celery",
+      "grams": 160
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 28
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 6
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1400
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 60
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 24
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 40
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Dice onion, carrot and celery, mince the garlic and wash the spinach.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Cook onion, carrot and celery, then add garlic, crushed cumin and paprika.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add the rinsed lentils and water. Simmer covered until soft, adding salt halfway.",
+      "technique": "cook-legumes",
+      "timer_sec": 1800,
+      "cue": "A lentil squashes easily with no gritty centre.",
+      "tip": "These lentils need no soaking."
+    },
+    {
+      "text": "Blend the silken tofu with a ladle of hot soup until smooth, then stir it back in with the spinach and warm gently.",
+      "technique": "emulsify-dressings",
+      "timer_sec": 240,
+      "cue": "Creamy, pale and uniform, with the spinach wilted.",
+      "tip": "Do not boil after the tofu goes in or it can turn grainy."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Toast the pumpkin seeds in a dry pan.",
+      "timer_sec": 180,
+      "cue": "Puffed and popping."
+    },
+    {
+      "text": "Ladle into bowls and top each with parsley and toasted pumpkin seeds.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

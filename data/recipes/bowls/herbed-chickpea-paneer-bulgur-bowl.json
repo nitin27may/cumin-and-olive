@@ -1,0 +1,112 @@
+{
+  "slug": "herbed-chickpea-paneer-bulgur-bowl",
+  "name": "Herbed chickpea, paneer and bulgur bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "bulgur-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 260
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 110
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 8
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 60
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "component": "herb-vinegar-sauce",
+      "grams": 60,
+      "label": "Sauce"
+    },
+    {
+      "component": "yogurt-herb-dressing",
+      "grams": 80,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Put the bulgur in a bowl with a pinch of the salt, pour over the boiling water from the ingredient list (twice the weight of the bulgur), cover and leave. Coarse bulgur may need 10 minutes of simmering instead.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 1200,
+      "cue": "The grains are tender and fluffy and the water is taken up.",
+      "tip": "Fluff with a fork and let it cool before mixing with herbs or leaves."
+    },
+    {
+      "text": "Tip the chickpeas into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The chickpeas are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry the vegetables. Chop the cucumber and tomato in chunks of about 1.5 cm.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high with the oil, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Toss the warm chickpeas with half the herb sauce.",
+      "technique": "salad-formula",
+      "cue": "Every chickpea is flecked green."
+    },
+    {
+      "text": "Divide between bowls: bulgur, chickpeas, paneer, cucumber, tomato and rocket. Spoon over the rest of the herb sauce and the yoghurt dressing just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

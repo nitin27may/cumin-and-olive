@@ -1,0 +1,137 @@
+{
+  "slug": "white-bean-tofu-minestrone",
+  "name": "White bean and tofu minestrone",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 70,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 640
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 400
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 160
+    },
+    {
+      "ingredient": "celery",
+      "grams": 160
+    },
+    {
+      "ingredient": "zucchini",
+      "grams": 240
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 480
+    },
+    {
+      "ingredient": "tomato-paste",
+      "grams": 40
+    },
+    {
+      "ingredient": "kale",
+      "grams": 120
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 28
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 4
+    },
+    {
+      "ingredient": "thyme-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 640
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "basil-fresh",
+      "grams": 16
+    },
+    {
+      "ingredient": "spelt-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 24
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Dice onion, carrot, celery and zucchini, strip and shred the kale, mince the garlic and cube the tofu.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Sweat onion, carrot and celery, then add garlic, tomato paste and the dried herbs.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add tomatoes, the rinsed spelt, water and salt and simmer covered.",
+      "technique": "soup-basics",
+      "timer_sec": 1800,
+      "cue": "The spelt is plump and chewy.",
+      "tip": "Spelt takes longer than the vegetables, so it goes in first."
+    },
+    {
+      "text": "Add beans, zucchini, kale and tofu and simmer.",
+      "timer_sec": 480,
+      "cue": "Vegetables tender but holding their shape."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with torn basil.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

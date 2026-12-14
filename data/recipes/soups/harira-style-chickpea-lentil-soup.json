@@ -18,7 +18,9 @@
     "stove"
   ],
   "tags": [],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -81,23 +83,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Soften onion, celery and ginger in oil with the spices.",
+      "text": "Wash and peel the vegetables as needed. Chop onion and celery, grate the ginger, and separate the herb stalks from the leaves.",
+      "cue": "Even pieces that will cook in the same time."
+    },
+    {
+      "text": "Heat the oil on medium and soften onion, celery, ginger and chopped stalks with the spices.",
       "technique": "soup-basics",
       "timer_sec": 480,
       "cue": "The spices smell toasted and the onion is soft."
     },
     {
-      "text": "Add lentils, tomatoes, the chopped herb stalks, salt and water; simmer.",
+      "text": "Add the rinsed lentils, tomatoes, salt and water (about 300 ml for each serving) and simmer covered.",
+      "technique": "cook-legumes",
       "timer_sec": 2100,
       "cue": "The lentils are tender."
     },
     {
-      "text": "Add chickpeas and simmer, mashing a few.",
+      "text": "Add the rinsed chickpeas and simmer, mashing a few.",
+      "technique": "soup-basics",
       "timer_sec": 480,
       "cue": "The soup has thickened."
     },
     {
-      "text": "Finish with lemon juice and chopped leaves.",
+      "text": "Finish with lemon juice and the chopped leaves.",
+      "technique": "soup-basics",
       "cue": "Warm spice with a sharp finish."
     }
   ]

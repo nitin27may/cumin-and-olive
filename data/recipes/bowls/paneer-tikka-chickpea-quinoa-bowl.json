@@ -1,0 +1,105 @@
+{
+  "slug": "paneer-tikka-chickpea-quinoa-bowl",
+  "name": "Paneer tikka, chickpea and quinoa bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian-fusion",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 180
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 240
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 16
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "component": "tikka-paneer",
+      "grams": 198
+    },
+    {
+      "component": "mint-yogurt-chutney",
+      "grams": 90,
+      "label": "Sauce"
+    },
+    {
+      "component": "pickled-onions",
+      "grams": 50,
+      "label": "Pickle"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Tip the chickpeas into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The chickpeas are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry the vegetables. Dice the cucumber and tomato, about 1 cm, and grate the carrot coarsely.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Toss the quinoa with the lemon juice and a pinch of salt. Warm the paneer tikka in a hot dry pan.",
+      "timer_sec": 240,
+      "cue": "The quinoa tastes lightly sour and the paneer is warm with crisp edges."
+    },
+    {
+      "text": "Divide between bowls: quinoa, chickpeas, paneer tikka, cucumber, tomato and carrot, with pickled onion at the side. Drizzle the mint chutney on top just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

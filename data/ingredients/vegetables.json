@@ -1767,5 +1767,85 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Butternut squash"
+  },
+  {
+    "slug": "red-cabbage",
+    "name": "Cabbage, red, raw",
+    "display_name": "Red cabbage",
+    "aliases": [
+      "lal patta gobhi"
+    ],
+    "state": "raw",
+    "per100g": {
+      "kcal": 31,
+      "protein_g": 1.4,
+      "carbs_g": 7.4,
+      "fat_g": 0.2,
+      "fibre_g": 2.1
+    },
+    "source": "CNF",
+    "source_id": "2034",
+    "aisle": "vegetables",
+    "pack_size_g": 900,
+    "where_to_buy": [
+      "No Frills"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "snow-peas",
+    "name": "Peas, edible-podded (snow peas), raw",
+    "display_name": "Snow peas",
+    "aliases": [
+      "mangetout"
+    ],
+    "state": "raw",
+    "per100g": {
+      "kcal": 42,
+      "protein_g": 2.8,
+      "carbs_g": 7.5,
+      "fat_g": 0.2,
+      "fibre_g": 1.8
+    },
+    "source": "CNF",
+    "source_id": "2408",
+    "aisle": "vegetables",
+    "pack_size_g": 200,
+    "where_to_buy": [
+      "No Frills",
+      "Asian grocer"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "bok-choy",
+    "name": "Bok choy (pak choi), raw",
+    "display_name": "Bok choy",
+    "aliases": [
+      "pak choi"
+    ],
+    "state": "raw",
+    "per100g": {
+      "kcal": 13,
+      "protein_g": 1.5,
+      "carbs_g": 2.2,
+      "fat_g": 0.2,
+      "fibre_g": 1.0
+    },
+    "source": "CNF",
+    "source_id": "2038",
+    "aisle": "vegetables",
+    "pack_size_g": 500,
+    "where_to_buy": [
+      "No Frills",
+      "Asian grocer"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
   }
 ]

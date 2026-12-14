@@ -18,7 +18,9 @@
   "tags": [
     "batch-friendly"
   ],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Keep covered in the fridge and eat within 3 days; the flavour improves overnight. Add the parsley on the day.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -57,16 +59,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Combine beans, diced pepper and finely chopped onion.",
-      "technique": "salad-formula"
+      "text": "Tip the black beans, chickpeas and white beans into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
     },
     {
-      "text": "Pour over the vinaigrette and marinate in the fridge at least 30 minutes.",
+      "text": "Pour boiling water over the edamame, leave a minute, drain and cool.",
+      "timer_sec": 60,
+      "cue": "Bright green and cool."
+    },
+    {
+      "text": "Wash and dry everything. Dice the pepper, chop the onion very finely and chop the parsley.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Combine beans, edamame, pepper and onion with the vinaigrette and marinate in the fridge.",
       "technique": "vinaigrette-ratio",
-      "timer_sec": 1800
+      "timer_sec": 1800,
+      "cue": "The beans taste of the dressing right through."
     },
     {
-      "text": "Fold in parsley and serve cold."
+      "text": "Fold in the parsley and serve cold.",
+      "cue": "Fresh and glossy."
     }
   ]
 }

@@ -1,0 +1,48 @@
+{
+  "slug": "smoky-lime-paneer",
+  "name": "Smoky lime paneer",
+  "kind": "component",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 12,
+  "active_min": 12,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Warm briefly in a hot pan.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "paneer",
+      "grams": 400
+    },
+    {
+      "component": "lime-paprika-marinade",
+      "grams": 76
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Pat the paneer dry, cut into cubes of about 2 cm, fold into the marinade and chill.",
+      "timer_sec": 900,
+      "cue": "The cubes are evenly red."
+    },
+    {
+      "text": "Heat a large non-stick pan on medium-high and add the paneer in one layer. Turn every minute or two.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Charred patches on two or three sides and still soft inside.",
+      "tip": "Work in two batches if the pan is small."
+    }
+  ]
+}

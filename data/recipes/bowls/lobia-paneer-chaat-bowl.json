@@ -18,6 +18,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 2,
+  "storage": "Refrigerate within 2 hours and eat within 2 days. Pack dressing, leaves and crunch apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -49,16 +51,9 @@
       "grams": 4
     },
     {
-      "ingredient": "lemon-juice",
-      "grams": 20
-    },
-    {
-      "ingredient": "cumin-seed",
-      "grams": 2
-    },
-    {
-      "ingredient": "salt-table",
-      "grams": 2
+      "component": "lemon-cumin-chaat-dressing",
+      "grams": 50,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [
@@ -72,18 +67,25 @@
   ],
   "steps": [
     {
-      "text": "Simmer the soaked lobia in salted water until tender, then drain and cool.",
+      "text": "Drain the soaked lobia, cover with fresh salted water, bring to a boil and simmer, then drain and cool. A pressure cooker needs about 3 whistles.",
       "technique": "cook-legumes",
       "timer_sec": 1500,
       "cue": "The beans are soft but every one is whole."
     },
     {
-      "text": "Toast the cumin in a dry pan and crush it.",
-      "timer_sec": 60,
-      "cue": "It smells nutty and is one shade darker."
+      "text": "Wash and dry everything. Dice the cucumber and tomato, chop the chilli and coriander and pick the pomegranate seeds.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
     },
     {
-      "text": "Toss the beans with diced paneer and vegetables, pomegranate, lemon juice, cumin and salt.",
+      "text": "Cut the paneer into small cubes. If it is firm, soak it in warm salted water for 10 minutes and pat dry.",
+      "technique": "sear-paneer",
+      "timer_sec": 600,
+      "cue": "Soft cubes that bend slightly before breaking."
+    },
+    {
+      "text": "Toss the beans, paneer and vegetables with the chaat dressing and top with pomegranate.",
+      "technique": "salad-formula",
       "cue": "The bowl tastes sour, salty and fresh in one bite."
     }
   ]

@@ -750,5 +750,60 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Dried baby lima beans"
+  },
+  {
+    "slug": "kidney-beans-cooked",
+    "name": "Kidney beans (rajma), boiled or canned",
+    "display_name": "Rajma, cooked",
+    "aliases": [
+      "cooked rajma",
+      "canned kidney beans"
+    ],
+    "state": "cooked",
+    "per100g": {
+      "kcal": 127,
+      "protein_g": 8.7,
+      "carbs_g": 22.8,
+      "fat_g": 0.5,
+      "fibre_g": 6.4
+    },
+    "source": "CNF",
+    "source_id": "6366",
+    "aisle": "legumes",
+    "pack_size_g": 540,
+    "where_to_buy": [
+      "No Frills",
+      "Indian grocer"
+    ],
+    "is_pantry_staple": true,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "pinto-beans-cooked",
+    "name": "Pinto beans, boiled or canned",
+    "display_name": "Pinto beans, cooked",
+    "aliases": [
+      "canned pinto beans",
+      "chitra rajma cooked"
+    ],
+    "state": "cooked",
+    "per100g": {
+      "kcal": 143,
+      "protein_g": 9.0,
+      "carbs_g": 26.2,
+      "fat_g": 0.7,
+      "fibre_g": 9.0
+    },
+    "source": "CNF",
+    "source_id": "3270",
+    "aisle": "legumes",
+    "pack_size_g": 540,
+    "where_to_buy": [
+      "No Frills"
+    ],
+    "is_pantry_staple": true,
+    "contains_onion_garlic": false,
+    "is_dairy": false
   }
 ]

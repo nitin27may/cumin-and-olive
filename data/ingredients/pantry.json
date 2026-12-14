@@ -452,5 +452,110 @@
     "contains_onion_garlic": false,
     "is_dairy": false,
     "display_name": "Capers"
+  },
+  {
+    "slug": "miso",
+    "name": "Miso (fermented soybean paste)",
+    "display_name": "Miso paste",
+    "aliases": [
+      "soybean paste"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 199,
+      "protein_g": 11.7,
+      "carbs_g": 26.5,
+      "fat_g": 6.0,
+      "fibre_g": 5.4
+    },
+    "source": "CNF",
+    "source_id": "3319",
+    "aisle": "pantry",
+    "pack_size_g": 400,
+    "where_to_buy": [
+      "Asian grocer"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "salsa-jar",
+    "name": "Salsa, jarred, ready-to-serve",
+    "display_name": "Jarred salsa",
+    "aliases": [
+      "tomato salsa"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 29,
+      "protein_g": 1.5,
+      "carbs_g": 6.7,
+      "fat_g": 0.2,
+      "fibre_g": 1.8
+    },
+    "source": "CNF",
+    "source_id": "1025",
+    "aisle": "pantry",
+    "pack_size_g": 430,
+    "where_to_buy": [
+      "No Frills"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": true,
+    "is_dairy": false
+  },
+  {
+    "slug": "tortilla-chips",
+    "name": "Tortilla chips, unsalted",
+    "display_name": "Tortilla chips",
+    "aliases": [
+      "corn chips",
+      "nacho chips"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 503,
+      "protein_g": 7.8,
+      "carbs_g": 65.3,
+      "fat_g": 23.4,
+      "fibre_g": 5.3
+    },
+    "source": "CNF",
+    "source_id": "5585",
+    "aisle": "pantry",
+    "pack_size_g": 300,
+    "where_to_buy": [
+      "No Frills"
+    ],
+    "is_pantry_staple": false,
+    "contains_onion_garlic": false,
+    "is_dairy": false
+  },
+  {
+    "slug": "vinegar-cider",
+    "name": "Vinegar, cider",
+    "display_name": "Cider vinegar",
+    "aliases": [
+      "apple cider vinegar"
+    ],
+    "state": "ready",
+    "per100g": {
+      "kcal": 22,
+      "protein_g": 0.0,
+      "carbs_g": 0.9,
+      "fat_g": 0.0,
+      "fibre_g": 0.0
+    },
+    "source": "CNF",
+    "source_id": "13",
+    "aisle": "pantry",
+    "pack_size_g": 1000,
+    "where_to_buy": [
+      "No Frills"
+    ],
+    "is_pantry_staple": true,
+    "contains_onion_garlic": false,
+    "is_dairy": false
   }
 ]

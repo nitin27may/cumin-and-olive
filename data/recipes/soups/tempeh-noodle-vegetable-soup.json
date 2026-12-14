@@ -1,0 +1,135 @@
+{
+  "slug": "tempeh-noodle-vegetable-soup",
+  "name": "Tempeh and vegetable noodle soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate. Keep the noodles in their own box.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tempeh",
+      "grams": 320
+    },
+    {
+      "ingredient": "rice-noodles-dry",
+      "grams": 100
+    },
+    {
+      "ingredient": "bok-choy",
+      "grams": 320
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 240
+    },
+    {
+      "ingredient": "mushroom-white",
+      "grams": 320
+    },
+    {
+      "ingredient": "green-beans",
+      "grams": 240
+    },
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 240
+    },
+    {
+      "ingredient": "broccoli",
+      "grams": 240
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 32
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "soy-sauce-shoyu",
+      "grams": 60
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 20
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1000
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 40
+    },
+    {
+      "ingredient": "spring-onion",
+      "grams": 40
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Cube the tempeh, slice mushrooms and carrot, cut the beans short, break the broccoli into small florets, chop the bok choy, grate ginger and garlic and slice spring onion.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat half the oil in the soup pot on medium and brown the tempeh, then lift it out.",
+      "timer_sec": 360,
+      "cue": "Golden on two or three sides.",
+      "tip": "Browning first gives the broth its depth."
+    },
+    {
+      "text": "Heat the rest of the oil in a large heavy pot on medium. Fry ginger, garlic and mushrooms.",
+      "technique": "soup-basics",
+      "timer_sec": 300,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add water, soy sauce, carrot, beans and broccoli and simmer, then add the edamame, bok choy and tempeh.",
+      "technique": "soup-basics",
+      "timer_sec": 720,
+      "cue": "Beans tender and greens wilted."
+    },
+    {
+      "text": "Take off the heat, stir in the lime juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Soak the noodles separately in just-boiled water, drain and rinse.",
+      "technique": "rice-noodles",
+      "timer_sec": 360,
+      "cue": "Tender with a little bite."
+    },
+    {
+      "text": "Ladle into bowls and top each with the noodles below, broth and tempeh over, and spring onion on top.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

@@ -21,6 +21,8 @@
     "batch-friendly"
   ],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -55,17 +57,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Cook and fully cool the quinoa before dressing.",
+      "text": "Use cooled cooked quinoa. From dry, rinse and simmer about one third of the listed weight in twice its volume of water, then cool on a tray.",
       "technique": "cook-grains-for-salads",
-      "cue": "The quinoa grains show tiny spirals, are tender but not mushy, and are fully cool."
+      "timer_sec": 900,
+      "cue": "Tiny spirals show, the grains are tender and fully cool."
     },
     {
-      "text": "Grate carrot, slice pepper and spring onion.",
-      "technique": "salad-formula"
+      "text": "Pour boiling water over the edamame, leave for a minute and drain.",
+      "timer_sec": 60,
+      "cue": "Warm and bright green."
     },
     {
-      "text": "Toss everything with the dressing and top with pumpkin seeds.",
-      "technique": "salad-formula"
+      "text": "Wash and dry everything. Grate the carrot, dice the pepper and slice the spring onion.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Toss quinoa, edamame and vegetables with most of the peanut dressing.",
+      "technique": "salad-formula",
+      "cue": "Lightly coated, not pooled."
+    },
+    {
+      "text": "Divide between bowls: the salad, then pumpkin seeds and the rest of the dressing.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

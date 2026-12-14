@@ -16,7 +16,9 @@
   "total_min": 25,
   "equipment": [],
   "tags": [],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -48,38 +50,52 @@
       "grams": 40
     },
     {
-      "ingredient": "oil-olive",
-      "grams": 30
-    },
-    {
-      "ingredient": "lemon-juice",
-      "grams": 45
-    },
-    {
       "ingredient": "sunflower-seeds",
       "grams": 40
     },
     {
       "ingredient": "salt-table",
       "grams": 6
+    },
+    {
+      "component": "lemon-oil-dressing",
+      "grams": 75,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Cover the bulgur with boiling salted water and leave.",
+      "text": "Put the bulgur in a large bowl with a pinch of salt, cover with just-boiled water by about 1 cm, put a plate on top and leave.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 900,
-      "cue": "The grains are tender and have drunk the water."
+      "cue": "Grains tender and the water taken up; drain off any extra."
     },
     {
-      "text": "Chop the herbs and vegetables finely.",
+      "text": "Use cooked lentils that have cooled. From dry, simmer rinsed lentils in salted water until just tender, using about two fifths of the listed weight, then drain.",
+      "technique": "cook-legumes",
+      "cue": "Tender with a slight bite and skins mostly whole.",
+      "tip": "Overcooked lentils turn to paste in a salad."
+    },
+    {
+      "text": "Wash and dry everything. Finely chop parsley, mint and spring onion and dice tomato and cucumber about 1 cm.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Fluff the bulgur and let it cool, then toss with the lentils and half the dressing.",
       "technique": "salad-formula",
-      "cue": "Small, even pieces."
+      "timer_sec": 600,
+      "cue": "Cool, separate grains that taste lemony."
     },
     {
-      "text": "Toss everything with oil, lemon and seeds.",
-      "cue": "Bright, more green than brown."
+      "text": "Fold in the herbs, vegetables, sunflower seeds and the rest of the dressing.",
+      "cue": "Bright, with more green than brown."
+    },
+    {
+      "text": "Divide between bowls: portions of the salad, seeds scattered on top.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

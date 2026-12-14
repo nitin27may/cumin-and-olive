@@ -1,0 +1,58 @@
+{
+  "slug": "lemon-oil-dressing",
+  "name": "Lemon olive oil dressing",
+  "kind": "component",
+  "family": "dressings",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 5,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 6,
+  "storage": "Keep in a closed jar in the fridge for up to 6 days. The oil may turn solid when cold; leave it out for 10 minutes and shake before using.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "oil-olive",
+      "grams": 40
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 55
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 0.5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Put the lemon juice, water, salt and pepper in a small jar, close it and shake until the salt dissolves.",
+      "cue": "No salt grains are left at the bottom of the jar.",
+      "tip": "Roll a lemon firmly on the counter before juicing to get more out of it."
+    },
+    {
+      "text": "Add the olive oil, close the lid and shake hard for 30 seconds.",
+      "technique": "vinaigrette-ratio",
+      "timer_sec": 30,
+      "cue": "The dressing turns cloudy and slightly thick with no clear oil layer.",
+      "tip": "It separates on standing, so shake again before each use."
+    }
+  ]
+}

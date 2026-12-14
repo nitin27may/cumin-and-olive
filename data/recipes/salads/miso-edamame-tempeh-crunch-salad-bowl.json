@@ -1,0 +1,98 @@
+{
+  "slug": "miso-edamame-tempeh-crunch-salad-bowl",
+  "name": "Miso tempeh crunch salad bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "stove",
+    "steamer"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lettuce-romaine",
+      "grams": 160
+    },
+    {
+      "ingredient": "bok-choy",
+      "grams": 120
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 160
+    },
+    {
+      "ingredient": "orange",
+      "grams": 120
+    },
+    {
+      "ingredient": "sunflower-seeds",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 0.6
+    },
+    {
+      "component": "soy-ginger-tempeh",
+      "grams": 220
+    },
+    {
+      "component": "miso-ginger-dressing",
+      "grams": 80,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and dry everything. Shred the lettuce and bok choy, slice the cucumber, shave the carrot into ribbons and cut the orange into pieces.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Pour boiling water over the edamame, leave a minute, drain and cool.",
+      "timer_sec": 60,
+      "cue": "Warm, bright green and tender."
+    },
+    {
+      "text": "Crisp the tempeh in a hot pan.",
+      "timer_sec": 300,
+      "cue": "Hot through and crunchy at the edges."
+    },
+    {
+      "text": "Toast the sunflower seeds in the same pan after the tempeh comes out.",
+      "timer_sec": 120,
+      "cue": "Lightly browned and fragrant.",
+      "tip": "They go from gold to burnt quickly."
+    },
+    {
+      "text": "Divide between bowls: greens, vegetables, edamame, orange, tempeh and seeds.  Dress with the miso ginger dressing at the table.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

@@ -18,17 +18,11 @@
     "oven"
   ],
   "tags": [],
-  "fridge_days": 3,
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
-    {
-      "ingredient": "tofu-extra-firm",
-      "grams": 300
-    },
-    {
-      "ingredient": "soy-sauce-shoyu",
-      "grams": 15
-    },
     {
       "ingredient": "white-rice-dry",
       "grams": 80
@@ -56,25 +50,55 @@
     {
       "component": "peanut-lime-dressing",
       "grams": 40
+    },
+    {
+      "component": "soy-ginger-tofu",
+      "grams": 269,
+      "label": "Protein"
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Press tofu, cube it and marinate in soy sauce for 15 minutes.",
-      "technique": "press-tofu",
-      "timer_sec": 900
+      "text": "Rinse the rice in a bowl until the water is nearly clear. Put it in a small heavy pan with the water from the ingredient list (twice the weight of the rice) and a pinch of the salt. Bring to a boil on high, then cover and cook on the lowest heat.",
+      "technique": "cook-rice",
+      "timer_sec": 720,
+      "cue": "All the water is gone and small steam holes show on the surface.",
+      "tip": "Do not lift the lid or stir while it cooks."
     },
     {
-      "text": "Bake at 200°C for 20 minutes until the edges firm up.",
-      "technique": "oven-basics",
-      "timer_sec": 1200,
-      "cue": "The edges are firm and lightly golden and the surface is dry to the touch."
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
     },
     {
-      "text": "Cook rice and cool slightly. Assemble with edamame, cucumber, avocado and carrot, then drizzle with dressing and sesame seeds.",
-      "technique": "salad-formula",
-      "cue": "The rice is warm, not hot, so the avocado does not go soft."
+      "text": "Pour boiling water over the edamame, leave a minute, drain and cool.",
+      "timer_sec": 60,
+      "cue": "Bright green and tender."
+    },
+    {
+      "text": "Wash and dry everything. Slice the cucumber, cut the carrot into matchsticks and slice the avocado last.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Warm the soy ginger tofu, or serve it cold; if you have not made it, follow its recipe first.",
+      "technique": "crisp-tofu",
+      "timer_sec": 240,
+      "cue": "Firm, glossy and browned at the edges."
+    },
+    {
+      "text": "Spread the rice in bowls, let it cool until just warm, then add tofu, edamame and vegetables. Finish with peanut dressing and sesame seeds.",
+      "technique": "build-a-bowl",
+      "cue": "The rice is warm, not hot, so the avocado stays firm."
     }
   ]
 }

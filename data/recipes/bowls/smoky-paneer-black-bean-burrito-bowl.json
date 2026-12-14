@@ -1,0 +1,120 @@
+{
+  "slug": "smoky-paneer-black-bean-burrito-bowl",
+  "name": "Smoky paneer and black bean burrito bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 64
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 144
+    },
+    {
+      "ingredient": "black-beans-cooked",
+      "grams": 300
+    },
+    {
+      "ingredient": "corn-sweet",
+      "grams": 100
+    },
+    {
+      "ingredient": "lettuce-romaine",
+      "grams": 120
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 12
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "component": "smoky-lime-paneer",
+      "grams": 178
+    },
+    {
+      "component": "salsa-fresca",
+      "grams": 140,
+      "label": "Salsa"
+    },
+    {
+      "component": "cumin-lime-yogurt",
+      "grams": 100,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the brown rice. Bring it to a boil on high in a heavy pan with the water from the ingredient list (a little over twice the weight of the rice) and a pinch of the salt, then cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The water is absorbed and a grain is tender with a light chew.",
+      "tip": "Soaking it for 30 minutes first shortens the cooking a little."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Fold lime juice and torn coriander through the warm brown rice.",
+      "cue": "The rice smells of lime."
+    },
+    {
+      "text": "Tip the black beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The black beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Char the corn in a hot dry pan, stirring now and then.",
+      "timer_sec": 300,
+      "cue": "Some kernels have brown spots and smell sweet."
+    },
+    {
+      "text": "Wash and dry the vegetables. Shred the lettuce finely.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Warm the smoky paneer in the hot pan.",
+      "technique": "sear-paneer",
+      "timer_sec": 180,
+      "cue": "Hot through and still soft inside."
+    },
+    {
+      "text": "Divide between bowls: lime rice, black beans, paneer, corn, lettuce and salsa. Finish with the cumin lime yoghurt.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

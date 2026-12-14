@@ -19,6 +19,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
     {
@@ -47,7 +49,7 @@
     },
     {
       "ingredient": "oil-olive",
-      "grams": 30
+      "grams": 12
     },
     {
       "ingredient": "cumin-seed",
@@ -58,35 +60,53 @@
       "grams": 3
     },
     {
-      "ingredient": "lemon-juice",
-      "grams": 30
-    },
-    {
       "ingredient": "parsley-fresh",
       "grams": 20
     },
     {
       "ingredient": "salt-table",
       "grams": 6
+    },
+    {
+      "component": "lemon-oil-dressing",
+      "grams": 52,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Toss the chopped vegetables with oil, cumin, paprika and salt and roast hot.",
+      "text": "Heat the oven to 220°C. Cut zucchini, pepper, eggplant and onion into pieces of about 2 cm.",
+      "technique": "oven-basics",
+      "cue": "Even pieces that will cook together."
+    },
+    {
+      "text": "Toss with the oil, cumin, paprika and salt, spread on two lined trays and roast, turning once.",
       "technique": "oven-basics",
       "timer_sec": 1500,
-      "cue": "The edges are browned and the eggplant is soft."
+      "cue": "Browned edges and soft eggplant.",
+      "tip": "Crowded vegetables steam instead of browning."
     },
     {
-      "text": "Pour boiling salted water over the couscous, cover and leave.",
+      "text": "Put the couscous in a bowl, pour over the same volume of boiling salted water, cover and leave, then fork apart.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 360,
-      "cue": "The water is gone and the grains are swollen."
+      "cue": "The water is gone and the grains are swollen and separate."
     },
     {
-      "text": "Fork the couscous apart and fold in vegetables, beans, lemon juice and parsley.",
-      "cue": "Light, separate grains."
+      "text": "Tip the white beans into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
+    },
+    {
+      "text": "Fold the vegetables, beans and chopped parsley through the couscous.",
+      "cue": "Light, separate grains with the vegetables still whole."
+    },
+    {
+      "text": "Divide between bowls: the couscous and vegetables, with the lemon dressing spooned over.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

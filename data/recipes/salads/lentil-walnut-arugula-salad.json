@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -47,18 +49,32 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Dress warm-cooled lentils with half the vinaigrette.",
+      "text": "Use cooked lentils that have cooled. From dry, simmer rinsed lentils in salted water until just tender, using about two fifths of the listed weight, then drain.",
+      "technique": "cook-legumes",
+      "cue": "Tender with a slight bite and skins mostly whole.",
+      "tip": "Overcooked lentils turn to paste in a salad."
+    },
+    {
+      "text": "Toast the walnuts in a dry pan on low, then break them up.",
+      "timer_sec": 180,
+      "cue": "Fragrant and a shade darker.",
+      "tip": "They burn quickly once they start to colour."
+    },
+    {
+      "text": "Wash and dry everything. Spin the rocket dry and slice the cucumber.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Dress the lentils with half the vinaigrette and leave them to absorb it.",
       "technique": "salad-formula",
-      "cue": "The lentils are barely warm. Warm lentils absorb the dressing best."
+      "timer_sec": 600,
+      "cue": "The lentils glisten and no dressing pools."
     },
     {
-      "text": "Toss in arugula and cucumber just before serving.",
-      "technique": "salad-formula"
-    },
-    {
-      "text": "Top with spoonfuls of cottage cheese and toasted walnuts.",
-      "cue": "The walnuts are fragrant and a shade darker.",
-      "tip": "Toast them in a dry pan for 2 minutes and watch them. They burn fast."
+      "text": "Divide between bowls: rocket and cucumber, lentils, cottage cheese and walnuts, with the rest of the vinaigrette.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

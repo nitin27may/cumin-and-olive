@@ -1,0 +1,118 @@
+{
+  "slug": "miso-tofu-soybean-noodle-soup",
+  "name": "Miso tofu and soybean noodle soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly, refrigerate within 2 hours and eat within 3 days. Do not freeze: silken tofu turns spongy. Keep noodles in their own box. Reheat gently until steaming hot all through, without a hard boil.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-silken-firm",
+      "grams": 480
+    },
+    {
+      "ingredient": "soybeans-cooked",
+      "grams": 320
+    },
+    {
+      "ingredient": "rice-noodles-dry",
+      "grams": 100
+    },
+    {
+      "ingredient": "mushroom-white",
+      "grams": 320
+    },
+    {
+      "ingredient": "bok-choy",
+      "grams": 400
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 200
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 32
+    },
+    {
+      "ingredient": "miso",
+      "grams": 100
+    },
+    {
+      "ingredient": "soy-sauce-shoyu",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 12
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1240
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Slice mushrooms and carrot thinly, separate and chop the bok choy, sliver the ginger and cube the silken tofu gently.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the sesame oil in a large heavy pot on medium. Fry ginger, mushrooms and carrot.",
+      "technique": "soup-basics",
+      "timer_sec": 360,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add the water and soybeans and simmer.",
+      "technique": "soup-basics",
+      "timer_sec": 600,
+      "cue": "The carrot is tender and the broth smells of mushroom."
+    },
+    {
+      "text": "Add bok choy stems, then leaves and tofu, and heat through.",
+      "timer_sec": 240,
+      "cue": "Stems crisp-tender, leaves wilted and tofu warm."
+    },
+    {
+      "text": "Take off the heat. Loosen the miso in a ladle of broth, then stir it in with the soy sauce.",
+      "technique": "emulsify-dressings",
+      "cue": "The broth turns cloudy and savoury with no lumps.",
+      "tip": "Never boil miso; it loses its aroma."
+    },
+    {
+      "text": "Soak the noodles in just-boiled water, drain and rinse.",
+      "technique": "rice-noodles",
+      "timer_sec": 360,
+      "cue": "Tender with a little bite."
+    },
+    {
+      "text": "Ladle into bowls and top each with noodles first, then the hot broth and a sprinkle of sesame seeds.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

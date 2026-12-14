@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 2,
+  "storage": "Refrigerate within 2 hours and eat within 2 days. Pack dressing, leaves and crunch apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -40,14 +42,6 @@
       "grams": 30
     },
     {
-      "ingredient": "oil-olive",
-      "grams": 20
-    },
-    {
-      "ingredient": "lemon-juice",
-      "grams": 20
-    },
-    {
       "ingredient": "black-pepper",
       "grams": 1
     },
@@ -58,23 +52,42 @@
     {
       "ingredient": "salt-table",
       "grams": 3
+    },
+    {
+      "component": "lemon-oil-dressing",
+      "grams": 42,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Shave the fennel thin and segment the orange over a bowl to catch the juice.",
+      "text": "Tip the white beans into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
+    },
+    {
+      "text": "Trim the fennel and shave it very thin. Cut the peel and pith off the orange and cut the flesh into pieces over a bowl.",
       "technique": "salad-formula",
-      "cue": "Paper-thin fennel and clean orange pieces."
+      "cue": "Paper-thin fennel and clean orange pieces with no white pith.",
+      "tip": "Keep the orange juice and add it to the dressing."
     },
     {
-      "text": "Whisk the caught juice with oil, lemon, salt and pepper.",
-      "technique": "vinaigrette-ratio",
-      "cue": "A light, cloudy dressing."
+      "text": "Wash and dry everything. Spin the rocket dry and halve the olives.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
     },
     {
-      "text": "Toss beans and fennel in it, then add leaves, orange, olives and seeds.",
-      "cue": "Crisp, juicy and glossy."
+      "text": "Toss beans and fennel with the dressing, any orange juice, salt and black pepper and leave to stand.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "The fennel has softened slightly and tastes seasoned."
+    },
+    {
+      "text": "Divide between bowls: rocket, the bean and fennel mix, orange, olives and pumpkin seeds.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

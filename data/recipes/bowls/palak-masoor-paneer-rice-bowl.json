@@ -1,0 +1,139 @@
+{
+  "slug": "palak-masoor-paneer-rice-bowl",
+  "name": "Spinach masoor dal and paneer rice bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "masoor-dal-dry",
+      "grams": 110
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 480
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 200
+    },
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 90
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 0.6
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 120
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the rice in a bowl until the water is nearly clear. Put it in a small heavy pan with the water from the ingredient list (twice the weight of the rice) and a pinch of the salt. Bring to a boil on high, then cover and cook on the lowest heat.",
+      "technique": "cook-rice",
+      "timer_sec": 720,
+      "cue": "All the water is gone and small steam holes show on the surface.",
+      "tip": "Do not lift the lid or stir while it cooks."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Rinse the dal until the water runs clear. Simmer it with the turmeric, salt and the rest of the water, skimming the foam, until it collapses.",
+      "technique": "cook-legumes",
+      "timer_sec": 1200,
+      "cue": "The dal is completely soft and pourable.",
+      "tip": "Red lentils need no soaking."
+    },
+    {
+      "text": "Wash and dry the vegetables. Chop spinach and tomato, grate the ginger, dice the cucumber and carrot, and cube the paneer.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Stir the spinach and tomato into the dal and cook briefly.",
+      "technique": "soup-basics",
+      "timer_sec": 240,
+      "cue": "The spinach is wilted and still bright green."
+    },
+    {
+      "text": "Heat the ghee, add cumin, asafoetida and ginger and pour it over the dal.",
+      "technique": "tadka-tempering",
+      "timer_sec": 90,
+      "cue": "The cumin crackles and darkens a shade."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high without extra fat, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Divide between bowls: rice, spinach dal, paneer, cucumber and carrot. Squeeze lemon over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

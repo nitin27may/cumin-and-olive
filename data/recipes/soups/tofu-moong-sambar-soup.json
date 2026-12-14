@@ -1,0 +1,147 @@
+{
+  "slug": "tofu-moong-sambar-soup",
+  "name": "South Indian moong and tofu soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "south-indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 60,
+  "equipment": [
+    "pressure cooker",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 220
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1200
+    },
+    {
+      "ingredient": "drumstick",
+      "grams": 240
+    },
+    {
+      "ingredient": "pumpkin",
+      "grams": 320
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 320
+    },
+    {
+      "ingredient": "tamarind",
+      "grams": 20
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 520
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 12
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 8
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 12
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1.2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 28
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 220,
+      "lead_hours": 6,
+      "instruction": "Soak overnight in plenty of cold water, then drain and discard the water"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Drain the soaked moong and pressure cook with half the water and the turmeric for 4 whistles, then mash lightly.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "Soft enough to mash with a spoon."
+    },
+    {
+      "text": "Wash and peel the vegetables as needed. Cut the drumstick into finger lengths, cube the pumpkin, chop the tomato and cube the tofu.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Soak the tamarind in a little warm water and strain out the pulp. Crush the pepper, cumin and coriander seed coarsely.",
+      "timer_sec": 600,
+      "cue": "A brown, smooth extract with no seeds; spices cracked, not powdered."
+    },
+    {
+      "text": "Simmer drumstick and pumpkin in the remaining water with tomato, tamarind, spices and salt.",
+      "technique": "soup-basics",
+      "timer_sec": 600,
+      "cue": "The drumstick flesh is soft and the raw tamarind smell has gone."
+    },
+    {
+      "text": "Add the moong and tofu and simmer gently.",
+      "timer_sec": 360,
+      "cue": "The soup is just thick enough to coat a spoon and the tofu is hot.",
+      "tip": "A hard boil breaks the tofu."
+    },
+    {
+      "text": "Heat the oil, pop the mustard seed, add curry leaves and asafoetida and pour over.",
+      "technique": "tadka-tempering",
+      "timer_sec": 90,
+      "cue": "The seeds pop and the leaves crisp."
+    },
+    {
+      "text": "Ladle into bowls and top each with coriander leaves.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}
