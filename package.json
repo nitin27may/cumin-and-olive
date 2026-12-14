@@ -45,7 +45,7 @@
     "@univerjs/preset-sheets-filter": "^1.6.2",
     "@univerjs/preset-sheets-sort": "^1.6.2",
     "@univerjs/presets": "^1.6.2",
-    "@vercel/functions": "^3.12.1",
+    "@vercel/functions": "^4.0.0",
     "better-auth": "1.7.29",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
