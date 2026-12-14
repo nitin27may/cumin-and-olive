@@ -39,7 +39,7 @@ describe("time limits", () => {
     const fallback: WizardDraft = {
       personIds: [1], length: "7", start: "2026-11-02", customEnd: "2026-11-08", shoppingDay: null, prepDay: null,
       meals: ["dinner"], prepStyle: "variety", weekdayLimit: 20, weekendLimit: NO_LIMIT, diet: null,
-      cuisines: [], health: { nutrientDense: true, lowSugar: true, light: true }, pinned: [], prefs: {},
+      cuisines: [], dinnerStyles: [], proteinRichDinners: false, health: { nutrientDense: true, lowSugar: true, light: true }, pinned: [], prefs: {},
     };
     const saved = parseDraft(serializeDraft({ ...fallback, weekdayLimit: 30, weekendLimit: 45, diet: ["vegan"] }), fallback);
     expect(saved).toMatchObject({ weekdayLimit: 30, weekendLimit: 45, diet: ["vegan"] });

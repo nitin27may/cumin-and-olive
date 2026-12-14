@@ -7,6 +7,7 @@ import { buildCandidates } from "@/lib/planner/candidates";
 import type { Feedback } from "@/lib/planner/candidates";
 import { setupCuisines, type CuisineChoice } from "@/lib/planner/cuisine";
 import { datesBetween } from "@/lib/planner/dates";
+import { dinnerChoice, type DinnerChoice } from "@/lib/planner/dinner-style";
 import type { PlanMilestones } from "@/lib/planner/feasibility-types";
 import { outcomeWarnings, summariseDays } from "@/lib/planner/generate";
 import { dietFlagsOf } from "@/lib/planner/diet";
@@ -306,6 +307,7 @@ async function buildPlanView(planId: number, candidates?: Candidate[]): Promise<
     mealTypes: row.setup.mealTypes as Slot[],
     people: targets,
     cuisines: setupCuisines(row.setup.cuisines, row.setup.cuisineBalance),
+    dinner: dinnerChoice(row.setup.dinnerStyles, row.setup.proteinRichDinners),
     maxActiveMin: row.setup.maxActiveMin,
     weekdayMaxActiveMin: row.setup.weekdayMaxActiveMin,
     weekendMaxActiveMin: row.setup.weekendMaxActiveMin,
@@ -344,13 +346,13 @@ async function buildPlanView(planId: number, candidates?: Candidate[]): Promise<
   };
 }
 
-export async function lastSetup(): Promise<{ personIds: number[]; mealTypes: Slot[]; cuisines: CuisineChoice[]; maxActiveMin: number | null; weekdayMaxActiveMin: number | null; weekendMaxActiveMin: number | null; days: number; healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean } | null; prepStyle: "variety" | "leftovers" | "batch" | null; sameBreakfast: boolean } | undefined> {
+export async function lastSetup(): Promise<{ personIds: number[]; mealTypes: Slot[]; cuisines: CuisineChoice[]; dinner: DinnerChoice; maxActiveMin: number | null; weekdayMaxActiveMin: number | null; weekendMaxActiveMin: number | null; days: number; healthFocus: { nutrientDense: boolean; lowSugar: boolean; light: boolean } | null; prepStyle: "variety" | "leftovers" | "batch" | null; sameBreakfast: boolean } | undefined> {
   const db = await getDb();
   const access = await requestHousehold(db);
   const [r] = await db.select().from(s.planSetups).where(eq(s.planSetups.householdId, access.householdId)).orderBy(desc(s.planSetups.id)).limit(1);
   if (!r) return undefined;
   const days = datesBetween(r.startDate, r.endDate).length;
-  return { personIds: r.personIds, mealTypes: r.mealTypes as Slot[], cuisines: setupCuisines(r.cuisines, r.cuisineBalance), maxActiveMin: r.maxActiveMin, weekdayMaxActiveMin: r.weekdayMaxActiveMin, weekendMaxActiveMin: r.weekendMaxActiveMin, days, healthFocus: r.healthFocus, prepStyle: r.prepStyle, sameBreakfast: r.sameBreakfast ?? false };
+  return { personIds: r.personIds, mealTypes: r.mealTypes as Slot[], cuisines: setupCuisines(r.cuisines, r.cuisineBalance), dinner: dinnerChoice(r.dinnerStyles, r.proteinRichDinners), maxActiveMin: r.maxActiveMin, weekdayMaxActiveMin: r.weekdayMaxActiveMin, weekendMaxActiveMin: r.weekendMaxActiveMin, days, healthFocus: r.healthFocus, prepStyle: r.prepStyle, sameBreakfast: r.sameBreakfast ?? false };
 }
 
 export async function groceryChecks(planId: number): Promise<{ checked: Set<string>; manual: { id: number; text: string; checked: boolean }[] }> {

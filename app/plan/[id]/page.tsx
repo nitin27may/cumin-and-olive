@@ -9,6 +9,7 @@ import type { PlanSlotView } from "@/components/PlanClient";
 import { addDays, formatDay, nextMonday } from "@/lib/planner/dates";
 import { overlapping } from "@/lib/plan/current";
 import { sideViews } from "@/lib/plan/meal-amounts";
+import { isCompleteDinner } from "@/lib/planner/dinner-style";
 import { dietAllows } from "@/lib/planner/diet";
 import { warningSentences } from "@/lib/plan/warnings";
 import { getRoutineCatalog } from "@/lib/routines/catalog";
@@ -70,6 +71,7 @@ async function Plan({ planId }: { planId: number }) {
       reasons: s.reasons,
       ...serving(s.recipeSlug),
       sides: sideViews(s.sides, (slug) => byslug.get(slug), serving),
+      completeDinner: !!c && isCompleteDinner(c, s.slot, view.input.dinner),
       offDiet: [s, ...(s.sides ?? [])].some((dish) => {
         const found = byslug.get(dish.recipeSlug);
         return !!found && !dietAllows(found, view.input.people);

@@ -14,9 +14,10 @@ import { aisleLabel, grams } from "@/lib/format";
 import {
   anonProteinTargetG, browserStores, clearAllAnonState, type AnonDraft, type AnonProfile,
 } from "@/lib/plan/anon-draft";
-import { changeDraftSide, draftCuisineNotes, draftDays, draftPlanInput, draftSideOptions, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
+import { changeDraftSide, draftChoiceNotes, draftDays, draftPlanInput, draftSideOptions, draftSwapOptions, enableDraftShake, regenerateDraft, setDraftPortion, swapDraftSlot, toggleDraftLock, type DraftEdit } from "@/lib/plan/anon-edit";
 import { deviceGroceryLines } from "@/lib/plan/anon-groceries";
 import { sideViews } from "@/lib/plan/meal-amounts";
+import { dinnerChoice, isCompleteDinner } from "@/lib/planner/dinner-style";
 import { dietAllows } from "@/lib/planner/diet";
 import { REFERENCE_KCAL } from "@/lib/planner/energy";
 import type { AnonLibrary } from "@/lib/plan/anon-library";
@@ -96,6 +97,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
       servings: s.servings, image: null, thumbs: [], dense: c?.nutrientDense ?? false, lowSugar: c?.lowSugar ?? false,
       light: c?.light ?? false, leftover: s.isLeftover ?? false, servingG: info?.servingG ?? 0, unit: info?.unit ?? null,
       sides: sideViews(s.sides, (slug) => byslug.get(slug), (slug) => serving[slug] ?? { servingG: 0, unit: null }),
+      completeDinner: !!c && isCompleteDinner(c, s.slot, dinnerChoice(draft.setup.dinnerStyles, draft.setup.proteinRichDinners)),
       offDiet: [s, ...(s.sides ?? [])].some((dish) => {
         const found = byslug.get(dish.recipeSlug);
         return !!found && !dietAllows(found, eating);
@@ -177,7 +179,7 @@ function DraftPlanView({ draft, warning, profile, library, serving, today, commi
         days={days.map((d) => ({ date: d.date, personId: 1, proteinG: d.proteinG, kcal: d.kcal, energyTargetKcal: d.energyTargetKcal, energyFloorKcal: d.energyFloorKcal }))}
         slots={slots}
         makeAheadWeekMin={0}
-        notes={draftCuisineNotes(draft, profile, library)}
+        notes={draftChoiceNotes(draft, profile, library)}
         allRecipes={library.candidates.filter((c) => dietAllows(c, eating)).map((c) => ({ slug: c.slug, name: c.name, proteinG: c.perServing.protein_g, activeMin: c.activeMin, slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots] })).sort((a, b) => a.name.localeCompare(b.name))}
       />
       <BuyList draft={draft} library={library} />

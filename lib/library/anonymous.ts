@@ -49,7 +49,7 @@ export function libraryRecipeCards(data: DataSet, manifest: LibraryPhotoManifest
     if (r.kind === "routine") continue;
     const c = meals.get(r.slug);
     const m = c?.perServing ?? perServing(r.slug, data.recipes, data.ingredients);
-    const base = { slug: r.slug, name: r.name, family: r.family, cuisine: r.cuisine, course: r.course ?? null, diet: recipeDiet(r.slug, data), proteinG: m.protein_g, kcal: m.kcal, image: covers.get(r.slug) ?? null, thumbs: c && ingredientCovers.size ? recipeThumbs(r.slug, data.recipes, data.ingredients, ingredientCovers) : [], favourite: false, tested: false, rating: null, banned: false, keywords: recipeKeywords(r.slug, data) };
+    const base = { slug: r.slug, name: r.name, family: r.family, cuisine: r.cuisine, ...(r.dish_style ? { dishStyle: r.dish_style } : {}), course: r.course ?? null, diet: recipeDiet(r.slug, data), proteinG: m.protein_g, kcal: m.kcal, image: covers.get(r.slug) ?? null, thumbs: c && ingredientCovers.size ? recipeThumbs(r.slug, data.recipes, data.ingredients, ingredientCovers) : [], favourite: false, tested: false, rating: null, banned: false, keywords: recipeKeywords(r.slug, data) };
     cards.push(c
       ? { ...base, kind: "recipe", slots: r.family === "shakes" ? ["shake"] : [...c.mealSlots], activeMin: c.activeMin, tags: autoTags(r, m, c.activeMin), lowSugar: c.lowSugar, light: c.light, dense: c.nutrientDense }
       : { ...base, kind: "component", slots: [], activeMin: r.active_min, tags: [], lowSugar: false, light: false, dense: false });

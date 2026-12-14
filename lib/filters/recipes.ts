@@ -1,4 +1,5 @@
-import type { Course, Cuisine } from "../schemas";
+import { DISH_STYLE_LABEL, PROTEIN_RICH_DINNER_G } from "../planner/dinner-style";
+import { DISH_STYLES, type Course, type Cuisine, type DishStyle } from "../schemas";
 import { defineFilters } from "./index";
 
 /** Keyed by the schema's own lists, so a new course or cuisine does not compile until it has a label here. */
@@ -19,6 +20,8 @@ export interface RecipeCardData {
   kind: "recipe" | "component";
   family: string;
   cuisine: Cuisine;
+  /** A one-dish dinner style, if the recipe is one. */
+  dishStyle?: DishStyle;
   /** Meals only; a part of a meal has no course. */
   course: Course | null;
   /** Computed from the ingredients (`lib/nutrition/diet.ts`), never typed. */
@@ -76,6 +79,13 @@ export const recipeFilters = defineFilters<RecipeCardData>({
       options: Object.entries(CUISINE_LABELS).map(([value, label]) => ({ value, label, test: (r: RecipeCardData) => r.cuisine === value })),
     },
     {
+      key: "style",
+      label: "Dinner style",
+      mode: "multi",
+      combine: "or",
+      options: DISH_STYLES.map((value) => ({ value, label: DISH_STYLE_LABEL[value], test: (r: RecipeCardData) => r.dishStyle === value })),
+    },
+    {
       key: "diet",
       label: "Diet",
       mode: "multi",
@@ -92,7 +102,7 @@ export const recipeFilters = defineFilters<RecipeCardData>({
       key: "protein",
       label: "Protein per serving",
       mode: "single",
-      options: [20, 30].map((g) => ({ value: String(g), label: `${g} g or more`, test: (r: RecipeCardData) => r.proteinG >= g })),
+      options: [20, PROTEIN_RICH_DINNER_G, 30].map((g) => ({ value: String(g), label: g === PROTEIN_RICH_DINNER_G ? `Protein-rich, ${g} g or more` : `${g} g or more`, test: (r: RecipeCardData) => r.proteinG >= g })),
     },
     {
       key: "health",

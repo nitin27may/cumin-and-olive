@@ -8,10 +8,12 @@ import { dietProfileNotes, dietScopeText } from "@/lib/plan/diet-notice";
 import { effectiveDiet } from "@/lib/plan/wizard";
 import { CUISINE_CHOICE_LABEL, CUISINE_CHOICES, cuisineChoices } from "@/lib/planner/cuisine";
 import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
+import { DISH_STYLE_LABEL, dishStyles, PROTEIN_RICH_DINNER_G } from "@/lib/planner/dinner-style";
+import { DISH_STYLES } from "@/lib/schemas";
 import { PinSheet } from "./PinSheet";
 import type { PinRecipe, StepProps } from "./types";
 
-/** Step 3: what you like and avoid, which cuisines, the healthy focus, and any recipes you want pinned. */
+/** Step 3: what you like and avoid, which cuisines, what dinner should be, the healthy focus, and any recipes you want pinned. */
 export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipes, deviceOnly = false }: StepProps & { ingredients: PickerIngredient[]; anchors: { slug: string; label: string }[]; recipes: PinRecipe[]; /** A visitor has no saved profile for a switch to change. */ deviceOnly?: boolean }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
@@ -104,6 +106,23 @@ export function FoodStep({ draft, setDraft, people, ingredients, anchors, recipe
               })}
             </div>
             <p className="mt-3 text-sm text-muted">Mediterranean includes Middle Eastern. Where your cuisines have too few recipes for these days, others fill the gap, and the plan says so.</p>
+          </SectionCard>
+
+          <SectionCard id="dinner-style" title="Dinner style" description="A bowl or soup is eaten as the whole dinner. None picked means any dinner.">
+            <div role="group" aria-label="Dinner style" className="flex flex-wrap gap-2">
+              {DISH_STYLES.map((style) => {
+                const on = draft.dinnerStyles.includes(style);
+                return (
+                  <Chip key={style} on={on} onClick={() => setDraft({ dinnerStyles: dishStyles(on ? draft.dinnerStyles.filter((s) => s !== style) : [...draft.dinnerStyles, style]) })}>
+                    {DISH_STYLE_LABEL[style]}
+                  </Chip>
+                );
+              })}
+            </div>
+            <div className="mt-2">
+              <SwitchRow checked={draft.proteinRichDinners} onChange={(v) => setDraft({ proteinRichDinners: v })} title="Protein-rich dinners" hint={`The dinner dish has at least ${PROTEIN_RICH_DINNER_G} g protein in a serving.`} />
+            </div>
+            <p className="mt-2 text-sm text-muted">{draft.meals.includes("dinner") ? "Where too few recipes fit these days, other dinners fill the gap, and the plan says so." : "Dinner is not in this plan, so these choices have no effect."}</p>
           </SectionCard>
 
           <SectionCard id="pins" title="Pin recipes" description="Pinned recipes are placed once each across the plan.">

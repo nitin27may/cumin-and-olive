@@ -13,7 +13,7 @@ import * as sqlite from "../lib/db/sqlite-schema";
 type PostgresRows = { [K in keyof typeof sqlite]: K extends "syncState"
   ? Omit<(typeof pg)[K]["$inferSelect"], "revision" | "exportedRevision" | "householdId">
   : K extends "people" ? Omit<(typeof pg)[K]["$inferSelect"], "reminderTimezone" | "householdId">
-  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "sameBreakfast" | "cuisines" | "weekdayMaxActiveMin" | "weekendMaxActiveMin" | "householdId">
+  : K extends "planSetups" ? Omit<(typeof pg)[K]["$inferSelect"], "pinnedRecipes" | "sameBreakfast" | "cuisines" | "dinnerStyles" | "proteinRichDinners" | "weekdayMaxActiveMin" | "weekendMaxActiveMin" | "householdId">
   : K extends "plans" ? Omit<(typeof pg)[K]["$inferSelect"], "name" | "warnings" | "householdId">
   : K extends "planSlots" ? Omit<(typeof pg)[K]["$inferSelect"], "reasons" | "skip">
   : Omit<(typeof pg)[K]["$inferSelect"], "householdId"> };
@@ -21,7 +21,7 @@ type SQLiteRows = { [K in keyof typeof sqlite]: (typeof sqlite)[K]["$inferSelect
 
 /** Columns added since the move to Postgres, which the legacy SQLite tables never had. */
 const POSTGRES_ONLY: Partial<Record<keyof typeof sqlite, string[]>> = {
-  planSetups: ["cuisines", "pinned_recipes", "same_breakfast", "weekday_max_active_min", "weekend_max_active_min"], plans: ["name", "warnings"], planSlots: ["reasons", "skip"],
+  planSetups: ["cuisines", "dinner_styles", "protein_rich_dinners", "pinned_recipes", "same_breakfast", "weekday_max_active_min", "weekend_max_active_min"], plans: ["name", "warnings"], planSlots: ["reasons", "skip"],
 };
 
 describe("Postgres baseline parity", () => {
@@ -313,7 +313,7 @@ describe("Postgres migration on PGlite", () => {
     );
     expect(result.rows.map((r) => r.table_name).sort()).toEqual(Object.values(pg).map(getTableName).sort());
     const journal = await client.query("select * from drizzle.__drizzle_migrations");
-    expect(journal.rows).toHaveLength(29);
+    expect(journal.rows).toHaveLength(30);
   });
 
   it("upgrades existing sync timestamps without treating a local export as remote acknowledgement", async () => {

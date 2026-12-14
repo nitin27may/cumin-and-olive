@@ -1,6 +1,7 @@
 import { draftDayCount, draftEnd, effectiveDiet } from "@/lib/plan/wizard";
 import { CUISINE_CHOICE_LABEL } from "@/lib/planner/cuisine";
 import { DIET_FLAGS, DIET_LABEL } from "@/lib/planner/diet";
+import { dinnerSummary } from "@/lib/planner/dinner-style";
 import type { WizardDraft } from "@/lib/plan/wizard";
 import { DAY_LABEL } from "@/lib/routines/types";
 import { fmtRange, listNames, MEALS, STYLE_LABEL, timeLimitSummary, WEEKDAY_NAME } from "./constants";
@@ -21,6 +22,7 @@ export interface DraftSummary {
   avoids: string;
   focus: string;
   cuisine: string;
+  dinner: string;
   pinned: string;
   days: string;
 }
@@ -47,6 +49,7 @@ export function summarise(draft: WizardDraft, people: SetupPerson[], nameOf: (sl
     avoids: listNames(names("avoided")),
     focus: focus ? focus.charAt(0).toUpperCase() + focus.slice(1) : "None",
     cuisine: draft.cuisines.length ? draft.cuisines.map((c) => CUISINE_CHOICE_LABEL[c]).join(", ") : "All cuisines",
+    dinner: dinnerSummary({ styles: draft.dinnerStyles, proteinRich: draft.proteinRichDinners }),
     pinned: draft.pinned.length ? listNames(draft.pinned.map(recipeName)) : "None",
     days: dayBits.length ? dayBits.join(", ") : "No shopping or prep day set",
   };
