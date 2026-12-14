@@ -59,6 +59,8 @@ export interface PlanSlotView {
   reasons?: readonly string[];
   /** Breads, grains and accompaniments on the same plate. */
   sides?: SideView[];
+  /** A one-dish dinner, planned without sides; one can be added by hand. */
+  completeDinner?: boolean;
   /** Something on the plate does not fit a diet switch: a locked meal chosen before the switch was turned on. */
   offDiet?: boolean;
 }
@@ -77,9 +79,10 @@ export interface DraftBindings {
   swap: (slot: PlanSlotView, recipeSlug: string) => EditResult;
   lock: (slot: PlanSlotView, locked: boolean) => EditResult;
   portion: (slot: PlanSlotView, personId: number, servings: number) => EditResult;
-  sideOptions: (slot: PlanSlotView, side: string) => SideOption[];
-  /** `next` null removes the side. */
-  side: (slot: PlanSlotView, side: string, next: string | null) => EditResult;
+  /** `side` null lists what can be added. */
+  sideOptions: (slot: PlanSlotView, side: string | null) => SideOption[];
+  /** `next` null removes the side; `side` null adds one. */
+  side: (slot: PlanSlotView, side: string | null, next: string | null) => EditResult;
   addShake: () => EditResult;
   /** Shown above the day strip, for the "on this device only" notice. */
   banner: ReactNode;
@@ -219,7 +222,7 @@ export function PlanClient(p: PlanProps) {
     const ref = { slotId: slot.id, slug: side.slug, name: side.name };
     return removing === side.slug ? (
       <div role="alertdialog" aria-label={`Confirm removing ${side.name}`} className="mt-2 space-y-2">
-        <p className="font-semibold">Remove {side.name}? It cannot be added back to this meal.</p>
+        <p className="font-semibold">Remove {side.name}? {slot.completeDinner ? "You can add a side again afterwards." : "It cannot be added back to this meal."}</p>
         <div className="grid grid-cols-2 gap-2">
           <Button variant="danger" loading={pending} onClick={() => editSide(ref, null, `${side.name} removed.`, () => setRemoving(null))}>Remove</Button>
           <Button variant="secondary" disabled={pending} onClick={() => setRemoving(null)}>Keep it</Button>
@@ -458,6 +461,12 @@ export function PlanClient(p: PlanProps) {
               {!meal.skip && meal.reasons?.length ? <p className="mt-1 text-sm text-muted">Why it is here: {meal.reasons.join(", ")}.</p> : null}
               {meal.locked && !meal.skip && meal.sides?.length ? <p className="mt-1 text-sm text-muted">Unlock this meal to change its sides.</p> : null}
               {meal.skip ? null : <div className="mt-2"><Plate meal={meal} people={p.people} recipeHref={recipeHref} sideActions={sideControls(meal)} /></div>}
+              {meal.completeDinner && !meal.skip && !meal.sides?.length ? (
+                <div className="mt-2 space-y-2">
+                  <p className="text-sm text-muted">{meal.locked ? "This is the whole dinner. Unlock it to add a side." : "This is the whole dinner. No side is planned with it."}</p>
+                  {meal.locked ? null : <Button variant="secondary" className="w-full" disabled={pending} onClick={() => { openMeal(null); setSideFor({ slotId: meal.id, slug: null, name: meal.recipeName }); }}>Add a side</Button>}
+                </div>
+              ) : null}
             </div>
             {meal.skip ? (
               <Button className="w-full" disabled={pending} onClick={() => setSkipped(meal, null)}>Cook it after all</Button>
@@ -548,7 +557,7 @@ export function PlanClient(p: PlanProps) {
       </Sheet>
 
       <SideSwapSheet side={sideFor} onClose={() => setSideFor(null)} load={loadSides} pending={pending} error={sheetError}
-        onPick={(side, o) => editSide(side, o.slug, `Swapped to ${o.name}.`, () => setSideFor(null))} />
+        onPick={(side, o) => editSide(side, o.slug, side.slug === null ? `${o.name} added.` : `Swapped to ${o.name}.`, () => setSideFor(null))} />
 
       {/* Portions sheet */}
       <Sheet open={!!portionFor} onClose={() => setPortionFor(null)} title="Portions">

@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadData } from "../lib/data/load";
 import { AnonDraftSchema, AnonProfileSchema, planMatchesDraft } from "../lib/plan/anon-draft";
-import { draftCuisineNotes, draftSwapOptions } from "../lib/plan/anon-edit";
+import { draftChoiceNotes, draftSwapOptions } from "../lib/plan/anon-edit";
 import { anonFeasibility, generateAnonPlan } from "../lib/plan/anon-generate";
 import type { AnonLibrary } from "../lib/plan/anon-library";
 import { CreatePlanInput } from "../lib/plan/create-plan-input";
@@ -183,10 +183,10 @@ describe("what was saved before the choices", () => {
   it("puts the note on a device plan too", () => {
     const made = generateAnonPlan({ setup: { ...old, cuisines: ["mexican"] }, profile, library: library(), seed: 3, now: new Date("2026-12-13T10:00:00Z") });
     if (!made.ok) throw new Error(made.error);
-    expect(draftCuisineNotes(made.draft, profile, library())[0]!.text).toMatch(/^\d+ of 28 meals are not Mexican\./);
+    expect(draftChoiceNotes(made.draft, profile, library())[0]!.text).toMatch(/^\d+ of 28 meals are not Mexican\./);
     const any = generateAnonPlan({ setup: { ...old, cuisines: [] }, profile, library: library(), seed: 3, now: new Date("2026-12-13T10:00:00Z") });
     if (!any.ok) throw new Error(any.error);
-    expect(draftCuisineNotes(any.draft, profile, library())).toEqual([]);
+    expect(draftChoiceNotes(any.draft, profile, library())).toEqual([]);
   });
 
   it("checks such a draft the same way", () => {
@@ -197,7 +197,7 @@ describe("what was saved before the choices", () => {
   it("reads a wizard draft kept in the tab from before the choices", () => {
     const base: WizardDraft = {
       personIds: [1], length: "7", start: DATES[0]!, customEnd: DATES[6]!, shoppingDay: null, prepDay: null, meals: ["dinner"],
-      prepStyle: "leftovers", weekdayLimit: 20, weekendLimit: 999, diet: null, cuisines: [], health: { nutrientDense: true, lowSugar: true, light: true }, pinned: [], prefs: {},
+      prepStyle: "leftovers", weekdayLimit: 20, weekendLimit: 999, diet: null, cuisines: [], dinnerStyles: [], proteinRichDinners: false, health: { nutrientDense: true, lowSugar: true, light: true }, pinned: [], prefs: {},
     };
     const { cuisines: _cuisines, ...rest } = base;
     const stored = (extra: object) => JSON.stringify({ v: 1, draft: { ...rest, ...extra } });

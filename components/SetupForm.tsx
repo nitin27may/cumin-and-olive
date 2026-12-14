@@ -61,6 +61,8 @@ function makeDraft(initial: SetupProps["initial"]): WizardDraft {
     weekendLimit: initial.weekendLimit,
     diet: null,
     cuisines: initial.cuisines,
+    dinnerStyles: initial.dinnerStyles,
+    proteinRichDinners: initial.proteinRichDinners,
     health: initial.health,
     pinned: [],
     prefs: initial.prefs,

@@ -37,6 +37,8 @@ const draft = (patch: Partial<WizardDraft> = {}): WizardDraft => ({
   weekendLimit: 999,
   diet: null,
   cuisines: [],
+  dinnerStyles: [],
+  proteinRichDinners: false,
   health: { nutrientDense: true, lowSugar: true, light: true },
   pinned: [],
   prefs: { 1: { liked: ["paneer"], avoided: [] } },

@@ -119,6 +119,7 @@ export function ReviewStep({ summary, onChange, state, meals, repeat, onShake, c
             <Row label="Likes">{summary.likes}</Row>
             <Row label="Avoids">{summary.avoids}</Row>
             <Row label="Cuisine">{summary.cuisine}</Row>
+            <Row label="Dinners">{summary.dinner}</Row>
             <Row label="Focus">{summary.focus}</Row>
             <Row label="Pinned">{summary.pinned}</Row>
           </dl>

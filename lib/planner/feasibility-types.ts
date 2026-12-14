@@ -1,4 +1,5 @@
 import type { IsoWeekday } from "../routines/types";
+import type { DishStyle } from "../schemas";
 import type { CuisineChoice } from "./cuisine";
 import type { DietFlag } from "./diet";
 
@@ -10,6 +11,9 @@ export interface FeasibilityInput {
   mealTypes: ("breakfast" | "lunch" | "dinner" | "snack" | "shake")[];
   /** Empty or omitted means all. */
   cuisines?: CuisineChoice[];
+  /** Dinner only. Empty or omitted means any dinner. */
+  dinnerStyles?: DishStyle[];
+  proteinRichDinners?: boolean;
   maxActiveMin: number | null;
   weekdayMaxActiveMin?: number | null;
   weekendMaxActiveMin?: number | null;

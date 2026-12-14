@@ -1,5 +1,6 @@
 import { cuisineNames } from "../planner/cuisine";
 import { formatDay } from "../planner/dates";
+import { dinnerPhrase } from "../planner/dinner-style";
 import type { PlanWarning } from "../planner/types";
 import type { Locale } from "../locale";
 
@@ -69,6 +70,7 @@ export function warningSentences(
   }
   for (const w of warnings) {
     if (w.type === "other_cuisine") out.push({ text: `${w.meals} of ${w.of} meals ${w.meals === 1 ? "is" : "are"} not ${cuisineNames(w.cuisines)}. Where too few recipes of your cuisines fit, others fill the gap.` });
+    if (w.type === "other_dinner") out.push({ text: `${w.meals} of ${w.of} dinners ${w.meals === 1 ? "is" : "are"} not ${dinnerPhrase(w.choice)}. Where too few recipes fit, other dinners fill the gap.` });
     if (w.type === "liked_unused") out.push({ text: `${ingredientName(w.ingredient)}, which ${nameOf(w.personId)} likes, is not in this plan.` });
     if (w.type === "pinned_unplaced") out.push({ text: `${recipeName(w.recipeSlug)} could not be placed. No meal time or day in this plan fits it.` });
   }

@@ -40,6 +40,7 @@ export default async function RecipesPage() {
       name: c.name,
       family: c.family,
       cuisine: r.cuisine,
+      ...(r.dish_style ? { dishStyle: r.dish_style } : {}),
       course: r.course ?? null,
       diet: recipeDiet(c.slug, data),
       slots: c.family === "shakes" ? ["shake"] : [...c.mealSlots],

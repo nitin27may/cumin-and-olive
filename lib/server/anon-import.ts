@@ -3,6 +3,7 @@ import { requireHouseholdProfile, type HouseholdAccess } from "../auth/household
 import { planMatchesDraft, type AnonDraft } from "../plan/anon-draft";
 import { setupCuisines } from "../planner/cuisine";
 import { datesBetween } from "../planner/dates";
+import { dinnerChoice } from "../planner/dinner-style";
 import { eligibleForLeftover } from "../planner/leftovers";
 import { generatePlan, portionsFor, slotShares } from "../planner/generate";
 import { composeChanged } from "../planner/compose";
@@ -100,9 +101,10 @@ export async function importDraftPlan(args: {
   if (!check.success) return { ok: false, error: check.error.issues[0]?.message ?? "Check the dates" };
 
   const cuisines = setupCuisines(v.cuisines, v.cuisineBalance);
+  const dinner = dinnerChoice(v.dinnerStyles, v.proteinRichDinners);
   const input: PlanInput = {
     dates: datesBetween(v.startDate, v.endDate), mealTypes: v.mealTypes as Slot[], people: [target],
-    cuisines, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin,
+    cuisines, dinner, maxActiveMin: v.maxActiveMin, weekdayMaxActiveMin: v.weekdayMaxActiveMin,
     weekendMaxActiveMin: v.weekendMaxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
     pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, locked: [], seed: draft.seed,
   };
@@ -116,6 +118,7 @@ export async function importDraftPlan(args: {
   const planId = await persistHouseholdPlan(args.db, access, {
     setup: {
       personIds: [personId], startDate: v.startDate, endDate: v.endDate, mealTypes: v.mealTypes, cuisines,
+      dinnerStyles: [...dinner.styles], proteinRichDinners: dinner.proteinRich,
       maxActiveMin: v.maxActiveMin, healthFocus: v.healthFocus, prepStyle: v.prepStyle,
       weekdayMaxActiveMin: v.weekdayMaxActiveMin ?? null, weekendMaxActiveMin: v.weekendMaxActiveMin ?? null,
       shoppingDay: v.shoppingDay ?? null, prepDay: v.prepDay ?? null, pinnedRecipes: v.pinned, sameBreakfast: v.sameBreakfast, createdAt: args.now.toISOString(),
