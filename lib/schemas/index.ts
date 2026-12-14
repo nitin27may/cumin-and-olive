@@ -129,6 +129,9 @@ export const StepSchema = z
   })
   .strict();
 
+export const DISH_STYLES = ["grain-bowl", "salad-bowl", "soup"] as const;
+export type DishStyle = (typeof DISH_STYLES)[number];
+
 export const RecipeSchema = z
   .object({
     slug,
@@ -153,6 +156,8 @@ export const RecipeSchema = z
     /** Storage and reheating advice. Optional: a default is built from fridge_days. */
     storage: z.string().min(10).max(320).optional(),
     serving_unit: ServingUnitSchema.optional(),
+    /** A one-dish dinner style a plan can ask for. Absent for dishes that are none of these (curry, pasta, wrap). */
+    dish_style: z.enum(DISH_STYLES).optional(),
     status: z.enum(["draft", "tested"]),
     items: z.array(RecipeItemSchema).min(1),
     advance_prep: z.array(AdvancePrepSchema),
