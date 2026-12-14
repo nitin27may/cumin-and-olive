@@ -1,0 +1,58 @@
+{
+  "slug": "pickled-red-cabbage",
+  "name": "Quick pickled red cabbage",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "global",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 40,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 10,
+  "storage": "Keep in a closed glass jar in the fridge, fully under the brine, for up to 10 days. Always use a clean fork.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "red-cabbage",
+      "grams": 250
+    },
+    {
+      "ingredient": "vinegar-cider",
+      "grams": 100
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 100
+    },
+    {
+      "ingredient": "sugar-white",
+      "grams": 8
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Cut out the hard core and shred the cabbage as thinly as you can. Pack it into a clean jar.",
+      "cue": "Fine ribbons about 2 mm wide, pressed down below the rim.",
+      "tip": "A mandoline or a sharp long knife gives the evenest shreds."
+    },
+    {
+      "text": "Warm the vinegar, water, sugar and salt in a small pan on low until dissolved, then pour over the cabbage and press it under.",
+      "technique": "quick-pickles",
+      "timer_sec": 120,
+      "cue": "The brine covers the cabbage, which starts turning bright pink.",
+      "tip": "Cool with the lid off before closing and chilling."
+    }
+  ]
+}

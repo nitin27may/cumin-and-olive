@@ -1,0 +1,57 @@
+{
+  "slug": "pickled-onions",
+  "name": "Quick pickled onions",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "global",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 40,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 10,
+  "storage": "Keep in a closed glass jar in the fridge, fully under the brine, for up to 10 days.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "vinegar-white",
+      "grams": 60
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 80
+    },
+    {
+      "ingredient": "sugar-white",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Peel the onion, halve it and slice into thin half rings. Separate the layers into a clean jar.",
+      "cue": "Thin slices you can see light through.",
+      "tip": "Red onion gives the best colour."
+    },
+    {
+      "text": "Dissolve the sugar and salt in the warmed vinegar and water and pour over the onion. Cool, close and chill.",
+      "technique": "quick-pickles",
+      "timer_sec": 1800,
+      "cue": "After 30 minutes the onion has softened and turned glassy."
+    }
+  ]
+}

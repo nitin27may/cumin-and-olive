@@ -1,0 +1,142 @@
+{
+  "slug": "kala-chana-tofu-shorba",
+  "name": "Kala chana and tofu shorba",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 75,
+  "equipment": [
+    "pressure cooker",
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kala-chana",
+      "grams": 280
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1520
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 400
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 32
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 12
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 480
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 240
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 28
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 32
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "kala-chana",
+      "grams": 280,
+      "lead_hours": 8,
+      "instruction": "Soak overnight in plenty of cold water, then drain and discard the water"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Drain the soaked kala chana and put it in a pressure cooker with fresh water to cover by 5 cm and a little salt. Bring to full pressure on high, lower to medium and cook for 6 to 8 whistles. Let the pressure drop on its own, then drain.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 1500,
+      "cue": "A chana crushes easily between finger and thumb with no chalky centre.",
+      "tip": "No pressure cooker: simmer in a covered pot for about an hour and a half. Or use canned or boiled beans at about 2.4 times the dry weight and skip this step."
+    },
+    {
+      "text": "Wash and peel the vegetables as needed. Chop tomato, spinach and coriander, grate the ginger, slit the chilli and cube the tofu.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the mustard oil until it smokes lightly, then lower the heat in a large heavy pot on medium. Add cumin, ginger, chilli, turmeric, crushed coriander and tomato.",
+      "technique": "soup-basics",
+      "timer_sec": 300,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add half the kala chana, mash or blend it with some of the water, then add it back with the rest of the chana and water and simmer.",
+      "technique": "soup-basics",
+      "timer_sec": 900,
+      "cue": "A dark, light-bodied broth with whole chana in it."
+    },
+    {
+      "text": "Add tofu and spinach and simmer briefly.",
+      "timer_sec": 240,
+      "cue": "Spinach wilted and tofu hot through."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice and pepper, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with coriander leaves.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

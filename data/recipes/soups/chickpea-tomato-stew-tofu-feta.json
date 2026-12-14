@@ -19,6 +19,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -65,19 +67,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Soften the onion in the oil, add garlic, paprika and cumin.",
-      "technique": "soup-basics",
-      "timer_sec": 480
+      "text": "Wash and peel the vegetables as needed. Chop the onion, mince the garlic and wash the spinach.",
+      "cue": "Even pieces that will cook in the same time."
     },
     {
-      "text": "Add chickpeas and crushed tomatoes with water (about 75 ml for each serving) and simmer 12 minutes.",
+      "text": "Heat the oil on medium, soften the onion, then add garlic, paprika and cumin.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Soft onion and fragrant spices."
+    },
+    {
+      "text": "Add the rinsed chickpeas and crushed tomatoes with water (about 75 ml for each serving) and simmer.",
       "technique": "soup-basics",
       "timer_sec": 720,
-      "cue": "The tomatoes have broken down into a thick sauce and the chickpeas are hot through."
+      "cue": "The tomatoes have broken into a thick sauce and the chickpeas are hot."
     },
     {
-      "text": "Stir in spinach until wilted and top with tofu feta.",
-      "technique": "soup-basics"
+      "text": "Stir in the spinach until wilted and season with salt.",
+      "technique": "soup-basics",
+      "timer_sec": 120,
+      "cue": "Leaves just soft and still green."
+    },
+    {
+      "text": "Ladle into bowls and top with the tofu feta. Make the feta a few hours ahead by following its recipe.",
+      "cue": "Cool, salty cubes on a hot stew."
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+  "slug": "white-bean-paneer-arugula-salad-bowl",
+  "name": "White bean, paneer and rocket salad bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 25,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 280
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 110
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 80
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 160
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "pear",
+      "grams": 120
+    },
+    {
+      "ingredient": "walnuts",
+      "grams": 16
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 1
+    },
+    {
+      "component": "balsamic-mustard-vinaigrette",
+      "grams": 36,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Tip the white beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The white beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry everything. Slice the pepper into strips, the cucumber into coins and the pear into thin wedges.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high without extra fat, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "In a wide bowl toss the warm beans and oregano with half the dressing and leave it to soak in while you finish.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "Glossy and seasoned all the way through, with nothing swimming.",
+      "tip": "Dress the sturdy things first and the leaves last."
+    },
+    {
+      "text": "Divide between bowls: rocket, beans, vegetables, pear, paneer and walnuts. Add the remaining dressing just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "mango-salsa",
+  "name": "Mango salsa",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "storage": "Keep covered in the fridge and eat within 2 days. Drain off extra liquid before serving.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "mango",
+      "grams": 200
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 80
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 5
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Peel the mango and cut the flesh away from the stone. Dice the mango and red pepper into pieces of about 1 cm. Finely chop the chilli and coriander.",
+      "cue": "Even small dice with no skin or stone fibre.",
+      "tip": "Use a ripe but firm mango so the pieces keep their shape."
+    },
+    {
+      "text": "Toss everything with the lime juice and salt and rest before serving.",
+      "timer_sec": 600,
+      "cue": "Glossy and juicy, tasting sweet, sour and lightly hot."
+    }
+  ]
+}

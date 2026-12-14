@@ -67,6 +67,7 @@ export function buildCandidates(data: DataSet, feedback: ReadonlyMap<string, Fee
       // The schema requires a course on every recipe.
       course: r.course!,
       cuisine: r.cuisine,
+      ...(r.dish_style ? { dishStyle: r.dish_style } : {}),
       diet: dietProfile(r.slug, data.recipes, data.ingredients),
       grainCarbsG: grainCarbs(r.slug, data) / r.servings,
       sweet: isSweet(ingredients, data),

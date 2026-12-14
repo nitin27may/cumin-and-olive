@@ -1,0 +1,110 @@
+{
+  "slug": "sesame-ginger-tofu-brown-rice-bowl",
+  "name": "Sesame ginger tofu brown rice bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 90
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 210
+    },
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 160
+    },
+    {
+      "ingredient": "bok-choy",
+      "grams": 200
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "snow-peas",
+      "grams": 120
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 6
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 10
+    },
+    {
+      "component": "soy-ginger-tofu",
+      "grams": 229
+    },
+    {
+      "component": "sesame-cucumber-pickle",
+      "grams": 120,
+      "label": "Pickle"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the brown rice. Bring it to a boil on high in a heavy pan with the water from the ingredient list (a little over twice the weight of the rice) and a pinch of the salt, then cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The water is absorbed and a grain is tender with a light chew.",
+      "tip": "Soaking it for 30 minutes first shortens the cooking a little."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Wash and dry the vegetables. Separate the bok choy stems and leaves and slice the stems. Cut the carrot into matchsticks and trim the snow peas.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Heat the sesame oil in a wide pan on high. Stir-fry carrot, snow peas and bok choy stems, then add the leaves with a splash of water and the salt.",
+      "timer_sec": 240,
+      "cue": "Bright colours, leaves just wilted and stems still crunchy.",
+      "tip": "Have everything cut before the pan goes on."
+    },
+    {
+      "text": "Warm the edamame and the baked tofu in the same pan or the oven.",
+      "technique": "crisp-tofu",
+      "timer_sec": 240,
+      "cue": "Both are hot through."
+    },
+    {
+      "text": "Divide between bowls: brown rice, tofu, edamame, greens and cucumber pickle, with sesame seeds on top. The pickle juices season the rice, so no other dressing is needed.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

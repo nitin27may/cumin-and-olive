@@ -20,6 +20,7 @@
     "batch-friendly"
   ],
   "fridge_days": 5,
+  "storage": "Keep covered in the fridge for up to 5 days. A thin film of oil on top stops it drying.",
   "status": "draft",
   "items": [
     {

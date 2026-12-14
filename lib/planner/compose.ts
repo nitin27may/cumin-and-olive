@@ -1,5 +1,6 @@
+import { isCompleteDinner, type DinnerChoice } from "./dinner-style";
 import { cookedMealTypes, dailyKcalOf, dayCoverage, ENERGY_FLOOR_SHARE, SLOT_WEIGHT } from "./energy";
-import { acceptable, activeLimit, isCompanion, MAX_SERVINGS, portionsFor, slotShares } from "./rules";
+import { acceptable, activeLimit, isCompanion, MAX_SERVINGS, MIN_SERVINGS, portionsFor, slotShares } from "./rules";
 import { addDays } from "./dates";
 import { mulberry32 } from "./random";
 import type { Candidate, PersonTarget, PlanInput, PlannedSide, PlannedSlot, Slot } from "./types";
@@ -22,6 +23,8 @@ const CHUTNEY_MINUTES = 10;
 /** A day may overshoot the target by this share before companions are cut back: less when the person chose the number. */
 const CEILING_CHOSEN = 1.05;
 const CEILING_ESTIMATED = 1.1;
+/** A one-dish dinner is not topped up for energy past this multiple of the meal's share of the protein target. */
+const COMPLETE_PROTEIN_CEILING = 1.5;
 
 const INDIAN = new Set(["indian", "indian-fusion"]);
 const MEDITERRANEAN = new Set(["mediterranean", "middle-eastern", "global"]);
@@ -42,9 +45,11 @@ export interface Plate {
 }
 
 /** What goes on the plate beside this main. */
-export function plateFor(main: Candidate, slot: Slot): Plate {
+export function plateFor(main: Candidate, slot: Slot, dinner?: DinnerChoice): Plate {
   const none: Plate = { required: [], optional: [] };
   if (slot === "snack" || slot === "shake" || isCompanion(main) || main.course === "drink") return none;
+  // A bowl or soup chosen as such is the whole dinner.
+  if (isCompleteDinner(main, slot, dinner)) return none;
   if (slot === "breakfast") {
     // Dosa, chilla, upma and the like come with a chutney; porridge, yogurt bowls and scrambles do not.
     const tiffin = main.family === "chillas" || main.grainCarbsG >= STARCH_GRAIN_G;
@@ -74,8 +79,8 @@ export function cuisineFits(main: Candidate, companion: Candidate, role: PlateRo
 }
 
 /** Hands-on minutes the things this main cannot go without need beside it: rice for a dal, a chutney for a chilla. */
-export function companionMinutes(main: Candidate, slot: Slot): number {
-  const { required } = plateFor(main, slot);
+export function companionMinutes(main: Candidate, slot: Slot, dinner?: DinnerChoice): number {
+  const { required } = plateFor(main, slot, dinner);
   if (required.includes("relish")) return CHUTNEY_MINUTES;
   return required.includes("starch") ? STAPLE_MINUTES : 0;
 }
@@ -97,6 +102,17 @@ interface Item {
   role: PlateRole | "main";
   need: Need;
   servings: Record<string, number>;
+  /** Most servings per person the top-up may reach, where that is under the usual limit. */
+  cap?: Record<string, number>;
+}
+
+/** The largest portion of a one-dish dinner the top-up may give each person, never under what protein already sized. */
+function completeDinnerCaps(meal: PlannedSlot, main: Candidate, input: PlanInput): Record<string, number> {
+  const share = slotShares(input.mealTypes)[meal.slot] ?? 0;
+  return Object.fromEntries(input.people.map((p) => {
+    const most = Math.floor(((p.proteinTargetG * share * COMPLETE_PROTEIN_CEILING) / Math.max(main.perServing.protein_g, 1)) * 4) / 4;
+    return [p.id, Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, meal.servings[p.id] ?? 0, most))];
+  }));
 }
 
 /** Picks the companions for each adjustable meal, in date order, so the sides vary across the plan. */
@@ -118,7 +134,7 @@ function chooseCompanions(
     const key = mealKey(meal);
     const main = byslug.get(meal.recipeSlug);
     if (!adjustable.has(key) || !main) continue;
-    const plate = plateFor(main, meal.slot);
+    const plate = plateFor(main, meal.slot, input.dinner);
 
     // A reheated meal is eaten with what it was served with the first time, so nothing extra is cooked.
     if (meal.isLeftover) {
@@ -199,9 +215,9 @@ function topUp(mains: Item[], all: readonly Item[], id: string, floor: number): 
   const perProtein = (i: Item) => i.candidate.perServing.kcal / Math.max(i.candidate.perServing.protein_g, 1);
   const ordered = [...mains].sort((a, b) => perProtein(b) - perProtein(a));
   while (kcalOf(all, id) < floor) {
-    const next = ordered.find((i) => (i.servings[id] ?? 0) < MAX_SERVINGS && i.candidate.perServing.kcal > 0);
+    const next = ordered.find((i) => (i.servings[id] ?? 0) < (i.cap?.[id] ?? MAX_SERVINGS) && i.candidate.perServing.kcal > 0);
     if (!next) return;
-    next.servings[id] = Math.min(MAX_SERVINGS, (next.servings[id] ?? 0) + STEP);
+    next.servings[id] = Math.min(next.cap?.[id] ?? MAX_SERVINGS, (next.servings[id] ?? 0) + STEP);
   }
 }
 
@@ -280,7 +296,10 @@ function sizeMeals(
       const main = byslug.get(meal.recipeSlug);
       const isOpen = adjustable.has(mealKey(meal));
       const bucket = isOpen ? open : fixed;
-      if (main) bucket.push({ meal, candidate: main, role: "main", need: "required", servings: meal.servings });
+      if (main) {
+        const cap = isOpen && isCompleteDinner(main, meal.slot, input.dinner) ? completeDinnerCaps(meal, main, input) : undefined;
+        bucket.push({ meal, candidate: main, role: "main", need: "required", servings: meal.servings, ...(cap ? { cap } : {}) });
+      }
       if (isOpen) {
         for (const pick of chosen.get(mealKey(meal)) ?? []) open.push({ meal, ...pick, servings: {} });
       } else {

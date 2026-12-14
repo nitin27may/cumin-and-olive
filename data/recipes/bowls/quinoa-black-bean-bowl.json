@@ -21,6 +21,8 @@
     "batch-friendly"
   ],
   "fridge_days": 4,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
     {
@@ -44,32 +46,48 @@
       "grams": 100
     },
     {
-      "ingredient": "greek-yogurt-0pct",
-      "grams": 80
-    },
-    {
       "ingredient": "pumpkin-seeds",
       "grams": 20
     },
     {
       "ingredient": "avocado",
       "grams": 80
+    },
+    {
+      "component": "cumin-lime-yogurt",
+      "grams": 96,
+      "label": "Sauce"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Warm the quinoa and beans separately.",
+      "text": "Warm the cooked quinoa with a splash of water. From dry, rinse and simmer about one third of the listed weight in twice its volume of water.",
       "technique": "cook-grains-for-salads",
-      "cue": "Both are steaming hot. A splash of water loosens them if they stick."
+      "timer_sec": 180,
+      "cue": "Steaming hot and fluffy."
     },
     {
-      "text": "Fill bowls with quinoa, beans, corn and diced pepper.",
-      "technique": "salad-formula"
+      "text": "Tip the black beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The black beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
     },
     {
-      "text": "Top with salsa, yoghurt, avocado and pumpkin seeds.",
-      "technique": "salad-formula"
+      "text": "Wash and dry everything. Dice the pepper, and cube the avocado just before serving.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Char the corn in a dry pan on medium-high.",
+      "timer_sec": 300,
+      "cue": "Brown spots on some kernels."
+    },
+    {
+      "text": "Fill bowls with quinoa, beans, corn and pepper. Add salsa, avocado, pumpkin seeds and the cumin lime yoghurt just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Warm base with cool toppings in their own sections."
     }
   ]
 }

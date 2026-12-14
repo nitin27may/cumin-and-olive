@@ -1,0 +1,77 @@
+{
+  "slug": "tikka-marinade",
+  "name": "Yoghurt tikka marinade",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Keep covered in the fridge and use within 3 days. Once it has touched uncooked paneer, use it at once.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "dahi-plain",
+      "grams": 100
+    },
+    {
+      "ingredient": "besan",
+      "grams": 15
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 15
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-mustard",
+      "grams": 12
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 3
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Toast the besan in a small dry pan on low, stirring all the time, then cool it. Crush the coriander and cumin and grate the ginger.",
+      "timer_sec": 180,
+      "cue": "The besan smells nutty and is one shade darker.",
+      "tip": "Toasted besan clings better and loses its raw taste."
+    },
+    {
+      "text": "Whisk the dahi with the besan, ginger, spices, salt, lemon juice and mustard oil.",
+      "cue": "A thick, smooth orange paste that coats a spoon and does not drip off quickly.",
+      "tip": "Hung dahi (drained in a cloth) clings even better."
+    }
+  ]
+}

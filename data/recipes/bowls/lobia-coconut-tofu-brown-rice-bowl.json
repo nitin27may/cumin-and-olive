@@ -1,0 +1,151 @@
+{
+  "slug": "lobia-coconut-tofu-brown-rice-bowl",
+  "name": "Lobia coconut and tofu rice bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "south-indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 55,
+  "equipment": [
+    "pressure cooker",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lobia-brown-dry",
+      "grams": 110
+    },
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 240
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 60
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 160
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 120
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 8
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 16
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "lobia-brown-dry",
+      "grams": 110,
+      "lead_hours": 8,
+      "instruction": "Soak overnight in plenty of cold water, then drain and discard the water"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Drain the soaked lobia and pressure cook with fresh water to cover by 3 cm, turmeric and salt for 3 whistles. Let the pressure drop on its own.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "Soft but whole, crushing easily between finger and thumb.",
+      "tip": "No pressure cooker: simmer covered for about 45 minutes."
+    },
+    {
+      "text": "Rinse the brown rice. Bring it to a boil on high in a heavy pan with the water from the ingredient list (a little over twice the weight of the rice) and a pinch of the salt, then cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The water is absorbed and a grain is tender with a light chew.",
+      "tip": "Soaking it for 30 minutes first shortens the cooking a little."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Drain the tofu, wrap it in a clean towel, set a heavy pan on top and leave it. Cut into cubes of about 2 cm.",
+      "technique": "press-tofu",
+      "timer_sec": 1200,
+      "cue": "The towel is wet and the block feels firm and springy.",
+      "tip": "Press while you wash and cut the vegetables."
+    },
+    {
+      "text": "Wash and dry the vegetables. Chop the tomato and spinach, grate the ginger, slit the chilli and slice the cucumber.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Heat the oil, pop the mustard seed and cumin, add curry leaves, ginger, chilli and tomato. Add the lobia, tofu, spinach and coconut milk and simmer gently.",
+      "technique": "tadka-tempering",
+      "timer_sec": 480,
+      "cue": "A thick coconut sauce coats the beans and tofu; the spinach is just wilted.",
+      "tip": "Keep it at a gentle simmer so the coconut milk does not split."
+    },
+    {
+      "text": "Divide between bowls: brown rice, lobia and tofu, with cucumber at the side. Squeeze lemon over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

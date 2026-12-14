@@ -1,0 +1,64 @@
+{
+  "slug": "tomato-pepper-salsa",
+  "name": "Tomato pepper salsa",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 10,
+  "active_min": 10,
+  "total_min": 20,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 2,
+  "storage": "Keep covered in the fridge and eat within 2 days. Drain before spooning onto a bowl.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tomato",
+      "grams": 250
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 80
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 1
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash the vegetables. Halve the tomatoes, scoop out the watery seeds, and dice tomato and capsicum about 5 mm. Finely chop the chilli and coriander.",
+      "cue": "Small even dice with little loose juice.",
+      "tip": "Seeding the tomato stops the salsa turning soupy."
+    },
+    {
+      "text": "Mix with the lime juice, salt and crushed cumin and rest before serving.",
+      "timer_sec": 600,
+      "cue": "Juicy and bright, with enough salt to bring out the tomato."
+    }
+  ]
+}

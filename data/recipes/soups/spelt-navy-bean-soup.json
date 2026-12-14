@@ -18,7 +18,9 @@
     "pressure cooker"
   ],
   "tags": [],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -77,18 +79,24 @@
   ],
   "steps": [
     {
-      "text": "Soften carrot and celery in oil.",
+      "text": "Wash and peel the vegetables as needed. Dice the carrot and celery and chop the parsley.",
+      "cue": "Even pieces that will cook in the same time."
+    },
+    {
+      "text": "Heat the oil in the pressure cooker on medium and soften carrot and celery.",
+      "technique": "soup-basics",
       "timer_sec": 300,
       "cue": "Bright and slightly tender."
     },
     {
-      "text": "Add soaked beans, spelt, tomato, herbs and water and pressure cook.",
+      "text": "Add the drained soaked beans, rinsed spelt, tomatoes, thyme, bay and water and pressure cook for about 8 whistles. Let the pressure drop on its own.",
       "technique": "pressure-cooker-basics",
       "timer_sec": 2100,
-      "cue": "Beans are soft and the grain is tender."
+      "cue": "Beans are soft and the grain is tender.",
+      "tip": "Do not fill the cooker past two thirds."
     },
     {
-      "text": "Remove the bay leaf, season and add parsley.",
+      "text": "Remove the bay leaf, add salt and parsley and simmer briefly.",
       "technique": "soup-basics",
       "timer_sec": 120,
       "cue": "A thick, chunky soup."

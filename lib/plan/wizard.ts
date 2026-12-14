@@ -2,9 +2,10 @@ import type { FeasibilityInput, FeasibilityResult, OptionalDay } from "../planne
 import { cuisineChoices, cuisinesFromBalance, type CuisineChoice } from "../planner/cuisine";
 import { addDays, datesBetween } from "../planner/dates";
 import { dietFlagsOf } from "../planner/diet";
+import { dishStyles } from "../planner/dinner-style";
 import type { DietFlag } from "../planner/diet";
 import { ALL_DAYS } from "../routines/types";
-import { MAX_PLAN_DAYS } from "../schemas";
+import { MAX_PLAN_DAYS, type DishStyle } from "../schemas";
 import type { IsoWeekday } from "../routines/types";
 
 /** Pure logic for the guided plan setup: step order, the draft kept between steps, validation and blockers. */
@@ -58,6 +59,9 @@ export interface WizardDraft {
   diet: DietFlag[] | null;
   /** Empty means all. */
   cuisines: CuisineChoice[];
+  /** Dinner only. Empty means any dinner. */
+  dinnerStyles: DishStyle[];
+  proteinRichDinners: boolean;
   health: HealthFocus;
   pinned: string[];
   prefs: Record<number, PrefLists>;
@@ -188,6 +192,8 @@ export function toFeasibilityInput(d: WizardDraft): FeasibilityInput {
     endDate: draftEnd(d),
     mealTypes: [...d.meals],
     cuisines: d.cuisines,
+    dinnerStyles: d.dinnerStyles,
+    proteinRichDinners: d.proteinRichDinners,
     maxActiveMin: null,
     weekdayMaxActiveMin: d.weekdayLimit,
     weekendMaxActiveMin: d.weekendLimit,
@@ -269,6 +275,8 @@ export function parseDraft(raw: string | null | undefined, fallback: WizardDraft
     // A draft kept from before the choices holds the slider value as `cuisine`.
     cuisines: Array.isArray(d.cuisines) ? cuisineChoices(d.cuisines)
       : typeof d.cuisine === "number" && d.cuisine >= 0 && d.cuisine <= 1 ? cuisinesFromBalance(d.cuisine) : fallback.cuisines,
+    dinnerStyles: Array.isArray(d.dinnerStyles) ? dishStyles(d.dinnerStyles) : fallback.dinnerStyles,
+    proteinRichDinners: typeof d.proteinRichDinners === "boolean" ? d.proteinRichDinners : fallback.proteinRichDinners,
     health:
       health && typeof health.nutrientDense === "boolean" && typeof health.lowSugar === "boolean" && typeof health.light === "boolean"
         ? { nutrientDense: health.nutrientDense, lowSugar: health.lowSugar, light: health.light }

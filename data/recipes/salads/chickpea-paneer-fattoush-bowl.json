@@ -1,0 +1,118 @@
+{
+  "slug": "chickpea-paneer-fattoush-bowl",
+  "name": "Chickpea and paneer fattoush bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 260
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 100
+    },
+    {
+      "ingredient": "pita-whole-wheat",
+      "grams": 60
+    },
+    {
+      "ingredient": "lettuce-romaine",
+      "grams": 160
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "spring-onion",
+      "grams": 20
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 16
+    },
+    {
+      "ingredient": "parsley-fresh",
+      "grams": 30
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "component": "lemon-oil-dressing",
+      "grams": 44,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat the oven to 190°C. Cut the pita into squares, sprinkle with paprika and toast on a tray.",
+      "technique": "oven-basics",
+      "timer_sec": 480,
+      "cue": "Dry, crisp and lightly browned.",
+      "tip": "Watch from minute six; small pieces burn."
+    },
+    {
+      "text": "Tip the chickpeas into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The chickpeas are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry everything. Tear the lettuce, chunk the cucumber and tomato, slice the spring onion and roughly chop the herbs.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high without extra fat, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "In a wide bowl toss the chickpeas, cucumber and tomato with half the dressing and leave it to soak in while you finish.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "Glossy and seasoned all the way through, with nothing swimming.",
+      "tip": "Dress the sturdy things first and the leaves last."
+    },
+    {
+      "text": "Divide between bowls: leaves and herbs, the chickpea mix, paneer and crisp pita. Add the rest of the dressing and the pita just before eating so it stays crunchy.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

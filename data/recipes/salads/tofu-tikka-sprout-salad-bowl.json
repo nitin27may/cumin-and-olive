@@ -1,0 +1,107 @@
+{
+  "slug": "tofu-tikka-sprout-salad-bowl",
+  "name": "Tofu tikka and sprouted moong salad bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "oven",
+    "steamer",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-sprouts",
+      "grams": 300
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 160
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 200
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "red-cabbage",
+      "grams": 120
+    },
+    {
+      "ingredient": "pomegranate",
+      "grams": 80
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 20
+    },
+    {
+      "ingredient": "lettuce-romaine",
+      "grams": 100
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "component": "tikka-tofu",
+      "grams": 407
+    },
+    {
+      "component": "lemon-cumin-chaat-dressing",
+      "grams": 60,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the sprouts well and steam them over boiling water until cooked through, then cool on a plate.",
+      "technique": "steaming-basics",
+      "timer_sec": 600,
+      "cue": "Tender and steaming hot all through, no longer crunchy-raw.",
+      "tip": "Cook sprouts thoroughly; raw ones carry a food poisoning risk."
+    },
+    {
+      "text": "Wash and dry everything. Slice the cucumber into half moons, grate the carrot, shred the cabbage and tear the lettuce.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Rinse and drain the chickpeas and warm the tofu tikka in a hot pan.",
+      "technique": "crisp-tofu",
+      "timer_sec": 300,
+      "cue": "The tofu is hot with charred edges and the chickpeas are dry."
+    },
+    {
+      "text": "In a wide bowl toss the sprouts and chickpeas with half the dressing and leave it to soak in while you finish.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "Glossy and seasoned all the way through, with nothing swimming.",
+      "tip": "Dress the sturdy things first and the leaves last."
+    },
+    {
+      "text": "Divide between bowls: lettuce, sprouts, chickpeas, vegetables, tofu tikka, pomegranate and peanuts. Add the remaining dressing just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

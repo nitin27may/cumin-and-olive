@@ -1,0 +1,116 @@
+{
+  "slug": "sweet-potato-black-bean-tofu-bowl",
+  "name": "Roasted sweet potato and black bean bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "sweet-potato",
+      "grams": 300
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 3
+    },
+    {
+      "ingredient": "black-beans-cooked",
+      "grams": 240
+    },
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 60
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 140
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 80
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 20
+    },
+    {
+      "component": "smoky-lime-tofu",
+      "grams": 316
+    },
+    {
+      "component": "tomato-pepper-salsa",
+      "grams": 140,
+      "label": "Salsa"
+    },
+    {
+      "component": "cumin-lime-yogurt",
+      "grams": 90,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Heat the oven to 210°C. Scrub the sweet potato and cut it into cubes of about 2 cm. Toss with oil, paprika and salt and spread on a lined tray.",
+      "technique": "oven-basics",
+      "cue": "The cubes are coated and not touching."
+    },
+    {
+      "text": "Roast, turning once.",
+      "technique": "oven-basics",
+      "timer_sec": 1500,
+      "cue": "Browned at the corners and a knife slides straight in.",
+      "tip": "Put the tofu on a second tray in the same oven."
+    },
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Tip the black beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The black beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash the spinach, dry it and tear large leaves.",
+      "cue": "Dry, bite-sized leaves."
+    },
+    {
+      "text": "Divide between bowls: quinoa and spinach, sweet potato, black beans, tofu and salsa, with pumpkin seeds on top. Spoon the cumin lime yoghurt over before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

@@ -20,7 +20,9 @@
   "tags": [
     "batch-friendly"
   ],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -79,28 +81,38 @@
   ],
   "steps": [
     {
-      "text": "Soak the beans overnight, discard the water and boil hard for 10 minutes, then simmer until tender, about 45 minutes.",
+      "text": "Drain the soaked beans, cover with fresh water, boil hard for 10 minutes, then simmer until tender.",
       "technique": "cook-legumes",
       "timer_sec": 2700,
-      "cue": "A bean crushes easily between two fingers. Boil hard for the first 10 minutes."
+      "cue": "A bean crushes easily between two fingers.",
+      "tip": "A pressure cooker takes about 5 whistles."
     },
     {
-      "text": "Soften onion, carrot, celery and garlic in oil, then add tomatoes and thyme.",
-      "technique": "soup-basics"
+      "text": "Wash and peel the vegetables as needed. Dice onion, carrot and celery, mince the garlic and slice the kale thinly.",
+      "cue": "Even pieces that will cook in the same time."
     },
     {
-      "text": "Add the beans with water (about 250 ml for each serving) and simmer 15 minutes.",
+      "text": "Heat the oil on medium and soften onion, carrot, celery and garlic, then add tomatoes and thyme.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "Soft vegetables in a thick tomato base."
+    },
+    {
+      "text": "Add the beans with water (about 250 ml for each serving) and simmer.",
       "technique": "soup-basics",
       "timer_sec": 900,
       "cue": "The vegetables are soft and the broth has a little body."
     },
     {
-      "text": "Stir in sliced kale for the last 5 minutes and add salt.",
-      "technique": "soup-basics"
+      "text": "Stir in the kale for the last few minutes and add salt.",
+      "technique": "soup-basics",
+      "timer_sec": 300,
+      "cue": "Kale tender and still green."
     },
     {
-      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
-      "cue": "The yogurt is cold and the soup is hot. Serve at once."
+      "text": "Just before serving, top each bowl with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
+      "cue": "The yoghurt is cold and the soup is hot. Serve at once.",
+      "tip": "Stir the yoghurt in the bowl, not the pot, so it does not split."
     }
   ]
 }

@@ -4,7 +4,7 @@ import { leftoverChanges } from "../planner/leftovers";
 import { swapReason } from "../planner/swap-reason";
 import { generatePlan, outcomeWarnings, summariseDays, suggestSwaps } from "../planner/generate";
 import { composeChanged } from "../planner/compose";
-import { sideAlternatives, sideChanges } from "../planner/sides";
+import { sideAdditions, sideAlternatives, sideChanges } from "../planner/sides";
 import type { Candidate, DayPersonSummary, GeneratedPlan, PlanInput, PlannedSlot, Slot } from "../planner/types";
 import {
   ANON_PERSON_ID, anonProfileToTarget, buildAnonDraft, draftToPlannedSlots, portionKey, AnonDraftSchema, draftSides,
@@ -49,10 +49,10 @@ export function draftDays(draft: AnonDraft, profile: AnonProfile, library: AnonL
   return { slots, days: summariseDays(slots, input.people, bySlug(library), input.dates, input.mealTypes) };
 }
 
-/** Says on the plan how much of it could not come from the chosen cuisines, as a saved plan does. */
-export function draftCuisineNotes(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary): PlanNote[] {
+/** Says on the plan how much of it could not follow the cuisine or dinner choices, as a saved plan does. */
+export function draftChoiceNotes(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary): PlanNote[] {
   const { slots, days } = draftDays(draft, profile, library);
-  const found = outcomeWarnings(slots, days, draftPlanInput(draft, profile), bySlug(library)).filter((w) => w.type === "other_cuisine");
+  const found = outcomeWarnings(slots, days, draftPlanInput(draft, profile), bySlug(library)).filter((w) => w.type === "other_cuisine" || w.type === "other_dinner");
   return warningSentences(found, [], String, String);
 }
 
@@ -108,22 +108,27 @@ export function swapDraftSlot(draft: AnonDraft, profile: AnonProfile, library: A
   return { ok: true, draft: AnonDraftSchema.parse({ ...draft, slots: sized, portions }) };
 }
 
-export function draftSideOptions(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }, side: string): Omit<DraftSwapOption, "reason">[] {
+/** Without a `side`, what may be added to a one-dish dinner that has none. */
+export function draftSideOptions(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }, side: string | null): Omit<DraftSwapOption, "reason">[] {
   const meal = draftToPlannedSlots(draft).find((s) => s.date === ref.date && s.slot === ref.slot);
   if (!meal) return [];
-  return sideAlternatives(meal, side, draftPlanInput(draft, profile), library.candidates).map((c) => ({
+  const rules = draftPlanInput(draft, profile);
+  const options = side === null ? sideAdditions(meal, rules, library.candidates) : sideAlternatives(meal, side, rules, library.candidates);
+  return options.map((c) => ({
     slug: c.slug, name: c.name, proteinG: Math.round(c.perServing.protein_g * 10) / 10, kcal: Math.round(c.perServing.kcal), activeMin: c.activeMin,
   }));
 }
 
-/** Replaces one side of a meal, or removes it (`next` is null). Meals reheating this one change with it. */
-export function changeDraftSide(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }, side: string, next: string | null): DraftEdit {
+/** Replaces one side of a meal, removes it (`next` is null) or adds one (`side` is null). Meals reheating this one change with it. */
+export function changeDraftSide(draft: AnonDraft, profile: AnonProfile, library: AnonLibrary, ref: { date: string; slot: string }, side: string | null, next: string | null): DraftEdit {
   const meals = draftToPlannedSlots(draft);
   const meal = meals.find((s) => s.date === ref.date && s.slot === ref.slot);
-  if (!meal?.sides?.some((x) => x.recipeSlug === side)) return { ok: false, error: "That side is not on this meal any more." };
+  if (!meal || (side !== null && !meal.sides?.some((x) => x.recipeSlug === side))) return { ok: false, error: "That side is not on this meal any more." };
   if (meal.locked) return { ok: false, error: "Unlock this meal to change its sides." };
-  const to = next === null ? null : sideAlternatives(meal, side, draftPlanInput(draft, profile), library.candidates).find((c) => c.slug === next);
-  if (to === undefined) return { ok: false, error: "That side does not fit this meal's time limit or your diet switches." };
+  const rules = draftPlanInput(draft, profile);
+  const to = next === null ? null
+    : (side === null ? sideAdditions(meal, rules, library.candidates) : sideAlternatives(meal, side, rules, library.candidates)).find((c) => c.slug === next);
+  if (to === undefined || (side === null && to === null)) return { ok: false, error: "That side does not fit this meal's time limit or your diet switches." };
   const changes = sideChanges(meals, ref, side, to, library.candidates);
   const slots = draft.slots.map((s) => {
     const change = changes.find((c) => c.date === s.date && c.slot === s.slot);

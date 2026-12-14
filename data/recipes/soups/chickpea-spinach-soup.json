@@ -20,7 +20,9 @@
   "tags": [
     "batch-friendly"
   ],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -71,23 +73,31 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Soften onion and garlic in oil, add cumin, paprika and chopped tomato.",
-      "technique": "soup-basics",
-      "timer_sec": 480
+      "text": "Wash and peel the vegetables as needed. Chop the onion and tomato, mince the garlic and wash the spinach.",
+      "cue": "Even pieces that will cook in the same time."
     },
     {
-      "text": "Add chickpeas and water (about 250 ml for each serving) and simmer 15 minutes, lightly mashing some chickpeas.",
+      "text": "Heat the oil on medium, soften onion and garlic, then add cumin, paprika and tomato and cook down.",
+      "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "The tomato has collapsed and the spices smell warm."
+    },
+    {
+      "text": "Add the rinsed chickpeas, salt and water (about 250 ml for each serving) and simmer, lightly mashing some chickpeas.",
       "technique": "soup-basics",
       "timer_sec": 900,
-      "cue": "The soup is thick and the chickpeas are soft. Mashing a few makes it creamy."
+      "cue": "The soup is thick and the chickpeas are soft."
     },
     {
-      "text": "Stir in spinach until wilted and finish with lemon juice.",
-      "technique": "soup-basics"
+      "text": "Stir in the spinach until wilted and finish with lemon juice.",
+      "technique": "soup-basics",
+      "timer_sec": 120,
+      "cue": "Bright green leaves in a thick broth."
     },
     {
-      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
-      "cue": "The yogurt is cold and the soup is hot. Serve at once."
+      "text": "Just before serving, top each bowl with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
+      "cue": "The yoghurt is cold and the soup is hot. Serve at once.",
+      "tip": "Stir the yoghurt in the bowl, not the pot, so it does not split."
     }
   ]
 }

@@ -19,6 +19,8 @@
   ],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Store the baked falafel, bulgur and vegetables separately for up to 3 days. Reheat the falafel in a 180°C oven for 8 minutes to re-crisp. Add the sauces just before eating.",
+  "dish_style": "grain-bowl",
   "status": "draft",
   "items": [
     {
@@ -56,23 +58,22 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Reheat the baked falafel on a tray in a 180°C oven for 8 minutes. If you have not made it yet, bake it first (see the falafel part).",
+      "text": "Reheat the baked falafel on a tray at 180°C. If you have not made it yet, follow the falafel recipe first.",
       "technique": "oven-basics",
       "timer_sec": 480,
-      "cue": "The patties are hot through with crisp edges.",
-      "tip": "Use the oven, not the microwave, which turns the crust soft."
+      "cue": "The patties are hot through with crisp edges."
     },
     {
-      "text": "Soak bulgur in boiling water for 15 minutes.",
+      "text": "Put the bulgur in a bowl, pour over twice its volume of boiling salted water, cover and leave. Drain any extra and fluff.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 900,
-      "cue": "The grains are tender and the water is absorbed. Drain any extra and fluff.",
-      "tip": "Use boiling water and cover the bowl tightly so the steam does the cooking."
+      "cue": "The grains are tender and fluffy."
     },
     {
-      "text": "Assemble bulgur, falafel, vegetables, hummus and dressing.",
-      "technique": "salad-formula"
+      "text": "Wash and dry the vegetables, slice cucumber and tomato and shred the lettuce. Divide bulgur and lettuce, add falafel, vegetables and hummus, and pour the tahini dressing over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Warm falafel on crisp, dry leaves, with the sauces on top.",
+      "tip": "Water left on leaves dilutes the dressing."
     }
-  ],
-  "storage": "Store the baked falafel, bulgur and vegetables separately for up to 3 days. Reheat the falafel in a 180°C oven for 8 minutes to re-crisp. Add the sauces just before eating."
+  ]
 }

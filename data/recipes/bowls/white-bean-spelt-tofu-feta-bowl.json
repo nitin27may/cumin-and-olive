@@ -1,0 +1,106 @@
+{
+  "slug": "white-bean-spelt-tofu-feta-bowl",
+  "name": "White bean, spelt and tofu feta bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 55,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "spelt-dry",
+      "grams": 90
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 240
+    },
+    {
+      "ingredient": "great-northern-beans-cooked",
+      "grams": 280
+    },
+    {
+      "ingredient": "zucchini",
+      "grams": 200
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 160
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 10
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 60
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 20
+    },
+    {
+      "component": "tofu-feta",
+      "grams": 180
+    },
+    {
+      "component": "balsamic-mustard-vinaigrette",
+      "grams": 30,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the spelt and simmer it in plenty of salted water with the lid ajar, then drain. Treat the listed water as a minimum and top up if needed.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 2400,
+      "cue": "Plump and chewy, with some grains just split.",
+      "tip": "Soaking it for a few hours shortens the cooking."
+    },
+    {
+      "text": "Wash and dry the vegetables. Cut the zucchini into half moons about 1 cm thick and the pepper into strips.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Roast the zucchini and pepper with the oil and a pinch of salt at 220°C on a lined tray.",
+      "technique": "oven-basics",
+      "timer_sec": 1200,
+      "cue": "Soft in the middle and browned on the edges."
+    },
+    {
+      "text": "Tip the white beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The white beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Divide between bowls: spelt, white beans, roasted vegetables, rocket and tofu feta, with pumpkin seeds on top. Spoon the vinaigrette over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

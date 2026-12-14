@@ -1,0 +1,64 @@
+{
+  "slug": "soy-ginger-tofu",
+  "name": "Soy ginger baked tofu",
+  "kind": "component",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 15,
+  "active_min": 15,
+  "total_min": 75,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "storage": "Cool, then keep in a sealed box in the fridge for up to 4 days. Re-crisp in a 200°C oven or a hot dry pan, or eat cold.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 450
+    },
+    {
+      "component": "soy-ginger-marinade",
+      "grams": 88
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "marinate",
+      "ingredient": "tofu-extra-firm",
+      "grams": 450,
+      "lead_hours": 0.5,
+      "instruction": "Press and marinate the tofu"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Press the tofu under a heavy pan, then cut it into cubes of about 2 cm.",
+      "technique": "press-tofu",
+      "timer_sec": 1200,
+      "cue": "The block is firm and the towel is wet.",
+      "tip": "Super-firm vacuum packed tofu can skip the press."
+    },
+    {
+      "text": "Toss the cubes gently with the marinade in a wide bowl and leave in the fridge.",
+      "timer_sec": 1800,
+      "cue": "The cubes are coated and have taken on colour.",
+      "tip": "Up to a day of marinating deepens the flavour."
+    },
+    {
+      "text": "Heat the oven to 210°C. Spread the tofu on a lined tray with space between cubes and bake, turning once halfway. Recipe weights are for the tofu and marinade before baking.",
+      "technique": "crisp-tofu",
+      "timer_sec": 1500,
+      "cue": "Browned edges, firm to the tongs and a little smaller.",
+      "tip": "Convection or air fryer: 195°C and check 5 minutes early."
+    }
+  ]
+}

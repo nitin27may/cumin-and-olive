@@ -1,0 +1,67 @@
+{
+  "slug": "lime-paprika-marinade",
+  "name": "Smoky lime paprika marinade",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 5,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 4,
+  "storage": "Keep in a closed jar in the fridge for up to 4 days. Stir before using.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "lime-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 15
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 5
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 5
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 15
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Crush the cumin seeds and rub the oregano between your fingers.",
+      "cue": "The cumin is coarsely cracked and smells warm."
+    },
+    {
+      "text": "Whisk the lime juice, oil, water, spices and salt together.",
+      "technique": "emulsify-dressings",
+      "cue": "A red, even liquid with no dry clumps of paprika."
+    }
+  ]
+}

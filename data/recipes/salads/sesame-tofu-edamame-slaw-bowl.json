@@ -1,0 +1,105 @@
+{
+  "slug": "sesame-tofu-edamame-slaw-bowl",
+  "name": "Sesame tofu and edamame slaw bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "red-cabbage",
+      "grams": 160
+    },
+    {
+      "ingredient": "cabbage-savoy",
+      "grams": 120
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "snow-peas",
+      "grams": 100
+    },
+    {
+      "ingredient": "edamame-prepared",
+      "grams": 180
+    },
+    {
+      "ingredient": "rice-noodles-dry",
+      "grams": 40
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 12
+    },
+    {
+      "ingredient": "sesame-seeds",
+      "grams": 12
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
+    },
+    {
+      "component": "soy-ginger-tofu",
+      "grams": 242
+    },
+    {
+      "component": "peanut-lime-dressing",
+      "grams": 70,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soak the noodles in just-boiled water, drain and rinse cold.",
+      "technique": "rice-noodles",
+      "timer_sec": 360,
+      "cue": "Tender with a little bite, not clumped."
+    },
+    {
+      "text": "Wash and dry everything. Shred both cabbages finely, cut the carrot into matchsticks and slice the snow peas.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Pour boiling water over the edamame, leave a minute and drain. Warm the baked tofu in a hot pan.",
+      "technique": "crisp-tofu",
+      "timer_sec": 240,
+      "cue": "The edamame are warm and bright; the tofu is hot."
+    },
+    {
+      "text": "In a wide bowl toss the cabbage, carrot and noodles with half the dressing and leave it to soak in while you finish.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "Glossy and seasoned all the way through, with nothing swimming.",
+      "tip": "Dress the sturdy things first and the leaves last."
+    },
+    {
+      "text": "Divide between bowls: slaw and noodles, edamame, tofu, snow peas, coriander and sesame seeds. Add the remaining dressing just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

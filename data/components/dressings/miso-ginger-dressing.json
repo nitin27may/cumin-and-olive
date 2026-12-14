@@ -1,0 +1,61 @@
+{
+  "slug": "miso-ginger-dressing",
+  "name": "Miso ginger dressing",
+  "kind": "component",
+  "family": "dressings",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 5,
+  "storage": "Keep in a closed jar in the fridge for up to 5 days. Shake or stir before using.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "miso",
+      "grams": 40
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "vinegar-cider",
+      "grams": 25
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 15
+    },
+    {
+      "ingredient": "maple-syrup",
+      "grams": 10
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 40
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Scrape the skin off the ginger with a spoon and grate it finely.",
+      "cue": "A wet, fine pulp with no long fibres.",
+      "tip": "Freeze ginger to make grating easier."
+    },
+    {
+      "text": "Mash the miso with the vinegar and maple syrup until no lumps remain, then whisk in the sesame oil, ginger and water.",
+      "technique": "emulsify-dressings",
+      "cue": "Smooth, tan and pourable, coating the back of a spoon.",
+      "tip": "Do not heat it; miso loses its aroma if boiled."
+    }
+  ]
+}

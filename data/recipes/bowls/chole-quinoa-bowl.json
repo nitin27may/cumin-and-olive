@@ -1,0 +1,144 @@
+{
+  "slug": "chole-quinoa-bowl",
+  "name": "Chole quinoa bowl with paneer",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 320
+    },
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 80
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 10
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 200
+    },
+    {
+      "ingredient": "onion",
+      "grams": 100
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 8
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "curry-powder",
+      "grams": 6
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 100
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 16
+    },
+    {
+      "component": "mint-yogurt-chutney",
+      "grams": 80,
+      "label": "Sauce"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Wash and dry the vegetables. Finely chop onion, tomato and garlic, grate the ginger, and cut cucumber and carrot into small dice.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Heat half the oil, fry the cumin, then onion until golden. Add garlic, ginger, tomato, curry powder, chilli and salt and cook until soft.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 480,
+      "cue": "The tomato has collapsed into a thick paste and oil shows at the edges."
+    },
+    {
+      "text": "Add the rinsed chickpeas with a splash of water, mash a few and simmer.",
+      "timer_sec": 480,
+      "cue": "The sauce clings to the chickpeas.",
+      "tip": "Mashing some chickpeas thickens the gravy without flour."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high with the oil, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Toss cucumber and carrot with the lemon juice and a pinch of salt.",
+      "cue": "Crunchy, bright and lightly salty."
+    },
+    {
+      "text": "Divide between bowls: quinoa, chole, paneer and the cucumber salad, with coriander. Add the mint chutney just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

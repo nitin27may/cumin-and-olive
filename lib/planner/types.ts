@@ -1,7 +1,8 @@
 import type { DietProfile } from "../nutrition/diet";
-import type { Course, Cuisine, Macros } from "../schemas";
+import type { Course, Cuisine, DishStyle, Macros } from "../schemas";
 import type { CuisineChoice } from "./cuisine";
 import type { DietFlag } from "./diet";
+import type { DinnerChoice } from "./dinner-style";
 
 export type Slot = "breakfast" | "lunch" | "dinner" | "snack" | "shake";
 
@@ -11,6 +12,8 @@ export interface Candidate {
   family: string;
   course: Course;
   cuisine: Cuisine;
+  /** A one-dish dinner style the recipe belongs to, if any. */
+  dishStyle?: DishStyle;
   /** What the ingredients allow. Hard filters for the diet switches. */
   diet: DietProfile;
   /** Carbohydrate from grain in one serving, so the planner knows whether a dish still needs rice or bread. */
@@ -94,6 +97,8 @@ export interface PlanInput {
   healthFocus?: HealthFocus;
   /** The cuisines asked for. Empty or omitted means all. */
   cuisines?: readonly CuisineChoice[];
+  /** What dinner should be. Omitted means any dinner. */
+  dinner?: DinnerChoice;
   /** Applies to every day when set. Otherwise weekdays use 20. */
   maxActiveMin: number | null;
   /** Hands-on minutes on Monday to Friday. Wins over `maxActiveMin`. */
@@ -146,7 +151,9 @@ export type PlanWarning =
   | { type: "liked_unused"; personId: string; ingredient: string }
   | { type: "pinned_unplaced"; recipeSlug: string }
   /** Meals, shakes aside, from outside the chosen cuisines, out of `of`. */
-  | { type: "other_cuisine"; cuisines: readonly CuisineChoice[]; meals: number; of: number };
+  | { type: "other_cuisine"; cuisines: readonly CuisineChoice[]; meals: number; of: number }
+  /** Dinners that are not what was asked of dinner, out of `of` dinners. */
+  | { type: "other_dinner"; choice: DinnerChoice; meals: number; of: number };
 
 export interface GeneratedPlan {
   slots: PlannedSlot[];

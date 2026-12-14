@@ -1,0 +1,142 @@
+{
+  "slug": "soya-chunk-vegetable-soup",
+  "name": "Soya chunk and vegetable soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soya-chunks-proxy-defatted-soy-flour",
+      "grams": 120
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 240
+    },
+    {
+      "ingredient": "green-beans",
+      "grams": 240
+    },
+    {
+      "ingredient": "cabbage-savoy",
+      "grams": 240
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 200
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 320
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 20
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 36
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 6
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-powder",
+      "grams": 8
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "masoor-dal-dry",
+      "grams": 120
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 32
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Boil the soya chunks in salted water, drain, rinse in cold water and squeeze hard. Halve the large ones.",
+      "timer_sec": 600,
+      "cue": "Soft to the centre and squeezed nearly dry.",
+      "tip": "Rinsing and squeezing removes the raw bean taste."
+    },
+    {
+      "text": "Wash and peel the vegetables as needed. Dice carrot, beans, cabbage, tomato and onion small and grate ginger and garlic.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Fry cumin and onion, then ginger, garlic, curry powder and tomato.",
+      "technique": "soup-basics",
+      "timer_sec": 360,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add the rinsed masoor dal, carrot, beans, water and salt and simmer covered.",
+      "technique": "soup-basics",
+      "timer_sec": 900,
+      "cue": "The dal has dissolved and the carrot is tender."
+    },
+    {
+      "text": "Add soya chunks, cabbage and peas and simmer.",
+      "timer_sec": 420,
+      "cue": "Cabbage is tender with a slight bite and the chunks have soaked up the broth."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice and crushed pepper, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with coriander leaves.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

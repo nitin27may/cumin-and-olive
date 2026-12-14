@@ -20,7 +20,9 @@
   "tags": [
     "batch-friendly"
   ],
-  "fridge_days": 4,
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
   "status": "draft",
   "items": [
     {
@@ -71,23 +73,30 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Soften onion and carrot in oil for 8 minutes, then add garlic, cumin, paprika and tomato paste for 1 minute.",
-      "technique": "soup-basics",
-      "timer_sec": 480
+      "text": "Wash and peel the vegetables as needed. Chop the onion and carrot and mince the garlic.",
+      "cue": "Even pieces that will cook in the same time."
     },
     {
-      "text": "Add rinsed lentils and water (about 300 ml for each serving). Simmer 20 minutes until the lentils collapse.",
+      "text": "Heat the oil on medium, soften onion and carrot, then stir in garlic, cumin, paprika and tomato paste.",
       "technique": "soup-basics",
+      "timer_sec": 480,
+      "cue": "The paste darkens and smells sweet."
+    },
+    {
+      "text": "Add the rinsed lentils and water (about 300 ml for each serving) and simmer, skimming any foam.",
+      "technique": "cook-legumes",
       "timer_sec": 1200,
-      "cue": "The lentils have collapsed and thickened the soup, and there is no gritty bite."
+      "cue": "The lentils have collapsed and there is no gritty bite."
     },
     {
-      "text": "Blend half the soup for body, finish with lemon juice and salt.",
-      "technique": "soup-basics"
+      "text": "Blend half the soup for body, then finish with lemon juice and salt.",
+      "technique": "soup-basics",
+      "cue": "Thick but pourable."
     },
     {
-      "text": "Just before serving, top with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
-      "cue": "The yogurt is cold and the soup is hot. Serve at once."
+      "text": "Just before serving, top each bowl with the Greek yoghurt, about 80 g for each serving. It adds protein and cools the heat.",
+      "cue": "The yoghurt is cold and the soup is hot. Serve at once.",
+      "tip": "Stir the yoghurt in the bowl, not the pot, so it does not split."
     }
   ]
 }

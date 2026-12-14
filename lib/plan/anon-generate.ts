@@ -1,5 +1,6 @@
 import { datesBetween } from "../planner/dates";
 import { setupCuisines } from "../planner/cuisine";
+import { dinnerChoice } from "../planner/dinner-style";
 import { computeFeasibility } from "../planner/feasibility";
 import type { FeasibilityResult } from "../planner/feasibility-types";
 import { generatePlan } from "../planner/generate";
@@ -42,6 +43,7 @@ export function planInputFor(setup: z.output<typeof CreatePlanInput>, profile: A
     mealTypes: setup.mealTypes as Slot[],
     people: [anonProfileToTarget(profile)],
     cuisines: setupCuisines(setup.cuisines, setup.cuisineBalance),
+    dinner: dinnerChoice(setup.dinnerStyles, setup.proteinRichDinners),
     maxActiveMin: setup.maxActiveMin,
     weekdayMaxActiveMin: setup.weekdayMaxActiveMin,
     weekendMaxActiveMin: setup.weekendMaxActiveMin,

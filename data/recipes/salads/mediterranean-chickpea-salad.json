@@ -19,6 +19,8 @@
     "batch-friendly"
   ],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -65,17 +67,31 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Drain and rinse the chickpeas, then dress them with half the vinaigrette and rest 10 minutes.",
+      "text": "Tip the chickpeas into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
+    },
+    {
+      "text": "Toss the chickpeas with half the vinaigrette and leave them to soak.",
       "technique": "salad-formula",
-      "timer_sec": 600
+      "timer_sec": 600,
+      "cue": "Glossy and seasoned."
     },
     {
-      "text": "Chop cucumber, tomato, pepper and onion into similar bite-size pieces.",
-      "technique": "salad-formula"
+      "text": "Wash and dry everything. Cut cucumber, tomato, pepper and onion into chickpea-sized pieces and chop the parsley.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
     },
     {
-      "text": "Combine with olives, parsley and tofu feta, add the rest of the vinaigrette and taste for salt.",
-      "technique": "vinaigrette-ratio"
+      "text": "Add vegetables, olives, parsley and the rest of the vinaigrette, toss and taste for salt.",
+      "technique": "vinaigrette-ratio",
+      "cue": "Bright, juicy and well seasoned."
+    },
+    {
+      "text": "Divide between bowls: the salad, with tofu feta and pumpkin seeds on top.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

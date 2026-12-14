@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -48,38 +50,53 @@
       "grams": 30
     },
     {
-      "ingredient": "oil-olive",
-      "grams": 30
-    },
-    {
-      "ingredient": "lemon-juice",
-      "grams": 45
-    },
-    {
       "ingredient": "salt-table",
       "grams": 3
     },
     {
       "ingredient": "water-tap",
       "grams": 700
+    },
+    {
+      "component": "lemon-oil-dressing",
+      "grams": 75,
+      "label": "Dressing"
     }
   ],
   "advance_prep": [],
   "steps": [
     {
-      "text": "Simmer the rinsed spelt in the water until chewy-tender, then drain.",
+      "text": "Rinse the spelt and simmer it in the listed water with a pinch of salt, topping up if it runs low, then drain and cool.",
       "technique": "cook-grains-for-salads",
       "timer_sec": 2700,
-      "cue": "Plump grains that still have bite."
+      "cue": "Plump grains that still have bite.",
+      "tip": "Soaking overnight halves the cooking time."
     },
     {
-      "text": "Chop the vegetables, olives and herbs.",
-      "cue": "Small, even pieces."
+      "text": "Use cooked lentils that have cooled. From dry, simmer rinsed lentils in salted water until just tender, using about two fifths of the listed weight, then drain.",
+      "technique": "cook-legumes",
+      "cue": "Tender with a slight bite and skins mostly whole.",
+      "tip": "Overcooked lentils turn to paste in a salad."
     },
     {
-      "text": "Toss with lentils, spelt, oil, lemon and salt.",
+      "text": "Wash and dry everything. Dice cucumber and tomato, halve the olives and chop mint and parsley.",
+      "cue": "Even pieces and dry leaves.",
+      "tip": "Water left on vegetables dilutes the dressing."
+    },
+    {
+      "text": "Toss spelt and lentils with most of the dressing while the spelt is still slightly warm.",
       "technique": "salad-formula",
+      "timer_sec": 600,
       "cue": "Glossy and well mixed."
+    },
+    {
+      "text": "Fold in the vegetables, olives, herbs and the rest of the dressing.",
+      "cue": "Fresh, green-flecked and lightly sharp."
+    },
+    {
+      "text": "Divide between bowls: portions of the salad.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

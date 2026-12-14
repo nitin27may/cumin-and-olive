@@ -1,0 +1,129 @@
+{
+  "slug": "coconut-lime-chickpea-tofu-soup",
+  "name": "Coconut lime chickpea and tofu soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 520
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 560
+    },
+    {
+      "ingredient": "coconut-milk",
+      "grams": 240
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 240
+    },
+    {
+      "ingredient": "snow-peas",
+      "grams": 200
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 160
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 40
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 12
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "coriander-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-coconut",
+      "grams": 12
+    },
+    {
+      "ingredient": "soy-sauce-shoyu",
+      "grams": 32
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1080
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 60
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 24
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Slice the pepper, trim the snow peas, grate the ginger, chop the chilli and cube the tofu.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the coconut oil in a large heavy pot on medium. Fry ginger, chilli, crushed coriander and turmeric.",
+      "technique": "soup-basics",
+      "timer_sec": 120,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add water, chickpeas, coconut milk and soy sauce and simmer gently.",
+      "technique": "soup-basics",
+      "timer_sec": 600,
+      "cue": "Fragrant, with the coconut smoothly mixed in.",
+      "tip": "Keep it below a rolling boil so it does not split."
+    },
+    {
+      "text": "Add tofu, pepper, snow peas and spinach and cook briefly.",
+      "timer_sec": 240,
+      "cue": "Vegetables still bright and crisp-tender."
+    },
+    {
+      "text": "Take off the heat, stir in the lime juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with coriander leaves.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "peanut-tofu-rice-noodle-bowl",
+  "name": "Peanut tofu rice noodle bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 2,
+  "storage": "Refrigerate within 2 hours and eat within 2 days. Pack dressing, leaves and crunch apart and combine at the table so nothing goes soggy. Toss noodles with a little water to loosen before reheating.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "rice-noodles-dry",
+      "grams": 80
+    },
+    {
+      "ingredient": "soybeans-cooked",
+      "grams": 120
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "red-cabbage",
+      "grams": 120
+    },
+    {
+      "ingredient": "mint-fresh",
+      "grams": 8
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 8
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 1
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 16
+    },
+    {
+      "component": "soy-ginger-tofu",
+      "grams": 269
+    },
+    {
+      "component": "peanut-lime-dressing",
+      "grams": 80,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Soak the noodles in just-boiled water, then drain, rinse cold and toss with the sesame oil.",
+      "technique": "rice-noodles",
+      "timer_sec": 360,
+      "cue": "Tender with a slight bite and not clumped."
+    },
+    {
+      "text": "Wash and dry the vegetables. Cut carrot and cucumber into matchsticks and shred the cabbage finely.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Tip the soybeans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The soybeans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Warm the tofu in a hot pan and chop the peanuts.",
+      "technique": "crisp-tofu",
+      "timer_sec": 240,
+      "cue": "The tofu is hot and the peanuts are in small, rough pieces."
+    },
+    {
+      "text": "Divide between bowls: noodles, tofu, soybeans, carrot, cucumber and cabbage, with herbs, peanuts and a squeeze of lime. Pour the peanut dressing over and toss at the table.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

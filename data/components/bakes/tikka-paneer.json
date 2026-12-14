@@ -1,0 +1,62 @@
+{
+  "slug": "tikka-paneer",
+  "name": "Paneer tikka",
+  "kind": "component",
+  "family": "bakes",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 1,
+  "prep_min": 12,
+  "active_min": 12,
+  "total_min": 55,
+  "equipment": [
+    "oven"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Warm briefly in a hot pan; long reheating makes paneer tough.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "paneer",
+      "grams": 400
+    },
+    {
+      "component": "tikka-marinade",
+      "grams": 166
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "marinate",
+      "ingredient": "paneer",
+      "grams": 400,
+      "lead_hours": 0.5,
+      "instruction": "Marinate the paneer"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2.5 cm.",
+      "technique": "sear-paneer",
+      "cue": "Even cubes with dry surfaces.",
+      "tip": "Soak firm paneer in hot water for 10 minutes first, then dry it."
+    },
+    {
+      "text": "Fold the paneer into the marinade without breaking the cubes and chill.",
+      "timer_sec": 1800,
+      "cue": "Every face is coated in a thick layer."
+    },
+    {
+      "text": "Heat the oven to 220°C. Spread on a lined tray with gaps and roast, turning once. Recipe weights are for paneer and marinade before cooking.",
+      "technique": "sear-paneer",
+      "timer_sec": 720,
+      "cue": "The coating is set and freckled brown at the edges and the paneer is still soft.",
+      "tip": "A hot non-stick pan or air fryer at 200°C also works; turn every 3 minutes."
+    }
+  ]
+}

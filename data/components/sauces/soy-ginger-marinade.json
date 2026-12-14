@@ -1,0 +1,59 @@
+{
+  "slug": "soy-ginger-marinade",
+  "name": "Soy ginger marinade",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "asian-fusion",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 5,
+  "active_min": 5,
+  "total_min": 5,
+  "equipment": [],
+  "tags": [],
+  "fridge_days": 4,
+  "storage": "Keep in a closed jar in the fridge for up to 4 days. Do not reuse marinade that has held uncooked food unless you cook it.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soy-sauce-shoyu",
+      "grams": 30
+    },
+    {
+      "ingredient": "vinegar-cider",
+      "grams": 15
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 10
+    },
+    {
+      "ingredient": "maple-syrup",
+      "grams": 8
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 15
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Scrape the ginger and grate it finely.",
+      "cue": "A fine wet pulp."
+    },
+    {
+      "text": "Whisk the soy sauce, vinegar, sesame oil, maple syrup, ginger and water together.",
+      "technique": "emulsify-dressings",
+      "cue": "The syrup has dissolved and the mixture looks even, dark and thin."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "tofu-tikka-brown-rice-bowl",
+  "name": "Tofu tikka brown rice bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian-fusion",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 50,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "brown-rice-dry",
+      "grams": 100
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 230
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 200
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 120
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 120
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 20
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "component": "tikka-tofu",
+      "grams": 376
+    },
+    {
+      "component": "pickled-red-cabbage",
+      "grams": 120,
+      "label": "Pickle"
+    },
+    {
+      "component": "lemon-cumin-chaat-dressing",
+      "grams": 40,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the brown rice. Bring it to a boil on high in a heavy pan with the water from the ingredient list (a little over twice the weight of the rice) and a pinch of the salt, then cover and cook on low.",
+      "technique": "cook-rice",
+      "timer_sec": 2100,
+      "cue": "The water is absorbed and a grain is tender with a light chew.",
+      "tip": "Soaking it for 30 minutes first shortens the cooking a little."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Boil the peas in salted water until just tender, then drain. Rinse and drain the chickpeas and warm them with the peas.",
+      "timer_sec": 240,
+      "cue": "The peas are bright green and sweet and the chickpeas are hot."
+    },
+    {
+      "text": "Wash and dry the vegetables. Cut the cucumber into half moons and grate the carrot.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Warm the tofu tikka in a hot pan or oven and squeeze over the lemon juice.",
+      "technique": "crisp-tofu",
+      "timer_sec": 300,
+      "cue": "Hot through with crisp, browned edges."
+    },
+    {
+      "text": "Divide between bowls: brown rice, chickpeas and peas, tofu tikka, cucumber, carrot and pickled cabbage, topped with coriander. Spoon the chaat dressing over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "moong-masoor-paneer-shorba",
+  "name": "Moong and masoor shorba with paneer",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 55,
+  "equipment": [
+    "pressure cooker",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "moong-whole-dry",
+      "grams": 160
+    },
+    {
+      "ingredient": "masoor-dal-dry",
+      "grams": 120
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1360
+    },
+    {
+      "ingredient": "carrot",
+      "grams": 240
+    },
+    {
+      "ingredient": "bottle-gourd",
+      "grams": 320
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 320
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 20
+    },
+    {
+      "ingredient": "ghee",
+      "grams": 16
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "black-pepper",
+      "grams": 4
+    },
+    {
+      "ingredient": "asafoetida",
+      "grams": 1.2
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 10
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 220
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 32
+    }
+  ],
+  "advance_prep": [
+    {
+      "kind": "soak",
+      "ingredient": "moong-whole-dry",
+      "grams": 160,
+      "lead_hours": 6,
+      "instruction": "Soak overnight in plenty of cold water, then drain and discard the water"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Chop the carrot, bottle gourd and tomato small and grate the ginger.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Drain the soaked moong. Put it in a pressure cooker with the rinsed masoor, vegetables, turmeric, salt and water and cook for 4 whistles.",
+      "technique": "pressure-cooker-basics",
+      "timer_sec": 900,
+      "cue": "The dals are completely soft and the gourd is tender.",
+      "tip": "No pressure cooker: simmer covered for about an hour."
+    },
+    {
+      "text": "Once the pressure drops, whisk or briefly blend to a light, smooth soup and simmer.",
+      "technique": "soup-basics",
+      "timer_sec": 300,
+      "cue": "The soup pours easily and does not separate.",
+      "tip": "Add hot water if it is too thick to sip."
+    },
+    {
+      "text": "Heat the ghee, add cumin, asafoetida, ginger and crushed pepper and pour into the soup.",
+      "technique": "tadka-tempering",
+      "timer_sec": 90,
+      "cue": "The cumin darkens and smells strong."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high without extra fat, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with paneer and coriander.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

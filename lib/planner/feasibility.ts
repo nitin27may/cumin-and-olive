@@ -1,10 +1,11 @@
 import { cuisineApplies, cuisineNames, fitsCuisines } from "./cuisine";
 import { datesBetween } from "./dates";
+import { dinnerChoice, dinnerPhrase, fitsDinner, hasDinnerChoice } from "./dinner-style";
 import { planDiet } from "./diet";
 import type { FeasibilityInput, FeasibilityResult, PersonReach, SlotFeasibility } from "./feasibility-types";
 import { generatePlan } from "./generate";
 import { eligible, isWeeknight, portionsFor, slotShares, suitsSlot, activeLimit } from "./rules";
-import type { Candidate, PersonTarget, PlanInput, Slot } from "./types";
+import type { Candidate, PersonTarget, PlanInput, PlanWarning, Slot } from "./types";
 
 /**
  * What the Review step shows before a plan is made: for each meal type how many recipes pass the choices so far, and
@@ -38,18 +39,31 @@ function median(values: readonly number[]): number {
 const listed = (words: readonly string[]) => (words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
 
 /**
- * Says beforehand that the chosen cuisines cannot fill these days, and about how much comes from others. It runs the
- * generator itself, so the figure follows the same rules as the plan. The plan's own seed differs, hence "about".
+ * Says beforehand that the chosen cuisines or dinner choice cannot fill these days, and about how much is filled with
+ * others. It runs the generator itself, so the figures follow the same rules as the plan. The plan's own seed differs,
+ * hence "about".
  */
-function otherCuisineNote(input: PlanInput, candidates: readonly Candidate[], pool: ReadonlyMap<Slot, readonly Candidate[]>): string | null {
+function shortfallNotes(input: PlanInput, candidates: readonly Candidate[], pool: ReadonlyMap<Slot, readonly Candidate[]>): string[] {
   const cuisines = input.cuisines ?? [];
-  if (!cuisines.length) return null;
-  const outcome = generatePlan(input, candidates).warnings.find((w) => w.type === "other_cuisine");
-  if (!outcome) return null;
-  const names = cuisineNames(cuisines);
-  const none = input.mealTypes.filter((slot) => cuisineApplies(slot) && !pool.get(slot)?.some((c) => fitsCuisines(c, cuisines)));
-  const why = none.length ? `No ${names} recipe fits for ${listed(none)}.` : `There are too few ${names} recipes that fit to fill these days.`;
-  return `${why} About ${outcome.meals} of ${outcome.of} meals will come from other cuisines.`;
+  const dinner = hasDinnerChoice(input.dinner) && input.mealTypes.includes("dinner") ? input.dinner : undefined;
+  if (!cuisines.length && !dinner) return [];
+  const warnings: readonly PlanWarning[] = generatePlan(input, candidates).warnings;
+  const notes: string[] = [];
+  const other = warnings.find((w) => w.type === "other_cuisine");
+  if (other) {
+    const names = cuisineNames(cuisines);
+    const none = input.mealTypes.filter((slot) => cuisineApplies(slot) && !pool.get(slot)?.some((c) => fitsCuisines(c, cuisines)));
+    const why = none.length ? `No ${names} recipe fits for ${listed(none)}.` : `There are too few ${names} recipes that fit to fill these days.`;
+    notes.push(`${why} About ${other.meals} of ${other.of} meals will come from other cuisines.`);
+  }
+  const misses = warnings.find((w) => w.type === "other_dinner");
+  if (dinner && misses) {
+    const what = dinnerPhrase(dinner);
+    const none = !pool.get("dinner")?.some((c) => fitsDinner(c, dinner));
+    const why = none ? `No dinner recipe that is ${what} fits your choices.` : `Too few dinner recipes that are ${what} fit to fill these days.`;
+    notes.push(`${why} About ${misses.meals} of ${misses.of} dinners will be other dinners.`);
+  }
+  return notes;
 }
 
 export function computeFeasibility(input: FeasibilityInput, candidates: readonly Candidate[], people: readonly PersonTarget[]): FeasibilityResult {
@@ -60,6 +74,7 @@ export function computeFeasibility(input: FeasibilityInput, candidates: readonly
     mealTypes,
     people,
     cuisines: input.cuisines,
+    dinner: dinnerChoice(input.dinnerStyles, input.proteinRichDinners),
     maxActiveMin: input.maxActiveMin,
     weekdayMaxActiveMin: input.weekdayMaxActiveMin,
     weekendMaxActiveMin: input.weekendMaxActiveMin,
@@ -105,8 +120,7 @@ export function computeFeasibility(input: FeasibilityInput, candidates: readonly
     notes.push(`Only recipes that are ${[...diet].map((f) => names[f]).join(" and ")} are used.`);
   }
 
-  const cuisineNote = otherCuisineNote(planInput, candidates, pool);
-  if (cuisineNote) notes.push(cuisineNote);
+  notes.push(...shortfallNotes(planInput, candidates, pool));
 
   const shares = slotShares(mealTypes);
   const shakeCandidates = mealTypes.includes("shake") ? [] : candidates.filter((c) => eligible(c, "shake", refDate, planInput));

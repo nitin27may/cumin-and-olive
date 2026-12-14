@@ -1,0 +1,109 @@
+{
+  "slug": "black-bean-mango-tofu-salad-bowl",
+  "name": "Black bean, mango and tofu salad bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "oven",
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "black-beans-cooked",
+      "grams": 280
+    },
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 60
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 140
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 100
+    },
+    {
+      "ingredient": "red-cabbage",
+      "grams": 120
+    },
+    {
+      "ingredient": "pumpkin-seeds",
+      "grams": 20
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    },
+    {
+      "component": "smoky-lime-tofu",
+      "grams": 316
+    },
+    {
+      "component": "mango-salsa",
+      "grams": 180,
+      "label": "Salsa"
+    },
+    {
+      "component": "silken-lime-crema",
+      "grams": 100,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Tip the black beans into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The black beans are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Wash and dry everything. Shred the cabbage and tear the spinach.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Toast the pumpkin seeds in a dry pan.",
+      "timer_sec": 180,
+      "cue": "Puffed and popping."
+    },
+    {
+      "text": "Warm the smoky tofu in a hot pan.",
+      "technique": "crisp-tofu",
+      "timer_sec": 300,
+      "cue": "Hot through with browned edges."
+    },
+    {
+      "text": "Divide between bowls: spinach, cabbage, quinoa, black beans, tofu and mango salsa, with seeds on top. Drizzle the lime crema just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

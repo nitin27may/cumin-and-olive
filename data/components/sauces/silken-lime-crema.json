@@ -1,0 +1,68 @@
+{
+  "slug": "silken-lime-crema",
+  "name": "Silken tofu lime crema",
+  "kind": "component",
+  "family": "sauces",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 1,
+  "prep_min": 8,
+  "active_min": 8,
+  "total_min": 8,
+  "equipment": [
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 4,
+  "storage": "Keep covered in the fridge for up to 4 days. It may weep a little; stir before using.",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "tofu-silken-firm",
+      "grams": 200
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 30
+    },
+    {
+      "ingredient": "vinegar-cider",
+      "grams": 8
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 30
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 15
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 2
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 3
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash the coriander and shake it dry. Put the tofu, lime juice, vinegar, water, coriander, cumin and salt in a blender.",
+      "cue": "Everything is in the jar and the coriander is roughly torn.",
+      "tip": "Silken tofu needs no pressing or draining beyond tipping off the packing water."
+    },
+    {
+      "text": "Blend for a full minute, scrape down the sides and blend again.",
+      "technique": "emulsify-dressings",
+      "timer_sec": 60,
+      "cue": "Completely smooth, pale green and thick enough to drizzle from a spoon.",
+      "tip": "Add a little more water only if the blender stalls."
+    }
+  ]
+}

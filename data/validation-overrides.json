@@ -15,7 +15,8 @@
     "amla": "IFCT energy uses its own factors; organic acids",
     "drumstick": "IFCT energy uses its own factors for vegetables",
     "drumstick-leaves": "IFCT energy uses its own factors for leafy vegetables",
-    "colocasia-leaves": "IFCT energy uses its own factors for leafy vegetables"
+    "colocasia-leaves": "IFCT energy uses its own factors for leafy vegetables",
+    "vinegar-cider": "Energy comes from acetic acid, not the macro columns"
   },
   "kcal_per_serving_ok": {
     "kheera-raita": "A light cucumber and yogurt side, eaten with a main"

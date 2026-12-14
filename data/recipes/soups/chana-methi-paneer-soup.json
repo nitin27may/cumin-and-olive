@@ -1,0 +1,137 @@
+{
+  "slug": "chana-methi-paneer-soup",
+  "name": "Chickpea and fenugreek leaf soup with paneer",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "north-indian",
+  "is_indian": true,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 800
+    },
+    {
+      "ingredient": "methi-leaves",
+      "grams": 160
+    },
+    {
+      "ingredient": "spinach",
+      "grams": 240
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 400
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 20
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-powder",
+      "grams": 8
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 2
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 1040
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 8
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 220
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 160
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 24
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Pick the fenugreek leaves, wash them and the spinach well, and chop. Chop the onion and tomato and grate garlic and ginger.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Fry the cumin and onion until golden, add garlic, ginger, curry powder, turmeric and tomato and cook down.",
+      "technique": "soup-basics",
+      "timer_sec": 420,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add the rinsed chickpeas and water and simmer. Mash some chickpeas against the side of the pot.",
+      "technique": "soup-basics",
+      "timer_sec": 720,
+      "cue": "The broth has thickened and tastes rounded."
+    },
+    {
+      "text": "Stir in the fenugreek and spinach and simmer until tender.",
+      "timer_sec": 300,
+      "cue": "The greens are soft and no longer taste raw or harsh.",
+      "tip": "Fenugreek leaves turn bitter if fried hard, so add them to liquid."
+    },
+    {
+      "text": "Take off the heat, stir in the lemon juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Pat the paneer dry and cut it into cubes of about 2 cm. Heat a non-stick pan on medium-high without extra fat, add the cubes in one layer and turn every minute or two with a pinch of the salt.",
+      "technique": "sear-paneer",
+      "timer_sec": 360,
+      "cue": "Golden patches on two or three sides, and the cubes still feel soft when pressed.",
+      "tip": "Take them off as soon as they colour, or they turn chewy."
+    },
+    {
+      "text": "Ladle into bowls and top each with paneer cubes and a spoon of dahi.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

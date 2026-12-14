@@ -17,6 +17,8 @@
   "equipment": [],
   "tags": [],
   "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Keep dressing, leaves and crunchy toppings apart and combine at the table so nothing goes soggy.",
+  "dish_style": "salad-bowl",
   "status": "draft",
   "items": [
     {
@@ -51,18 +53,32 @@
   "advance_prep": [],
   "steps": [
     {
-      "text": "Strip kale from the stems, slice finely and massage with a spoon of the vinaigrette for 2 minutes until it darkens and softens.",
-      "technique": "salad-formula"
-    },
-    {
-      "text": "Fold in beans and chopped sun-dried tomato and rest 10 minutes.",
+      "text": "Strip the kale from its stems, wash and dry it, slice finely and massage with a spoon of the vinaigrette.",
       "technique": "salad-formula",
-      "timer_sec": 600
+      "timer_sec": 120,
+      "cue": "Darker, softer and about half the volume."
     },
     {
-      "text": "Top with toasted almonds and pumpkin seeds.",
-      "cue": "The almonds are fragrant and lightly golden.",
-      "tip": "Toast them in a dry pan for 2 minutes and watch them. They burn fast."
+      "text": "Tip the white beans into a sieve, rinse under cold water and drain well.",
+      "technique": "cook-legumes",
+      "cue": "Clean, with no foamy liquid left.",
+      "tip": "To cook from dry instead, soak overnight and use a little under half the weight."
+    },
+    {
+      "text": "Chop the sun-dried tomato. Fold it and the beans into the kale and leave to stand.",
+      "technique": "salad-formula",
+      "timer_sec": 600,
+      "cue": "The kale has relaxed and the beans are seasoned."
+    },
+    {
+      "text": "Toast the almonds in a dry pan and chop them roughly.",
+      "timer_sec": 240,
+      "cue": "Fragrant and lightly golden."
+    },
+    {
+      "text": "Divide between bowls: kale and beans, cottage cheese, almonds and pumpkin seeds, with the rest of the vinaigrette.",
+      "technique": "build-a-bowl",
+      "cue": "Glossy, with leaves and crunch still crisp."
     }
   ]
 }

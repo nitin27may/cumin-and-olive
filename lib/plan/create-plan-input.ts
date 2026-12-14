@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CUISINE_CHOICES } from "../planner/cuisine";
 import { DIET_FLAGS } from "../planner/diet";
-import { MEAL_SLOTS } from "../schemas";
+import { DISH_STYLES, MEAL_SLOTS } from "../schemas";
 
 /** Shared by the create-plan action, the anonymous draft and the draft import. Pure: safe in the browser. */
 export const CreatePlanInput = z.object({
@@ -13,6 +13,9 @@ export const CreatePlanInput = z.object({
   cuisines: z.array(z.enum(CUISINE_CHOICES)).max(CUISINE_CHOICES.length).optional(),
   /** The old Indian/global slider. Read only when `cuisines` is absent: drafts and pages from before the choices. */
   cuisineBalance: z.number().min(0).max(1).optional(),
+  /** Dinner only: the one-dish styles asked for (empty means any dinner) and whether the dish should be protein-rich. */
+  dinnerStyles: z.array(z.enum(DISH_STYLES)).max(DISH_STYLES.length).optional(),
+  proteinRichDinners: z.boolean().optional(),
   maxActiveMin: z.number().int().positive().nullable(),
   /** Separate hands-on limits for Monday to Friday and the weekend. Omitted or null uses `maxActiveMin`. */
   weekdayMaxActiveMin: z.number().int().positive().nullable().optional(),

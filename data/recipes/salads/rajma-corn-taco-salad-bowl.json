@@ -1,0 +1,105 @@
+{
+  "slug": "rajma-corn-taco-salad-bowl",
+  "name": "Rajma and corn taco salad bowl",
+  "kind": "recipe",
+  "family": "salads",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 30,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "salad-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "kidney-beans-cooked",
+      "grams": 300
+    },
+    {
+      "ingredient": "corn-sweet",
+      "grams": 140
+    },
+    {
+      "ingredient": "lettuce-romaine",
+      "grams": 180
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 120
+    },
+    {
+      "ingredient": "avocado",
+      "grams": 60
+    },
+    {
+      "ingredient": "tortilla-chips",
+      "grams": 30
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 2
+    },
+    {
+      "component": "smoky-lime-paneer",
+      "grams": 155
+    },
+    {
+      "component": "salsa-fresca",
+      "grams": 120,
+      "label": "Salsa"
+    },
+    {
+      "component": "cumin-lime-yogurt",
+      "grams": 120,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Tip the rajma into a sieve, rinse under cold water and drain well. Warm in a small pan on medium with a splash of water and a pinch of the salt.",
+      "technique": "cook-legumes",
+      "timer_sec": 240,
+      "cue": "The rajma are hot through and no liquid is left in the pan.",
+      "tip": "Warm them gently. Hard stirring breaks the skins."
+    },
+    {
+      "text": "Char the corn in a dry pan.",
+      "timer_sec": 300,
+      "cue": "Brown spots on some kernels."
+    },
+    {
+      "text": "Wash and dry everything. Shred the lettuce, slice the pepper and cube the avocado at the last minute.",
+      "cue": "The leaves are dry to the touch and the pieces are even.",
+      "tip": "Water left on leaves dilutes the dressing."
+    },
+    {
+      "text": "Warm the smoky paneer in a hot pan.",
+      "technique": "sear-paneer",
+      "timer_sec": 180,
+      "cue": "Hot through, still soft inside."
+    },
+    {
+      "text": "Toss the warm rajma with half the salsa.",
+      "technique": "salad-formula",
+      "cue": "The beans are coated and seasoned."
+    },
+    {
+      "text": "Divide between bowls: lettuce, rajma, corn, pepper, avocado and paneer, with the rest of the salsa and the chips crumbled on top. Spoon the cumin lime yoghurt over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

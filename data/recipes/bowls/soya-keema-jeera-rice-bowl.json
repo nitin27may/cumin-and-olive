@@ -1,0 +1,133 @@
+{
+  "slug": "soya-keema-jeera-rice-bowl",
+  "name": "Soya keema jeera rice bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 1,
+  "storage": "Cool the rice within an hour and eat it within 1 day. Keep dressing, pickle and raw vegetables in separate boxes; they last longer than the rice. Reheat rice and protein until steaming hot, once only.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "soya-chunks-proxy-defatted-soy-flour",
+      "grams": 70
+    },
+    {
+      "ingredient": "white-rice-dry",
+      "grams": 90
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 180
+    },
+    {
+      "ingredient": "green-peas-fresh",
+      "grams": 120
+    },
+    {
+      "ingredient": "tomato",
+      "grams": 160
+    },
+    {
+      "ingredient": "onion",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 10
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 14
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 4
+    },
+    {
+      "ingredient": "curry-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "turmeric-powder",
+      "grams": 1
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "lemon-juice",
+      "grams": 16
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    },
+    {
+      "component": "mint-yogurt-chutney",
+      "grams": 120,
+      "label": "Sauce"
+    },
+    {
+      "component": "pickled-onions",
+      "grams": 50,
+      "label": "Pickle"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Put the soya chunks in boiling salted water, leave them, then drain, rinse cold and squeeze hard. Mince coarsely in a chopper.",
+      "timer_sec": 600,
+      "cue": "Soft right through, squeezed almost dry and in pea-sized crumbs.",
+      "tip": "Squeeze out all the water or the keema tastes bland."
+    },
+    {
+      "text": "Fry half the cumin in a little oil in the rice pan, add the rinsed rice, the listed water and a pinch of salt, cover and cook on the lowest heat.",
+      "technique": "cook-rice",
+      "timer_sec": 720,
+      "cue": "Water gone and steam holes on top."
+    },
+    {
+      "text": "Take the pan off the heat and rest it, covered, then fluff the grains with a fork.",
+      "timer_sec": 600,
+      "cue": "The grains are separate and no water sits at the bottom."
+    },
+    {
+      "text": "Wash and dry the vegetables. Finely chop onion and tomato, grate the ginger and dice the cucumber.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Heat the rest of the oil on medium, fry the remaining cumin, then onion until golden. Add ginger, tomato, curry powder, turmeric and salt and cook down, then add the soya, peas and a splash of water. Cover and simmer.",
+      "technique": "masala-base-bhuna",
+      "timer_sec": 600,
+      "cue": "The mince is moist, not wet, and the peas are tender."
+    },
+    {
+      "text": "Divide between bowls: jeera rice, keema, cucumber and pickled onion, with lemon juice and coriander. Add the mint chutney just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "curd-quinoa-chickpea-paneer-bowl",
+  "name": "Tempered curd quinoa with chickpeas",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "indian",
+  "region": "south-indian",
+  "is_indian": true,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 35,
+  "equipment": [
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 90
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 200
+    },
+    {
+      "ingredient": "dahi-plain",
+      "grams": 200
+    },
+    {
+      "ingredient": "greek-yogurt-0pct",
+      "grams": 160
+    },
+    {
+      "ingredient": "chickpeas-canned",
+      "grams": 220
+    },
+    {
+      "ingredient": "paneer",
+      "grams": 70
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "pomegranate",
+      "grams": 80
+    },
+    {
+      "ingredient": "ginger",
+      "grams": 8
+    },
+    {
+      "ingredient": "green-chilli",
+      "grams": 6
+    },
+    {
+      "ingredient": "curry-leaves",
+      "grams": 6
+    },
+    {
+      "ingredient": "mustard-seed",
+      "grams": 3
+    },
+    {
+      "ingredient": "urad-dal-dry",
+      "grams": 8
+    },
+    {
+      "ingredient": "oil-sesame",
+      "grams": 10
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "ingredient": "peanuts-dry-roasted",
+      "grams": 16
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 10
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Spread the quinoa on a plate to cool until just warm, then mix in the dahi, yoghurt and salt.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 600,
+      "cue": "Creamy and spoonable, with no lumps of yoghurt.",
+      "tip": "Hot quinoa will split the dahi, so wait."
+    },
+    {
+      "text": "Wash and dry the vegetables. Dice the cucumber and paneer small, grate the ginger and slit the chilli.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Heat the oil in a small pan on medium, add mustard seed, then urad dal, ginger, chilli and curry leaves.",
+      "technique": "tadka-tempering",
+      "timer_sec": 120,
+      "cue": "The mustard pops and the dal turns golden.",
+      "tip": "Stand back; wet curry leaves spit."
+    },
+    {
+      "text": "Rinse the chickpeas and fold them into the curd quinoa with the tempering and cucumber.",
+      "cue": "Evenly mixed and flecked with seeds and leaves."
+    },
+    {
+      "text": "Divide between bowls: curd quinoa and chickpeas, topped with paneer, pomegranate, peanuts and coriander. Serve cool; there is no extra dressing.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "black-bean-corn-tortilla-soup",
+  "name": "Black bean and corn tortilla soup",
+  "kind": "recipe",
+  "family": "soups",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mexican",
+  "is_indian": false,
+  "servings": 4,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 40,
+  "equipment": [
+    "stove",
+    "blender"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Cool quickly in shallow boxes, refrigerate within 2 hours and eat within 3 days, or freeze up to 3 months without the toppings. Reheat to a steaming boil and add water if it has thickened. Keep toppings separate.",
+  "dish_style": "soup",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "black-beans-cooked",
+      "grams": 720
+    },
+    {
+      "ingredient": "corn-sweet",
+      "grams": 240
+    },
+    {
+      "ingredient": "tomatoes-canned-whole",
+      "grams": 600
+    },
+    {
+      "ingredient": "capsicum-green",
+      "grams": 240
+    },
+    {
+      "ingredient": "onion",
+      "grams": 200
+    },
+    {
+      "ingredient": "garlic",
+      "grams": 16
+    },
+    {
+      "ingredient": "oil-canola",
+      "grams": 20
+    },
+    {
+      "ingredient": "cumin-seed",
+      "grams": 8
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 8
+    },
+    {
+      "ingredient": "chili-powder",
+      "grams": 4
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 660
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 8
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 400
+    },
+    {
+      "ingredient": "tortilla-chips",
+      "grams": 48
+    },
+    {
+      "ingredient": "lime-juice",
+      "grams": 32
+    },
+    {
+      "ingredient": "avocado",
+      "grams": 120
+    },
+    {
+      "ingredient": "coriander-leaves",
+      "grams": 20
+    },
+    {
+      "component": "cumin-lime-yogurt",
+      "grams": 160,
+      "label": "Topping"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Wash and peel the vegetables as needed. Dice onion and capsicum, mince the garlic and cube the tofu.",
+      "cue": "Even small pieces that will cook in the same time.",
+      "tip": "Cut everything before the pot goes on."
+    },
+    {
+      "text": "Heat the oil in a large heavy pot on medium. Cook onion and capsicum, then add garlic, cumin, paprika, chilli and oregano.",
+      "technique": "soup-basics",
+      "timer_sec": 420,
+      "cue": "Soft, fragrant and lightly golden at the edges, not dark brown.",
+      "tip": "If it catches, add a splash of water and scrape the bottom."
+    },
+    {
+      "text": "Add tomatoes, crushing them by hand, the rinsed beans and water. Simmer, then blend about a third.",
+      "technique": "soup-basics",
+      "timer_sec": 900,
+      "cue": "A thick broth with whole beans still visible."
+    },
+    {
+      "text": "Add the corn and tofu and simmer.",
+      "timer_sec": 300,
+      "cue": "The corn is hot and sweet and the tofu heated through."
+    },
+    {
+      "text": "Take off the heat, stir in the lime juice, taste and add salt a pinch at a time.",
+      "technique": "soup-basics",
+      "cue": "The flavour tastes bright and full, not flat.",
+      "tip": "Salt again after reheating, not before."
+    },
+    {
+      "text": "Ladle into bowls and top each with crushed tortilla chips, diced avocado, coriander and a spoon of cumin lime yoghurt.",
+      "technique": "build-a-bowl",
+      "cue": "Hot broth, with the toppings still distinct on top."
+    }
+  ]
+}

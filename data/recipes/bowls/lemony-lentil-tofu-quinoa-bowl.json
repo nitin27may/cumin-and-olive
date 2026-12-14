@@ -1,0 +1,120 @@
+{
+  "slug": "lemony-lentil-tofu-quinoa-bowl",
+  "name": "Lemony lentil, tofu and quinoa bowl",
+  "kind": "recipe",
+  "family": "bowls",
+  "meal_slots": [
+    "lunch",
+    "dinner"
+  ],
+  "course": "main",
+  "cuisine": "mediterranean",
+  "is_indian": false,
+  "servings": 2,
+  "prep_min": 10,
+  "active_min": 20,
+  "total_min": 45,
+  "equipment": [
+    "oven",
+    "stove"
+  ],
+  "tags": [],
+  "fridge_days": 3,
+  "storage": "Refrigerate within 2 hours and eat within 3 days. Pack dressing and crunchy toppings apart and add them at the table. Reheat warm parts until steaming hot; keep raw vegetables cold.",
+  "dish_style": "grain-bowl",
+  "status": "draft",
+  "items": [
+    {
+      "ingredient": "quinoa-dry",
+      "grams": 70
+    },
+    {
+      "ingredient": "water-tap",
+      "grams": 160
+    },
+    {
+      "ingredient": "lentils-green-brown-cooked",
+      "grams": 320
+    },
+    {
+      "ingredient": "tofu-extra-firm",
+      "grams": 220
+    },
+    {
+      "ingredient": "oil-olive",
+      "grams": 8
+    },
+    {
+      "ingredient": "oregano-dried",
+      "grams": 2
+    },
+    {
+      "ingredient": "paprika",
+      "grams": 2
+    },
+    {
+      "ingredient": "cucumber",
+      "grams": 160
+    },
+    {
+      "ingredient": "red-bell-pepper",
+      "grams": 140
+    },
+    {
+      "ingredient": "arugula",
+      "grams": 60
+    },
+    {
+      "ingredient": "olives-black",
+      "grams": 24
+    },
+    {
+      "ingredient": "salt-table",
+      "grams": 4
+    },
+    {
+      "component": "lemon-tahini-dressing",
+      "grams": 80,
+      "label": "Dressing"
+    }
+  ],
+  "advance_prep": [],
+  "steps": [
+    {
+      "text": "Rinse the quinoa in a fine sieve for 30 seconds. Simmer it, covered, on low with the water from the ingredient list (a little over twice the weight of the quinoa) and a pinch of the salt. Rest 5 minutes off the heat and fluff.",
+      "technique": "cook-grains-for-salads",
+      "timer_sec": 900,
+      "cue": "The water is gone and each grain shows a small white tail.",
+      "tip": "Rinsing removes the bitter coating."
+    },
+    {
+      "text": "Drain the tofu, wrap it in a clean towel, set a heavy pan on top and leave it. Cut into cubes of about 2 cm.",
+      "technique": "press-tofu",
+      "timer_sec": 1200,
+      "cue": "The towel is wet and the block feels firm and springy.",
+      "tip": "Press while you wash and cut the vegetables."
+    },
+    {
+      "text": "Toss the tofu cubes with oil, oregano, paprika and salt, spread on a lined tray and roast at 210°C, turning once.",
+      "technique": "crisp-tofu",
+      "timer_sec": 1500,
+      "cue": "Golden on the edges and firm.",
+      "tip": "Convection or air fryer: 195°C, a few minutes less."
+    },
+    {
+      "text": "Rinse the lentils and drain well. Warm them if you like a warm bowl.",
+      "timer_sec": 180,
+      "cue": "No water pools under the lentils."
+    },
+    {
+      "text": "Wash and dry the vegetables. Dice the cucumber and pepper, about 1 cm, and halve the olives.",
+      "cue": "Even pieces, with no water clinging to them.",
+      "tip": "Cut vegetables of one kind to the same size so each mouthful is balanced."
+    },
+    {
+      "text": "Divide between bowls: quinoa and rocket, lentils, tofu, cucumber, pepper and olives. Pour the tahini dressing over just before eating.",
+      "technique": "build-a-bowl",
+      "cue": "Each part sits in its own section, with the leaves and crunch still crisp."
+    }
+  ]
+}
